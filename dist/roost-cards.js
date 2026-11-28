@@ -444,6 +444,21 @@ const Sample = {
       "sensor.sample_ups_runtime": st("sensor.sample_ups_runtime", "7800", { friendly_name: "UPS runtime", unit_of_measurement: "s", device_class: "duration" }),
       "sensor.sample_ups_status": st("sensor.sample_ups_status", "OL", { friendly_name: "UPS status" }),
       "sensor.sample_ups_power": st("sensor.sample_ups_power", "180", { friendly_name: "UPS power", unit_of_measurement: "W", device_class: "power" }),
+      "sensor.sample_fridge_temp": st("sensor.sample_fridge_temp", "4", { friendly_name: "Fridge temperature", unit_of_measurement: "°C", device_class: "temperature" }),
+      "sensor.sample_freezer_temp": st("sensor.sample_freezer_temp", "-18", { friendly_name: "Freezer temperature", unit_of_measurement: "°C", device_class: "temperature" }),
+      "number.sample_fridge_target": st("number.sample_fridge_target", "4", { friendly_name: "Fridge set to", min: 1, max: 8, step: 1, unit_of_measurement: "°C" }),
+      "number.sample_freezer_target": st("number.sample_freezer_target", "-18", { friendly_name: "Freezer set to", min: -24, max: -14, step: 1, unit_of_measurement: "°C" }),
+      "binary_sensor.sample_fridge_door": { ...st("binary_sensor.sample_fridge_door", "on", { friendly_name: "Fridge door", device_class: "door" }), last_changed: new Date(Date.now() - 3.4 * 60e3).toISOString() },
+      "binary_sensor.sample_freezer_door": st("binary_sensor.sample_freezer_door", "off", { friendly_name: "Freezer door", device_class: "door" }),
+      "switch.sample_fridge_eco": st("switch.sample_fridge_eco", "off", { friendly_name: "Fridge Eco mode", icon: "mdi:leaf" }),
+      "switch.sample_fridge_holiday": st("switch.sample_fridge_holiday", "off", { friendly_name: "Fridge Holiday mode", icon: "mdi:beach" }),
+      "switch.sample_quick_freeze": st("switch.sample_quick_freeze", "on", { friendly_name: "Fridge Quick freeze", icon: "mdi:snowflake-alert" }),
+      "binary_sensor.sample_motion_living": { ...st("binary_sensor.sample_motion_living", "on", { friendly_name: "Living room motion", device_class: "motion" }), last_changed: new Date(Date.now() - 60e3).toISOString() },
+      "light.sample_living": { ...st("light.sample_living", "on", { friendly_name: "Living room light" }), last_changed: new Date(Date.now() - 25 * 60e3).toISOString() },
+      "binary_sensor.sample_motion_kitchen": { ...st("binary_sensor.sample_motion_kitchen", "off", { friendly_name: "Kitchen motion", device_class: "motion" }), last_changed: new Date(Date.now() - 12 * 60e3).toISOString() },
+      "binary_sensor.sample_door_majlis": { ...st("binary_sensor.sample_door_majlis", "off", { friendly_name: "Majlis door", device_class: "door" }), last_changed: new Date(Date.now() - 41 * 60e3).toISOString() },
+      "binary_sensor.sample_motion_bedroom": { ...st("binary_sensor.sample_motion_bedroom", "off", { friendly_name: "Bedroom motion", device_class: "motion" }), last_changed: new Date(Date.now() - 95 * 60e3).toISOString() },
+      "binary_sensor.sample_door_entrance": { ...st("binary_sensor.sample_door_entrance", "off", { friendly_name: "Front door", device_class: "door" }), last_changed: new Date(Date.now() - 190 * 60e3).toISOString() },
       "button.sample_car_flash": st("button.sample_car_flash", "unknown", { friendly_name: "Flash the lights" }),
       "binary_sensor.sample_car_door": st("binary_sensor.sample_car_door", "off", { friendly_name: "Car doors", device_class: "door" }),
       "binary_sensor.sample_car_boot": st("binary_sensor.sample_car_boot", "off", { friendly_name: "Car boot", device_class: "door" }),
@@ -628,6 +643,8 @@ class RoostBase extends HTMLElement {
         "roost-kitchen": { appliances: [{ entity: "sensor.sample_oven", name: "Oven", icon: "mdi:stove", remaining: "sensor.sample_oven_left", progress: "sensor.sample_oven_progress", temperature: "sensor.sample_oven_temp" }, { entity: "sensor.sample_air_fryer", name: "Air fryer", icon: "mdi:pot-steam-outline" }, { entity: "sensor.sample_dishwasher", name: "Dishwasher", icon: "mdi:dishwasher", remaining: "sensor.sample_dishwasher_left", progress: "sensor.sample_dishwasher_progress" }, { entity: "switch.sample_coffee", name: "Coffee machine", icon: "mdi:coffee-maker-outline", start: "switch.sample_coffee" }] },
         "roost-kids": { devices: [{ entity: "switch.sample_kid_tablet", name: "Saeed's tablet", usage: "sensor.sample_kid_usage" }, { entity: "switch.sample_kid_phone", name: "Layla's phone", until: "sensor.sample_kid_until" }], bedtime: "input_boolean.sample_bedtime", bedtime_text: "9:30 pm to 6:00 am, school nights" },
         "roost-deliveries": { entities: ["sensor.sample_parcels"] },
+        "roost-fridge": { fridge: "sensor.sample_fridge_temp", fridge_target: "number.sample_fridge_target", freezer: "sensor.sample_freezer_temp", freezer_target: "number.sample_freezer_target", door: "binary_sensor.sample_fridge_door", freezer_door: "binary_sensor.sample_freezer_door", modes: ["switch.sample_fridge_eco", "switch.sample_fridge_holiday", "switch.sample_quick_freeze"] },
+        "roost-activity": { rooms: [{ name: "Living room", icon: "mdi:sofa", entities: ["binary_sensor.sample_motion_living", "light.sample_living"] }, { name: "Kitchen", icon: "mdi:stove", entities: ["binary_sensor.sample_motion_kitchen"] }, { name: "Majlis", icon: "mdi:door", entities: ["binary_sensor.sample_door_majlis"] }, { name: "Bedroom", icon: "mdi:bed-king", entities: ["binary_sensor.sample_motion_bedroom"] }, { name: "Entrance", icon: "mdi:door-open", entities: ["binary_sensor.sample_door_entrance"] }] },
         "roost-backup": { battery: "sensor.sample_ups_battery", runtime: "sensor.sample_ups_runtime", status: "sensor.sample_ups_status", power: "sensor.sample_ups_power", covered: "Router\nHome Assistant\nCameras" },
         "roost-values": { entities: [{ entity: "input_number.sample_ac_night" }, { entity: "input_select.sample_guest" }, { entity: "input_boolean.sample_guests" }, { entity: "input_text.sample_note" }] } }[this.localName] || {};
       config = { ...fill, ...config };
@@ -4255,7 +4272,7 @@ class RoostGauge extends RoostBase {
 // ------------------------------------------------------------------ Roost Automations
 // A list of automations, each with a switch and when it last ran.
 class RoostAutomations extends ticking(RoostBase, 60000) {
-  static get defaults() { return { entities: [], all: false, color: "active", columns: 1, show_last_run: true, show_run: false, only_on: false, title: "", radius: 16, theme: "auto" }; }
+  static get defaults() { return { entities: [], all: false, color: "active", columns: 1, show_last_run: true, show_run: false, show_check: false, only_on: false, title: "", radius: 16, theme: "auto" }; }
 
   validate(c) { if (!c.all && (!Array.isArray(c.entities) || !c.entities.length)) throw new Error("Pick some automations, or turn on “Show all automations”"); }
 
@@ -4271,7 +4288,21 @@ class RoostAutomations extends ticking(RoostBase, 60000) {
     return e?.name || this.sx(id)?.attributes.friendly_name || id;
   }
 
-  watched() { return this._hass ? this.ids() : []; }
+  watched() { return this._hass ? (this._config.show_check ? Object.keys(this._hass.states).filter((id) => id.startsWith("automation.")) : this.ids()) : []; }
+
+  // every automation in the home, sorted into what needs a look. Home Assistant marks an automation it cannot load
+  // (a mistake in it, a device that is gone) as unavailable: those are "not working".
+  health() {
+    const all = Object.keys(this._hass.states).filter((id) => id.startsWith("automation.")).map((id) => this.sx(id)).filter(Boolean), month = Date.now() - 30 * 864e5;
+    const broken = all.filter((s) => UNAVAILABLE.includes(s.state)), ok = all.filter((s) => !UNAVAILABLE.includes(s.state));
+    const off = ok.filter((s) => s.state === "off"), on = ok.filter((s) => s.state === "on");
+    return { total: all.length, groups: [
+      ["broken", "Not working", "mdi:alert-circle-outline", "#F43F6B", broken],
+      ["off", "Switched off", "mdi:toggle-switch-off-outline", "#F5A623", off],
+      ["never", "Never ran", "mdi:timer-off-outline", "#8B93C7", on.filter((s) => !s.attributes.last_triggered)],
+      ["quiet", "Quiet for a month", "mdi:sleep", "#8B93C7", on.filter((s) => s.attributes.last_triggered && new Date(s.attributes.last_triggered).getTime() < month)],
+    ] };
+  }
 
   static getConfigForm() {
     return {
@@ -4282,6 +4313,7 @@ class RoostAutomations extends ticking(RoostBase, 60000) {
         { type: "expandable", name: "", title: "What it shows", icon: "mdi:eye-outline", schema: [
           { type: "grid", name: "", schema: [{ name: "show_last_run", label: "When it last ran", selector: { boolean: {} } }, { name: "show_run", label: "A “run now” button", selector: { boolean: {} } }] },
           { name: "only_on", label: "Only the ones that are switched on", selector: { boolean: {} } },
+          { name: "show_check", label: "A health check of every automation: not working, switched off, never ran, quiet for a month", selector: { boolean: {} } },
         ] },
         { type: "expandable", name: "", title: "Look", icon: "mdi:palette", schema: [
           ...colourFields("color", "Colour when on"),
@@ -4318,9 +4350,22 @@ class RoostAutomations extends ticking(RoostBase, 60000) {
       .run{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid ${p.border};background:${p.panel};${p.fx || ""};color:${p.text};display:flex;align-items:center;justify-content:center;cursor:pointer}
       .run ha-icon{--mdc-icon-size:18px}
       .run.go ha-icon{animation:roost-pulse .8s ease-in-out 2}
+      .chk{display:flex;flex-direction:column;gap:10px;padding:14px;margin-bottom:10px;border-radius:${c.radius}px;background:${p.off};${p.fx || ""};border:1px solid ${p.border};color:${p.text}}
+      .ch{display:flex;align-items:center;gap:10px;font-size:14px}.ch ha-icon{--mdc-icon-size:22px;color:${g[1]}}
+      .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+      .ck{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:${p.inset};color:${p.text};font:inherit;cursor:pointer;text-align:start}
+      .ck[aria-expanded=true]{border-color:var(--c)}
+      .ck ha-icon{--mdc-icon-size:18px;color:var(--c)}.ck b{font-size:20px;line-height:1.1}.ck span{font-size:12px;color:${p.muted}}
+      .cl{display:flex;flex-direction:column;gap:6px}
+      .ci{min-height:40px;padding:8px 12px;border-radius:12px;border:0;background:${p.inset};color:${p.text};font:inherit;font-size:13px;text-align:start;cursor:pointer}
+      .cm{font-size:12px;color:${p.muted};padding:0 4px}
       .empty{padding:18px;border-radius:${c.radius}px;border:1px dashed ${p.border};color:${p.muted};text-align:center;font-size:14px}
     </style>
     ${c.title ? `<div class="ttl t">${esc(c.title)}</div>` : ""}
+    ${c.show_check ? (() => { const H = this.health(), bad = H.groups.filter((x) => x[4].length), open = H.groups.find((x) => x[0] === this._chk && x[4].length);
+      return `<div class="chk"><div class="ch"><ha-icon icon="${bad.some((x) => x[0] === "broken") ? "mdi:robot-confused-outline" : "mdi:robot-happy-outline"}"></ha-icon><b class="t">${bad.length ? `${H.total} automations · ${bad.reduce((a, x) => a + x[4].length, 0)} to look at` : `All ${H.total} automations are fine`}</b></div>
+        ${bad.length ? `<div class="cg">${bad.map(([k, w, ic, col, list]) => `<button class="ck" data-chk="${esc(k)}" aria-expanded="${this._chk === k}" style="--c:${col}"><ha-icon icon="${esc(ic)}"></ha-icon><b class="num">${list.length}</b><span class="t">${esc(w)}</span></button>`).join("")}</div>` : ""}
+        ${open ? `<div class="cl">${open[4].slice(0, 12).map((s) => `<button class="ci t" data-more="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || s.entity_id)}</button>`).join("")}${open[4].length > 12 ? `<span class="cm t">and ${open[4].length - 12} more</span>` : ""}</div>` : ""}</div>`; })() : ""}
     <div class="list">${ids.length ? ids.map((id) => {
       const s = this.sx(id), on = s?.state === "on", un = !s || UNAVAILABLE.includes(s.state);
       const line = un ? (s ? "Offline" : "Not found") : c.show_last_run ? (s.attributes.last_triggered ? `Last ran ${ago(s.attributes.last_triggered)}` : "Never ran") : on ? "On" : "Off";
@@ -4331,6 +4376,8 @@ class RoostAutomations extends ticking(RoostBase, 60000) {
         ${c.show_run ? `<button class="run" data-run="${esc(id)}" aria-label="Run now"><ha-icon icon="mdi:play"></ha-icon></button>` : ""}
         <span class="sw ${on ? "on" : ""}" data-sw="${esc(id)}" role="switch" aria-checked="${on}"></span></div>`;
     }).join("") : '<div class="empty t">Nothing to show here.</div>'}</div>`;
+    this.shadowRoot.querySelectorAll("[data-chk]").forEach((b) => b.addEventListener("click", () => { this._chk = this._chk === b.dataset.chk ? "" : b.dataset.chk; this._sig = null; this.hass = this._hass; }));
+    this.shadowRoot.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => this.moreInfo(b.dataset.more)));
     this.shadowRoot.querySelectorAll(".row").forEach((row) => {
       const id = row.dataset.id;
       this.press(row, (ev) => {
@@ -6182,7 +6229,7 @@ function curvePath(pts) {
 }
 
 class RoostGraph extends RoostBase {
-  static get defaults() { return { hours: 24, color: "blue", height: 90, show_stats: true, fill: true, radius: 22, theme: "auto" }; }
+  static get defaults() { return { hours: 24, color: "blue", height: 90, show_stats: true, fill: true, ranges: false, radius: 22, theme: "auto" }; }
 
   validate(c) { if (!c.entity) throw new Error("Choose a reading (sensor)"); }
 
@@ -6191,6 +6238,7 @@ class RoostGraph extends RoostBase {
       schema: [
         { name: "entity", required: true, selector: { entity: {} } },
         { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "hours", label: "Hours to show", selector: { number: { min: 1, max: 168, mode: "box" } } }] },
+        { name: "ranges", label: "Buttons to look back: today, yesterday, 7, 14 and 31 days", selector: { boolean: {} } },
         { type: "expandable", name: "", title: "Look", icon: "mdi:palette", schema: [
           ...colourFields("color", "Line colour"),
           { type: "grid", name: "", schema: [{ name: "height", label: "Graph height", selector: slider(50, 200, 10) }, { name: "radius", selector: slider(0, 40, 2) }] },
@@ -6211,16 +6259,34 @@ class RoostGraph extends RoostBase {
 
   disconnectedCallback() { clearInterval(this._timer); }
 
+  // the stretch of time on show: the card's own hours, or the one picked with the buttons
+  win() {
+    const c = this._config, now = Date.now(), mid = new Date(); mid.setHours(0, 0, 0, 0);
+    const k = c.ranges ? this._range || "" : "";
+    if (k === "today") return { key: k, t0: +mid, t1: now, live: true, label: "Today" };
+    if (k === "yesterday") return { key: k, t0: +mid - 864e5, t1: +mid, live: false, label: "Yesterday" };
+    if (/^\d+d$/.test(k)) { const d = parseInt(k, 10); return { key: k, t0: now - d * 864e5, t1: now, live: true, label: `Last ${d} days` }; }
+    return { key: "", t0: now - c.hours * 3600e3, t1: now, live: true, label: `Last ${c.hours} h` };
+  }
+
   async load() {
     const c = this._config, h = this._hass;
     if (!h?.callWS || !c?.entity) return;
-    const start = new Date(Date.now() - c.hours * 3600e3).toISOString();
+    const w = this.win(), forKey = `${c.entity}|${c.hours}|${w.key}`;
+    let pts = [];
     try {
-      const r = await h.callWS({ type: "history/history_during_period", start_time: start, entity_ids: [c.entity], minimal_response: true, no_attributes: true, significant_changes_only: false });
-      const rows = r?.[c.entity] || [];
-      this._points = rows.map((x) => [new Date((x.lu ?? x.lc ?? 0) * 1000 || x.last_updated || x.last_changed).getTime(), num(x.s ?? x.state)]).filter((x) => x[1] != null && x[0]);
-    } catch (e) { this._points = this._points || []; }
-    this._loadedFor = `${c.entity}|${c.hours}`;
+      // a week or more: the hourly averages Home Assistant keeps for good (the detailed history is cleared after some days)
+      if (w.t1 - w.t0 >= 6 * 864e5) {
+        const r = await h.callWS({ type: "recorder/statistics_during_period", start_time: new Date(w.t0).toISOString(), end_time: new Date(w.t1).toISOString(), statistic_ids: [c.entity], period: "hour", types: ["mean", "state"] });
+        pts = (r?.[c.entity] || []).map((x) => [new Date(x.start).getTime(), num(x.mean ?? x.state)]).filter((x) => x[1] != null && x[0]);
+      }
+      if (!pts.length) {
+        const r = await h.callWS({ type: "history/history_during_period", start_time: new Date(w.t0).toISOString(), end_time: new Date(w.t1).toISOString(), entity_ids: [c.entity], minimal_response: true, no_attributes: true, significant_changes_only: false });
+        pts = (r?.[c.entity] || []).map((x) => [new Date((x.lu ?? x.lc ?? 0) * 1000 || x.last_updated || x.last_changed).getTime(), num(x.s ?? x.state)]).filter((x) => x[1] != null && x[0]);
+      }
+      this._points = pts;
+    } catch (e) { this._points = forKey === this._loadedFor ? this._points || [] : []; }
+    this._loadedFor = forKey;
     this._sig = null;
     this.hass = this._hass;
   }
@@ -6228,21 +6294,23 @@ class RoostGraph extends RoostBase {
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, g = this.colour(), s = this.st();
-    if (this._loadedFor !== `${c.entity}|${c.hours}` && !this._loading) { this._loading = true; this.load().finally(() => { this._loading = false; }); }
+    const w = this.win(), fresh = this._loadedFor === `${c.entity}|${c.hours}|${w.key}`;
+    if (!fresh && !this._loading) { this._loading = true; this.load().finally(() => { this._loading = false; }); }
     const now = s ? num(s.state) : null;
-    const pts = [...(this._points || [])];
-    if (now != null) pts.push([Date.now(), now]);
+    const pts = fresh ? [...(this._points || [])] : [];
+    if (now != null && w.live && fresh) pts.push([Date.now(), now]);
     // the reading was already this before the first change in the window, so the line starts at the left edge
-    if (pts.length && pts[0][0] > Date.now() - c.hours * 3600e3) pts.unshift([Date.now() - c.hours * 3600e3, pts[0][1]]);
+    if (pts.length && pts[0][0] > w.t0) pts.unshift([w.t0, pts[0][1]]);
+    if (pts.length && !w.live) pts.push([w.t1, pts[pts.length - 1][1]]);
     const vals = pts.map((x) => x[1]);
     const lo = vals.length ? Math.min(...vals) : null, hi = vals.length ? Math.max(...vals) : null;
     const unit = c.unit != null && c.unit !== "" ? c.unit : s?.attributes.unit_of_measurement || "";
     const u2 = unitGap(unit);
-    const W = 300, H = c.height, t0 = Date.now() - c.hours * 3600e3;
+    const W = 300, H = c.height, t0 = w.t0, dur = w.t1 - w.t0;
     let path = "", area = "";
     if (pts.length > 1) {
       const flat = hi === lo, span = (hi - lo) || 1;
-      const xy = pts.map(([t, v]) => [Math.max(0, (t - t0) / (c.hours * 3600e3)) * W, flat ? H * 0.55 : H - 6 - ((v - lo) / span) * (H - 16)]);
+      const xy = pts.map(([t, v]) => [Math.max(0, Math.min(1, (t - t0) / dur)) * W, flat ? H * 0.55 : H - 6 - ((v - lo) / span) * (H - 16)]);
       this._end = xy[xy.length - 1];
       const sm = smoothLine(xy, W, H - 16);
       path = curvePath(sm);
@@ -6263,18 +6331,24 @@ class RoostGraph extends RoostBase {
       .s{display:flex;flex-direction:column;font-size:12px;color:${p.muted}}
       .s b{font-size:14px;color:${p.text}}
       .wait{height:${H}px;display:flex;align-items:center;justify-content:center;color:${p.muted};font-size:13px}
+      .tap{display:flex;flex-direction:column;gap:10px}
+      .rg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;cursor:default}.rg::-webkit-scrollbar{display:none}
+      .rg button{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid ${p.border};background:${p.off};color:${p.text};font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+      .rg button[aria-pressed=true]{background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]};border-color:transparent}
     </style>
-    <div class="card" role="button" tabindex="0">
+    <div class="card"><div class="tap" role="button" tabindex="0">
       <div class="top"><span class="n t">${esc(this.name(c.entity))}</span><span class="v num" ${now != null ? 'data-tw="now"' : ""}>${now != null ? esc(fmt(now, c.decimals ?? decOf(s.state, unit)) + u2) : s ? esc(s.state) : "Not found"}</span></div>
       ${path ? `<div class="gw"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs>
           <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient>
           <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[1]}" stop-opacity="${hi === lo ? ".18" : ".35"}"/><stop offset="1" stop-color="${g[1]}" stop-opacity="0"/></linearGradient></defs>
           ${c.fill ? `<path d="${area}" fill="url(#ag)"/>` : ""}<path class="ln" d="${path}" vector-effect="non-scaling-stroke"/></svg>
-          ${now != null && this._end ? `<span class="nd" style="left:${((this._end[0] / W) * 100).toFixed(1)}%;top:${this._end[1].toFixed(1)}px"><i></i></span>` : ""}</div>`
-        : `<div class="wait t">${this._loadedFor ? "Not enough readings yet" : "Loading"}</div>`}
-      ${c.show_stats ? `<div class="stats">${lo != null ? st("Lowest", lo) : ""}<div class="s" style="text-align:center"><span>Last ${c.hours} h</span></div>${hi != null ? st("Highest", hi) : ""}</div>` : ""}
+          ${now != null && w.live && this._end ? `<span class="nd" style="left:${((this._end[0] / W) * 100).toFixed(1)}%;top:${this._end[1].toFixed(1)}px"><i></i></span>` : ""}</div>`
+        : `<div class="wait t">${fresh ? "Not enough readings yet" : "Loading"}</div>`}
+      ${c.show_stats ? `<div class="stats">${lo != null ? st("Lowest", lo) : ""}<div class="s" style="text-align:center"><span>${esc(w.label)}</span></div>${hi != null ? st("Highest", hi) : ""}</div>` : ""}</div>
+      ${c.ranges ? `<div class="rg" role="group" aria-label="Time to show">${[["", c.hours % 24 ? `${c.hours} h` : `${c.hours / 24 === 1 ? "24 h" : `${c.hours / 24} days`}`], ["today", "Today"], ["yesterday", "Yesterday"], ["7d", "7 days"], ["14d", "14 days"], ["31d", "31 days"]].map(([k, t]) => `<button data-rg="${esc(k)}" aria-pressed="${w.key === k}">${esc(t)}</button>`).join("")}</div>` : ""}
     </div>`;
-    this.press(this.shadowRoot.querySelector(".card"), () => this.moreInfo(c.entity), () => this.moreInfo(c.entity));
+    this.press(this.shadowRoot.querySelector(".tap"), () => this.moreInfo(c.entity), () => this.moreInfo(c.entity));
+    this.shadowRoot.querySelectorAll("[data-rg]").forEach((b) => b.addEventListener("click", () => { this._range = b.dataset.rg; this._sig = null; this.hass = this._hass; }));
   }
 }
 
@@ -11276,6 +11350,7 @@ class RoostAgenda extends ticking(RoostBase, 600000) {
     return {
       schema: [
         { name: "entities", label: "Calendars", selector: { entity: { multiple: true, domain: "calendar" } } },
+        { name: "view", label: "Look", selector: pick([["list", "A list of the next days"], ["month", "The whole month (tap a day to see it)"]]) },
         { type: "grid", name: "", schema: [{ name: "days", label: "Days ahead", selector: { number: { min: 1, max: 14, mode: "box" } } }, { name: "max", label: "Show at most", selector: { number: { min: 1, max: 30, mode: "box" } } }] },
         { name: "highlight", label: "Words that stand out (for example bin, trash)", selector: { text: {} } },
         { type: "grid", name: "", schema: [{ name: "radius", selector: slider(0, 40, 2) }, THEME_FIELD] },
@@ -11288,14 +11363,19 @@ class RoostAgenda extends ticking(RoostBase, 600000) {
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
-  signature() { return `${this.dark}|${JSON.stringify(this._ev || null)}|${new Date().getDate()}`; }
+  signature() { return `${this.dark}|${JSON.stringify(this._ev || null)}|${new Date().getDate()}|${this._mo || 0}|${this._pick || ""}`; }
 
   async load() {
     const c = this._config, h = this._hass;
-    if (!h?.callApi || this._loading || (this._at && Date.now() - this._at < 590000)) return;
+    if (!h?.callApi || this._loading || (this._at && Date.now() - this._at < 590000 && this._loadedMo === (this._mo || 0))) return;
     this._loading = true;
-    const start = new Date(); start.setHours(0, 0, 0, 0);
-    const end = new Date(start.getTime() + c.days * 86400e3);
+    const month = c.view === "month", base = new Date(); base.setHours(0, 0, 0, 0);
+    // the month view fetches the whole month on screen (with the days of the weeks around it)
+    const first = new Date(base.getFullYear(), base.getMonth() + (this._mo || 0), 1);
+    const start = month ? new Date(first.getFullYear(), first.getMonth(), 1 - 7) : base;
+    const end = month ? new Date(first.getFullYear(), first.getMonth() + 1, 8) : new Date(base.getTime() + c.days * 86400e3);
+    if (month && this._loadedMo !== (this._mo || 0)) this._at = 0;
+    this._loadedMo = this._mo || 0;
     const all = [];
     await Promise.all(c.entities.map(async (id, i) => {
       try {
@@ -11308,6 +11388,56 @@ class RoostAgenda extends ticking(RoostBase, 600000) {
     this._sig = null; this.hass = this._hass;
   }
 
+  // the month: a grid of days, a dot for each calendar with something that day (orange for a bin day), today ringed;
+  // tap a day to list it underneath; arrows go to the month before or after
+  renderMonth(cols, words) {
+    const c = this._config, p = this.p, all = this._ev || [];
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const first = new Date(today.getFullYear(), today.getMonth() + (this._mo || 0), 1);
+    const key = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const byDay = {}; all.forEach((e) => { const d = new Date(e.start); (byDay[key(d)] ||= []).push(e); });
+    const lead = (first.getDay() - (this._hass.locale?.first_weekday === "monday" ? 1 : 0) + 7) % 7;
+    const days = Array.from({ length: 42 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), 1 - lead + i));
+    const weeks = days[35].getMonth() !== first.getMonth() ? 5 : 6;
+    const pick = this._pick || (this._mo ? key(first) : key(today));
+    const pd = days.find((d) => key(d) === pick) || today;
+    const evs = byDay[pick] || [];
+    const wk = days.slice(0, 7).map((d) => d.toLocaleDateString(undefined, { weekday: "narrow" }));
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .card{${panelCss(p, c.radius)};padding:16px;display:flex;flex-direction:column;gap:10px}
+      .mh{display:flex;align-items:center;gap:8px}.mh b{flex:1;font-size:15px;font-weight:600}
+      .mh button{width:40px;height:40px;border-radius:12px;border:1px solid ${p.border};background:${p.off};color:${p.text};display:grid;place-items:center;cursor:pointer;--mdc-icon-size:20px}
+      :host([dir=rtl]) .mh button ha-icon{transform:scaleX(-1)}
+      .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+      .wd{font-size:11px;color:${p.muted};text-align:center;padding-bottom:2px}
+      .d{position:relative;min-height:40px;border-radius:12px;border:0;background:transparent;color:${p.text};font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:6px 0 4px;cursor:pointer}
+      .d.out{color:${p.muted};opacity:.55}
+      .d.today .n{box-shadow:0 0 0 2px ${ACTIVE[1]};border-radius:999px}
+      .d .n{min-width:24px;height:24px;line-height:24px;text-align:center}
+      .d.on{background:${p.inset}}
+      .d.on .n{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});color:#fff;border-radius:999px}
+      .dots{display:flex;gap:2px;height:5px}.dots i{width:5px;height:5px;border-radius:50%}
+      .ev{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:${p.inset}}
+      .bar{width:4px;align-self:stretch;border-radius:4px;flex:none}
+      .tm{font-size:13px;color:${p.muted};min-width:58px}
+      .tx{flex:1;min-width:0;display:flex;flex-direction:column}.tx b{font-size:14px;font-weight:600}.tx small{font-size:12px;color:${p.muted}}
+      .empty{font-size:13px;color:${p.muted};text-align:center;padding:8px}
+      .dt{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:${p.muted}}
+    </style><div class="card">
+      <div class="mh"><button data-mo="-1" aria-label="Month before"><ha-icon icon="mdi:chevron-left"></ha-icon></button><b class="t" style="text-align:center">${esc(first.toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><button data-mo="1" aria-label="Month after"><ha-icon icon="mdi:chevron-right"></ha-icon></button></div>
+      <div class="grid" role="grid">${wk.map((w) => `<span class="wd">${esc(w)}</span>`).join("")}
+        ${days.slice(0, weeks * 7).map((d) => { const k = key(d), list = byDay[k] || [], hot = list.some((e) => words.some((w) => e.title.toLowerCase().includes(w)));
+          const dots = [...new Set(list.map((e) => e.cal))].slice(0, 3).map((ci) => `<i style="background:${cols[ci % cols.length]}"></i>`).join("") + (hot ? '<i style="background:#FF8F6B"></i>' : "");
+          return `<button class="d ${d.getMonth() !== first.getMonth() ? "out" : ""} ${+d === +today ? "today" : ""} ${k === pick ? "on" : ""}" data-day="${esc(k)}" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}${list.length ? `, ${list.length} events` : ""}"><span class="n num">${d.getDate()}</span><span class="dots">${dots}</span></button>`; }).join("")}</div>
+      <div class="dt t">${esc(pd.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}</div>
+      ${!this._ev ? '<div class="empty t">Loading</div>' : evs.length ? evs.map((e) => { const hot = words.some((w) => e.title.toLowerCase().includes(w));
+        return `<div class="ev"><span class="bar" style="background:${hot ? "#FF8F6B" : cols[e.cal % cols.length]}"></span><span class="tm num">${e.allDay ? "All day" : esc(new Date(e.start).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}</span><span class="tx"><b class="t">${esc(e.title)}</b>${e.where ? `<small class="t">${esc(e.where)}</small>` : ""}</span></div>`; }).join("") : '<div class="empty t">Nothing planned</div>'}
+    </div>`;
+    const r = this.shadowRoot;
+    r.querySelectorAll("[data-mo]").forEach((b) => b.addEventListener("click", () => { this._mo = (this._mo || 0) + Number(b.dataset.mo); this._pick = ""; this._ev = null; this._sig = null; this.hass = this._hass; this.load(); }));
+    r.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { this._pick = b.dataset.day; this._sig = null; this.hass = this._hass; }));
+  }
+
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p;
@@ -11317,6 +11447,7 @@ class RoostAgenda extends ticking(RoostBase, 600000) {
     const ev = (this._ev || []).slice(0, c.max);
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const dayName = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); const n = Math.round((x - today) / 86400e3); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : x.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" }); };
+    if (c.view === "month") return this.renderMonth(cols, words);
     let last = "", html = "";
     const nextOne = ev.find((e) => !e.allDay && new Date(e.start) > new Date() && new Date(e.start) - Date.now() < 86400e3);
     for (const e of ev) {
@@ -15121,6 +15252,226 @@ class RoostBackup extends ticking(RoostBase, 60000) {
   }
 }
 
+// ------------------------------------------------------------------ Roost Sun
+// The day from sunrise to sunset: a bar the sun moves along, the day's length and how much daylight is left.
+// Worked out on the device from where the home is (Home Assistant's own location), so it needs no sensor.
+const sunDay = (date, lat, lng) => {
+  const rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397, J0 = 0.0009;
+  const toDays = (d) => d.valueOf() / dayMs - 0.5 + J1970 - J2000, fromJ = (j) => new Date((j + 0.5 - J1970) * dayMs);
+  const lw = rad * -lng, phi = rad * lat, d = toDays(date), n = Math.round(d - J0 - lw / (2 * Math.PI));
+  const ds = J0 + lw / (2 * Math.PI) + n, M = rad * (357.5291 + 0.98560028 * ds);
+  const L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L)), noon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const cosw = (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+  if (cosw > 1 || cosw < -1) return null; // the sun stays up (or down) all day
+  const w = Math.acos(cosw), set = J2000 + J0 + (w + lw) / (2 * Math.PI) + n + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  return { rise: fromJ(noon - (set - noon)), set: fromJ(set), noon: fromJ(noon) };
+};
+class RoostSun extends ticking(RoostBase, 60000) {
+  static get defaults() { return { color: "amber", show_noon: true, show_change: true, theme: "auto" }; }
+
+  static getConfigForm() {
+    return { schema: [
+      { name: "name", selector: { text: {} } },
+      { type: "grid", name: "", schema: [{ name: "show_noon", label: "Midday (when the sun is highest)", selector: { boolean: {} } }, { name: "show_change", label: "Longer or shorter than yesterday", selector: { boolean: {} } }] },
+      ...colourFields("color"), THEME_FIELD,
+    ], computeLabel };
+  }
+
+  static getStubConfig() { return {}; }
+
+  getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  extraSignature() { return Math.floor(Date.now() / 60000); }
+
+  render() {
+    if (!this._hass || !this._config) return;
+    const c = this._config, p = this.p, g = this.colour(), cfg = this._hass.config || {};
+    const lat = Number(cfg.latitude ?? 26.2), lng = Number(cfg.longitude ?? 50.6), now = new Date();
+    const today = sunDay(now, lat, lng), yest = sunDay(new Date(now - 864e5), lat, lng), tom = sunDay(new Date(+now + 864e5), lat, lng);
+    const hm = (d) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const mins = (a, b) => (b - a) / 60000;
+    let line = "", f = 0, up = false, body = "";
+    if (!today) { line = "The sun does not set or rise today"; }
+    else {
+      up = now >= today.rise && now < today.set; f = Math.max(0, Math.min(1, (now - today.rise) / (today.set - today.rise)));
+      line = up ? `Sunset in ${minsText(mins(now, today.set))}` : now < today.rise ? `Sunrise in ${minsText(mins(now, today.rise))}` : tom ? `Sunrise in ${minsText(mins(now, tom.rise))}` : "";
+      const len = mins(today.rise, today.set), diff = yest ? Math.round(len - mins(yest.rise, yest.set)) : null;
+      // the sun's path: a low arch over the bar; at night the bar dims and a moon waits at the start
+      const x = 6 + f * 88, y = 34 - Math.sin(f * Math.PI) * 24;
+      body = `<div class="sky ${up ? "day" : "night"}" role="img" aria-label="${esc(line)}">
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 34 Q50 -14 94 34" fill="none" stroke="${p.track}" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
+            ${up ? `<path d="M6 34 Q50 -14 94 34" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="${(f * 100).toFixed(1)} 100"/>` : ""}
+            <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#FB923C"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#F472B6"/></linearGradient></defs>
+            <line x1="2" y1="34" x2="98" y2="34" stroke="${p.border}" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+          <span class="orb ${up ? "sun" : "moon"}" style="inset-inline-start:${up ? x : 6}%;top:${((up ? y : 34) / 40 * 100).toFixed(1)}%"></span></div>
+        <div class="ends"><span><ha-icon icon="mdi:weather-sunset-up"></ha-icon><b class="num">${esc(hm(today.rise))}</b></span>${c.show_noon ? `<span class="mid2"><ha-icon icon="mdi:white-balance-sunny"></ha-icon><b class="num">${esc(hm(today.noon))}</b></span>` : ""}<span><b class="num">${esc(hm(today.set))}</b><ha-icon icon="mdi:weather-sunset-down"></ha-icon></span></div>
+        <div class="stat">${stat("Day length", minsText(len))}${stat(up ? "Daylight left" : "Until sunrise", minsText(up ? mins(now, today.set) : mins(now, now < today.rise ? today.rise : (tom || today).rise)))}${c.show_change && diff != null ? stat("Than yesterday", diff === 0 ? "Same" : `${diff > 0 ? "+" : "−"}${Math.abs(diff)} min`) : ""}</div>`;
+    }
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, up)}
+      .sky{position:relative;height:96px;border-radius:18px;overflow:hidden;background:${up ? (this.dark ? "linear-gradient(180deg,#1E3A6B,#2B3354)" : "linear-gradient(180deg,#DCEBFF,#FFF4E0)") : this.dark ? "linear-gradient(180deg,#0B1030,#1A1F45)" : "linear-gradient(180deg,#C9D3F2,#E4E8F7)"}}
+      .sky svg{position:absolute;inset:8px 0 6px;width:100%;height:calc(100% - 14px)}
+      :host([dir=rtl]) .sky svg{transform:scaleX(-1)}
+      .orb{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%}
+      .orb.sun{background:radial-gradient(circle,#FFF7C2,#FDBA4D 70%);box-shadow:0 0 18px 6px rgba(253,186,77,.55);animation:roost-breathe 4s ease-in-out infinite}
+      .orb.moon{background:radial-gradient(circle at 35% 35%,#F8FAFF,#C9D1F0 70%);box-shadow:0 0 12px 3px rgba(200,210,255,.4)}
+      .ends{display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ends span{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+      .ends ha-icon{--mdc-icon-size:18px;color:${g[1]}}
+      .ends .mid2{color:${p.muted};font-size:13px}
+    </style>
+    <div class="card">${head("mdi:weather-sunset", c.name || "Sun", line)}${body}</div>`;
+    this.shadowRoot.querySelector("[data-ic]").addEventListener("click", () => this._hass.states["sun.sun"] && this.moreInfo("sun.sun"));
+  }
+}
+
+// ------------------------------------------------------------------ Roost Fridge
+// The fridge and freezer: how cold each is, − and + to set them, a warning when the door is left open (and for how
+// long), and its modes (eco, holiday, quick freeze) as switches.
+class RoostFridge extends ticking(RoostBase, 30000) {
+  static get defaults() { return { color: "cyan", warn_after: 2, theme: "auto" }; }
+
+  validate(c) { if (!c.fridge && !c.freezer) throw new Error("Choose the fridge or the freezer temperature"); }
+
+  watched() { const c = this._config; return [c.fridge, c.freezer, c.fridge_target, c.freezer_target, c.door, c.freezer_door, ...(c.modes || [])].filter(Boolean); }
+
+  static getConfigForm() {
+    return { schema: [
+      { name: "sample", label: "Show sample data", selector: { boolean: {} } },
+      { type: "grid", name: "", schema: [{ name: "fridge", label: "Fridge temperature", selector: { entity: { domain: ["sensor", "climate", "water_heater"] } } }, { name: "fridge_target", label: "Fridge set to (a number or a climate)", selector: { entity: { domain: ["number", "input_number", "climate"] } } }] },
+      { type: "grid", name: "", schema: [{ name: "freezer", label: "Freezer temperature", selector: { entity: { domain: ["sensor", "climate"] } } }, { name: "freezer_target", label: "Freezer set to", selector: { entity: { domain: ["number", "input_number", "climate"] } } }] },
+      { type: "grid", name: "", schema: [{ name: "door", label: "Fridge door", selector: { entity: { domain: "binary_sensor" } } }, { name: "freezer_door", label: "Freezer door", selector: { entity: { domain: "binary_sensor" } } }] },
+      { name: "modes", label: "Modes to switch (eco, holiday, quick freeze)", selector: { entity: { multiple: true, domain: ["switch", "input_boolean", "select"] } } },
+      { type: "grid", name: "", schema: [{ name: "warn_after", label: "Warn when a door is open longer than (min)", selector: slider(1, 15) }, { name: "name", selector: { text: {} } }] },
+      ...colourFields("color"), THEME_FIELD,
+    ], computeLabel };
+  }
+
+  static getStubConfig() { return { sample: true }; }
+
+  getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  // the target: a number entity, or a climate's set temperature
+  target(id) {
+    const s = this.sx(id); if (!s) return null;
+    const d = id.split(".")[0], a = s.attributes || {};
+    if (d === "climate") return { v: num(a.temperature), min: a.min_temp ?? -30, max: a.max_temp ?? 10, step: a.target_temp_step || 1, set: (v) => this.call("climate", "set_temperature", { entity_id: id, temperature: v }) };
+    return { v: num(s.state), min: a.min ?? -30, max: a.max ?? 10, step: a.step || 1, set: (v) => this.call(d, "set_value", { entity_id: id, value: v }) };
+  }
+
+  render() {
+    if (!this._hass || !this._config) return;
+    const c = this._config, p = this.p, g = this.colour();
+    const read = (id) => { const s = this.sx(id); if (!s) return null; return s.entity_id.startsWith("climate.") ? num(s.attributes.current_temperature) : num(s.state); };
+    const unit = (id) => this.sx(id)?.attributes.unit_of_measurement || "°";
+    const doors = [[c.door, "Fridge"], [c.freezer_door, "Freezer"]].map(([id, w]) => { const s = this.sx(id); return s && s.state === "on" ? { w, mins: (Date.now() - new Date(s.last_changed)) / 60000 } : null; }).filter(Boolean);
+    const late = doors.find((d) => d.mins >= (Number(c.warn_after) || 2));
+    const box = (key, label, icon, id, tid, ok) => {
+      if (!id) return "";
+      const v = read(id), t = tid ? this.target(tid) : null, good = v == null || ok(v);
+      return `<div class="fz ${good ? "" : "bad"}"><div class="fh"><ha-icon icon="${esc(icon)}"></ha-icon><span class="t">${esc(label)}</span></div>
+        <b class="num big3" data-tw="${key}">${v == null ? "" : `${esc(fmt(v, decOf(String(v))))}${unit(id).startsWith("°") ? "°" : ` ${esc(unit(id))}`}`}</b>
+        ${t && t.v != null ? `<div class="setr2"><button class="pm" data-k="${key}" data-d="-1" aria-label="${esc(label)} colder"><ha-icon icon="mdi:minus"></ha-icon></button><span class="sv2"><b class="num">${esc(fmt(t.v, decOf(String(t.step))))}°</b><small class="t">Set to</small></span><button class="pm" data-k="${key}" data-d="1" aria-label="${esc(label)} warmer"><ha-icon icon="mdi:plus"></ha-icon></button></div>` : ""}</div>`;
+    };
+    const fv = read(c.fridge), zv = read(c.freezer);
+    const line = late ? `${late.w} door open for ${minsText(late.mins)}` : doors.length ? `${doors[0].w} door open` : [fv != null ? `Fridge ${fmt(fv, 0)}°` : "", zv != null ? `freezer ${fmt(zv, 0)}°` : ""].filter(Boolean).join(" · ") || "No reading";
+    const modes = (c.modes || []).map((id) => this.sx(id)).filter(Boolean);
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, late ? COLORS.coral : g, !!doors.length)}
+      .fzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+      .fz{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:18px;background:${p.inset};text-align:center}
+      .fz.bad{box-shadow:inset 0 0 0 1.5px #F5A623}
+      .fh{display:flex;align-items:center;gap:6px;font-size:13px;color:${p.muted}}.fh ha-icon{--mdc-icon-size:18px;color:${g[1]}}
+      .big3{font-size:32px;font-weight:700;line-height:1}
+      .setr2{display:flex;align-items:center;gap:8px}
+      .pm{width:40px;height:40px;border-radius:50%;border:1px solid ${p.border};background:${p.off};color:${p.text};display:flex;align-items:center;justify-content:center;cursor:pointer}
+      .sv2{display:flex;flex-direction:column;align-items:center;min-width:44px}.sv2 b{font-size:15px}.sv2 small{font-size:11px;color:${p.muted}}
+      .open{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:${late ? "#F43F6B" : "#F5A623"};color:#fff;font-weight:700;font-size:14px}
+      ${late ? ".open ha-icon{animation:roost-wiggle .6s ease-in-out infinite}" : ""}
+    </style>
+    <div class="card">
+      ${head("mdi:fridge-outline", c.name || "Fridge", line)}
+      ${doors.length ? `<div class="open" role="alert"><ha-icon icon="mdi:fridge-alert-outline"></ha-icon><span class="t">${esc(doors.map((d) => `${d.w} door open ${d.mins >= 1 ? `for ${minsText(d.mins)}` : "now"}`).join(" · "))}</span></div>` : ""}
+      <div class="fzs">${box("fr", "Fridge", "mdi:fridge-top", c.fridge, c.fridge_target, (v) => v >= 1 && v <= 7)}${box("fz", "Freezer", "mdi:snowflake", c.freezer, c.freezer_target, (v) => v <= -15)}</div>
+      ${modes.length ? `<div class="chips">${modes.map((s) => { const on = s.state === "on"; return `<button class="chip ${on ? "on" : ""}" data-m="${esc(s.entity_id)}" aria-pressed="${on}"><ha-icon icon="${esc(s.attributes.icon || (/freeze/i.test(s.entity_id) ? "mdi:snowflake-alert" : /holiday|vacation|sabbath/i.test(s.entity_id) ? "mdi:beach" : "mdi:leaf"))}"></ha-icon><span class="cw t">${esc(this.name(s.entity_id, "Mode").replace(/^(fridge|refrigerator)\s+/i, ""))}</span></button>`; }).join("")}</div>` : ""}
+    </div>`;
+    const r = this.shadowRoot;
+    r.querySelector("[data-ic]").addEventListener("click", () => this.moreInfo(c.fridge || c.freezer));
+    r.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => {
+      const t = this.target(b.dataset.k === "fr" ? c.fridge_target : c.freezer_target); if (!t || t.v == null) return;
+      this.vibrate(); t.set(Math.max(t.min, Math.min(t.max, Math.round((t.v + Number(b.dataset.d) * t.step) * 10) / 10)));
+    }));
+    r.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); const id = b.dataset.m; this.call(id.split(".")[0] === "input_boolean" ? "input_boolean" : "switch", "toggle", { entity_id: id }); }));
+  }
+}
+
+// ------------------------------------------------------------------ Roost Activity
+// Each room (or zone) with when something last happened there: movement, a door, a light. Newest first, so a glance
+// says where people are and which rooms have been quiet.
+// how long ago, said plainly: "just now", "12 min ago", "1 h 5 min ago", "2 days ago"
+const agoText = (iso) => { const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return m < 1 ? "Just now" : m < 1440 ? `${minsText(m)} ago` : `${Math.floor(m / 1440)} day${m >= 2880 ? "s" : ""} ago`; };
+class RoostActivity extends ticking(RoostBase, 30000) {
+  static get defaults() { return { rooms: [], max: 8, color: "violet", theme: "auto" }; }
+
+  validate(c) { if (!Array.isArray(c.rooms) || !c.rooms.length) throw new Error("Add at least one room"); }
+
+  watched() { return (this._config.rooms || []).flatMap((r) => r.entities || []); }
+
+  static getConfigForm() {
+    return { schema: [
+      { name: "sample", label: "Show sample data", selector: { boolean: {} } },
+      { name: "rooms", label: "Rooms", selector: { object: { multiple: true, label_field: "name", fields: {
+        name: { label: "Name", required: true, selector: { text: {} } },
+        icon: { label: "Icon", selector: { icon: {} } },
+        entities: { label: "What counts as activity (motion, doors, lights)", required: true, selector: { entity: { multiple: true } } },
+      } } } },
+      { type: "grid", name: "", schema: [{ name: "max", label: "Show at most", selector: { number: { min: 1, max: 20, mode: "box" } } }, { name: "name", selector: { text: {} } }] },
+      ...colourFields("color"), THEME_FIELD,
+    ], computeLabel };
+  }
+
+  static getStubConfig() { return { sample: true }; }
+
+  getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  extraSignature() { return Math.floor(Date.now() / 30000); }
+
+  render() {
+    if (!this._hass || !this._config) return;
+    const c = this._config, p = this.p, g = this.colour();
+    const ACTIVE = /^(on|open|unlocked|playing|home|detected|motion)$/;
+    const what = (s) => { const dc = s.attributes.device_class, d = s.entity_id.split(".")[0];
+      return d === "light" ? "Light" : d === "lock" ? "Lock" : d === "media_player" ? "Media" : /door|garage|opening/.test(dc || "") ? "Door" : dc === "window" ? "Window" : /motion|occupancy|presence/.test(dc || "") ? "Movement" : "Activity"; };
+    const rows = (c.rooms || []).map((r) => {
+      const ss = (r.entities || []).map((id) => this.sx(id)).filter((s) => s && !UNAVAILABLE.includes(s.state));
+      const live = ss.filter((s) => ACTIVE.test(s.state));
+      const last = ss.slice().sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed))[0];
+      return { r, live, last, at: live.length ? Date.now() : last ? new Date(last.last_changed).getTime() : 0 };
+    }).sort((a, b) => b.at - a.at).slice(0, Number(c.max) || 8);
+    const now = rows.filter((x) => x.live.length).length;
+    const line = now ? `${now === 1 ? rows[0].r.name : `${now} rooms`} active now` : rows[0]?.last ? `Last: ${rows[0].r.name}, ${agoText(rows[0].last.last_changed).toLowerCase()}` : "No activity yet";
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, now > 0)}
+      .ac{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:${p.inset}}
+      .ac .ri{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:${p.track};color:${p.muted};flex:none;--mdc-icon-size:20px}
+      .ac.live .ri{background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]}}
+      .ac.live .ri::after{content:"";position:absolute;inset:-4px;border-radius:15px;border:2px solid ${g[1]};opacity:0;animation:roost-ping 2s ease-out infinite}
+      .ac .tx{flex:1;min-width:0;display:flex;flex-direction:column}.ac b{font-size:14px}.ac span{font-size:12px;color:${p.muted}}
+      .ac .ago{font-size:13px;font-weight:600;white-space:nowrap;color:${p.muted}}.ac.live .ago{color:${g[1]}}
+      .rail{position:relative;display:flex;flex-direction:column;gap:8px}
+    </style>
+    <div class="card">
+      ${head("mdi:motion-sensor", c.name || "Activity", line)}
+      <div class="rail">${rows.map(({ r, live, last }) => `<div class="ac ${live.length ? "live" : ""}" data-e="${esc((live[0] || last)?.entity_id || "")}" role="button" tabindex="0">
+        <span class="ri"><ha-icon icon="${esc(r.icon || "mdi:door")}"></ha-icon></span>
+        <span class="tx"><b class="t">${esc(r.name)}</b><span class="t">${live.length ? esc(`${what(live[0])} now`) : last ? esc(what(last)) : "Nothing yet"}</span></span>
+        <span class="ago t">${live.length ? "Now" : last ? esc(agoText(last.last_changed)) : ""}</span></div>`).join("")}</div>
+    </div>`;
+    const sr = this.shadowRoot;
+    sr.querySelector("[data-ic]").addEventListener("click", () => rows[0]?.last && this.moreInfo(rows[0].last.entity_id));
+    sr.querySelectorAll("[data-e]").forEach((el) => el.addEventListener("click", () => el.dataset.e && this.moreInfo(el.dataset.e)));
+  }
+}
+
 const CARDS = [
   ["roost-tile", RoostTile, "Roost Tile", "A big tile with a switch, colour, icon and how long it has been on."],
   ["roost-chips", RoostChips, "Roost Chips", "Status chips in one row: doors, alarm, lights (with count), AC and people bubbles."],
@@ -15175,6 +15526,9 @@ const CARDS = [
   ["roost-kids", RoostKids, "Roost Kids' internet", "Pause or resume the internet on each child's device, and a bedtime switch."],
   ["roost-notes", RoostNotes, "Roost Family notes", "Short sticky notes the whole family sees, kept in a to-do list."],
   ["roost-deliveries", RoostDeliveries, "Roost Deliveries", "Parcels on their way, with a step bar and the day they arrive."],
+  ["roost-sun", RoostSun, "Roost Sun", "The day from sunrise to sunset: the sun moving along its path, the day's length and the daylight left."],
+  ["roost-fridge", RoostFridge, "Roost Fridge", "The fridge and freezer: how cold each is, − and + to set them, a warning when a door is left open, and its modes."],
+  ["roost-activity", RoostActivity, "Roost Activity", "Each room with when something last happened there (movement, a door, a light), newest first."],
   ["roost-backup", RoostBackup, "Roost Power backup", "The UPS: battery, how long the home runs in a power cut, and what it keeps on."],
   ["roost-batteries", RoostBatteries, "Roost Batteries", "Every battery in the home, lowest first, with a calm “All good” when none are low."],
   ["roost-timeline", RoostTimeline, "Roost Timeline", "What happened at home, newest first: doors, locks, people coming and going, alarms and leaks."],
