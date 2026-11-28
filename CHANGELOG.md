@@ -2,6 +2,21 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.33.0
+
+- **The 3D model is the control.** With the 3D model on, the card is now just the model, its name and one line. Tap, swipe sideways, or hold it for more; a line under the model says what each does. Prefer all the buttons? Pick **Controls → Full card** under Look.
+  - **Fan:** each tap goes off → low → medium → high → off. Swipe sideways to start the swing, swipe again to stop it.
+  - **Air conditioner:** no dial. Tap for on or off, swipe sideways for the next swing, and − 22° + under the model.
+  - **Air purifier:** taps step the speed like the fan; swipe for the next mode.
+  - **Water heater:** tap for on or off, − and + for the water.
+  - **Garage, front door lock and robot vacuum:** tap twice, so nothing moves by accident. Swipe the robot twice to send it home.
+  - **Washer, tank, pool, 3D printer, router and power backup:** tap for the details.
+- **A better front door.** The lock is seen straight on, close up: the keypad with its light and the lever, the wall beside the frame, and the door swinging away when it opens.
+- **Roost Room List:** your rooms as a list with each room's temperature and what is on. Tap one to show its devices beside the list (or under it on a phone), or to open its own page.
+- **Roost Swipe:** put any cards in it and swipe between them, with dots under (or over) them. It can move on by itself and waits while you touch it.
+- **Sensor chips in Roost Chips:** readings get their own icon and colour (cold blue, warm orange, low battery red, poor air orange), and motion, leak, smoke and gas sensors become chips that turn red when they go off.
+- Fixes: the kitchen card's rows stay together on narrow screens; the washing machine at rest no longer asks for a missing picture.
+
 ## 1.32.0
 
 - **3D models for the machines in your home**, made in Blender, each moving with what the device is doing:

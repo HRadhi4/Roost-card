@@ -119,9 +119,10 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 14. [Real-looking curtains, blinds, garage, plant, pet and pool](docs/tutorials/14-real-looks.md)
 15. [Guest Wi-Fi, Announce, Kitchen, Kids' internet, notes, deliveries, power backup](docs/tutorials/15-new-cards.md)
 16. [Your car: realistic, and more than one](docs/tutorials/16-your-car.md)
-17. [3D models of your machines, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
+17. [3D models you tap and swipe, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
+18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
 
-## All 67 cards
+## All 69 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -185,6 +186,8 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Sun** | Sunrise to sunset on an arc, midday, and how much longer or shorter the day is than yesterday. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/sun.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/sun.gif" width="180" alt="Roost Sun"></picture> |
 | **Roost Fridge** | Fridge and freezer temperatures, a warning when a door stays open, and eco or quick-freeze modes. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/fridge.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/fridge.gif" width="180" alt="Roost Fridge"></picture> |
 | **Roost Activity** | Which rooms had something happen, and how long ago. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/activity.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/activity.gif" width="180" alt="Roost Activity"></picture> |
+| **Roost Room List** | Your rooms as a list: tap one to show its devices beside it, or to open its own page. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/room-list.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-list.gif" width="180" alt="Roost Room List"></picture> |
+| **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |
 | **Roost Values** | Your own settings in one card: numbers to slide, choices to tap, switches, short texts. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/values.gif" width="180" alt="Roost Values"> |

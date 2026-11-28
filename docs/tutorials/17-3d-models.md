@@ -1,4 +1,4 @@
-# 17 · 3D models of your machines, and three new cards
+# 17 · 3D models you tap and swipe, and three new cards
 
 Many Roost cards can show a realistic 3D model of the machine itself, made in Blender. The model moves with what the device is doing, so one look tells you what is going on.
 
@@ -18,9 +18,28 @@ Many Roost cards can show a realistic 3D model of the machine itself, made in Bl
 | Roost Power backup | The battery level is written on its little screen. |
 | Roost Bins | Tonight's bin lifts its lid. |
 | Roost Vacuum | In its dock while charging, or out cleaning. |
-| Roost Lock | The real front door; it swings open when the door sensor says open. |
+| Roost Lock | The lock seen straight on: its light shows locked or not, and the door swings open when the door sensor says open. |
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/laundry.gif" width="300" alt="Washing machine card with its 3D model"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/thermostat.gif" width="300" alt="Air conditioner card with its 3D model, dark">
+
+## Use the model itself
+
+With the 3D model on, the card is just the model, its name and one line, so it stays small. You use the model:
+
+| Card | Tap | Swipe sideways | Hold |
+| --- | --- | --- | --- |
+| Fan | Off → low → medium → high → off | Swing on, swipe again: off | More |
+| Air conditioner | On or off | Next swing | More |
+| Air purifier | Faster, then off | Next mode | More |
+| Water heater | On or off | — | More |
+| Garage | Tap twice: open or close | — | More |
+| Front door lock | Tap twice: lock or unlock | — | More |
+| Robot vacuum | Tap twice: clean or pause | Swipe twice: send it home | More |
+| Washer, tank, pool, 3D printer, router, power backup | Details | — | Details |
+
+The air conditioner and the water heater also have **−** and **+** under the model for the temperature. A short line under every model says what tap and swipe do.
+
+Want all the buttons and numbers back? Edit the card and, under **Look → Controls**, pick **Full card**.
 
 ## Turn the 3D model on or off
 

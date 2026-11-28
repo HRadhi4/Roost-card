@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.32.0";
+const ROOST_VERSION = "1.33.0";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -610,8 +610,8 @@ const THREE_D = {
   "roost-thermostat": ["show_unit", true, false], "roost-fan": ["show_unit", true, false], "roost-vacuum": ["view", "photo", "robot"],
   "roost-air": ["look", "photo", "ring"], "roost-water-heater": ["look", "photo", "tank"], "roost-laundry": ["look", "photo", "drawing", (d) => d.kind !== "dishwasher"],
   "roost-garage": ["door", "photo", "classic", (d) => (d.style || "garage") === "garage"], "roost-printer": ["look", "photo", "simple"], "roost-tank": ["look", "photo", "classic", (d) => (d.kind || "water") === "water"],
-  "roost-pool": ["look", "photo", "classic"], "roost-network": ["look", "photo", "simple"], "roost-bins": ["look", "photo", "simple"],
-  "roost-lock": ["look", "photo", "simple"], "roost-kitchen": ["look", "photo", "icons"], "roost-backup": ["look", "photo", "ring"],
+  "roost-pool": ["look", "photo", "classic"], "roost-network": ["look", "photo", "simple"], "roost-bins": ["look", "photo", "simple", null, "list"],
+  "roost-lock": ["look", "photo", "simple"], "roost-kitchen": ["look", "photo", "icons", null, "list"], "roost-backup": ["look", "photo", "ring"],
 };
 
 class RoostBase extends HTMLElement {
@@ -987,6 +987,68 @@ class RoostBase extends HTMLElement {
 
   vibrate(ms = 12) { try { navigator.vibrate?.(ms); } catch (e) { /* not on this device */ } }
 
+  // ---- compact 3D: the 3D model is the control (tap, swipe sideways, hold for details), with only a name and a line
+  compactOn() {
+    const td = THREE_D[this.localName], c = this._config || {};
+    return !!td && !td[4] && c[td[0]] === td[1] && c.controls !== "full" && (!td[3] || td[3](c));
+  }
+  modelGestures(el, { tap, swipe, hold }) {
+    let x0 = null, y0 = 0, held = false, timer = 0;
+    const end = () => { clearTimeout(timer); x0 = null; };
+    el.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; held = false; clearTimeout(timer);
+      timer = setTimeout(() => { held = true; this.vibrate(20); (hold || (() => this.moreInfo(this._config.entity)))(); }, 550); });
+    el.addEventListener("pointermove", (e) => { if (x0 != null && Math.hypot(e.clientX - x0, e.clientY - y0) > 12) clearTimeout(timer); });
+    el.addEventListener("pointerup", (e) => {
+      if (x0 == null || held) { end(); return; }
+      const dx = e.clientX - x0, dy = e.clientY - y0; end();
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (swipe) { this.vibrate(); swipe(dx > 0 ? "right" : "left"); } return; }
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && tap) { this.vibrate(); tap(); }
+    });
+    el.addEventListener("pointercancel", end); el.addEventListener("pointerleave", () => clearTimeout(timer));
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+    el.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && tap) { e.preventDefault(); tap(); }
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && swipe) { e.preventDefault(); swipe(e.key === "ArrowLeft" ? "left" : "right"); }
+    });
+  }
+  // a second tap within 3 seconds does it (doors, locks, the robot), so nothing moves by accident
+  twice(key, text, fn) {
+    const ask = this.shadowRoot.querySelector(".ask");
+    if (this._ask === key && Date.now() < this._askT) { this._ask = null; ask?.classList.remove("on"); fn(); return; }
+    this._ask = key; this._askT = Date.now() + 3000;
+    if (ask) { ask.textContent = text; ask.classList.add("on"); clearTimeout(this._askH); this._askH = setTimeout(() => ask.classList.remove("on"), 3000); }
+  }
+  renderCompact(spec) { this._cspec = spec; }
+  applyCompact() {
+    const { sel, pic = "", css = "", title, line, hint = "", extra = "", label = "", tap, swipe, hold, icon = "", after } = this._cspec; this._cspec = null;
+    const node = sel ? this.shadowRoot.querySelector(sel) : null; node?.remove(); // the card's own live picture moves over, still animating
+    const c = this._config, p = this.p, g = this.colour?.() || ["#7C5CFF", "#A78BFA"];
+    const own = [...this.shadowRoot.querySelectorAll("style")].map((x) => x.textContent).join("\n"); // the card's own picture styles
+    this.shadowRoot.innerHTML = `<style>${own}
+      .c3{${panelCss(p, c.radius)};padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;height:auto}
+      .c3h{display:flex;align-items:center;gap:10px;min-width:0}
+      .c3i{width:36px;height:36px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,${g[0]},${g[1]});--mdc-icon-size:20px}
+      .c3t{min-width:0;flex:1}.c3t b{display:block;font-size:15px;font-weight:600;color:${p.text};overflow-wrap:anywhere}
+      .c3t span{display:block;font-size:13px;color:${p.muted};margin-top:1px;overflow-wrap:anywhere}
+      .c3m{position:relative;display:flex;justify-content:center;touch-action:pan-y;cursor:pointer;outline:none;border-radius:18px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+      .c3m:focus-visible{box-shadow:0 0 0 3px ${g[0]}}
+      .c3m>*{width:100% !important;max-width:${Number(c.model_size) || 340}px !important;margin:0 auto !important;grid-column:auto !important;cursor:pointer}
+      .c3m img{pointer-events:none;-webkit-user-drag:none}
+      .c3f{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+      .c3f button{all:unset;box-sizing:border-box;min-width:44px;height:44px;padding:0 12px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:${p.off};border:1px solid ${p.border};color:${p.text};font-size:14px;font-weight:600;--mdc-icon-size:20px}
+      .c3f .val{min-width:64px;text-align:center;font-size:24px;font-weight:600;font-family:${FONT_NUM};color:${p.text}}
+      .c3n{text-align:center;font-size:12px;color:${p.muted}}
+      .ask{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:4;padding:10px 16px;border-radius:14px;background:rgba(10,12,24,.82);color:#fff;font-size:14px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .12s;text-align:center;max-width:80%}
+      .ask.on{opacity:1}${css}
+    </style><div class="c3"><div class="c3h">${icon ? `<span class="c3i"><ha-icon icon="${esc(icon)}"></ha-icon></span>` : ""}<div class="c3t"><b>${esc(title)}</b><span aria-live="polite">${esc(line)}</span></div></div>
+      <div class="c3m" role="button" tabindex="0" aria-label="${esc(label || hint || title)}">${node ? "" : pic}</div>
+      ${extra ? `<div class="c3f">${extra}</div>` : ""}${hint ? `<div class="c3n">${esc(hint)}</div>` : ""}<div class="ask" role="status"></div></div>`;
+    const m = this.shadowRoot.querySelector(".c3m"); if (node) m.appendChild(node);
+    m.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); }, true); // the picture's own taps give way to the gestures
+    this.modelGestures(m, { tap, swipe, hold });
+    after?.();
+  }
+
   async call(domain, service, data) {
     try {
       [service, data] = fixCover(domain, service, data);
@@ -1351,7 +1413,7 @@ class RoostEditor extends HTMLElement {
 
   setKeys(obj) {
     const config = { ...this._config };
-    for (const [k, v] of Object.entries(obj)) { if (sameValue(v, this.cardClass.defaults?.[k]) && !(k in this._config)) continue; config[k] = v; }
+    for (const [k, v] of Object.entries(obj)) { if (v === undefined) { delete config[k]; continue; } if (sameValue(v, this.cardClass.defaults?.[k]) && !(k in this._config)) continue; config[k] = v; }
     this.commit(config);
   }
 
@@ -1446,7 +1508,7 @@ class RoostEditor extends HTMLElement {
   drawLook() {
     const { styleKey, style, color, theme } = this._look, box = this._lookBox, d = this._data, cls = this.cardClass;
     const td0 = THREE_D[cls.tag], td = td0 && (!td0[3] || td0[3](d)) ? td0 : null, on3 = td ? d[td[0]] === td[1] || (d[td[0]] === undefined && cls.defaults?.[td[0]] === td[1]) : false;
-    const key = JSON.stringify([styleKey, d[styleKey], d.color, d.theme, !!style, !!color, !!theme, on3]);
+    const key = JSON.stringify([styleKey, d[styleKey], d.color, d.theme, !!style, !!color, !!theme, on3, d.controls]);
     if (box._key !== key) {
       box._key = key; box.innerHTML = ""; this._pics = [];
       if (!style && !color && !theme && !td) return;
@@ -1462,8 +1524,20 @@ class RoostEditor extends HTMLElement {
         const sub = document.createElement("div"); sub.className = "roost-sub"; sub.textContent = on3 ? "A realistic 3D model that moves with the device. Turn it off to pick a 2D drawing." : "Simple 2D drawing. Pick one below.";
         box.append(lab, seg, sub);
         if (!on3 && d[td[0]] !== undefined) this._last2d = { [td[0]]: d[td[0]] };
+        if (on3 && !td[4]) { // where the controls are: on the model itself (compact) or the full card
+          const l2 = document.createElement("div"); l2.className = "roost-sub"; l2.style.marginTop = "0"; l2.textContent = "Controls";
+          const s2 = document.createElement("div"); s2.className = "roost-seg"; s2.setAttribute("role", "group"); s2.setAttribute("aria-label", "Controls");
+          const full = d.controls === "full";
+          for (const [v, t] of [["model", "On the 3D model"], ["full", "Full card"]]) {
+            const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(full === (v === "full"))); b.textContent = t;
+            b.addEventListener("click", () => this.setKeys({ controls: v === "full" ? "full" : undefined }));
+            s2.appendChild(b);
+          }
+          const n2 = document.createElement("div"); n2.className = "roost-sub"; n2.textContent = full ? "The 3D model with all the buttons and numbers." : "Just the model: tap, swipe sideways, or hold it for more. The card says how under the model.";
+          box.append(l2, s2, n2);
+        }
       }
-      if (style && !(td && td[0] === styleKey && on3)) {
+      if (style && !(td && td[0] === styleKey && on3) && !(td && on3 && !td[4] && d.controls !== "full")) {
         const lab = document.createElement("div"); lab.className = "roost-sub"; lab.style.marginTop = "0"; lab.textContent = computeLabel(style) === "Look" ? "Style" : computeLabel(style);
         const grid = document.createElement("div"); grid.className = "roost-pics"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", computeLabel(style));
         for (const o of style.selector.select.options) {
@@ -1472,7 +1546,7 @@ class RoostEditor extends HTMLElement {
           const win = document.createElement("div"); win.className = "win";
           try {
             const card = document.createElement(cls.tag); card._still = true;
-            card.setConfig({ ...this._config, type: `custom:${cls.tag}`, [styleKey]: o.value, fixed: false, push_content: false, show_to: [], out_of_order: "" });
+            card.setConfig({ ...this._config, type: `custom:${cls.tag}`, [styleKey]: o.value, fixed: false, push_content: false, show_to: [], out_of_order: "", ...(td ? { controls: "full" } : {}) });
             win.appendChild(card); this._pics.push(card);
           } catch (e) { /* this style needs a device first */ }
           const t = document.createElement("span"); t.textContent = o.label;
@@ -1846,6 +1920,32 @@ class RoostChips extends RoostBase {
       return { icon: "mdi:snowflake", colour: on ? "#38BDF8" : this.p.muted, text: on && s.attributes.temperature != null ? `${s.attributes.temperature}°` : "", say: on ? (s.attributes.temperature != null ? `${s.attributes.temperature}°` : "On") : "Off", frac: on ? 1 : 0 };
     }
     if (d === "media_player") { const on = !OFF_STATES.includes(s.state); return { icon: "mdi:television", colour: on ? "#B794FF" : this.p.muted, text: "", say: on ? "On" : "Off", frac: on ? 1 : 0 }; }
+    if ((d === "sensor" || d === "number" || d === "input_number") && s.attributes.unit_of_measurement) { // a reading: its own icon, coloured by what it means
+      const n = parseFloat(s.state), u = s.attributes.unit_of_measurement, nv = isNaN(n) ? null : n;
+      const kind = cls || (/°|K$/.test(u) ? "temperature" : u === "%" && /hum/i.test(id) ? "humidity" : /^k?W$/.test(u) ? "power" : /Wh$/.test(u) ? "energy" : /ppm/.test(u) ? "carbon_dioxide" : /µg|ug/.test(u) ? "pm25" : /lx/.test(u) ? "illuminance" : u === "%" && /bat/i.test(id) ? "battery" : "");
+      const SENS = { temperature: "mdi:thermometer", humidity: "mdi:water-percent", power: "mdi:flash", energy: "mdi:lightning-bolt", battery: "mdi:battery", carbon_dioxide: "mdi:molecule-co2", pm25: "mdi:blur", pm10: "mdi:blur",
+        illuminance: "mdi:brightness-5", pressure: "mdi:gauge", voltage: "mdi:sine-wave", current: "mdi:current-ac", gas: "mdi:meter-gas", water: "mdi:water", moisture: "mdi:water-outline", signal_strength: "mdi:wifi", wind_speed: "mdi:weather-windy", aqi: "mdi:air-filter", volatile_organic_compounds: "mdi:air-filter", noise: "mdi:volume-high", sound_pressure: "mdi:volume-high" };
+      let colour = this.p.text;
+      if (nv != null) {
+        if (kind === "temperature") colour = nv < 18 ? "#38BDF8" : nv > 28 ? "#FF9F6B" : "#34D399";
+        else if (kind === "humidity") colour = nv < 30 || nv > 65 ? "#FF9F6B" : "#38BDF8";
+        else if (kind === "battery") colour = nv <= 20 ? "#F43F6B" : nv <= 40 ? "#F5B94A" : "#34D399";
+        else if (kind === "carbon_dioxide") colour = nv > 1400 ? "#F43F6B" : nv > 1000 ? "#FF9F6B" : "#34D399";
+        else if (kind === "pm25") colour = nv > 35 ? "#F43F6B" : nv > 12 ? "#FF9F6B" : "#34D399";
+        else if (kind === "power") colour = "#F5B94A";
+      }
+      const icon = s.attributes.icon || (kind === "battery" && nv != null ? `mdi:battery${nv >= 95 ? "" : `-${Math.max(10, Math.round(nv / 10) * 10)}`}` : SENS[kind] || null);
+      const v = `${nv == null ? s.state : Math.round(nv * 10) / 10}${u === "°C" || u === "°F" ? "°" : u === "%" ? "%" : ` ${u}`}`;
+      return { icon, colour, text: v, say: v, frac: 1, reading: true };
+    }
+    if (d === "binary_sensor" && ["motion", "occupancy", "presence", "moisture", "smoke", "gas", "carbon_monoxide", "problem", "safety", "vibration", "sound"].includes(cls)) { // alarms and movement
+      const on = s.state === "on", alarm = ["moisture", "smoke", "gas", "carbon_monoxide", "problem", "safety"].includes(cls);
+      const ic = { motion: ["mdi:motion-sensor", "mdi:motion-sensor-off"], occupancy: ["mdi:home-account", "mdi:home-outline"], presence: ["mdi:home-account", "mdi:home-outline"], moisture: ["mdi:water-alert", "mdi:water-check"],
+        smoke: ["mdi:smoke-detector-alert", "mdi:smoke-detector"], gas: ["mdi:gas-cylinder", "mdi:gas-cylinder"], carbon_monoxide: ["mdi:molecule-co", "mdi:molecule-co"], problem: ["mdi:alert-circle", "mdi:check-circle"],
+        safety: ["mdi:alert", "mdi:shield-check"], vibration: ["mdi:vibrate", "mdi:vibrate-off"], sound: ["mdi:volume-high", "mdi:volume-off"] }[cls];
+      const say = alarm ? (on ? ({ moisture: "Leak!", smoke: "Smoke!", gas: "Gas!", carbon_monoxide: "CO!" }[cls] || "Problem") : "OK") : on ? "Detected" : "Clear";
+      return { icon: ic[on ? 0 : 1], colour: on ? (alarm ? "#F43F6B" : "#F5B94A") : alarm ? "#34D399" : this.p.muted, text: on && alarm ? say : "", say, frac: on ? 1 : 0 };
+    }
     if (d === "sensor" && s.attributes.unit_of_measurement) { const v = `${Math.round(parseFloat(s.state) * 10) / 10 || s.state}${s.attributes.unit_of_measurement}`; return { icon: null, colour: this.p.text, text: v, say: v, frac: 1, reading: true }; }
     const on = !OFF_STATES.includes(s.state);
     return { icon: null, colour: on ? "#B794FF" : this.p.muted, text: "", say: on ? "On" : "Off", frac: on ? 1 : 0 };
@@ -2191,6 +2291,23 @@ class RoostThermostat extends RoostBase {
     const status = un ? "Offline" : on ? act || `${modeWord} on` : "Off";
     const breeze = nest && on ? [100, 125, 150].map((x, i) => `<rect x="${x - 1}" y="70" width="2" height="12" rx="1" fill="${this.dark ? "#9CD8FF" : "#1E5FB8"}" style="animation:roost-breathe 1.4s ease-in-out ${i * 0.4}s infinite"/>`).join("") : "";
     const pillOn = nest ? `background:${this.dark ? "#1F3A66" : "#DCEBFF"};color:${this.dark ? "#9CD8FF" : "#1E5FB8"}` : `background:${g[0]}33;color:${g[1]}`;
+    if (this.compactOn()) { // no dial: tap the AC for on or off, swipe sideways for the next swing, − and + for the temperature
+      const { step } = this.info, sws = a.swing_modes || [], sw = String(a.swing_mode || ""), stp = Number(step) || 1;
+      const swingWord = !sws.length ? "" : /^(off|stop|fixed|none)$/i.test(sw) || !sw ? "Fixed" : nice(sw);
+      const tv = shown, dec = stp % 1 ? 1 : 0;
+      this.renderCompact({ sel: ".acu", icon: "mdi:air-conditioner", title: this.name(c.entity, "Air conditioner"),
+        line: `${status}${on && room != null ? ` · Room ${room}°` : ""}${on && swingWord ? ` · Swing: ${swingWord}` : ""}`,
+        hint: `Tap: ${on ? "off" : "on"}${sws.length > 1 ? " · Swipe: swing" : ""} · Hold: more`,
+        extra: noTemp ? "" : `<button data-t="-1" aria-label="Cooler"><ha-icon icon="mdi:minus"></ha-icon></button><span class="val num">${esc(fmt(tv, dec))}°</span><button data-t="1" aria-label="Warmer"><ha-icon icon="mdi:plus"></ha-icon></button>`,
+        tap: () => { if (this.locked() && this.lockKind() === "all") return; this.call("climate", on ? "turn_off" : "turn_on", { entity_id: c.entity }); },
+        swipe: sws.length > 1 ? (d) => { const k = sws.indexOf(sw), n = sws[(k + (d === "left" ? -1 : 1) + sws.length) % sws.length]; this.call("climate", "set_swing_mode", { entity_id: c.entity, swing_mode: n }); } : null,
+        after: () => this.shadowRoot.querySelectorAll(".c3f [data-t]").forEach((b) => b.addEventListener("click", () => {
+          if (this.locked()) return; this.vibrate();
+          const v = Math.max(mn, Math.min(mx, Math.round(((this._value ?? set ?? 24) + Number(b.dataset.t) * stp) / stp) * stp));
+          this._value = v; this.shadowRoot.querySelector(".c3f .val").textContent = `${fmt(v, dec)}°`;
+          clearTimeout(this._tT); this._tT = setTimeout(() => this.setTemp(v), 700);
+        })) });
+    }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .acu{position:relative;aspect-ratio:${AC_PICS.w}/${AC_PICS.h};margin:-6px -6px 4px}
       .acu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
@@ -3736,6 +3853,187 @@ class RoostRooms extends RoostBase {
   }
 
   getCardSize() { return 6; }
+}
+
+// ------------------------------------------------------------------ Roost Room List
+// The rooms as a list (icon, name, temperature and what is on). Tap one to show its cards beside the list (wide
+// screens) or under it (phones), or to open another page when the room has a page set.
+class RoostRoomList extends RoostRooms {
+  static get defaults() { return { ...super.defaults, layout: "auto", list_width: 260, show_list_line: true }; }
+
+  static getConfigForm() {
+    const f = super.getConfigForm(), rooms = f.schema[0];
+    rooms.selector.object.fields = { ...rooms.selector.object.fields,
+      path: { label: "Opens a page instead (for example /dashboard-home/kitchen). Leave empty to show the room's cards here", selector: { text: {} } } };
+    delete rooms.selector.object.fields.hidden;
+    rooms.selector.object.fields.temperature = { ...rooms.selector.object.fields.temperature, label: "Temperature sensor (shown in the list)" };
+    const keep = f.schema.filter((x) => x.title !== "Room buttons");
+    keep.splice(1, 0, { type: "expandable", name: "", title: "The list", icon: "mdi:format-list-bulleted", schema: [
+      { name: "layout", label: "Where the list goes", selector: pick([["auto", "Beside the room on wide screens, above it on phones"], ["side", "Beside the room whenever it fits"], ["top", "Always above the room"], ["list", "Only the list (rooms open their pages)"]]) },
+      { name: "list_width", label: "List width beside the room", selector: slider(180, 400, 10) },
+      { name: "show_list_line", label: "A line under each room: temperature and what is on", selector: { boolean: {} } },
+      { name: "show_count", label: "A number for how many things are on", selector: { boolean: {} } },
+      ...colourFields("color", "Colour of the chosen room"),
+    ] });
+    return { ...f, schema: keep };
+  }
+
+  static getStubConfig(hass) { const c = super.getStubConfig(hass); return { ...c, show_count: true }; }
+
+  go(i, auto) {
+    const r = this._config.rooms[(i + this._config.rooms.length) % this._config.rooms.length];
+    if (!auto && r?.path) { this.vibrate(); const path = String(r.path); if (path.startsWith("#")) location.hash = path; else { history.pushState(null, "", path); this.fire("location-changed", { replace: false }); } return; }
+    super.go(i, auto);
+  }
+
+  render() {
+    if (!this._config) return;
+    if (!this._built) { if (!this._building) { this._building = true; this.build().finally(() => { this._building = false; }); } return; }
+    const c = this._config, p = this.p, lw = Math.max(180, Math.min(400, Number(c.list_width) || 260));
+    const listOnly = c.layout === "list" || c.rooms.every((r) => r.path);
+    const rd = (id) => { const st = id ? this.sx(id) : null; const v = st ? num(st.state) : null; return v == null ? null : `${fmt(v, 1)}°`; };
+    const rows = c.rooms.map((r, i) => {
+      if (r.hidden) return "";
+      const g = r.color && r.color !== "custom" && r.color !== "active" ? COLORS[r.color] || this.colour() : this.colour();
+      const n = this.onCount(r), t = rd(r.temperature), on = i === this._active && !listOnly && !r.path;
+      const line = r.path && !this.roomIds(r).length ? [t, "Opens its page"].filter(Boolean).join(" · ") : [t, n ? `${n} on` : "All off"].filter(Boolean).join(" · ");
+      return `<button class="it ${on ? "on" : ""}" data-i="${i}" role="${r.path ? "link" : "tab"}" aria-selected="${on}" style="--g0:${g[0]};--g1:${g[1]}">
+        <span class="ri"><ha-icon icon="${esc(r.icon || "mdi:door")}"></ha-icon></span>
+        <span class="rt"><b>${esc(r.name)}</b>${c.show_list_line !== false ? `<small>${esc(line)}</small>` : ""}</span>
+        ${c.show_count && n ? `<span class="cn num">${n}</span>` : ""}${r.path ? '<ha-icon class="go" icon="mdi:chevron-right"></ha-icon>' : ""}</button>`;
+    }).join("");
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .wrap{display:grid;gap:14px;align-items:start}
+      ${listOnly || c.layout === "top" ? "" : `@container (min-width: ${lw + (c.layout === "side" ? 260 : 320)}px){.wrap{grid-template-columns:${lw}px minmax(0,1fr)}}`}
+      .list{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:22px;background:${p.panel};border:1px solid ${p.border}}
+      .it{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 8px;border-radius:16px;cursor:pointer;color:${p.text};-webkit-tap-highlight-color:transparent;transition:background .12s}
+      .it:hover{background:${p.off}}.it:focus-visible{box-shadow:0 0 0 2px var(--g0)}
+      .it.on{background:linear-gradient(135deg,color-mix(in srgb,var(--g0) 26%,transparent),color-mix(in srgb,var(--g1) 14%,transparent))}
+      .ri{width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:${p.off};color:${p.muted};--mdc-icon-size:22px}
+      .it.on .ri{background:linear-gradient(135deg,var(--g0),var(--g1));color:#fff}
+      .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rt b{font-size:15px;font-weight:600;overflow-wrap:anywhere}.rt small{font-size:13px;color:${p.muted};overflow-wrap:anywhere}
+      .cn{min-width:24px;height:24px;padding:0 8px;border-radius:12px;background:#FCD34D;color:#2A1800;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+      .go{--mdc-icon-size:20px;color:${p.muted};flex:none}
+      .room{display:grid;grid-template-columns:repeat(${Math.max(1, c.columns)},minmax(0,1fr));gap:${Number(c.gap) || 8}px;align-content:start}
+      @container (max-width: 300px){:host .room{grid-template-columns:minmax(0,1fr)}:host .room > *{grid-column:auto!important}}
+      .room[hidden]{display:none}.room > *{min-width:0}.room > .wide{grid-column:1/-1}
+      .empty{grid-column:1/-1;padding:22px;border-radius:20px;border:1px dashed ${p.border};color:${p.muted};text-align:center;font-size:14px;line-height:1.4}
+    </style><div class="wrap"><div class="list" role="tablist" aria-label="Rooms">${rows}</div>
+      ${listOnly ? "" : `<div>${c.rooms.map((r, i) => `<div class="room" data-room="${i}" ${i === this._active ? "" : "hidden"}>${(this._cards[i] || []).length ? "" : '<div class="empty t">No devices in this room yet. Edit the card and pick some under the room.</div>'}</div>`).join("")}</div>`}</div>`;
+    this.shadowRoot.querySelectorAll(".room").forEach((box) => {
+      const i = +box.dataset.room;
+      (this._cards[i] || []).forEach((el, k) => {
+        const cfg = this._cfgs[i][k] || {}, wrap = document.createElement("div");
+        if (cfg.wide || cfg.grid_options?.columns === "full" || cfg.grid_options?.columns === 12) wrap.className = "wide";
+        wrap.appendChild(el); box.appendChild(wrap);
+      });
+    });
+    this.shadowRoot.querySelectorAll(".it").forEach((b) => b.addEventListener("click", () => this.go(+b.dataset.i)));
+  }
+}
+
+// ------------------------------------------------------------------ Roost Swipe
+// Any cards, one at a time: swipe (or tap a dot) to the next. Can move on by itself and pause while touched.
+class RoostSwipe extends RoostBase {
+  static get hasCards() { return true; }
+  static get defaults() { return { cards: [], dots: "below", auto: 0, loop: true, gap: 12, theme: "auto" }; }
+  static getConfigForm() {
+    return { schema: [
+      { name: "dots", label: "Dots that show which card you are on", selector: pick([["below", "Under the cards"], ["over", "Over the cards, at the bottom"], ["none", "No dots"]]) },
+      { type: "grid", name: "", schema: [{ name: "auto", label: "Move on by itself every (seconds, 0 = never)", selector: slider(0, 30, 1, "s") }, { name: "gap", label: "Space between cards", selector: slider(0, 32, 2) }] },
+      { name: "loop", label: "After the last card, go back to the first", selector: { boolean: {} } },
+      { name: "start", label: "Card to show first (1 = the first)", selector: { number: { min: 1, max: 20, mode: "box" } } },
+    ], computeLabel };
+  }
+  static getStubConfig() { return { cards: [{ type: "custom:roost-clock", sample: true }, { type: "custom:roost-weather", sample: true }, { type: "custom:roost-sun", sample: true }] }; }
+  getGridOptions() { return { columns: 12, rows: "auto", min_columns: 4 }; }
+  watched() { return []; }
+
+  setConfig(config) {
+    const was = JSON.stringify(this._config?.cards || null);
+    super.setConfig(config);
+    if (JSON.stringify(this._config.cards || []) !== was) { this._els = null; this._at = Math.max(0, (Number(this._config.start) || 1) - 1); }
+  }
+  set hass(h) { super.hass = h; (this._els || []).forEach((el) => { el.hass = rawHass(h); }); }
+  get hass() { return this._hass; }
+  connectedCallback() { super.connectedCallback?.(); this.timer(); }
+  disconnectedCallback() { super.disconnectedCallback?.(); clearInterval(this._auto); this._ro?.disconnect(); }
+  timer() {
+    clearInterval(this._auto); const n = Number(this._config?.auto) || 0;
+    if (n > 0 && !roostStill(this)) this._auto = setInterval(() => { if (!this.isConnected) return clearInterval(this._auto); if (Date.now() - (this._touched || 0) > 8000 && !document.hidden) this.go(this._at + 1, true); }, n * 1000);
+  }
+  async make() {
+    const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null, list = Array.isArray(this._config.cards) ? this._config.cards : [];
+    this._els = list.map((cfg0) => {
+      let el; const cfg = withTheme(cfg0, this._config.theme);
+      try { el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); }
+      catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; }
+      if (this._hass) el.hass = rawHass(this._hass);
+      return el;
+    });
+    this._sig = null; this.render();
+  }
+  go(i, auto) {
+    const n = (this._els || []).length; if (!n) return;
+    this._at = this._config.loop ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+    if (!auto) { this.vibrate(); this._touched = Date.now(); }
+    this.place(true);
+  }
+  // slides the row, and the window takes the height of the card in view
+  place(anim) {
+    const r = this.shadowRoot, tr = r.querySelector(".tr"), vp = r.querySelector(".vp"); if (!tr) return;
+    const gap = Number(this._config.gap) || 0, rtl = rtlX(vp, 0) === 1 ? -1 : 1;
+    tr.style.transition = anim && !roostStill(this) ? "transform .12s ease-out" : "none";
+    tr.style.transform = `translateX(${rtl * -this._at * (vp.clientWidth + gap)}px)`;
+    const sl = tr.children[this._at]; if (sl) vp.style.height = `${sl.offsetHeight}px`;
+    r.querySelectorAll(".dot").forEach((d, k) => d.setAttribute("aria-current", String(k === this._at)));
+    [...tr.children].forEach((x, k) => { x.inert = k !== this._at; x.setAttribute("aria-hidden", String(k !== this._at)); });
+  }
+  render() {
+    if (!this._config) return;
+    if (!this._els) { if (!this._making) { this._making = true; this.make().finally(() => { this._making = false; }); } return; }
+    if (this._drawn === this._els) { this.place(false); return; }
+    this._drawn = this._els;
+    const c = this._config, p = this.p, g = this.colour(), n = this._els.length, gap = Number(c.gap) || 0;
+    if (this._at >= n) this._at = 0;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .vp{position:relative;overflow:hidden;touch-action:pan-y;transition:height .12s ease-out;border-radius:22px}
+      .tr{display:flex;align-items:flex-start;gap:${gap}px;will-change:transform}
+      .sl{flex:0 0 100%;min-width:0}
+      .dots{display:flex;justify-content:center;gap:4px;padding-top:${c.dots === "over" ? 0 : 6}px}
+      ${c.dots === "over" ? ".dots{position:absolute;left:0;right:0;bottom:6px;z-index:2}" : ""}
+      .dot{all:unset;cursor:pointer;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+      .dot::after{content:"";width:8px;height:8px;border-radius:4px;background:${p.muted};opacity:.45;transition:width .12s,opacity .12s}
+      .dot[aria-current=true]::after{width:20px;opacity:1;background:linear-gradient(90deg,${g[0]},${g[1]})}
+      .dot:focus-visible::after{outline:2px solid ${g[0]};outline-offset:2px}
+      .empty{padding:22px;border-radius:20px;border:1px dashed ${p.border};color:${p.muted};text-align:center;font-size:14px}
+    </style>${n ? `<div class="box" style="position:relative"><div class="vp" role="region" aria-roledescription="carousel" aria-label="Cards"><div class="tr"></div></div>
+      ${c.dots !== "none" && n > 1 ? `<div class="dots">${this._els.map((_, k) => `<button class="dot" data-k="${k}" aria-label="Card ${k + 1} of ${n}"></button>`).join("")}</div>` : ""}</div>`
+      : '<div class="empty t">No cards yet. Edit this card and add cards under “Cards on it”.</div>'}`;
+    const tr = this.shadowRoot.querySelector(".tr"), vp = this.shadowRoot.querySelector(".vp");
+    if (!tr) return;
+    this._els.forEach((el) => { const sl = document.createElement("div"); sl.className = "sl"; sl.appendChild(el); tr.appendChild(sl); });
+    this.shadowRoot.querySelectorAll(".dot").forEach((d) => d.addEventListener("click", () => this.go(+d.dataset.k)));
+    // a finger on something you drag (a curtain, a slider, a dial) never changes the card
+    let x0 = null, y0 = 0, dx = 0;
+    vp.addEventListener("pointerdown", (e) => {
+      if (e.composedPath().some((q) => q.dataset?.noswipe != null || q.getAttribute?.("role") === "slider")) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; this._touched = Date.now();
+    });
+    vp.addEventListener("pointermove", (e) => {
+      if (x0 == null) return; dx = e.clientX - x0;
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { const rtl = rtlX(vp, 0) === 1 ? -1 : 1; tr.style.transition = "none"; tr.style.transform = `translateX(${rtl * -this._at * (vp.clientWidth + gap) + dx}px)`; }
+    });
+    const end = () => { if (x0 == null) return; const rtl = rtlX(vp, 0) === 1 ? -1 : 1; x0 = null;
+      if (Math.abs(dx) > 50) this.go(this._at + (dx * rtl < 0 ? 1 : -1)); else this.place(true); };
+    vp.addEventListener("pointerup", end); vp.addEventListener("pointercancel", end);
+    vp.addEventListener("click", (e) => { if (Math.abs(dx) > 10) { e.stopPropagation(); e.preventDefault(); } }, true);
+    vp.tabIndex = 0;
+    vp.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const rtl = rtlX(vp, 0) === 1 ? -1 : 1; this.go(this._at + ((e.key === "ArrowRight") === (rtl === 1) ? 1 : -1)); } });
+    this._ro?.disconnect(); this._ro = new ResizeObserver(() => this.place(false)); this._ro.observe(vp); [...tr.children].forEach((x) => this._ro.observe(x));
+    this.place(false); this.timer();
+  }
+  getCardSize() { return 4; }
 }
 
 // ------------------------------------------------------------------ Roost Curtain
@@ -7348,6 +7646,14 @@ class RoostFan extends RoostBase {
     const word = (v) => (v <= 0 ? "Off" : smooth ? `${Math.round(v)}%` : names ? names[Math.round(v / (100 / speeds))] || "On" : `Speed ${Math.round(v / (100 / speeds))}`);
     const modes = a.preset_modes || [];
     const oscil = a.oscillating != null, dir = a.direction != null;
+    if (this.compactOn()) { // tap: off, low, medium, high, off; swipe sideways: swing on or off
+      const levels = smooth ? [0, 33, 66, 100] : Array.from({ length: speeds + 1 }, (_, i) => Math.round((i * 100) / speeds));
+      const next = () => { const i = levels.findIndex((v) => v > pct + 1); const v = i < 0 ? 0 : levels[i];
+        if (v === 0) this.call("fan", "turn_off", { entity_id: c.entity }); else if (hasPct) this.call("fan", "set_percentage", { entity_id: c.entity, percentage: v }); else this.call("fan", "turn_on", { entity_id: c.entity }); };
+      this.renderCompact({ sel: ".fpic", icon: "mdi:fan", title: this.name(c.entity, "Fan"),
+        line: `${word(pct)}${on && a.oscillating ? " · Swinging" : ""}`, hint: `Tap: ${on ? "faster or off" : "turn on"}${oscil ? " · Swipe: swing" : ""} · Hold: more`,
+        tap: next, swipe: oscil ? () => this.call("fan", "oscillate", { entity_id: c.entity, oscillating: !a.oscillating }) : null, after: () => this.fanRun() });
+    }
     const offline = !s || UNAVAILABLE.includes(s.state);
     const big = c.style === "big", D = big ? 240 : 168, R = big ? 96 : 64, C = D / 2, HUB = big ? 150 : 100, SW = 270, L = 2 * Math.PI * R * (SW / 360);
     const rd = (id, u) => { const x = id ? this.sx(id) : null; const v = x ? num(x.state) : null; return v == null ? "" : `${fmt(v, Math.min(2, decOf(x.state)))}${u}`; };
@@ -7710,6 +8016,12 @@ class RoostVacuum extends RoostBase {
     const busy = state === "cleaning" || state === "returning";
     const mainLabel = state === "cleaning" ? "Pause" : state === "paused" ? "Resume" : state === "returning" ? "Pause" : sel.length ? `Clean ${sel.length === 1 ? rooms[sel[0]].name : `${sel.length} rooms`}` : "Start";
     const mainIcon = state === "cleaning" || state === "returning" ? "mdi:pause" : "mdi:play";
+    if (this.compactOn() && !showMap) this.renderCompact({ sel: ".stage.photo", icon: "mdi:robot-vacuum", title: this.name(c.entity, "Robot vacuum"),
+      line: [word, bat != null ? `${Math.round(bat)}%` : "", ...facts].filter(Boolean).join(" · "),
+      hint: `Tap twice: ${busy ? "pause" : state === "paused" ? "resume" : "clean"} · Swipe: send home · Hold: more`,
+      css: ".c3m .stage.photo{border-radius:18px}",
+      tap: () => this.twice("go", busy ? "Tap again to pause" : "Tap again to start", () => this.call("vacuum", busy ? "pause" : "start", { entity_id: c.entity })),
+      swipe: state === "docked" ? null : () => this.twice("home", "Swipe again to send it home", () => this.call("vacuum", "return_to_base", { entity_id: c.entity })) });
     // care: the weakest part first
     const care = (q.care || []).map((x) => {
       const v = S(x); if (!v || UNAVAILABLE.includes(v.state)) return null;
@@ -7995,6 +8307,14 @@ class RoostAir extends RoostBase {
     const name = c.name || (c.entity ? this.name(c.entity, "Air purifier") : this.name(c.air, "Air"));
     const line = [!s ? "" : UNAVAILABLE.includes(s.state) ? "Offline" : on ? `Cleaning${a.preset_mode ? ` · ${nice(a.preset_mode)}` : a.percentage != null ? ` · ${Math.round(pct)}%` : ""}` : "Off", !on && step ? `Air is ${step[1].toLowerCase()}` : ""].filter(Boolean).join(" · ");
     const dur = on ? Math.max(1.2, 4 - pct / 40).toFixed(2) : 0, ph = (-((Date.now() / 1000) % 4)).toFixed(2);
+    if (this.compactOn() && c.entity) { // tap: off, low, medium, high, off; swipe sideways: the next mode
+      const dom = c.entity.split(".")[0], speeds = dom === "fan" && a.percentage != null;
+      const next = () => { if (!speeds) { this.call(dom === "switch" ? "switch" : dom, "toggle", { entity_id: c.entity }); return; }
+        const v = [33, 66, 100].find((x) => x > pct + 1); if (!on || v == null) this.call("fan", on ? "turn_off" : "set_percentage", on ? { entity_id: c.entity } : { entity_id: c.entity, percentage: 33 }); else this.call("fan", "set_percentage", { entity_id: c.entity, percentage: v }); };
+      this.renderCompact({ sel: ".apic", icon: "mdi:air-purifier", title: name, line: line || (on ? "Cleaning" : "Off"),
+        hint: `Tap: ${on ? (speeds ? "faster or off" : "off") : "on"}${modes.length > 1 ? " · Swipe: mode" : ""} · Hold: more`, tap: next,
+        swipe: modes.length > 1 ? (d) => { const k = modes.indexOf(a.preset_mode), n = modes[(k + (d === "left" ? -1 : 1) + modes.length) % modes.length]; this.call("fan", "set_preset_mode", { entity_id: c.entity, preset_mode: n }); } : null });
+    }
     const R = 66, C = 2 * Math.PI * R;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, on)}${this.menuCss()}
       .mid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
@@ -8097,6 +8417,16 @@ class RoostWaterHeater extends RoostBase {
     const line = !s ? "Device not found" : UNAVAILABLE.includes(s.state) ? "Offline" : on ? [heating ? "Heating" : "Hot and ready", tLeft != null ? `off in ${minsText(tLeft)}` : since != null && since >= 1 ? `on for ${minsText(since)}` : ""].filter(Boolean).join(" · ") : "Off";
     const hot = cur == null ? g[1] : cur >= 50 ? "#F43F6B" : cur >= 38 ? "#FF8F6B" : "#38BDF8";
     const modes = dom === "water_heater" ? a.operation_list || [] : [];
+    if (this.compactOn()) { // tap: on or off; − and + for the water temperature
+      const st2 = Math.max(1, Number(a.target_temp_step) || 1);
+      this.renderCompact({ sel: ".hp", icon: "mdi:water-boiler", title: this.name(c.entity, "Water heater"), line, hint: `Tap: ${on ? "off" : "on"} · Hold: more`,
+        css: ".c3m .hp{width:min(100%,200px) !important;height:auto;aspect-ratio:112/187}",
+        extra: set == null ? "" : `<button data-t="-1" aria-label="Cooler"><ha-icon icon="mdi:minus"></ha-icon></button><span class="val num">${esc(fmt(set, 0))}°</span><button data-t="1" aria-label="Hotter"><ha-icon icon="mdi:plus"></ha-icon></button>`,
+        tap: () => this.call(dom === "water_heater" ? "water_heater" : dom === "climate" ? "climate" : dom === "input_boolean" ? "input_boolean" : "switch", on ? "turn_off" : "turn_on", { entity_id: c.entity }),
+        after: () => this.shadowRoot.querySelectorAll(".c3f [data-t]").forEach((b) => b.addEventListener("click", () => { this.vibrate();
+          const v = Math.max(lo, Math.min(hi, (this._hv ?? set) + Number(b.dataset.t) * st2)); this._hv = v; this.shadowRoot.querySelector(".c3f .val").textContent = `${fmt(v, 0)}°`;
+          clearTimeout(this._hvT); this._hvT = setTimeout(() => { this._hv = null; this.call(dom === "climate" ? "climate" : "water_heater", "set_temperature", { entity_id: c.entity, temperature: v }); }, 700); })) });
+    }
     const photo = c.look === "photo";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, on)}${this.menuCss()}
       .mid{display:grid;grid-template-columns:${photo ? 112 : 96}px minmax(0,1fr);gap:18px;align-items:center}
@@ -8310,6 +8640,7 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
     const pct = prog != null ? prog : left != null && running ? null : done ? 100 : 0;
     const spin = /spin|drain/.test(stage) ? 0.5 : c.kind === "dryer" ? 2.2 : 3;
     const photo = c.look === "photo" && c.kind !== "dishwasher";
+    if (this.compactOn()) this.renderCompact({ sel: ".wpic", icon: icon, title: this.name(c.entity, "Washing machine"), line: line, hint: "Tap: details", tap: () => this.moreInfo(c.entity) });
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, running || done)}
       .mid{display:grid;grid-template-columns:${photo ? 140 : 120}px minmax(0,1fr);gap:16px;align-items:center}
       ${stageCss(this.dark)}
@@ -8396,6 +8727,9 @@ class RoostGarage extends ticking(RoostBase, 30000) {
     if (moving) { if (this._gf == null) this._gf = f; } else this._gf = null;
     const at = this._gf ?? f;
     const lit = !!c.light && this.on(c.light);
+    if (this.compactOn()) { const d = String(c.entity || "").split(".")[0];
+      this.renderCompact({ sel: ".ph", icon: "mdi:garage-variant", title: this.name(c.entity, "Garage"), line, hint: `Tap twice: ${open ? "close" : "open"} · Hold: more`,
+        tap: () => this.twice("door", open ? "Tap again to close" : "Tap again to open", () => d === "cover" ? this.call("cover", open ? "close_cover" : "open_cover", { entity_id: c.entity }) : d === "button" ? this.call("button", "press", { entity_id: c.entity }) : this.call(d === "switch" ? "switch" : "homeassistant", "toggle", { entity_id: c.entity })) }); }
     const [ox0, oy0] = P.opening[3], [ox1, oy1] = P.opening[1];
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, open)}
       .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${P.w}/${P.h};background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 75%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 75%)"};box-shadow:inset 0 0 0 1px ${late ? "#F43F6B" : "transparent"}}
@@ -9426,6 +9760,7 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
       const layers = 14, done = Math.round(((pr ?? 0) / 100) * layers);
       const cam = this.sx(c.camera)?.attributes.entity_picture;
       const line = [state ? state.charAt(0).toUpperCase() + state.slice(1) : printing ? "Printing" : "Idle", printing && left != null ? `${minsText(left)} left` : ""].filter(Boolean).join(" · ");
+      if (this.compactOn()) this.renderCompact({ sel: ".p3", icon: "mdi:printer-3d", title: this.name(c.entity, "3D printer"), line: line, hint: "Tap: details", tap: () => this.moreInfo(c.entity) });
       this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, printing)}
         .mid{display:grid;grid-template-columns:${c.look === "photo" && !cam ? 176 : 140}px minmax(0,1fr);gap:16px;align-items:center}
         @container (max-width: 340px){.mid{grid-template-columns:minmax(0,1fr)}.mid>:first-child{width:min(200px,100%);justify-self:center}}
@@ -9732,6 +10067,7 @@ class RoostTank extends RoostBase {
 
   // the realistic tank, made in Blender: a white rooftop tank with a clear sight tube on its front, pictured every 5 %
   renderPhoto({ c, p, g, f, pct, amount, unitWord, days, leak, low, pump, line, icon }) {
+    if (this.compactOn()) this.renderCompact({ sel: ".ph", icon: icon, title: c.name || "Water tank", line: line, hint: "Tap: details", tap: () => this.moreInfo(c.level || c.entity) });
     const T = TANK_PICS, n = T.frames.length, [vx, vy] = T.valve, [tx, ty0] = T.tube_bottom, ty1 = T.tube_top[1];
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, !low && !leak)}
       .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 75%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 75%)"}}
@@ -9851,6 +10187,7 @@ class RoostPool extends RoostBase {
     const chips = `<div class="chips">${c.pump ? `<button class="chip ${pump ? "on" : ""}" data-t="${esc(c.pump)}" aria-pressed="${pump}"><ha-icon icon="mdi:pump"></ha-icon><span class="cw">Pump</span></button>` : ""}
         ${c.heater ? `<button class="chip ${heat ? "on" : ""}" data-t="${esc(c.heater)}" aria-pressed="${heat}"><ha-icon icon="mdi:fire"></ha-icon><span class="cw">Heater</span></button>` : ""}
         ${c.light ? `<button class="chip ${light ? "on" : ""}" data-t="${esc(c.light)}" aria-pressed="${light}"><ha-icon icon="mdi:lightbulb"></ha-icon><span class="cw">Light</span></button>` : ""}</div>`;
+    if (this.compactOn()) this.renderCompact({ sel: ".ppic", icon: "mdi:pool", title: c.name || "Pool", line: line, hint: "Tap: details", tap: () => this.moreInfo(c.temperature) });
     if (c.look && c.look !== "classic") return this.renderLook({ c, p, g, t, cl, ph, pump, heat, light, okPh, okCl, line, chips });
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, pump || heat)}
       .pool{position:relative;height:120px;border-radius:40px 18px 40px 18px;overflow:hidden;border:6px solid ${this.dark ? "#2A3066" : "#C9CEE8"};
@@ -10266,6 +10603,7 @@ class RoostNetwork extends RoostBase {
         <div class="sp">${dl != null ? `<div><small>Download</small><b class="num">${esc(fmt(dl, dl < 10 ? 1 : 0))}</b><span>${esc(this.sx(c.download).attributes.unit_of_measurement || "Mbit/s")}</span></div>` : ""}${ul != null ? `<div><small>Upload</small><b class="num">${esc(fmt(ul, ul < 10 ? 1 : 0))}</b><span>${esc(this.sx(c.upload).attributes.unit_of_measurement || "Mbit/s")}</span></div>` : ""}</div></div>
         <div class="stat">${stat("Ping", this.val(c.ping))}${stat("Devices online", this.val(c.clients))}</div>`;
     }
+    if (this.compactOn()) this.renderCompact({ sel: ".rph", icon: "mdi:router-wireless", title: c.name || "Internet", line: line, hint: "Tap: details", tap: () => this.moreInfo(c.download || c.entity) });
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, true)}
       .rt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
       @container (max-width: 330px){.rt{grid-template-columns:minmax(0,1fr)}.rt>:first-child{width:min(200px,100%);justify-self:center}}
@@ -11263,7 +11601,7 @@ class RoostGrocy extends ticking(RoostBase, 60000) {
 // the lock itself, made in Blender on a real oak door: the bolt in 5 steps from out (locked) to in (open), and the door
 // swung open; the keypad light shows the state
 // the bolt sits inside the door edge, so from the front every bolt step looks the same: one picture, the keypad light tells locked or not
-const LOCK_PICS = { bolt: Array.from({ length: 5 }, () => roostAsset("lock/door.webp")), open: roostAsset("lock/open.webp"), led: [0.6101, 0.3866] };
+const LOCK_PICS = { bolt: Array.from({ length: 5 }, () => roostAsset("lock/door.webp")), open: roostAsset("lock/open.webp"), led: [0.5804, 0.2465] };
 class RoostLock extends RoostBase {
   static get defaults() { return { color: "green", radius: 22, theme: "auto" }; }
 
@@ -11313,6 +11651,9 @@ class RoostLock extends RoostBase {
     const jam = st === "jammed";
     const g = jam ? COLORS.coral : shut ? this.colour() : COLORS.amber;
     const ds = this.sx(c.door);
+    const lockCompact = () => this.compactOn() && !cover && this.renderCompact({ sel: ".lph", icon: shut ? "mdi:lock" : "mdi:lock-open-variant", title: this.name(c.entity, "Front door"),
+      line: `${word}${ds?.state === "on" ? " · Door open" : ds ? " · Door closed" : ""}`, hint: `Tap twice: ${shut ? "unlock" : "lock"} · Hold: more`,
+      tap: () => this.twice("lock", shut ? "Tap again to unlock" : "Tap again to lock", () => this.call("lock", shut ? "unlock" : "lock", { entity_id: c.entity })) });
     const word = !s ? "Not found" : jam ? "Jammed" : { locked: "Locked", unlocked: "Unlocked", locking: "Locking", unlocking: "Unlocking", open: "Open", closed: "Closed", opening: "Opening", closing: "Closing" }[st] || st;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .card{${panelCss(p, c.radius)};padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -11349,6 +11690,7 @@ class RoostLock extends RoostBase {
         : `<button class="lockb"><ha-icon icon="${esc(cover ? "mdi:arrow-down" : "mdi:lock")}"></ha-icon>${cover ? "Close" : "Lock"}</button>`) : busy ? `<div class="wait" role="status">${word}</div>` : ""}
     </div>`;
     const r = this.shadowRoot;
+    lockCompact();
     if (c.look === "photo" && !cover) { r.querySelector(".lph").addEventListener("click", () => this.moreInfo(c.entity)); this.lockRun(st === "locking" ? 0 : st === "unlocking" ? 1 : shut ? 0 : 1, ds?.state === "on"); }
     r.querySelector(".lockb")?.addEventListener("click", () => { this.vibrate(); this.call(cover ? "cover" : "lock", cover ? "close_cover" : "lock", { entity_id: c.entity }); });
     const track = r.querySelector(".track"), knob = r.querySelector(".knob");
@@ -14878,7 +15220,7 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
       .bd.ok{background:#05966933;color:#34D399}
       .ap .tx{flex:1;min-width:0;display:flex;flex-direction:column}
       .ap b{font-size:14px;overflow-wrap:break-word;word-break:normal}
-      @container (max-width: 300px){:host .ap{flex-wrap:wrap}:host .ap .tx{flex-basis:calc(100% - 52px)}:host .ap .go,:host .ap .left{margin-inline-start:52px}}
+      @container (max-width: 300px){:host .ap{flex-wrap:wrap}:host .ap .kp{width:48px;height:48px}:host .ap .tx{flex:1 1 calc(100% - 64px);min-width:0}:host .ap .go,:host .ap .left{margin-inline-start:60px}}
       .ap .tx span{font-size:12px;color:${p.muted}}
       .ap .okt{color:#34D399 !important}
       .left{font-size:15px;font-weight:600;font-family:${FONT_NUM};white-space:nowrap}
@@ -15239,6 +15581,7 @@ class RoostBackup extends ticking(RoostBase, 60000) {
     const line = lvl == null ? "No reading" : onBat ? "Power cut: running on battery" : lvl >= 99 ? "On mains power · full" : "On mains power";
     const C = 2 * Math.PI * 50, frac = lvl == null ? 0 : Math.max(0, Math.min(1, lvl / 100));
     const items = String(c.covered || "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 8);
+    if (this.compactOn()) this.renderCompact({ sel: ".uph", icon: "mdi:battery-charging-high", title: c.name || "Power backup", line: line, hint: "Tap: details", tap: () => this.moreInfo(c.battery) });
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, onBat)}
       .main{display:flex;align-items:center;gap:16px}
       .ring{position:relative;width:118px;height:118px;flex:none}
@@ -15511,6 +15854,8 @@ const CARDS = [
   ["roost-hero", RoostHero, "Roost Hero", "A greeting with the time, date and weather."],
   ["roost-nav", RoostNav, "Roost Nav", "Icon navigation: a bar on phones and a side rail on tablets."],
   ["roost-row", RoostRow, "Roost Row", "A long row with a ring (an AC's temperature or any number), a name, a state line and an arrow."],
+  ["roost-room-list", RoostRoomList, "Roost Room List", "Your rooms as a list: tap one to show its devices beside the list, or to open its own page."],
+  ["roost-swipe", RoostSwipe, "Roost Swipe", "Put any cards in it and swipe between them, with dots under them. It can move on by itself."],
   ["roost-rooms", RoostRooms, "Roost Rooms Selector", "A room switcher: tap a room pill to show that room's cards. Switching is instant."],
   ["roost-curtain", RoostCurtain, "Roost Curtain", "A window with curtains that really slide open and closed, with a sky behind them."],
   ["roost-gauge", RoostGauge, "Roost Gauge", "A big ring for one reading, such as a temperature or a plug's power. It turns orange when too high."],
@@ -15593,6 +15938,10 @@ const forPeople = (hass, list) => {
 window.RoostForPeople = forPeople;
 for (const [tag, cls] of CARDS) {
   cls.tag = tag;
+  if (THREE_D[tag] && !Object.prototype.hasOwnProperty.call(cls.prototype, "__roost3d")) { // compact 3D: the card draws as usual, then becomes the model
+    const draw = cls.prototype.render; cls.prototype.__roost3d = true;
+    cls.prototype.render = function render3d(...args) { this._cspec = null; const out = draw.apply(this, args); if (this._cspec && this.compactOn()) this.applyCompact(); return out; };
+  }
   let proto = cls.prototype, desc;
   while (proto && !(desc = Object.getOwnPropertyDescriptor(proto, "hass"))) proto = Object.getPrototypeOf(proto);
   if (desc && desc.set && !Object.prototype.hasOwnProperty.call(cls.prototype, "__roostWho")) {

@@ -1504,3 +1504,39 @@ rooms:
 
 ### 3D model or 2D drawing
 The air conditioner, fan, washing machine, purifier, water heater, garage, tank, pool, 3D printer, kitchen, router, power backup, bins, robot vacuum and lock cards show a realistic 3D model. Turn it off under **Look → 3D model** to get the 2D drawings back. In YAML it is the card's `look: photo` (`show_unit: true` for the thermostat and fan, `door: photo` for the garage, `view: photo` for the vacuum).
+
+### Roost Room List
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-list.gif" width="320" alt="Roost room list card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/room-list.gif" width="320" alt="Roost room list card in action, dark">
+
+```yaml
+type: custom:roost-room-list
+layout: auto          # auto, side, top, or list (only the list)
+list_width: 260
+show_count: true
+rooms:
+  - name: Living room
+    icon: mdi:sofa
+    temperature: sensor.living_temperature
+    entities: [light.living, climate.living_ac, cover.living_curtain]
+  - name: Garden
+    icon: mdi:flower
+    path: /dashboard-home/garden   # opens this page instead
+```
+
+### Roost Swipe
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="320" alt="Roost swipe card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif" width="320" alt="Roost swipe card in action, dark">
+
+```yaml
+type: custom:roost-swipe
+dots: below           # below, over or none
+auto: 8               # seconds; 0 = only by hand
+loop: true
+cards:
+  - type: custom:roost-clock
+  - type: custom:roost-weather
+    entity: weather.home
+  - type: custom:roost-sun
+```
+
+### 3D controls
+With the 3D model on, a card shows only the model, which you tap, swipe and hold. Add `controls: full` to get the full card with the 3D model in it.

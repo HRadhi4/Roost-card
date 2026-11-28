@@ -32,6 +32,10 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
     /const dx = ev\.clientX - \(b\.left/, /dir \* /, /touches\[0\]\?\.clientX/, /const dx = t\.clientX - x0/, /start\(e\.touches\[0\]\.clientX/, /move\(e\.touches\[0\]\.clientX/,
     /start\(e\.clientX, e\.clientY/, /move\(ev\.clientX/, /ptrs\.set/, /start = \{ yaw/, /this\.yaw = start\.yaw/, /this\.roomAt\(e\.clientX/, /at = \[e\.clientX/, /this\.pan\.ry \+=/,
     // the car card: swiping to the next car, reversed in Arabic like the rooms (rule 5)
+    // the 3D models: a sideways swipe turns swing on or off, or steps to the next mode; both directions do the same in Arabic
+    /x0 = e\.clientX; y0 = e\.clientY; held = false/, /Math\.hypot\(e\.clientX - x0/, /const dx = e\.clientX - x0, dy = e\.clientY - y0; end\(\)/,
+    // Roost Swipe: the start of a swipe; which way is next is turned round in Arabic where the finger is read (rtlX on that line)
+    /x0 = e\.clientX; y0 = e\.clientY; dx = 0/, /if \(x0 == null\) return; dx = e\.clientX - x0;/,
     /this\._x0 = e\.clientX; this\._held/, /Math\.abs\(e\.clientX - this\._x0\) > 12/, /const dx = e\.clientX - this\._x0; this\._x0 = null/];
   const bad = [];
   lines.forEach((l, i) => { if (/clientX/.test(l) && !/rtlX\(/.test(l) && !allowed.some((r) => r.test(l))) bad.push(i + 1); });
