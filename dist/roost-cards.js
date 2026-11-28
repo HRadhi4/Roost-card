@@ -7572,7 +7572,7 @@ function vacSvg(shape, g, p, dark, wet) {
 
 // the robot itself, made in Blender: home in its dock while it charges or waits; out cleaning seen from above with its
 // side brush turning (3 arms, 4 pictures 30 deg apart)
-const VAC_PICS = { dock: roostAsset("vacuum/dock.webp"), clean: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/clean-${i}.webp`)), lidar: [0.5, 0.38], dockLed: [0.5, 0.3] };
+const VAC_PICS = { dock: roostAsset("vacuum/dock.webp"), clean: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/clean-${i}.webp`)), lidar: [0.4752, 0.3588], dockLed: [0.5948, 0.6249] };
 class RoostVacuum extends RoostBase {
   static get defaults() {
     return { color: "purple", shape: "auto", image: "", view: "robot", rooms: [], show_rooms: true, show_care: true, show_chips: true, radius: 22, theme: "auto" };
@@ -7948,7 +7948,7 @@ const AQ_STEPS = { pm25: [[12, "Clean", "#34D399"], [35, "Fair", "#F5B94A"], [55
 // the purifier itself, made in Blender: from the side when it is off; from above when it runs, the fan turning (5 blades, 6
 // pictures 12 deg apart), the light ring round its top tinted by the air quality
 const AIR_PICS = { side: roostAsset("air/side.webp"), run: Array.from({ length: 6 }, (_, i) => roostAsset(`air/run-${i}.webp`)),
-  sideRing: { c: [0.5, 0.2], rx: 0.17, ry: 0.03 }, runRing: { c: [0.5, 0.34], rx: 0.2, ry: 0.11 } };
+  sideRing: { c: [0.5, 0.2507], rx: 0.119, ry: 0.022 }, runRing: { c: [0.4972, 0.3448], rx: 0.162, ry: 0.114 } };
 class RoostAir extends RoostBase {
   static get defaults() { return { color: "teal", scale: "auto", theme: "auto" }; }
 
@@ -11259,7 +11259,8 @@ class RoostGrocy extends ticking(RoostBase, 60000) {
 // A lock (or garage door): slide to open, tap to lock. Says when it is jammed, and can show the door's sensor.
 // the lock itself, made in Blender on a real oak door: the bolt in 5 steps from out (locked) to in (open), and the door
 // swung open; the keypad light shows the state
-const LOCK_PICS = { bolt: Array.from({ length: 5 }, (_, i) => roostAsset(`lock/bolt-${i}.webp`)), open: roostAsset("lock/open.webp"), led: [0.62, 0.38] };
+// the bolt sits inside the door edge, so from the front every bolt step looks the same: one picture, the keypad light tells locked or not
+const LOCK_PICS = { bolt: Array.from({ length: 5 }, () => roostAsset("lock/door.webp")), open: roostAsset("lock/open.webp"), led: [0.6101, 0.3866] };
 class RoostLock extends RoostBase {
   static get defaults() { return { color: "green", radius: 22, theme: "auto" }; }
 
