@@ -8100,6 +8100,7 @@ class RoostWaterHeater extends RoostBase {
     const photo = c.look === "photo";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, on)}${this.menuCss()}
       .mid{display:grid;grid-template-columns:${photo ? 112 : 96}px minmax(0,1fr);gap:18px;align-items:center}
+      @container (max-width: 320px){.mid{grid-template-columns:minmax(0,1fr);justify-items:center}.mid>*{width:100%}.mid>:first-child{width:min(140px,100%)}}
       .hp{position:relative;width:112px;height:187px;border-radius:18px;overflow:hidden;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 80%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 80%)"}}
       .hp .zm{position:absolute;inset:0;transform:scale(1.4);transform-origin:52% 44%}
       .hp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
@@ -8246,7 +8247,7 @@ const DRY_STEPS = [["dry", /dry|heat|tumble/], ["cool", /cool/], ["done", /done|
 // the washer itself, made in Blender: the drum at every 30 deg with clothes in soapy water, the same with the clothes pressed
 // to the drum for the spin, still with the door shut, and the door open when it is done
 const LAUNDRY_PICS = { wash: Array.from({ length: 12 }, (_, i) => roostAsset(`laundry/wash-${String(i).padStart(2, "0")}.webp`)),
-  spin: Array.from({ length: 12 }, (_, i) => roostAsset(`laundry/spin-${String(i).padStart(2, "0")}.webp`)), idle: roostAsset("laundry/idle.webp"), open: roostAsset("laundry/open.webp") };
+  spin: Array.from({ length: 12 }, (_, i) => roostAsset(`laundry/spin-${String(i).padStart(2, "0")}.webp`)), idle: roostAsset("laundry/wash-00.webp"), open: roostAsset("laundry/open.webp") };
 class RoostLaundry extends ticking(RoostBase, 30000) {
   static get defaults() { return { kind: "washer", color: "blue", theme: "auto" }; }
 
@@ -9427,6 +9428,7 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
       const line = [state ? state.charAt(0).toUpperCase() + state.slice(1) : printing ? "Printing" : "Idle", printing && left != null ? `${minsText(left)} left` : ""].filter(Boolean).join(" · ");
       this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, printing)}
         .mid{display:grid;grid-template-columns:${c.look === "photo" && !cam ? 176 : 140}px minmax(0,1fr);gap:16px;align-items:center}
+        @container (max-width: 340px){.mid{grid-template-columns:minmax(0,1fr)}.mid>:first-child{width:min(200px,100%);justify-self:center}}
         .pr{position:relative;width:140px;height:130px;border-radius:16px;background:${p.inset};overflow:hidden}
         .pr img{width:100%;height:100%;object-fit:cover}
         .gan{position:absolute;left:10px;right:10px;top:16px;height:6px;border-radius:3px;background:${p.track}}
@@ -10266,6 +10268,7 @@ class RoostNetwork extends RoostBase {
     }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, true)}
       .rt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+      @container (max-width: 330px){.rt{grid-template-columns:minmax(0,1fr)}.rt>:first-child{width:min(200px,100%);justify-self:center}}
       .rt svg{width:150px}
       ${stageCss(this.dark, "1.3")}
       .rph{width:150px}
