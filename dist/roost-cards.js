@@ -6332,7 +6332,7 @@ class RoostGraph extends RoostBase {
       .s b{font-size:14px;color:${p.text}}
       .wait{height:${H}px;display:flex;align-items:center;justify-content:center;color:${p.muted};font-size:13px}
       .tap{display:flex;flex-direction:column;gap:10px}
-      .rg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;cursor:default}.rg::-webkit-scrollbar{display:none}
+      .rg{display:flex;flex-wrap:wrap;gap:6px;cursor:default}
       .rg button{flex:1 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid ${p.border};background:${p.off};color:${p.text};font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
       .rg button[aria-pressed=true]{background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]};border-color:transparent}
     </style>
