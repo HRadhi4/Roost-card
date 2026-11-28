@@ -7951,7 +7951,7 @@ class RoostAir extends RoostBase {
 // ------------------------------------------------------------------ Roost Water Heater
 // A tank that shows how hot the water is, rising bubbles while it heats, the set temperature and a "heat for 30 min" button.
 // the heater itself, made in Blender: its dial needle points at the water temperature, the lamp glows and warm air rises while it heats
-const HEATER_PICS = { body: roostAsset("heater/body.webp"), needle: roostAsset("heater/needle.webp"), dial: [0.5, 0.3603], lamp: [0.5, 0.4401], top: [0.5, 0.1552] };
+const HEATER_PICS = { body: roostAsset("heater/body.webp"), needle: roostAsset("heater/needle.webp"), dial: [0.5654, 0.3959], lamp: [0.5628, 0.4504], top: [0.5136, 0.2269] };
 class RoostWaterHeater extends RoostBase {
   static get defaults() { return { color: "coral", boost: [30, 60], theme: "auto" }; }
 
@@ -8001,8 +8001,8 @@ class RoostWaterHeater extends RoostBase {
     const photo = c.look === "photo";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, on)}${this.menuCss()}
       .mid{display:grid;grid-template-columns:${photo ? 112 : 96}px minmax(0,1fr);gap:18px;align-items:center}
-      .hp{position:relative;width:112px;height:196px;border-radius:18px;overflow:hidden;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 80%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 80%)"}}
-      .hp .zm{position:absolute;left:-54px;top:-12px;width:220px;height:220px}
+      .hp{position:relative;width:112px;height:187px;border-radius:18px;overflow:hidden;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 80%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 80%)"}}
+      .hp .zm{position:absolute;inset:0;transform:scale(1.4);transform-origin:52% 44%}
       .hp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
       .hp .nd{transition:transform .12s linear}
       .hp .wt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:2px 8px;border-radius:10px;font-size:15px;color:${hot};background:${this.dark ? "rgba(11,13,23,.65)" : "rgba(255,255,255,.85)"}}
