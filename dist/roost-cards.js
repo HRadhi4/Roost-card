@@ -14697,7 +14697,7 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
       const start = a.start && !running && !ready ? `<button class="go" data-st="${i}"><span class="t">Start</span></button>` : "";
       const kk = c.look === "photo" ? kitchenKind(a, icon) : "";
       const kpic = kk ? `<div class="kp ${running ? `run ${kk}` : ""}"><img src="${esc(kk === "oven" && running ? KITCHEN_PICS.ovenOn : KITCHEN_PICS[kk])}" alt="" draggable="false">
-        ${running && kk === "coffee" ? '<span class="steam"><i></i><i></i><i></i></span>' : ""}${running && kk === "oven" ? '<i class="og"></i>' : ""}<span class="kb">${badge}</span></div>` : "";
+        ${running && kk === "coffee" ? '<span class="steam"><i></i><i></i><i></i></span>' : ""}${running && kk === "oven" ? '<i class="og"></i>' : ""}</div>` : "";
       return `<div class="ap ${ready ? "ready" : ""}" data-ap="${i}" role="button" tabindex="0">
         ${kpic || `<div class="bx">${badge}</div>`}
         <div class="tx"><b class="t">${esc(a.name || s?.attributes?.friendly_name || a.entity)}</b><span class="t ${ready ? "okt" : ""}">${esc(ready ? "Ready to serve" : [word, temp].filter(Boolean).join(" · "))}</span></div>
@@ -14728,8 +14728,8 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
       .kp{position:relative;width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:${stageBg(this.dark)}}
       .kp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
       .kp .kb{position:absolute;right:-6px;bottom:-6px;transform:scale(.6);transform-origin:bottom right}
-      .kp .og{position:absolute;left:28%;top:42%;width:44%;height:30%;border-radius:6px;background:radial-gradient(closest-side,rgba(255,170,80,.75),rgba(255,120,40,0));mix-blend-mode:screen;animation:roost-breathe 2s ease-in-out infinite}
-      .kp .steam{position:absolute;left:38%;top:8%;width:24%;height:40%}
+      .kp .og{position:absolute;left:41%;top:39%;width:36%;height:25%;border-radius:6px;background:radial-gradient(closest-side,rgba(255,170,80,.75),rgba(255,120,40,0));mix-blend-mode:screen;animation:roost-breathe 2s ease-in-out infinite}
+      .kp .steam{position:absolute;left:52%;top:30%;width:18%;height:32%}
       .kp .steam i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,255,255,.75),rgba(255,255,255,0));animation:roost-heat 2.2s ease-out infinite}
       .kp .steam i:nth-child(2){left:40%;animation-delay:.7s}.kp .steam i:nth-child(3){left:80%;animation-delay:1.4s}
       @keyframes roost-heat{0%{opacity:0;transform:translateY(20%) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-40%) scaleY(1.2) translateX(3px)}}
