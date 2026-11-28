@@ -2,6 +2,15 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.34.0
+
+- **Robot vacuum, more real:**
+  - **Two side brushes made like real ones** (short arms, fans of thin dark bristles) that spin while it cleans.
+  - **Mopping:** robots that mop show their mop pads down and turning, one pad and one brush reaching out for the edges, and a light wet shine on the floor. It says "Mopping".
+  - **Lanes:** while cleaning, the robot drives back-and-forth lanes over a floor.
+  - **On your real map:** when your map camera says where the robot is (Xiaomi Cloud Map Extractor, Valetudo and others give its position and calibration points), the 3D robot sits on the map at that spot, turned the way it faces.
+- **The navigation bar fits anywhere in a Roost Dashboard screen:** left, right, top, bottom or in the middle. In a wide space it is a bar across, in a tall space a rail down. Dashboards that already use the bar are unchanged.
+
 ## 1.33.0
 
 - **The 3D model is the control.** With the 3D model on, the card is now just the model, its name and one line. Tap, swipe sideways, or hold it for more; a line under the model says what each does. Prefer all the buttons? Pick **Controls → Full card** under Look.

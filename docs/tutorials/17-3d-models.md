@@ -17,7 +17,7 @@ Many Roost cards can show a realistic 3D model of the machine itself, made in Bl
 | Roost Network (router) | The lights blink while online and turn red when it is down. |
 | Roost Power backup | The battery level is written on its little screen. |
 | Roost Bins | Tonight's bin lifts its lid. |
-| Roost Vacuum | In its dock while charging, or out cleaning. |
+| Roost Vacuum | In its dock while charging; out cleaning it drives lanes with both side brushes spinning; mopping robots show their mop pads turning. On your real map it sits where the robot really is. |
 | Roost Lock | The lock seen straight on: its light shows locked or not, and the door swings open when the door sensor says open. |
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/laundry.gif" width="300" alt="Washing machine card with its 3D model"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/thermostat.gif" width="300" alt="Air conditioner card with its 3D model, dark">

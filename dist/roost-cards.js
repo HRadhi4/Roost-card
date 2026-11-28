@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.33.0";
+const ROOST_VERSION = "1.34.0";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -3026,7 +3026,20 @@ class RoostNav extends RoostBase {
     window.addEventListener("location-changed", this._onLoc);
     window.addEventListener("hashchange", this._onLoc);
     window.addEventListener("resize", this._onLoc);
-    setTimeout(() => this.watchSide(), 300);
+    // inside a Roost Dashboard screen the bar stays in its own space and fills it: across when the space is wide,
+    // down (a rail) when it is tall. Everywhere else nothing changes.
+    this._inScreen = RoostNav.inScreen(this);
+    if (this._inScreen) {
+      this._ro?.disconnect();
+      this._ro = new ResizeObserver(() => { const r = this.getBoundingClientRect(), tall = r.height > r.width * 1.15; if (tall !== this._tall) { this._tall = tall; this._onLoc(); } });
+      this._ro.observe(this);
+    } else setTimeout(() => this.watchSide(), 300);
+    this._onLoc();
+  }
+
+  static inScreen(el) {
+    for (let n = el; n; n = n.parentNode || n.host) if (n.localName === "roost-dashboard" || n.localName === "roost-dashboard-builder" || n.dataset?.roostScreen != null) return true;
+    return false;
   }
 
   static getConfigForm() {
@@ -3094,7 +3107,7 @@ class RoostNav extends RoostBase {
     } catch (e) { /* nothing to lift */ }
   }
 
-  disconnectedCallback() {
+  disconnectedCallback() { this._ro?.disconnect();
     this._sideObs?.disconnect(); this._sideBar = null;
     window.removeEventListener("location-changed", this._onLoc);
     window.removeEventListener("hashchange", this._onLoc);
@@ -3105,12 +3118,13 @@ class RoostNav extends RoostBase {
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, g = this.colour();
-    const editing = this.editing();
-    const lift = !!c.fixed && !editing;
+    const scr = this.isConnected ? RoostNav.inScreen(this) : false, loose = !this.isConnected; this._inScreen = scr;
+    const editing = this.editing() && !scr;
+    const lift = !!c.fixed && !editing && !scr && !loose;
     if (lift !== !!this._lifted) { this._lifted = lift; RoostNav.lifts = Math.max(0, (RoostNav.lifts || 0) + (lift ? 1 : -1)); if (lift || !RoostNav.lifts) this.liftToasts(lift); }
     else if (lift) this.liftToasts(true);
-    const rail = !editing && (c.layout === "rail" || (c.layout === "auto" && window.innerWidth >= 768));
-    const fixed = c.fixed && !editing;
+    const rail = scr ? !!this._tall : !editing && (c.layout === "rail" || (c.layout === "auto" && window.innerWidth >= 768));
+    const fixed = c.fixed && !editing && !scr && !loose;
     const uid = this._hass.user?.id;
     const mine = (list) => list.some((u) => u === uid || this._hass.states[u]?.attributes.user_id === uid);
     const shown = c.items.map((it, i) => ({ it, i })).filter(({ it }) => editing || !Array.isArray(it.users) || !it.users.length || mine(it.users));
@@ -3147,11 +3161,13 @@ class RoostNav extends RoostBase {
       @media (max-width: 360px){nav{gap:2px;padding:6px}a{padding:4px 2px}}
       ${full ? `nav{align-items:center;padding:16px 12px;gap:10px;box-sizing:border-box;${fixed ? "" : "min-height:480px;"}}a{width:48px;min-width:48px;min-height:48px;padding:0}a span{display:none}` : ""}
       .grow{flex:1 1 auto}
+      ${scr ? `:host{height:100%}nav{width:100%!important;height:100%;max-width:none!important;margin:0!important;box-sizing:border-box;min-height:0!important}
+        ${rail ? "nav{justify-content:space-evenly;align-items:stretch}nav a{width:auto}" : "nav{align-items:center;align-content:center}"}` : ""}
       .logo{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden;
         background:linear-gradient(135deg,${g[0]},#38BDF8);color:#fff;font-weight:700;font-size:20px;box-shadow:0 8px 24px -6px ${g[2]}}
       .logo img{width:100%;height:100%;object-fit:cover}
     </style>
-    ${editing && c.fixed ? '<div class="edit t">Bottom bar · shown here while editing, pinned to the bottom of the screen when you are done</div>' : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}<nav aria-label="Navigation">${rail ? this.logoHtml() : ""}${shown.map(({ it, i }, k) => `${rail && it.bottom && !shown.slice(0, k).some((x) => x.it.bottom) ? '<span class="grow"></span>' : ""}<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">
+    ${editing && c.fixed && !scr ? '<div class="edit t">Bottom bar · shown here while editing, pinned to the bottom of the screen when you are done</div>' : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}<nav aria-label="Navigation">${rail ? this.logoHtml() : ""}${shown.map(({ it, i }, k) => `${rail && it.bottom && !shown.slice(0, k).some((x) => x.it.bottom) ? '<span class="grow"></span>' : ""}<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">
       <ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"></ha-icon>${c.show_labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("")}</nav>`;
     const pillCss = { filled: `background:linear-gradient(135deg,${g[0]},${g[1]});box-shadow:0 10px 24px -8px color-mix(in srgb, ${g[0]} 95%, transparent), inset 0 1px 0 rgba(255,255,255,.35)`,
       pill: `background:linear-gradient(135deg,${g[0]},${g[1]});box-shadow:0 10px 22px -8px ${g[2]}`, soft: `background:${g[0]}2E` }[c.active_style];
@@ -7878,7 +7894,8 @@ function vacSvg(shape, g, p, dark, wet) {
 
 // the robot itself, made in Blender: home in its dock while it charges or waits; out cleaning seen from above with its
 // side brush turning (3 arms, 4 pictures 30 deg apart)
-const VAC_PICS = { dock: roostAsset("vacuum/dock.webp"), clean: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/clean-${i}.webp`)), lidar: [0.4752, 0.3588], dockLed: [0.5948, 0.6249] };
+const VAC_PICS = { dock: roostAsset("vacuum/dock.webp"), clean: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/clean-${i}.webp`)),
+  mop: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/mop-${i}.webp`)), lidar: [0.4752, 0.3588], dockLed: [0.5948, 0.6249] };
 class RoostVacuum extends RoostBase {
   static get defaults() {
     return { color: "purple", shape: "auto", image: "", view: "robot", rooms: [], show_rooms: true, show_care: true, show_chips: true, radius: 22, theme: "auto" };
@@ -7924,12 +7941,37 @@ class RoostVacuum extends RoostBase {
 
   static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("vacuum.")) || "", view: "photo" }; }
 
-  vacPic(state, charging, word, errText) {
+  // Where the robot is on the map, when its map says so (Xiaomi Cloud Map Extractor, Valetudo and other map cameras give
+  // the robot's position, its heading and three calibration points that turn robot coordinates into picture pixels).
+  vacMapBot(mapSt) {
+    const a = mapSt?.attributes || {}, cal = Array.isArray(a.calibration_points) ? a.calibration_points : null;
+    let pos = a.vacuum_position || a.robot_position || a.robot;
+    if (Array.isArray(pos)) pos = { x: pos[0], y: pos[1], a: pos[2] };
+    if (!cal || cal.length < 3 || !pos || !Number.isFinite(Number(pos.x)) || !Number.isFinite(Number(pos.y))) return "";
+    const P = cal.slice(0, 3).map((c) => [Number(c.vacuum?.x), Number(c.vacuum?.y), Number(c.map?.x), Number(c.map?.y)]);
+    if (P.some((r) => r.some((v) => !Number.isFinite(v)))) return "";
+    // solve map = A * [x, y, 1] from the three points
+    const [[x1, y1], [x2, y2], [x3, y3]] = P, det = x1 * (y2 - y3) - y1 * (x2 - x3) + (x2 * y3 - x3 * y2);
+    if (!det) return "";
+    const solve = (k) => { const [v1, v2, v3] = P.map((r) => r[k]);
+      return [(v1 * (y2 - y3) - y1 * (v2 - v3) + (v2 * y3 - v3 * y2)) / det, (x1 * (v2 - v3) - v1 * (x2 - x3) + (x2 * v3 - x3 * v2)) / det, (x1 * (y2 * v3 - y3 * v2) - y1 * (x2 * v3 - x3 * v2) + v1 * (x2 * y3 - x3 * y2)) / det]; };
+    const ax = solve(2), ay = solve(3), X = Number(pos.x), Y = Number(pos.y);
+    const mx = ax[0] * X + ax[1] * Y + ax[2], my = ay[0] * X + ay[1] * Y + ay[2];
+    const deg = Number(pos.a ?? pos.angle ?? 0) || 0;
+    this._botAt = { mx, my };
+    return `<img class="rbt" data-bot="1" src="${esc(roostAsset("vacuum/top.webp"))}" alt="" style="--a:${fin(deg)}deg;left:0;top:0;visibility:hidden">`;
+  }
+
+  vacPic(state, charging, word, errText, wet) {
     const V = VAC_PICS, home = state === "docked" || state === "missing", pt = ([x, y]) => `left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%`;
     this._vacTurn = state === "cleaning" || state === "returning";
-    return `<div class="vph" role="img" aria-label="${esc(word)}"><div class="fb">${home ? `<img src="${esc(V.dock)}" alt="" draggable="false">` : frameStack(V.clean, "fr", 0)}</div>
+    // while it cleans, the robot drives back-and-forth lanes over a floor (the real path needs a map, see vacMap)
+    const lanes = state === "cleaning" && !roostStill(this);
+    // mopping robots show their mop pads down and turning (one reaching out for the edge), and leave a wet shine
+    const mop = !!wet && !home;
+    return `<div class="vph ${lanes ? "lanes" : ""} ${mop && lanes ? "wet" : ""}" role="img" aria-label="${esc(mop ? `${word}, mopping` : word)}">${lanes ? '<div class="vfl"></div>' : ""}<div class="vmv"><div class="fb">${home ? `<img src="${esc(V.dock)}" alt="" draggable="false">` : frameStack(mop ? V.mop : V.clean, "fr", 0)}</div>
       ${home && charging ? `<i class="vled" style="${pt(V.dockLed)}"></i>` : ""}
-      ${!home ? `<i class="vscan ${state === "error" ? "bad" : ""}" style="${pt(V.lidar)}"></i>` : ""}
+      ${!home ? `<i class="vscan ${state === "error" ? "bad" : ""}" style="${pt(V.lidar)}"></i>` : ""}</div>
       ${errText ? `<span class="say t">${esc(errText.charAt(0).toUpperCase() + errText.slice(1))}</span>` : state === "docked" && !charging ? '<span class="say t">Fully charged</span>' : ""}</div>`;
   }
 
@@ -7937,7 +7979,7 @@ class RoostVacuum extends RoostBase {
 
   connectedCallback() {
     // the map is a picture that changes while the robot cleans
-    this._mapTick = setInterval(() => { if (this._showMap && this.st()?.state === "cleaning") { const im = this.shadowRoot?.querySelector(".map img"); if (im && this._mapSrc) im.src = `${this._mapSrc}${this._mapSrc.includes("?") ? "&" : "?"}t=${Date.now()}`; } }, 6000);
+    this._mapTick = setInterval(() => { if (this._showMap && this.st()?.state === "cleaning") { const im = this.shadowRoot?.querySelector(".map img.mi2"); if (im && this._mapSrc) im.src = `${this._mapSrc}${this._mapSrc.includes("?") ? "&" : "?"}t=${Date.now()}`; } }, 6000);
   }
 
   disconnectedCallback() { clearInterval(this._mapTick); clearTimeout(this._locT); }
@@ -8001,7 +8043,7 @@ class RoostVacuum extends RoostBase {
     const batS = S(q.battery);
     const bat = batS ? num(batS.state) : num(a.battery_level);
     const charging = state === "docked" && (bat == null || bat < 100 || /charg/.test(st2));
-    const word = offline ? "Offline" : { cleaning: spot ? "Spot cleaning" : "Cleaning", docked: charging ? "Charging" : "Docked", returning: "Going home", paused: "Paused", idle: "Ready", error: "Needs help" }[state] || state;
+    const word = offline ? "Offline" : { cleaning: spot ? "Spot cleaning" : wet ? "Mopping" : "Cleaning", docked: charging ? "Charging" : "Docked", returning: "Going home", paused: "Paused", idle: "Ready", error: "Needs help" }[state] || state;
     const rd = (x) => { const v = S(x); if (!v || UNAVAILABLE.includes(v.state)) return ""; const n = num(v.state); const u = v.attributes.unit_of_measurement || ""; return n == null ? v.state : `${fmt(n, decOf(v.state, u))}${/^(%|°|°C)$/.test(u) ? u : u ? ` ${u}` : ""}`; };
     const areaTxt = rd(q.area) || (a.cleaned_area ? `${fmt(Number(a.cleaned_area), decOf(a.cleaned_area))} m²` : "");
     const facts = [state === "cleaning" || state === "paused" || state === "returning" ? areaTxt : "", state === "cleaning" || state === "paused" ? rd(q.time) : "", a.fan_speed && state === "cleaning" ? String(a.fan_speed) : ""].filter(Boolean);
@@ -8057,6 +8099,16 @@ class RoostVacuum extends RoostBase {
       .vph .vled{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#34D399;box-shadow:0 0 10px 3px rgba(52,211,153,.7);animation:roost-breathe 1.6s ease-in-out infinite}
       .vph .vscan{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid ${g[1]};opacity:0;animation:roost-ping 2s ease-out infinite}
       .vph .vscan.bad{border-color:#F43F6B;animation-duration:1s}
+      .vph .vmv{position:absolute;inset:0}.vph.lanes .vscan{display:none}
+      .vph.lanes .vmv{animation:roost-vlane 18s linear infinite}
+      .vph .vfl{position:absolute;left:-10%;right:-10%;bottom:-6%;height:62%;transform:perspective(420px) rotateX(58deg);transform-origin:50% 100%;opacity:${this.dark ? 0.35 : 0.5};
+        background:linear-gradient(90deg,${this.dark ? "rgba(255,255,255,.08)" : "rgba(26,31,61,.10)"} 1px,transparent 1px) 0 0/12% 100%,linear-gradient(${this.dark ? "rgba(255,255,255,.08)" : "rgba(26,31,61,.10)"} 1px,transparent 1px) 0 0/100% 18%;
+        -webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+      .vph.wet .vfl{background:radial-gradient(ellipse 60% 40% at 50% 60%,${this.dark ? "rgba(120,190,255,.16)" : "rgba(80,150,230,.16)"},transparent 70%),linear-gradient(90deg,${this.dark ? "rgba(255,255,255,.08)" : "rgba(26,31,61,.10)"} 1px,transparent 1px) 0 0/12% 100%,linear-gradient(${this.dark ? "rgba(255,255,255,.08)" : "rgba(26,31,61,.10)"} 1px,transparent 1px) 0 0/100% 18%}
+      @keyframes roost-vlane{0%{transform:translate(-26%,-6%) scale(.52)}20%{transform:translate(26%,-6%) scale(.52)}25%{transform:translate(26%,8%) scale(.56)}45%{transform:translate(-26%,8%) scale(.56)}50%{transform:translate(-26%,22%) scale(.6)}70%{transform:translate(26%,22%) scale(.6)}75%{transform:translate(26%,8%) scale(.56)}95%{transform:translate(-26%,8%) scale(.56)}100%{transform:translate(-26%,-6%) scale(.52)}}
+      .map .mw{position:relative;display:inline-block;max-width:100%;max-height:100%}
+      .map .mw img.mi2{display:block;max-width:100%;max-height:178px;object-fit:contain}
+      .map .rbt{position:absolute;width:clamp(18px,9%,30px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a,0deg));transition:left .12s linear,top .12s linear,transform .12s linear;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
       .floor{position:absolute;inset:0;background-image:linear-gradient(${this.dark ? "rgba(255,255,255,.035)" : "rgba(40,48,96,.05)"} 1px,transparent 1px),linear-gradient(90deg,${this.dark ? "rgba(255,255,255,.035)" : "rgba(40,48,96,.05)"} 1px,transparent 1px);background-size:22px 22px}
       .dust{position:absolute;width:2px;height:2px;border-radius:50%;background:${p.muted};opacity:.35}
       .lane{position:absolute;left:22%;right:6%;height:18%;transform-origin:left center;transform:scaleX(0);
@@ -8139,7 +8191,7 @@ class RoostVacuum extends RoostBase {
         ${bat != null ? `<span class="bat num"><ha-icon icon="${charging ? "mdi:battery-charging" : bat >= 95 ? "mdi:battery" : `mdi:battery-${Math.max(10, Math.round(bat / 10) * 10)}`}"></ha-icon>${Math.round(bat)}%</span>` : ""}
         ${this._mapSrc ? `<button class="tg" data-map="1" aria-label="${showMap ? "Show the robot" : "Show the map"}"><ha-icon icon="${esc(showMap ? "mdi:robot-vacuum" : "mdi:map-outline")}"></ha-icon></button>` : ""}</div>
       <div class="stage ${c.view === "photo" && !showMap ? "photo" : ""}">
-        ${showMap ? `<div class="map"><img src="${esc(this._mapSrc)}" alt="Map from the robot"></div>` : c.view === "photo" ? this.vacPic(state, charging, word, errText) : `<div class="floor"></div>
+        ${showMap ? `<div class="map"><div class="mw"><img class="mi2" src="${esc(this._mapSrc)}" alt="Map from the robot">${this.vacMapBot(mapSt)}</div></div>` : c.view === "photo" ? this.vacPic(state, charging, word, errText, wet) : `<div class="floor"></div>
         ${[[30, 30], [62, 26], [80, 46], [44, 64], [70, 72], [34, 80], [88, 30], [52, 42]].map(([x, y]) => `<span class="dust" style="left:${x}%;top:${y}%"></span>`).join("")}
         ${state === "cleaning" && !spot ? '<span class="lane a" style="top:13%"></span><span class="lane b r" style="top:31%"></span><span class="lane c" style="top:49%"></span>' : ""}
         ${spot ? '<span class="ring"></span>' : ""}
@@ -8160,6 +8212,9 @@ class RoostVacuum extends RoostBase {
         ${this._careOpen ? `<div class="parts">${care.map((x) => { const f = x.pct != null ? x.pct / 100 : Math.min(1, (x.hours || 0) / 150); const col = x.low ? "#FF9F6B" : g[1]; return `<div class="part"><div class="rg"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="${p.track}" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(94.2 * Math.max(0.02, f)).toFixed(1)} 94.2"/></svg><span class="num">${x.pct != null ? `${Math.round(x.pct)}%` : `${Math.round(x.hours)} h`}</span></div><span class="t">${esc(x.name)}</span></div>`; }).join("")}</div>` : ""}` : ""}
       <div class="menu" hidden role="menu"></div>
     </div>`;
+    { const im = this.shadowRoot.querySelector(".map img.mi2"), bot = this.shadowRoot.querySelector("[data-bot]");
+      if (im && bot) { const put = () => { if (!im.naturalWidth || !this._botAt) return; bot.style.left = `${fin((this._botAt.mx / im.naturalWidth) * 100)}%`; bot.style.top = `${fin((this._botAt.my / im.naturalHeight) * 100)}%`; bot.style.visibility = "visible"; };
+        if (im.complete) put(); im.addEventListener("load", put); } }
     { const fb = this.shadowRoot.querySelector(".vph .fb");
       if (fb && this._vacTurn) framePlayer(this, "_vT", fb, [0, 1, 2, 3], 70, 1); else if (fb) framePlayer(this, "_vT", fb, [0], 0); }
     const r = this.shadowRoot, menu = r.querySelector(".menu");
