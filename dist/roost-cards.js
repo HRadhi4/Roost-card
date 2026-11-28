@@ -19,11 +19,37 @@ const ROOST_ASSETS = (() => {
   }
 })();
 const roostAsset = (path) => ROOST_ASSETS + path;
-// A stack of pictures of the same thing at even steps (a door every 5 %, a tank every 5 %): the two nearest to the real
-// number are shown, the upper one faded by how far between them it is, so every value shows exactly.
-const frameOpacity = (i, v, n) => { const x = Math.max(0, Math.min(1, v)) * (n - 1), lo = Math.floor(x), t = x - lo; return i === lo ? 1 : i === lo + 1 ? t : 0; };
-const frameStack = (frames, cls = "fr", v = 0) => frames.map((src, i) => `<img class="${cls}" data-fr="${i}" src="${esc(src)}" alt="" draggable="false" style="opacity:${frameOpacity(i, v, frames.length).toFixed(3)}">`).join("");
-const showFrame = (root, v, n) => root.querySelectorAll("[data-fr]").forEach((im) => { im.style.opacity = frameOpacity(+im.dataset.fr, v, n).toFixed(3); });
+// Pictures of the same thing at even steps (a door every 5 %, a drum every 30 deg). Only two pictures are ever on the
+// page: the lower one, and the next one faded in by how far between them the value is. All the others are fetched and
+// decoded once in the background and swapped in from memory, so a card with 21 pictures costs no more than one with 2.
+const FRAMESETS = new Map();
+const frameSet = (frames) => {
+  const key = frames[0];
+  if (!FRAMESETS.has(key)) {
+    FRAMESETS.set(key, frames);
+    // fetch the rest a moment later, one after another, so the first picture comes up straight away
+    setTimeout(() => frames.forEach((src) => { const im = new Image(); im.decoding = "async"; im.src = src; im.decode?.().catch(() => {}); }), 300);
+  }
+  return key;
+};
+const framePos = (v, n) => { const x = Math.max(0, Math.min(1, v)) * (n - 1), lo = Math.min(n - 1, Math.floor(x)); return [lo, Math.min(n - 1, lo + 1), x - lo]; };
+const frameStack = (frames, cls = "fr", v = 0) => {
+  const key = esc(frameSet(frames)), [lo, hi, t] = framePos(v, frames.length);
+  return `<img class="${cls}" data-fs="${key}" data-ly="0" src="${esc(frames[lo])}" alt="" draggable="false" decoding="async"><img class="${cls}" data-fs="${key}" data-ly="1" src="${esc(frames[hi])}" alt="" draggable="false" decoding="async" style="opacity:${t.toFixed(3)}">`;
+};
+// shows pictures a and b of the stack in `root`, b faded in by t
+const framePair = (root, a, b, t) => {
+  const [l0, l1] = [root.querySelector('[data-fs][data-ly="0"]'), root.querySelector('[data-fs][data-ly="1"]')]; if (!l0 || !l1) return;
+  const frames = FRAMESETS.get(l0.dataset.fs); if (!frames) return;
+  const sa = frames[a], sb = frames[b < 0 ? a : b];
+  if (l0.getAttribute("src") !== sa) l0.setAttribute("src", sa);
+  if (l1.getAttribute("src") !== sb) l1.setAttribute("src", sb);
+  const o = b < 0 ? "0" : t.toFixed(2); if (l1.style.opacity !== o) l1.style.opacity = o;
+};
+const showFrame = (root, v, n) => { const [lo, hi, t] = framePos(v, n); framePair(root, lo, hi, t); };
+// nothing moves while the page is in the background, or the card is off screen
+const roostIdle = (el) => document.hidden || !el.isConnected || !el.offsetParent;
+const roostStill = (host) => !!host?._still || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
 // The soft backdrop the made-in-Blender objects sit on: white to light grey by day, deep blue at night.
 const stageBg = (dark) => (dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 78%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 78%)");
 const stageCss = (dark, ratio = "1") => `.stg{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${ratio};background:${stageBg(dark)};cursor:pointer}
@@ -33,17 +59,16 @@ const stageCss = (dark, ratio = "1") => `.stg{position:relative;border-radius:18
 // and shows the first picture still when the phone asks for less motion.
 const framePlayer = (host, key, box, seq, ms, steps = 4) => {
   clearInterval(host[key]);
-  const ims = [...box.querySelectorAll("[data-fr]")];
-  const show = (a, b, t) => ims.forEach((im) => { const f = +im.dataset.fr; im.style.opacity = f === a ? 1 : f === b ? t.toFixed(3) : 0; im.style.zIndex = f === b ? 2 : f === a ? 1 : 0; });
-  const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = roostStill(host);
   if (!seq.length) return;
-  if (seq.length < 2 || calm) { show(seq[0], -1, 0); return; }
-  let i = 0, t = 0; show(seq[0], seq[1], 0);
+  if (seq.length < 2 || calm) { framePair(box, seq[0], -1, 0); return; }
+  let i = 0, t = 0; framePair(box, seq[0], seq[1], 0);
   host[key] = setInterval(() => {
     if (!box.isConnected) { clearInterval(host[key]); return; }
+    if (roostIdle(box)) return;
     t += 1 / steps; if (t >= 1 - 1e-6) { t = 0; i = (i + 1) % seq.length; }
-    show(seq[i], seq[(i + 1) % seq.length], t);
-  }, Math.max(16, ms / steps));
+    framePair(box, seq[i], seq[(i + 1) % seq.length], t);
+  }, Math.max(40, ms / steps));
 };
 
 // ------------------------------------------------------------------ look
@@ -1009,7 +1034,8 @@ class RoostBase extends HTMLElement {
 
   baseCss() {
     const p = this.p;
-    return `:host{display:block;height:100%;container-type:inline-size;--roost-text:${p.text};--roost-muted:${p.muted};font-family:${FONT_TEXT};line-height:normal}
+    // the small pictures in the settings stand still: a dozen cards all moving at once makes the settings slow
+    return `${this._still ? "*,*::before,*::after{animation:none !important;transition:none !important}" : ""}:host{display:block;height:100%;container-type:inline-size;--roost-text:${p.text};--roost-muted:${p.muted};font-family:${FONT_TEXT};line-height:normal}
       .num,svg text{font-family:${FONT_NUM}}
       *{box-sizing:border-box}
       :host > .card:last-child{min-height:100%}
@@ -1391,7 +1417,7 @@ class RoostEditor extends HTMLElement {
           const b = document.createElement("button"); b.type = "button"; b.className = "roost-pic"; b.setAttribute("aria-pressed", String(d[styleKey] === o.value));
           const win = document.createElement("div"); win.className = "win";
           try {
-            const card = document.createElement(cls.tag);
+            const card = document.createElement(cls.tag); card._still = true;
             card.setConfig({ ...this._config, type: `custom:${cls.tag}`, [styleKey]: o.value, fixed: false, push_content: false, show_to: [], out_of_order: "" });
             win.appendChild(card); this._pics.push(card);
           } catch (e) { /* this style needs a device first */ }
@@ -2047,7 +2073,10 @@ class RoostThermostat extends RoostBase {
     this._acNow = this._acNow ?? this._acTarget; this._acVane = this._acVane ?? 0.5;
     showFrame(fl, this._acNow, n); if (vn) showFrame(vn, this._acVane, m);
     clearInterval(this._acT); let dv = 1, dh = 1;
+    if (roostStill(this)) return;
     this._acT = setInterval(() => {
+      if (!fl.isConnected) { clearInterval(this._acT); return; }
+      if (roostIdle(fl)) return;
       let tgt = this._acTarget, done = true;
       if (this._acSwingV) { tgt = dv > 0 ? 1 : 0.4; if (Math.abs(this._acNow - tgt) < 0.01) dv = -dv; done = false; }
       if (Math.abs(this._acNow - tgt) > 0.004) { this._acNow += Math.sign(tgt - this._acNow) * Math.min(0.012, Math.abs(tgt - this._acNow)); done = false; }
@@ -2110,7 +2139,7 @@ class RoostThermostat extends RoostBase {
     const pillOn = nest ? `background:${this.dark ? "#1F3A66" : "#DCEBFF"};color:${this.dark ? "#9CD8FF" : "#1E5FB8"}` : `background:${g[0]}33;color:${g[1]}`;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .acu{position:relative;aspect-ratio:${AC_PICS.w}/${AC_PICS.h};margin:-6px -6px 4px}
-      .acu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,${this.dark ? 0.5 : 0.16}))}
+      .acu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
       .acu .acd{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:700;letter-spacing:.5px;color:#8FD3FF;text-shadow:0 0 6px rgba(120,200,255,.9)}
       .acu .fl,.acu .vn{position:absolute;inset:0}
       .acu .air{position:absolute;height:34%;overflow:hidden}
@@ -2119,7 +2148,7 @@ class RoostThermostat extends RoostBase {
       .acu .air.sv i{animation-name:roost-acsv}
       @keyframes roost-acsh{0%,100%{transform:skewX(16deg)}50%{transform:skewX(-16deg)}}
       @keyframes roost-acsv{0%{opacity:0;transform:translateY(-10%) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(60%) scaleY(1.5)}}
-      .acu .air i{position:absolute;top:0;width:5%;height:100%;border-radius:999px;filter:blur(3px);transform-origin:top;animation:roost-acair 2.2s ease-in infinite}
+      .acu .air i{position:absolute;top:0;width:5%;height:100%;border-radius:999px;transform-origin:top;animation:roost-acair 2.2s ease-in infinite}
       @keyframes roost-acair{0%{opacity:0;transform:translateY(-10%) scaleY(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(40%) scaleY(1.2)}}
       .card{${c.plain ? `padding:0;background:none;border:0;color:${p.text}` : `border-radius:${c.radius}px;padding:${c.compact ? 16 : nest ? 24 : 18}px;background:${p.panel};${p.fx || ""};border:1px solid ${p.border};color:${p.text}`}}
       .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -7162,7 +7191,7 @@ class RoostFan extends RoostBase {
   // sweeps from side to side while it oscillates
   fanPic(on, pct, osc) {
     this._fan = { on, pct, osc };
-    const imgs = FAN_PICS.frames.map((row, y) => row.map((src, k) => `<img data-fy="${y}" data-fk="${k}" src="${esc(src)}" alt="" draggable="false" style="opacity:${y === 3 && k === 0 ? 1 : 0}">`).join("")).join("");
+    const imgs = frameStack(FAN_PICS.frames.flat(), "fr", 9 / 20); // the head straight on, blades at rest
     return `<div class="fpic stg" role="img" aria-label="${on ? `Fan at ${Math.round(pct)}%${osc ? ", swinging" : ""}` : "Fan off"}">${imgs}</div>`;
   }
 
@@ -7171,23 +7200,25 @@ class RoostFan extends RoostBase {
   fanRun() {
     const box = this.shadowRoot.querySelector(".fpic"); if (!box) return;
     clearInterval(this._fanT);
-    const ims = [...box.querySelectorAll("img")], calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = roostStill(this);
     let ph = 0, t0 = performance.now();
     this._fanYaw = this._fanYaw ?? 3;
-    const draw = () => {
-      const { on, pct, osc } = this._fan, y = Math.max(0, Math.min(6, this._fanYaw)), lo = Math.floor(y), f = y - lo, k = Math.floor(ph) % 3;
-      ims.forEach((im) => { const yy = +im.dataset.fy, kk = +im.dataset.fk; im.style.opacity = kk !== k ? 0 : yy === lo ? 1 : yy === lo + 1 ? f.toFixed(3) : 0; im.style.zIndex = yy === lo + 1 ? 2 : 1; });
-    };
+    // pictures are numbered head turn x 3 + blade turn; between two head turns the next one fades in
+    const draw = () => { const y = Math.max(0, Math.min(6, this._fanYaw)), lo = Math.min(5, Math.floor(y)), f = y - lo, k = Math.floor(ph) % 3;
+      framePair(box, lo * 3 + k, (lo + 1) * 3 + k, f); };
     draw();
     if (calm || !this._fan.on) return;
     this._fanT = setInterval(() => {
       if (!box.isConnected) { clearInterval(this._fanT); return; }
-      const now = performance.now(), dt = (now - t0) / 1000; t0 = now; const { pct, osc } = this._fan;
+      const now = performance.now(), dt = Math.min(0.2, (now - t0) / 1000); t0 = now;
+      if (roostIdle(box)) return;
+      const { pct, osc } = this._fan;
       ph += dt * (4 + pct * 0.36);                 // blade steps a second
       if (osc) { this._fanDir = this._fanDir || 1; this._fanYaw += this._fanDir * dt * 1.1; if (this._fanYaw >= 6) { this._fanYaw = 6; this._fanDir = -1; } if (this._fanYaw <= 0) { this._fanYaw = 0; this._fanDir = 1; } }
       draw();
-    }, 33);
+    }, 40);
   }
+
 
 
   render() {
@@ -7938,7 +7969,8 @@ class RoostWaterHeater extends RoostBase {
     return `<div class="hp" data-hp="1" role="img" aria-label="${esc(`Water heater${cur != null ? `, water ${fmt(cur, 0)}°` : ""}${heating ? ", heating" : on ? ", on" : ", off"}`)}"><div class="zm">
       <img src="${esc(H.body)}" alt="" draggable="false"><img class="nd" src="${esc(H.needle)}" alt="" draggable="false" style="transform-origin:${(H.dial[0] * 100).toFixed(2)}% ${(H.dial[1] * 100).toFixed(2)}%;transform:rotate(${deg.toFixed(1)}deg)">
       <i class="lamp${heating ? " on" : ""}" style="${pt(H.lamp)}"></i>
-      ${heating ? `<span class="heat" style="${pt(H.top)}">${[20, 45, 70].map((x, i) => `<i style="left:${x}%;animation-delay:${(i * 0.6).toFixed(1)}s"></i>`).join("")}</span>` : ""}</div></div>`;
+      ${heating ? `<span class="heat" style="${pt(H.top)}">${[20, 45, 70].map((x, i) => `<i style="left:${x}%;animation-delay:${(i * 0.6).toFixed(1)}s"></i>`).join("")}</span>` : ""}</div>
+      ${cur != null ? `<b class="wt num">${esc(fmt(cur, 0))}°</b>` : ""}</div>`;
   }
 
   render() {
@@ -7961,10 +7993,11 @@ class RoostWaterHeater extends RoostBase {
       .hp .zm{position:absolute;left:-54px;top:-12px;width:220px;height:220px}
       .hp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
       .hp .nd{transition:transform .12s linear}
+      .hp .wt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:2px 8px;border-radius:10px;font-size:15px;color:${hot};background:${this.dark ? "rgba(11,13,23,.65)" : "rgba(255,255,255,.85)"}}
       .hp .lamp{position:absolute;width:5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
       .hp .lamp.on{background:#FF6B3D;box-shadow:0 0 8px 3px rgba(255,107,61,.8);animation:roost-breathe 1.6s ease-in-out infinite}
       .hp .heat{position:absolute;width:30%;height:16%;transform:translate(-50%,-100%);pointer-events:none}
-      .hp .heat i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,143,107,.7),rgba(255,143,107,0));filter:blur(1.5px);animation:roost-heat 2s ease-out infinite}
+      .hp .heat i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,143,107,.7),rgba(255,143,107,0));animation:roost-heat 2s ease-out infinite}
       @keyframes roost-heat{0%{opacity:0;transform:translateY(20%) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-40%) scaleY(1.2) translateX(3px)}}
       .tank{position:relative;width:96px;height:150px;border-radius:40px 40px 22px 22px;border:2px solid ${p.border};background:${p.inset};overflow:hidden}
       .wsv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
@@ -10233,7 +10266,7 @@ class RoostBins extends ticking(RoostBase, 300000) {
     <div class="card">
       ${head("mdi:delete-variant", c.name || "Bins", tonight.length ? `Put out ${tonight.map((b) => `the ${String(b.colour || "").toLowerCase()} bin`.replace("the  bin", b.name)).join(" and ")} ${tonight[0].days === 0 ? "now" : "tonight"}` : list[0]?.d ? `Next: ${list[0].name}, ${when(list[0]).toLowerCase()}` : "No pick-ups found")}
       ${tonight.length ? `<div class="tn"><ha-icon icon="mdi:weather-night"></ha-icon><span class="t">${esc(tonight.map((b) => b.name).join(" and "))} ${tonight.length > 1 ? "go" : "goes"} out ${tonight[0].days === 0 ? "this morning" : "tonight"}</span></div>` : ""}
-      <div class="bins">${list.map((b) => `<div class="bn ${tonight.includes(b) ? "go" : ""}">${c.look === "photo" && BIN_COLOURS[b.colour || b.color] ? `<div class="bp" data-bp="${tonight.includes(b) ? 1 : 0}">${[0, 1, 2, 3].map((k) => `<img data-fr="${k}" src="${esc(BIN_PICS(b.colour || b.color, k))}" alt="" draggable="false" style="opacity:${k ? 0 : 1}">`).join("")}</div>` : bin(b.col, tonight.includes(b))}<b class="t">${esc(b.name)}</b><span class="t">${esc(when(b))}</span></div>`).join("")}</div>
+      <div class="bins">${list.map((b) => `<div class="bn ${tonight.includes(b) ? "go" : ""}">${c.look === "photo" && BIN_COLOURS[b.colour || b.color] ? `<div class="bp" data-bp="${tonight.includes(b) ? 1 : 0}">${frameStack([0, 1, 2, 3].map((k) => BIN_PICS(b.colour || b.color, k)), "fr", 0)}</div>` : bin(b.col, tonight.includes(b))}<b class="t">${esc(b.name)}</b><span class="t">${esc(when(b))}</span></div>`).join("")}</div>
     </div>`;
     this.shadowRoot.querySelectorAll('[data-bp="1"]').forEach((el, k) => framePlayer(this, `_bT${k}`, el, [0, 0, 1, 2, 3, 3, 3, 2, 1, 0], 240, 3));
   }
@@ -11145,7 +11178,8 @@ class RoostLock extends RoostBase {
     const n = LOCK_PICS.bolt.length, op = box.querySelector("[data-open]");
     if (op) op.style.opacity = doorOpen ? 1 : 0;
     this._lkNow = this._lkNow ?? target; clearInterval(this._lkT);
-    const draw = () => box.querySelectorAll("[data-fr]").forEach((im) => { im.style.opacity = doorOpen ? 0 : frameOpacity(+im.dataset.fr, this._lkNow, n).toFixed(3); });
+    if (op) op.style.zIndex = 3;
+    const draw = () => showFrame(box, this._lkNow, n);
     draw();
     this._lkT = setInterval(() => {
       if (!box.isConnected || Math.abs(this._lkNow - target) < 0.01) { this._lkNow = target; draw(); clearInterval(this._lkT); return; }
@@ -14684,7 +14718,7 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
       .kp .kb{position:absolute;right:-6px;bottom:-6px;transform:scale(.6);transform-origin:bottom right}
       .kp .og{position:absolute;left:28%;top:42%;width:44%;height:30%;border-radius:6px;background:radial-gradient(closest-side,rgba(255,170,80,.75),rgba(255,120,40,0));mix-blend-mode:screen;animation:roost-breathe 2s ease-in-out infinite}
       .kp .steam{position:absolute;left:38%;top:8%;width:24%;height:40%}
-      .kp .steam i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(1px);animation:roost-heat 2.2s ease-out infinite}
+      .kp .steam i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,255,255,.75),rgba(255,255,255,0));animation:roost-heat 2.2s ease-out infinite}
       .kp .steam i:nth-child(2){left:40%;animation-delay:.7s}.kp .steam i:nth-child(3){left:80%;animation-delay:1.4s}
       @keyframes roost-heat{0%{opacity:0;transform:translateY(20%) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-40%) scaleY(1.2) translateX(3px)}}
     </style>
