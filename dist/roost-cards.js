@@ -7124,7 +7124,10 @@ class RoostTimer extends RoostBase {
 // A fan that spins as fast as it is set, with speed buttons, swing and its modes.
 // The pedestal fan, made in Blender from the front: the body, the blades and the guard as three pictures, so the
 // blades can turn at the fan's real speed between the motor and the guard
-const FAN_PICS = { back: roostAsset("fan/back.webp"), blades: roostAsset("fan/blades.webp"), guard: roostAsset("fan/guard.webp"), hub: [0.5, 0.3], r: 0.1638 };
+// the fan itself, made in Blender: its head turned 7 ways (-36 to 36 deg, 12 apart), each with the blades at 3 turns
+// (5 blades repeat every 72 deg, 24 apart): the card turns the blades as fast as the fan runs and swings the head while
+// it oscillates
+const FAN_PICS = { frames: Array.from({ length: 7 }, (_, y) => Array.from({ length: 3 }, (_, k) => roostAsset(`fan/fan-${y}-${k}.webp`))) };
 class RoostFan extends RoostBase {
   static get defaults() { return { color: "teal", radius: 22, style: "dial", theme: "auto" }; }
 
@@ -7158,10 +7161,34 @@ class RoostFan extends RoostBase {
   // the fan itself: the blades turn at the real speed (a full turn takes longer the slower it runs) and the head
   // sweeps from side to side while it oscillates
   fanPic(on, pct, osc) {
-    const F = FAN_PICS, spin = on && pct > 0 ? Math.max(0.12, 1.4 - (pct / 100) * 1.28) : 0;
-    return `<div class="fpic ${osc && on ? "osc" : ""}" role="img" aria-label="${on ? `Fan at ${Math.round(pct)}%` : "Fan off"}">
-      <img src="${esc(F.back)}" alt="" draggable="false"><img class="bl" src="${esc(F.blades)}" alt="" draggable="false" style="transform-origin:${(F.hub[0] * 100).toFixed(1)}% ${(F.hub[1] * 100).toFixed(1)}%;${spin ? `animation:roost-spin ${spin.toFixed(2)}s linear infinite` : ""}"><img src="${esc(F.guard)}" alt="" draggable="false"></div>`;
+    this._fan = { on, pct, osc };
+    const imgs = FAN_PICS.frames.map((row, y) => row.map((src, k) => `<img data-fy="${y}" data-fk="${k}" src="${esc(src)}" alt="" draggable="false" style="opacity:${y === 3 && k === 0 ? 1 : 0}">`).join("")).join("");
+    return `<div class="fpic stg" role="img" aria-label="${on ? `Fan at ${Math.round(pct)}%${osc ? ", swinging" : ""}` : "Fan off"}">${imgs}</div>`;
   }
+
+  // one clock for both motions: the blades step through their 3 turns (faster the higher the speed), and while it
+  // oscillates the head eases from one side to the other and back; between two head turns the pictures cross-fade
+  fanRun() {
+    const box = this.shadowRoot.querySelector(".fpic"); if (!box) return;
+    clearInterval(this._fanT);
+    const ims = [...box.querySelectorAll("img")], calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ph = 0, t0 = performance.now();
+    this._fanYaw = this._fanYaw ?? 3;
+    const draw = () => {
+      const { on, pct, osc } = this._fan, y = Math.max(0, Math.min(6, this._fanYaw)), lo = Math.floor(y), f = y - lo, k = Math.floor(ph) % 3;
+      ims.forEach((im) => { const yy = +im.dataset.fy, kk = +im.dataset.fk; im.style.opacity = kk !== k ? 0 : yy === lo ? 1 : yy === lo + 1 ? f.toFixed(3) : 0; im.style.zIndex = yy === lo + 1 ? 2 : 1; });
+    };
+    draw();
+    if (calm || !this._fan.on) return;
+    this._fanT = setInterval(() => {
+      if (!box.isConnected) { clearInterval(this._fanT); return; }
+      const now = performance.now(), dt = (now - t0) / 1000; t0 = now; const { pct, osc } = this._fan;
+      ph += dt * (4 + pct * 0.36);                 // blade steps a second
+      if (osc) { this._fanDir = this._fanDir || 1; this._fanYaw += this._fanDir * dt * 1.1; if (this._fanYaw >= 6) { this._fanYaw = 6; this._fanDir = -1; } if (this._fanYaw <= 0) { this._fanYaw = 0; this._fanDir = 1; } }
+      draw();
+    }, 33);
+  }
+
 
   render() {
     if (!this._hass || !this._config) return;
@@ -7187,10 +7214,8 @@ class RoostFan extends RoostBase {
     const stops = smooth ? [0, 1] : Array.from({ length: speeds + 1 }, (_, i) => i / speeds);
     const spin = (v) => (v > 0 ? Math.max(0.28, 2.4 - (v / 100) * 2.1).toFixed(2) : 0);
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
-      .fpic{position:relative;width:62%;margin:0 auto 6px;aspect-ratio:1;transform-origin:50% 100%}
-      .fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
-      .fpic.osc{animation:roost-fanosc 7s ease-in-out infinite}
-      @keyframes roost-fanosc{0%,100%{transform:perspective(600px) rotateY(-16deg)}50%{transform:perspective(600px) rotateY(16deg)}}
+      ${stageCss(this.dark, "0.75")}
+      .fpic{width:62%;margin:0 auto 6px}
       .card{${panelCss(p, c.radius)};padding:16px 18px;display:grid;grid-template-columns:${D}px minmax(0,1fr);align-items:center;column-gap:18px;row-gap:12px;position:relative}
       .chips{grid-column:1/-1}
       @container (max-width: 330px){:host .card{grid-template-columns:minmax(0,1fr)}:host .dial{justify-self:center}}
@@ -7262,6 +7287,7 @@ class RoostFan extends RoostBase {
         </div>` : ""}
       ${modes.length ? `<div class="menu" hidden role="menu">${a.preset_mode ? `<button class="mi" data-m="">None</button>` : ""}${modes.map((m) => `<button class="mi ${a.preset_mode === m ? "on" : ""}" role="menuitem" data-m="${esc(m)}">${esc(m)}${a.preset_mode === m ? '<ha-icon icon="mdi:check" style="--mdc-icon-size:16px"></ha-icon>' : ""}</button>`).join("")}</div>` : ""}
     </div>`;
+    if (this._config.show_unit) this.fanRun();
     const r = this.shadowRoot, dial = r.querySelector(".dial"), arc = r.querySelector(".arc"), knob = r.querySelector(".knob"), bigEl = r.querySelector(big ? ".hv" : ".big");
     const paint = (v) => {
       const f = Math.max(0, Math.min(1, v / 100));
@@ -10034,7 +10060,7 @@ class RoostNursery extends RoostBase {
 // ------------------------------------------------------------------ Roost Network
 // The internet or a home server: download and upload speed with signal waves, devices online, or CPU, memory, disk and heat as rings; a safe restart.
 // the router itself, made in Blender; its six front lights are drawn by the card (green and blinking while online, red when the internet is down)
-const ROUTER_PICS = { pic: roostAsset("network/router.webp"), leds: [[0.42, 0.63], [0.45, 0.63], [0.48, 0.64], [0.51, 0.64], [0.54, 0.65], [0.57, 0.65]] };
+const ROUTER_PICS = { pic: roostAsset("network/router.webp"), leds: [[0.4435, 0.801], [0.5027, 0.7913], [0.5608, 0.7817], [0.6181, 0.7722], [0.6744, 0.763], [0.73, 0.7538]] };
 class RoostNetwork extends RoostBase {
   static get defaults() { return { kind: "router", color: "blue", theme: "auto" }; }
 
@@ -10097,7 +10123,7 @@ class RoostNetwork extends RoostBase {
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, true)}
       .rt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
       .rt svg{width:150px}
-      ${stageCss(this.dark, "1.46")}
+      ${stageCss(this.dark, "1.3")}
       .rph{width:150px}
       .rph .rl{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%}
       .rph .rl.ok{background:#4ADE80;box-shadow:0 0 6px 2px rgba(74,222,128,.75);animation:roost-blink 1.2s steps(2,jump-none) infinite}
@@ -10206,7 +10232,7 @@ class RoostBins extends ticking(RoostBase, 300000) {
     </style>
     <div class="card">
       ${head("mdi:delete-variant", c.name || "Bins", tonight.length ? `Put out ${tonight.map((b) => `the ${String(b.colour || "").toLowerCase()} bin`.replace("the  bin", b.name)).join(" and ")} ${tonight[0].days === 0 ? "now" : "tonight"}` : list[0]?.d ? `Next: ${list[0].name}, ${when(list[0]).toLowerCase()}` : "No pick-ups found")}
-      ${tonight.length ? `<div class="tn"><ha-icon icon="mdi:weather-night"></ha-icon><span class="t">${esc(tonight.map((b) => b.name).join(" and "))} ${tonight[0].days === 0 ? "goes out this morning" : "goes out tonight"}</span></div>` : ""}
+      ${tonight.length ? `<div class="tn"><ha-icon icon="mdi:weather-night"></ha-icon><span class="t">${esc(tonight.map((b) => b.name).join(" and "))} ${tonight.length > 1 ? "go" : "goes"} out ${tonight[0].days === 0 ? "this morning" : "tonight"}</span></div>` : ""}
       <div class="bins">${list.map((b) => `<div class="bn ${tonight.includes(b) ? "go" : ""}">${c.look === "photo" && BIN_COLOURS[b.colour || b.color] ? `<div class="bp" data-bp="${tonight.includes(b) ? 1 : 0}">${[0, 1, 2, 3].map((k) => `<img data-fr="${k}" src="${esc(BIN_PICS(b.colour || b.color, k))}" alt="" draggable="false" style="opacity:${k ? 0 : 1}">`).join("")}</div>` : bin(b.col, tonight.includes(b))}<b class="t">${esc(b.name)}</b><span class="t">${esc(when(b))}</span></div>`).join("")}</div>
     </div>`;
     this.shadowRoot.querySelectorAll('[data-bp="1"]').forEach((el, k) => framePlayer(this, `_bT${k}`, el, [0, 0, 1, 2, 3, 3, 3, 2, 1, 0], 240, 3));
@@ -14960,7 +14986,12 @@ class RoostDeliveries extends ticking(RoostBase, 300000) {
 // The UPS: battery, how long the home keeps running if the power goes out, and what it keeps on.
 // the power backup itself, made in Blender: the card writes the battery on its screen and lights its power ring
 // (blue on mains power, amber and pulsing on battery)
-const UPS_PICS = { pic: roostAsset("backup/ups.webp"), screen: { l: 0.56, r: 0.68, t: 0.24, b: 0.33 }, led: [0.62, 0.42] };
+const UPS_PICS = { pic: roostAsset("backup/ups.webp"), screen: { l: [0.5876, 0.3349], r: [0.7585, 0.3124], t: [0.676, 0.2652], b: [0.6729, 0.3809] }, led: [0.6722, 0.4616], aspect: 0.85 };
+// fits a box onto the screen as the camera sees it: its edges follow the screen's tilt and lean, measured in the width of the picture
+const screenQuad = (S, A) => { const X = (q) => [q[0], q[1] / A], l = X(S.l), r = X(S.r), t = X(S.t), b = X(S.b);
+  const vx = [r[0] - l[0], r[1] - l[1]], vy = [b[0] - t[0], b[1] - t[1]], w = Math.hypot(...vx), h = Math.hypot(...vy), c = [(l[0] + r[0]) / 2, (l[1] + r[1]) / 2];
+  const tl = [c[0] - vx[0] / 2 - vy[0] / 2, c[1] - vx[1] / 2 - vy[1] / 2];
+  return `left:${(tl[0] * 100).toFixed(2)}%;top:${(tl[1] * A * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;height:${(h * 100 * A).toFixed(2)}%;transform-origin:0 0;transform:matrix(${(vx[0] / w).toFixed(4)},${(vx[1] / w).toFixed(4)},${(vy[0] / h).toFixed(4)},${(vy[1] / h).toFixed(4)},0,0)`; };
 class RoostBackup extends ticking(RoostBase, 60000) {
   static get defaults() { return { color: "green", theme: "auto" }; }
 
@@ -15016,10 +15047,10 @@ class RoostBackup extends ticking(RoostBase, 60000) {
       .tag{min-height:36px;padding:0 12px;border-radius:999px;background:${p.inset};font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
       .tag ha-icon{--mdc-icon-size:16px;color:${col}}
       ${onBat ? ".ring .arc{animation:roost-breathe 1.4s ease-in-out infinite}" : ""}
-      ${stageCss(this.dark, "0.89")}
-      .uph{width:118px;flex:none}
+      ${stageCss(this.dark, "0.85")}
+      .uph{width:150px;flex:none}
       .uph .scr{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:${col};text-shadow:0 0 6px ${col}aa;line-height:1}
-      .uph .scr b{font-size:12px;font-family:${FONT_NUM}}
+      .uph .scr b{font-size:11px;font-family:${FONT_NUM}}
       .uph .scr i{display:block;height:3px;border-radius:2px;background:${col};box-shadow:0 0 4px ${col}}
       .uph .pl{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid ${onBat ? "#F5A623" : "#38BDF8"};box-shadow:0 0 8px 2px ${onBat ? "rgba(245,166,35,.7)" : "rgba(56,189,248,.6)"};${onBat ? "animation:roost-breathe 1.2s ease-in-out infinite" : ""}}
     </style>
@@ -15028,7 +15059,7 @@ class RoostBackup extends ticking(RoostBase, 60000) {
       <div class="main">
         ${c.look === "photo" ? (() => { const S = UPS_PICS.screen, pc = (x) => (x * 100).toFixed(1);
           return `<div class="stg uph" role="img" aria-label="Battery ${lvl == null ? "unknown" : `${Math.round(lvl)}%`}${onBat ? ", on battery" : ""}"><img src="${esc(UPS_PICS.pic)}" alt="" draggable="false">
-            <span class="scr" style="left:${pc(S.l)}%;top:${pc(S.t)}%;width:${pc(S.r - S.l)}%;height:${pc(S.b - S.t)}%"><b>${lvl == null ? "–" : `${Math.round(lvl)}%`}</b><i style="width:${(frac * 70).toFixed(0)}%"></i></span>
+            <span class="scr" style="${screenQuad(S, UPS_PICS.aspect)}"><b>${lvl == null ? "–" : `${Math.round(lvl)}%`}</b><i style="width:${(frac * 70).toFixed(0)}%"></i></span>
             <i class="pl" style="left:${pc(UPS_PICS.led[0])}%;top:${pc(UPS_PICS.led[1])}%"></i></div>`; })() : `<div class="ring" role="img" aria-label="Battery ${lvl == null ? "unknown" : `${Math.round(lvl)}%`}">
           <svg viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="50" fill="none" stroke="${p.track}" stroke-width="10"/><circle class="arc" cx="59" cy="59" r="50" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 59 59)"/></svg>
           <div class="in"><b class="num">${lvl == null ? "–" : `${Math.round(lvl)}%`}</b><span class="t">battery</span></div>
