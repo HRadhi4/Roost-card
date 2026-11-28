@@ -1212,9 +1212,21 @@ const THEME_PICS = [
 ];
 
 class RoostEditor extends HTMLElement {
-  setConfig(config) { this._config = { ...config }; this.draw(); }
+  // Home Assistant sends a new state of the whole home every time any sensor changes, many times a second. The form
+  // is drawn once; after that it only gets the new state (for its entity pickers), and the small look pictures at most
+  // every few seconds. Redrawing everything each time made typing in the settings lag.
+  set hass(hass) {
+    const first = !this._hass; this._hass = hass;
+    if (first || !this._form) { this.draw(); return; }
+    for (const f of [this._form, this._form2]) if (f) f.hass = rawHass(hass);
+    if (Date.now() - (this._picsAt || 0) > 5000) { this._picsAt = Date.now(); for (const c of this._pics || []) { try { c.hass = hass; } catch (e) { /* preview only */ } } }
+  }
 
-  set hass(hass) { this._hass = hass; this.draw(); }
+  // Home Assistant hands back the settings it was just given after every change: drawing again for those is wasted work
+  setConfig(config) {
+    if (this._config && JSON.stringify(config) === JSON.stringify(this._config)) return;
+    this._config = { ...config }; this.draw();
+  }
 
   // Home Assistant hands the dashboard to card editors; the card picker under "Cards on it" needs it to list cards.
   set lovelace(v) { this._lovelace = v; if (this._stack && "lovelace" in this._stack) this._stack.lovelace = v; }
