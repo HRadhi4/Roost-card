@@ -1949,6 +1949,7 @@ class RoostChips extends RoostBase {
 // The air conditioner, made in Blender: one camera, the flap every 5 % from shut to open, and where its outlet and
 // display are in the picture
 const AC_PICS = { w: 1230, h: 560, frames: Array.from({ length: 21 }, (_, i) => roostAsset(`ac/ac-${String(i * 5).padStart(3, "0")}.webp`)),
+  vanes: Array.from({ length: 9 }, (_, i) => roostAsset(`ac/acvc-${i}.webp`)),
   outlet_l: [0.1884, 0.6545], outlet_r: [0.7972, 0.6726], display: [0.721, 0.4896] };
 class RoostThermostat extends RoostBase {
   static get defaults() {
@@ -2004,32 +2005,59 @@ class RoostThermostat extends RoostBase {
       set: a.temperature ?? null, modes: (this._config.modes || []).filter((m) => (a.hvac_modes || []).includes(m)) };
   }
 
-  // the air conditioner itself, made in Blender: its flap opens further the faster the fan runs (and sweeps when
-  // swing is on), its display shows the set temperature, and cold (or warm) air flows out while it runs
+  // the air conditioner itself, made in Blender. Its flap follows the swing setting, not the fan speed: it stays still
+  // when the swing is fixed, moves up and down for up-down swing, and the upright blades turn left and right for
+  // side-to-side swing. The air coming out is blue while it cools, orange while it heats and white for fan only.
+  swingOf(a) {
+    const sv = String(a.swing_mode ?? "off").toLowerCase(), sh = String(a.swing_horizontal_mode ?? "off").toLowerCase();
+    const off = (x) => /^(off|stop|fixed|none)$/.test(x) || /^(pos|position)?\s*\d+$/.test(x);
+    const vert = !off(sv) && !/^horiz|left|right/.test(sv);
+    const horiz = (!off(sh) && sh !== "") || /both|horiz|left|right|3d|all/.test(sv);
+    // a fixed position the unit reports ("1" to "5", "pos 3"): lower numbers point higher, the flap opens less
+    const pos = (/(\d+)/.exec(sv) || [])[1];
+    const fixed = pos != null ? Math.max(0.35, Math.min(1, 0.25 + Number(pos) * 0.15)) : 0.75;
+    return { vert: vert && !/^horiz/.test(sv) && (sv !== "horizontal"), horiz, fixed };
+  }
+
   acRun() {
-    {
-      const n = AC_PICS.frames.length, root = this.shadowRoot;
-      this._acNow = this._acNow ?? this._acTarget; showFrame(root, this._acNow, n);
-      clearInterval(this._acT); let dir = -1;
-      this._acT = setInterval(() => {
-        let tgt = this._acTarget;
-        if (this._acSwing) { tgt = dir > 0 ? 1 : 0.35; if (Math.abs(this._acNow - tgt) < 0.02) dir = -dir; }
-        if (Math.abs(this._acNow - tgt) < 0.005) { if (!this._acSwing) { clearInterval(this._acT); return; } }
-        this._acNow += Math.sign(tgt - this._acNow) * Math.min(0.02, Math.abs(tgt - this._acNow)); showFrame(root, this._acNow, n);
-      }, 60);
-    }
+    const root = this.shadowRoot, fl = root.querySelector(".acu .fl"), vn = root.querySelector(".acu .vn");
+    if (!fl) return;
+    const n = AC_PICS.frames.length, m = AC_PICS.vanes.length;
+    this._acNow = this._acNow ?? this._acTarget; this._acVane = this._acVane ?? 0.5;
+    showFrame(fl, this._acNow, n); if (vn) showFrame(vn, this._acVane, m);
+    clearInterval(this._acT); let dv = 1, dh = 1;
+    this._acT = setInterval(() => {
+      let tgt = this._acTarget, done = true;
+      if (this._acSwingV) { tgt = dv > 0 ? 1 : 0.4; if (Math.abs(this._acNow - tgt) < 0.01) dv = -dv; done = false; }
+      if (Math.abs(this._acNow - tgt) > 0.004) { this._acNow += Math.sign(tgt - this._acNow) * Math.min(0.012, Math.abs(tgt - this._acNow)); done = false; }
+      showFrame(fl, this._acNow, n);
+      if (vn) {
+        let vt = 0.5;
+        if (this._acSwingH) { vt = dh > 0 ? 1 : 0; if (Math.abs(this._acVane - vt) < 0.01) dh = -dh; done = false; }
+        if (Math.abs(this._acVane - vt) > 0.004) { this._acVane += Math.sign(vt - this._acVane) * Math.min(0.012, Math.abs(vt - this._acVane)); done = false; }
+        showFrame(vn, this._acVane, m);
+      }
+      if (done) clearInterval(this._acT);
+    }, 60);
   }
 
   unitPic(a, on, set, un) {
-    const U = AC_PICS, fan = String(a.fan_mode || "").toLowerCase();
-    const open = !on || un ? 0 : /low|quiet|silent|1/.test(fan) ? 0.45 : /mid|medium|2/.test(fan) ? 0.7 : 1;
-    const swing = on && a.swing_mode && !/^off$/i.test(String(a.swing_mode));
-    const warm = /heat/.test(String(this.info.s?.state)), col = warm ? "255,170,110" : "150,215,255";
+    const U = AC_PICS, st = String(this.info.s?.state || ""), act = String(a.hvac_action || "");
+    const sw = this.swingOf(a), live = on && !un;
+    const open = live ? sw.fixed : 0;
+    // side-to-side swing shows the upright blades turning; those pictures have the flap fully open
+    const blades = live && sw.horiz;
+    const warm = act ? act === "heating" : /heat/.test(st) && !/cool/.test(st);
+    const cold = act ? /cool|dry/.test(act) : /cool|dry/.test(st);
+    const col = warm ? "255,150,80" : cold ? "110,195,255" : "225,232,240";
     const [lx, ly] = U.outlet_l, [rx, ry] = U.outlet_r, [dx, dy] = U.display;
-    this._acTarget = open; this._acSwing = swing;
-    return `<div class="acu" role="img" aria-label="${on ? "Air conditioner running" : "Air conditioner off"}">${frameStack(U.frames, "fr", this._acNow ?? open)}
-      ${on ? `<div class="air" style="left:${(lx * 100).toFixed(1)}%;width:${((rx - lx) * 100).toFixed(1)}%;top:${(((ly + ry) / 2) * 100 + 4).toFixed(1)}%">${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<i style="left:${6 + k * 12.5}%;animation-delay:${(k * 0.27).toFixed(2)}s;background:linear-gradient(180deg,rgba(${col},.4),rgba(${col},0))"></i>`).join("")}</div>` : ""}
-      ${(setTimeout(() => this.acRun(), 0), "")}<span class="acd num" style="left:${(dx * 100).toFixed(1)}%;top:${(dy * 100).toFixed(1)}%">${on && set != null ? esc(fmt(set, set % 1 ? 1 : 0)) + "°" : ""}</span></div>`;
+    this._acTarget = blades ? 1 : open; this._acSwingV = live && sw.vert && !blades; this._acSwingH = blades;
+    const how = !live ? "" : sw.vert && sw.horiz ? "swinging up, down, left and right" : sw.vert ? "swinging up and down" : sw.horiz ? "swinging left and right" : "fixed";
+    const air = live ? `<div class="air${sw.horiz ? " sh" : ""}${sw.vert ? " sv" : ""}" style="left:${(lx * 100).toFixed(1)}%;width:${((rx - lx) * 100).toFixed(1)}%;top:${(((ly + ry) / 2) * 100 + 4).toFixed(1)}%"><b>${Array.from({ length: 11 }, (_, k) => `<i style="left:${2 + k * 9}%;animation-delay:${((k * 0.23) % 2.2).toFixed(2)}s;background:linear-gradient(180deg,rgba(${col},.75),rgba(${col},0))"></i>`).join("")}</b></div>` : "";
+    return `<div class="acu" role="img" aria-label="${esc(live ? `Air conditioner running, ${warm ? "warm" : cold ? "cold" : "fan"} air, ${how}` : "Air conditioner off")}">
+      <div class="fl" style="opacity:${blades ? 0 : 1}">${frameStack(U.frames, "fr", this._acNow ?? open)}</div>
+      ${blades ? `<div class="vn">${frameStack(U.vanes, "fr", this._acVane ?? 0.5)}</div>` : ""}
+      ${air}${(setTimeout(() => this.acRun(), 0), "")}<span class="acd num" style="left:${(dx * 100).toFixed(1)}%;top:${(dy * 100).toFixed(1)}%">${live && set != null ? esc(fmt(set, set % 1 ? 1 : 0)) + "°" : ""}</span></div>`;
   }
 
   render() {
@@ -2063,7 +2091,13 @@ class RoostThermostat extends RoostBase {
       .acu{position:relative;aspect-ratio:${AC_PICS.w}/${AC_PICS.h};margin:-6px -6px 4px}
       .acu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,${this.dark ? 0.5 : 0.16}))}
       .acu .acd{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:700;letter-spacing:.5px;color:#8FD3FF;text-shadow:0 0 6px rgba(120,200,255,.9)}
-      .acu .air{position:absolute;height:34%}
+      .acu .fl,.acu .vn{position:absolute;inset:0}
+      .acu .air{position:absolute;height:34%;overflow:hidden}
+      .acu .air b{position:absolute;inset:0;transform-origin:50% 0}
+      .acu .air.sh b{animation:roost-acsh 3.6s ease-in-out infinite}
+      .acu .air.sv i{animation-name:roost-acsv}
+      @keyframes roost-acsh{0%,100%{transform:skewX(16deg)}50%{transform:skewX(-16deg)}}
+      @keyframes roost-acsv{0%{opacity:0;transform:translateY(-10%) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(60%) scaleY(1.5)}}
       .acu .air i{position:absolute;top:0;width:5%;height:100%;border-radius:999px;filter:blur(3px);transform-origin:top;animation:roost-acair 2.2s ease-in infinite}
       @keyframes roost-acair{0%{opacity:0;transform:translateY(-10%) scaleY(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(40%) scaleY(1.2)}}
       .card{${c.plain ? `padding:0;background:none;border:0;color:${p.text}` : `border-radius:${c.radius}px;padding:${c.compact ? 16 : nest ? 24 : 18}px;background:${p.panel};${p.fx || ""};border:1px solid ${p.border};color:${p.text}`}}
@@ -9400,18 +9434,19 @@ class RoostTank extends RoostBase {
   renderPhoto({ c, p, g, f, pct, amount, unitWord, days, leak, low, pump, line, icon }) {
     const T = TANK_PICS, n = T.frames.length, [vx, vy] = T.valve, [tx, ty0] = T.tube_bottom, ty1 = T.tube_top[1];
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, !low && !leak)}
-      .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;background:#9aa;cursor:pointer}
+      .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 75%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 75%)"}}
+      .ph .zm{position:absolute;left:-20%;top:-28.4%;width:140%;height:140%}
       .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
       .ph .mark{position:absolute;left:${(tx * 100 + 2.5).toFixed(1)}%;transform:translateY(-50%);padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700;background:${low ? "#F43F6B" : "rgba(11,13,23,.7)"};color:#fff;white-space:nowrap}
-      .ph .leak{position:absolute;left:${(vx * 100).toFixed(1)}%;top:${(vy * 100).toFixed(1)}%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #F59E0B;box-shadow:0 0 20px rgba(245,158,11,.7);animation:roost-breathe 1.2s ease-in-out infinite}
+      .ph .leak{position:absolute;left:${(vx * 100).toFixed(1)}%;top:${(vy * 100).toFixed(1)}%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #F59E0B;box-shadow:0 0 20px rgba(245,158,11,.7);animation:roost-breathe 1.2s ease-in-out infinite}
       .ph .drop{position:absolute;left:${(vx * 100).toFixed(1)}%;top:${(vy * 100 + 3).toFixed(1)}%;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#60A5FA;animation:roost-rain 1.1s linear infinite}
       .alert{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#F43F6B;color:#fff;font-weight:700;font-size:13px}
     </style>
     <div class="card">
       ${head(icon, c.name || this.name(c.level, "Water tank"), line)}
-      <div class="ph" role="img" aria-label="${esc(line)}">${frameStack(T.frames)}
+      <div class="ph" role="img" aria-label="${esc(line)}"><div class="zm">${frameStack(T.frames)}
         ${pct != null ? `<span class="mark num" style="top:${((ty0 + (ty1 - ty0) * f) * 100).toFixed(1)}%">${Math.round(pct)}%</span>` : ""}
-        ${leak ? '<i class="leak"></i><i class="drop"></i>' : ""}</div>
+        ${leak ? '<i class="leak"></i><i class="drop"></i>' : ""}</div></div>
       ${leak ? '<div class="alert"><ha-icon icon="mdi:water-alert"></ha-icon><span class="t">Leak found: check the pipes</span></div>' : ""}
       <div class="stat">${stat("Left", amount != null ? `${fmt(amount, 0)} ${unitWord}` : pct != null ? `${Math.round(pct)}%` : "")}${stat("Used today", this.val(c.used_today))}${stat("Days left", days != null ? (days < 2 ? fmt(days, 1) : String(Math.round(days))) : "")}</div>
       ${c.pump ? `<button class="big ${pump ? "" : "off"}" data-pump="1"><ha-icon icon="mdi:pump"></ha-icon>${pump ? "Pump is on" : "Turn the pump on"}</button>` : ""}
