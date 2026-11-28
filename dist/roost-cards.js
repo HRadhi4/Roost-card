@@ -24,6 +24,27 @@ const roostAsset = (path) => ROOST_ASSETS + path;
 const frameOpacity = (i, v, n) => { const x = Math.max(0, Math.min(1, v)) * (n - 1), lo = Math.floor(x), t = x - lo; return i === lo ? 1 : i === lo + 1 ? t : 0; };
 const frameStack = (frames, cls = "fr", v = 0) => frames.map((src, i) => `<img class="${cls}" data-fr="${i}" src="${esc(src)}" alt="" draggable="false" style="opacity:${frameOpacity(i, v, frames.length).toFixed(3)}">`).join("");
 const showFrame = (root, v, n) => root.querySelectorAll("[data-fr]").forEach((im) => { im.style.opacity = frameOpacity(+im.dataset.fr, v, n).toFixed(3); });
+// The soft backdrop the made-in-Blender objects sit on: white to light grey by day, deep blue at night.
+const stageBg = (dark) => (dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 78%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 78%)");
+const stageCss = (dark, ratio = "1") => `.stg{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${ratio};background:${stageBg(dark)};cursor:pointer}
+  .stg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}`;
+// Plays pictures in an order (looping), each fading into the next: a drum rocking left and right, a fan head swinging,
+// a brush turning. `seq` lists picture numbers; one number shows that picture still. Stops by itself once the card is gone,
+// and shows the first picture still when the phone asks for less motion.
+const framePlayer = (host, key, box, seq, ms, steps = 4) => {
+  clearInterval(host[key]);
+  const ims = [...box.querySelectorAll("[data-fr]")];
+  const show = (a, b, t) => ims.forEach((im) => { const f = +im.dataset.fr; im.style.opacity = f === a ? 1 : f === b ? t.toFixed(3) : 0; im.style.zIndex = f === b ? 2 : f === a ? 1 : 0; });
+  const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!seq.length) return;
+  if (seq.length < 2 || calm) { show(seq[0], -1, 0); return; }
+  let i = 0, t = 0; show(seq[0], seq[1], 0);
+  host[key] = setInterval(() => {
+    if (!box.isConnected) { clearInterval(host[key]); return; }
+    t += 1 / steps; if (t >= 1 - 1e-6) { t = 0; i = (i + 1) % seq.length; }
+    show(seq[i], seq[(i + 1) % seq.length], t);
+  }, Math.max(16, ms / steps));
+};
 
 // ------------------------------------------------------------------ look
 const PALETTE = {
@@ -7103,7 +7124,7 @@ class RoostTimer extends RoostBase {
 // A fan that spins as fast as it is set, with speed buttons, swing and its modes.
 // The pedestal fan, made in Blender from the front: the body, the blades and the guard as three pictures, so the
 // blades can turn at the fan's real speed between the motor and the guard
-const FAN_PICS = { back: roostAsset("fan/back.webp"), blades: roostAsset("fan/blades.webp"), guard: roostAsset("fan/guard.webp"), hub: [0.5, 0.36], r: 0.2 };
+const FAN_PICS = { back: roostAsset("fan/back.webp"), blades: roostAsset("fan/blades.webp"), guard: roostAsset("fan/guard.webp"), hub: [0.5, 0.3], r: 0.1638 };
 class RoostFan extends RoostBase {
   static get defaults() { return { color: "teal", radius: 22, style: "dial", theme: "auto" }; }
 
@@ -7381,6 +7402,9 @@ function vacSvg(shape, g, p, dark, wet) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible">${defs}${pads}${brushes}${shell}${bumper}${top}<circle cx="${shape === "d_shape" ? 50 : 50}" cy="${shape === "d_shape" ? 12 : 9}" r="1.6" fill="${g[1]}"/></svg>`;
 }
 
+// the robot itself, made in Blender: home in its dock while it charges or waits; out cleaning seen from above with its
+// side brush turning (3 arms, 4 pictures 30 deg apart)
+const VAC_PICS = { dock: roostAsset("vacuum/dock.webp"), clean: Array.from({ length: 4 }, (_, i) => roostAsset(`vacuum/clean-${i}.webp`)), lidar: [0.5, 0.38], dockLed: [0.5, 0.3] };
 class RoostVacuum extends RoostBase {
   static get defaults() {
     return { color: "purple", shape: "auto", image: "", view: "robot", rooms: [], show_rooms: true, show_care: true, show_chips: true, radius: 22, theme: "auto" };
@@ -7398,7 +7422,7 @@ class RoostVacuum extends RoostBase {
           { name: "shape", label: "Drawing of the robot", selector: pick(VAC_SHAPES) },
           { name: "image", label: "Or a picture of your robot from above (for example /local/robot.png)", selector: { text: {} } },
           { name: "map", label: "Map from the robot (its camera or picture, optional)", selector: { entity: { domain: ["camera", "image"] } } },
-          { name: "view", label: "Show first", selector: pick([["robot", "The robot on its floor"], ["map", "The map (when there is one)"]]) },
+          { name: "view", label: "Show first", selector: pick([["photo", "The real robot (in its dock, or cleaning with brushes turning)"], ["robot", "A drawing of the robot on its floor"], ["map", "The map (when there is one)"]]) },
         ] },
         { type: "expandable", name: "", title: "Rooms to clean", icon: "mdi:floor-plan", schema: [
           { name: "rooms", label: "Rooms (pick the Home Assistant area; map the robot's rooms to areas in the vacuum's settings first)", selector: { object: { multiple: true, label_field: "name", fields: {
@@ -7424,7 +7448,16 @@ class RoostVacuum extends RoostBase {
     };
   }
 
-  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("vacuum.")) || "" }; }
+  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("vacuum.")) || "", view: "photo" }; }
+
+  vacPic(state, charging, word, errText) {
+    const V = VAC_PICS, home = state === "docked" || state === "missing", pt = ([x, y]) => `left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%`;
+    this._vacTurn = state === "cleaning" || state === "returning";
+    return `<div class="vph" role="img" aria-label="${esc(word)}"><div class="fb">${home ? `<img src="${esc(V.dock)}" alt="" draggable="false">` : frameStack(V.clean, "fr", 0)}</div>
+      ${home && charging ? `<i class="vled" style="${pt(V.dockLed)}"></i>` : ""}
+      ${!home ? `<i class="vscan ${state === "error" ? "bad" : ""}" style="${pt(V.lidar)}"></i>` : ""}
+      ${errText ? `<span class="say t">${esc(errText.charAt(0).toUpperCase() + errText.slice(1))}</span>` : state === "docked" && !charging ? '<span class="say t">Fully charged</span>' : ""}</div>`;
+  }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -7539,6 +7572,11 @@ class RoostVacuum extends RoostBase {
       .tg{width:34px;height:34px;border-radius:12px;border:1px solid ${p.border};background:${showMap ? `linear-gradient(135deg,${g[0]},${g[1]})` : p.off};color:${showMap ? g[3] : p.muted};display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
       .tg ha-icon{--mdc-icon-size:18px}
       .stage{position:relative;height:178px;border-radius:18px;overflow:hidden;background:${p.inset};border:1px solid ${p.border};container-type:inline-size}
+      .stage.photo{height:auto;aspect-ratio:1.2;background:${stageBg(this.dark)};border:0}
+      .vph,.vph .fb{position:absolute;inset:0}.vph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+      .vph .vled{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#34D399;box-shadow:0 0 10px 3px rgba(52,211,153,.7);animation:roost-breathe 1.6s ease-in-out infinite}
+      .vph .vscan{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid ${g[1]};opacity:0;animation:roost-ping 2s ease-out infinite}
+      .vph .vscan.bad{border-color:#F43F6B;animation-duration:1s}
       .floor{position:absolute;inset:0;background-image:linear-gradient(${this.dark ? "rgba(255,255,255,.035)" : "rgba(40,48,96,.05)"} 1px,transparent 1px),linear-gradient(90deg,${this.dark ? "rgba(255,255,255,.035)" : "rgba(40,48,96,.05)"} 1px,transparent 1px);background-size:22px 22px}
       .dust{position:absolute;width:2px;height:2px;border-radius:50%;background:${p.muted};opacity:.35}
       .lane{position:absolute;left:22%;right:6%;height:18%;transform-origin:left center;transform:scaleX(0);
@@ -7620,8 +7658,8 @@ class RoostVacuum extends RoostBase {
         <div class="l t" aria-live="polite">${esc(word)}${facts.length ? ` · ${esc(facts.join(" · "))}` : ""}</div></div>
         ${bat != null ? `<span class="bat num"><ha-icon icon="${charging ? "mdi:battery-charging" : bat >= 95 ? "mdi:battery" : `mdi:battery-${Math.max(10, Math.round(bat / 10) * 10)}`}"></ha-icon>${Math.round(bat)}%</span>` : ""}
         ${this._mapSrc ? `<button class="tg" data-map="1" aria-label="${showMap ? "Show the robot" : "Show the map"}"><ha-icon icon="${esc(showMap ? "mdi:robot-vacuum" : "mdi:map-outline")}"></ha-icon></button>` : ""}</div>
-      <div class="stage">
-        ${showMap ? `<div class="map"><img src="${esc(this._mapSrc)}" alt="Map from the robot"></div>` : `<div class="floor"></div>
+      <div class="stage ${c.view === "photo" && !showMap ? "photo" : ""}">
+        ${showMap ? `<div class="map"><img src="${esc(this._mapSrc)}" alt="Map from the robot"></div>` : c.view === "photo" ? this.vacPic(state, charging, word, errText) : `<div class="floor"></div>
         ${[[30, 30], [62, 26], [80, 46], [44, 64], [70, 72], [34, 80], [88, 30], [52, 42]].map(([x, y]) => `<span class="dust" style="left:${x}%;top:${y}%"></span>`).join("")}
         ${state === "cleaning" && !spot ? '<span class="lane a" style="top:13%"></span><span class="lane b r" style="top:31%"></span><span class="lane c" style="top:49%"></span>' : ""}
         ${spot ? '<span class="ring"></span>' : ""}
@@ -7642,6 +7680,8 @@ class RoostVacuum extends RoostBase {
         ${this._careOpen ? `<div class="parts">${care.map((x) => { const f = x.pct != null ? x.pct / 100 : Math.min(1, (x.hours || 0) / 150); const col = x.low ? "#FF9F6B" : g[1]; return `<div class="part"><div class="rg"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="${p.track}" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(94.2 * Math.max(0.02, f)).toFixed(1)} 94.2"/></svg><span class="num">${x.pct != null ? `${Math.round(x.pct)}%` : `${Math.round(x.hours)} h`}</span></div><span class="t">${esc(x.name)}</span></div>`; }).join("")}</div>` : ""}` : ""}
       <div class="menu" hidden role="menu"></div>
     </div>`;
+    { const fb = this.shadowRoot.querySelector(".vph .fb");
+      if (fb && this._vacTurn) framePlayer(this, "_vT", fb, [0, 1, 2, 3], 70, 1); else if (fb) framePlayer(this, "_vT", fb, [0], 0); }
     const r = this.shadowRoot, menu = r.querySelector(".menu");
     const open = (title, items) => {
       menu.innerHTML = `${title ? `<div class="h t">${esc(title)}</div>` : ""}${items.map((it, i) => `<button class="mi ${it.on ? "on" : ""}" role="menuitem" data-i="${i}">${it.icon ? `<ha-icon icon="${esc(it.icon)}"></ha-icon>` : ""}<span class="t">${esc(it.label)}</span>${it.on ? '<ha-icon class="ck" icon="mdi:check"></ha-icon>' : ""}</button>`).join("")}`;
@@ -7737,6 +7777,10 @@ function minutesOf(st) {
 const AQ_STEPS = { pm25: [[12, "Clean", "#34D399"], [35, "Fair", "#F5B94A"], [55, "Poor", "#FF9F6B"], [150, "Unhealthy", "#F43F6B"], [1e9, "Very bad", "#B794FF"]],
   aqi: [[50, "Clean", "#34D399"], [100, "Fair", "#F5B94A"], [150, "Poor", "#FF9F6B"], [200, "Unhealthy", "#F43F6B"], [1e9, "Very bad", "#B794FF"]],
   co2: [[800, "Fresh", "#34D399"], [1000, "Fair", "#F5B94A"], [1500, "Stuffy", "#FF9F6B"], [1e9, "Open a window", "#F43F6B"]] };
+// the purifier itself, made in Blender: from the side when it is off; from above when it runs, the fan turning (5 blades, 6
+// pictures 12 deg apart), the light ring round its top tinted by the air quality
+const AIR_PICS = { side: roostAsset("air/side.webp"), run: Array.from({ length: 6 }, (_, i) => roostAsset(`air/run-${i}.webp`)),
+  sideRing: { c: [0.5, 0.2], rx: 0.17, ry: 0.03 }, runRing: { c: [0.5, 0.34], rx: 0.2, ry: 0.11 } };
 class RoostAir extends RoostBase {
   static get defaults() { return { color: "teal", scale: "auto", theme: "auto" }; }
 
@@ -7749,6 +7793,7 @@ class RoostAir extends RoostBase {
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
       { name: "entity", label: "Air purifier (optional)", selector: { entity: { domain: ["fan", "humidifier", "switch"] } } },
       { name: "air", label: "Air reading (PM2.5, air quality index or CO₂)", selector: { entity: { domain: "sensor" } } },
+      { name: "look", label: "Look", selector: pick([["photo", "Realistic purifier (fan turns, light ring shows the air)"], ["ring", "Simple ring"]]) },
       { name: "scale", label: "The reading is", selector: pick([["auto", "Found by itself"], ["pm25", "PM2.5 (µg/m³)"], ["aqi", "Air quality index"], ["co2", "CO₂ (ppm)"]]) },
       { type: "grid", name: "", schema: [{ name: "filter", label: "Filter life", selector: { entity: { domain: "sensor" } } }, { name: "name", selector: { text: {} } }] },
       { type: "grid", name: "", schema: [{ name: "temperature", selector: { entity: { domain: "sensor" } } }, { name: "humidity", selector: { entity: { domain: "sensor" } } }] },
@@ -7756,7 +7801,17 @@ class RoostAir extends RoostBase {
     ], computeLabel };
   }
 
-  static getStubConfig(hass) { const ids = Object.keys(hass.states); return { entity: ids.find((i) => i.startsWith("fan.") && /purif|air/.test(i)) || "", air: ids.find((i) => i.startsWith("sensor.") && /pm2|aqi|air_quality/.test(i)) || "" }; }
+  static getStubConfig(hass) { const ids = Object.keys(hass.states); return { entity: ids.find((i) => i.startsWith("fan.") && /purif|air/.test(i)) || "", air: ids.find((i) => i.startsWith("sensor.") && /pm2|aqi|air_quality/.test(i)) || "", look: "photo" }; }
+
+  airPic(on, pct, col, v, scale, step) {
+    const A = AIR_PICS, R = on ? A.runRing : A.sideRing, pc = (x) => (x * 100).toFixed(1);
+    this._airOn = on; this._airPct = pct;
+    return `<div class="stg apic" role="img" aria-label="${esc(`Air purifier ${on ? "running" : "off"}${step ? `, air ${step[1].toLowerCase()}` : ""}`)}">
+      <div class="fb">${on ? frameStack(A.run, "fr", 0) : `<img src="${esc(A.side)}" alt="" draggable="false">`}</div>
+      <i class="glow" style="left:${pc(R.c[0] - R.rx)}%;top:${pc(R.c[1] - R.ry)}%;width:${pc(R.rx * 2)}%;height:${pc(R.ry * 2)}%;border-color:${col};box-shadow:0 0 14px 2px ${col}99,inset 0 0 10px ${col}66;opacity:${on ? 1 : 0.55}"></i>
+      ${on ? `<span class="puff">${[0, 1, 2, 3, 4, 5].map((k) => `<i style="left:${18 + k * 13}%;animation-delay:${(k * 0.35).toFixed(2)}s;animation-duration:${Math.max(1.1, 3.4 - pct / 40).toFixed(2)}s"></i>`).join("")}</span>` : ""}
+      <span class="aqv"><b class="num" style="color:${col}">${v == null ? "–" : esc(fmt(v, 0))}</b><span>${esc(scale === "co2" ? "ppm" : scale === "pm25" ? "µg/m³" : "AQI")}</span></span></div>`;
+  }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -7785,16 +7840,24 @@ class RoostAir extends RoostBase {
       .pt{position:absolute;width:4px;height:4px;border-radius:50%;background:${col};opacity:0;left:50%;top:50%}
       ${on ? `.pt{animation:roost-airin ${dur}s linear ${ph}s infinite}@keyframes roost-airin{0%{opacity:0;transform:rotate(var(--a)) translateX(74px)}20%{opacity:.8}100%{opacity:0;transform:rotate(calc(var(--a) + 70deg)) translateX(8px)}}` : ""}
       .side{display:flex;flex-direction:column;gap:10px;min-width:0;width:100%}
+      ${stageCss(this.dark, "0.88")}
+      .apic{width:150px}.apic .fb{position:absolute;inset:0}
+      .apic .glow{position:absolute;border:2px solid;border-radius:50%;pointer-events:none;mix-blend-mode:${this.dark ? "screen" : "normal"}}
+      .apic .puff{position:absolute;left:${(AIR_PICS.runRing.c[0] - AIR_PICS.runRing.rx) * 100}%;width:${AIR_PICS.runRing.rx * 200}%;top:0;height:${AIR_PICS.runRing.c[1] * 100}%;pointer-events:none}
+      .apic .puff i{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:${this.dark ? "rgba(200,225,255,.55)" : "rgba(120,160,210,.45)"};animation:roost-puff 2s ease-out infinite}
+      @keyframes roost-puff{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.4)}}
+      .apic .aqv{position:absolute;right:8px;bottom:8px;display:flex;align-items:baseline;gap:3px;padding:4px 8px;border-radius:10px;background:${this.dark ? "rgba(11,13,23,.6)" : "rgba(255,255,255,.75)"}}
+      .apic .aqv b{font-size:20px}.apic .aqv span{font-size:11px;color:${p.muted}}
     </style>
     <div class="card">
       ${head(c.entity ? "mdi:air-purifier" : "mdi:weather-windy", name, line, "")}
       <div class="mid">
-        <div class="ring" role="img" aria-label="${esc(step ? `Air ${step[1]}` : "No reading")}">
+        ${c.look === "photo" && c.entity ? this.airPic(on, pct, col, v, scale, step) : `<div class="ring" role="img" aria-label="${esc(step ? `Air ${step[1]}` : "No reading")}">
           <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="${p.track}" stroke-width="10"/>
             <circle cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * Math.max(0.02, f)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 75 75)" style="filter:drop-shadow(0 0 8px ${col}66)"/></svg>
           ${Array.from({ length: 10 }, (_, i) => `<span class="pt" style="--a:${i * 36}deg;animation-delay:calc(${ph}s + ${(i * 0.37).toFixed(2)}s)"></span>`).join("")}
           <div class="in"><span class="v num" data-tw="aq">${v == null ? "–" : esc(fmt(v, 0))}</span><span class="u">${esc(scale === "co2" ? "ppm" : scale === "pm25" ? "µg/m³" : "AQI")}</span>${step ? `<span class="w">${esc(step[1])} air</span>` : ""}</div>
-        </div>
+        </div>`}
         <div class="side">
           <div class="stat">${stat("Filter", this.val(c.filter))}${stat("Temperature", this.val(c.temperature))}${stat("Humidity", this.val(c.humidity))}</div>
 
@@ -7807,6 +7870,9 @@ class RoostAir extends RoostBase {
     </div>`;
     const r = this.shadowRoot, dom = (c.entity || "").split(".")[0];
     r.querySelector("[data-ic]").addEventListener("click", () => this.moreInfo(c.air || c.entity));
+    r.querySelector(".apic")?.addEventListener("click", () => this.moreInfo(c.entity));
+    const fb = r.querySelector(".apic .fb");
+    if (fb && on) framePlayer(this, "_aT", fb, [0, 1, 2, 3, 4, 5], Math.max(30, 220 - pct * 1.9), 1); else clearInterval(this._aT);
     r.querySelector("[data-pw]")?.addEventListener("click", () => { this.vibrate(); this.call(dom === "switch" ? "switch" : dom, "toggle", { entity_id: c.entity }); });
     r.querySelector("[data-mode]")?.addEventListener("click", (e) => { e.stopPropagation(); this.openMenu("Mode", modes.map((m) => ({ label: m, on: m === a.preset_mode, run: () => this.call("fan", "set_preset_mode", { entity_id: c.entity, preset_mode: m }) }))); });
     r.querySelector("[data-sp]")?.addEventListener("click", (e) => { e.stopPropagation(); this.openMenu("Speed", [25, 50, 75, 100].map((x) => ({ label: `${x}%`, on: on && Math.abs(pct - x) < 13, run: () => this.call("fan", "set_percentage", { entity_id: c.entity, percentage: x }) }))); });
@@ -7815,6 +7881,8 @@ class RoostAir extends RoostBase {
 
 // ------------------------------------------------------------------ Roost Water Heater
 // A tank that shows how hot the water is, rising bubbles while it heats, the set temperature and a "heat for 30 min" button.
+// the heater itself, made in Blender: its dial needle points at the water temperature, the lamp glows and warm air rises while it heats
+const HEATER_PICS = { body: roostAsset("heater/body.webp"), needle: roostAsset("heater/needle.webp"), dial: [0.5, 0.3603], lamp: [0.5, 0.4401], top: [0.5, 0.1552] };
 class RoostWaterHeater extends RoostBase {
   static get defaults() { return { color: "coral", boost: [30, 60], theme: "auto" }; }
 
@@ -7827,15 +7895,25 @@ class RoostWaterHeater extends RoostBase {
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
       { name: "entity", required: true, selector: { entity: { domain: ["water_heater", "switch", "climate", "input_boolean"] } } },
       { type: "grid", name: "", schema: [{ name: "temperature", label: "Water temperature (if the heater has none)", selector: { entity: { domain: "sensor" } } }, { name: "name", selector: { text: {} } }] },
+      { name: "look", label: "Look", selector: pick([["photo", "Realistic heater"], ["tank", "Simple tank"]]) },
       { name: "timer", label: "Timer helper for the “heat for” buttons (an automation turns the heater off when it ends)", selector: { entity: { domain: "timer" } } },
       { name: "boost", label: "“Heat for” buttons (minutes)", selector: { select: { multiple: true, custom_value: true, mode: "dropdown", options: ["15", "30", "45", "60", "90", "120"] } } },
       ...colourFields("color"), THEME_FIELD,
     ], computeLabel };
   }
 
-  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((i) => i.startsWith("water_heater.")) || "" }; }
+  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((i) => i.startsWith("water_heater.")) || "", look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  heaterPic(cur, heating, on) {
+    const H = HEATER_PICS, t = Math.max(20, Math.min(100, cur ?? 20)), deg = ((t - 20) / 80) * 270 - 135;
+    const pt = ([x, y]) => `left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%`;
+    return `<div class="hp" data-hp="1" role="img" aria-label="${esc(`Water heater${cur != null ? `, water ${fmt(cur, 0)}°` : ""}${heating ? ", heating" : on ? ", on" : ", off"}`)}"><div class="zm">
+      <img src="${esc(H.body)}" alt="" draggable="false"><img class="nd" src="${esc(H.needle)}" alt="" draggable="false" style="transform-origin:${(H.dial[0] * 100).toFixed(2)}% ${(H.dial[1] * 100).toFixed(2)}%;transform:rotate(${deg.toFixed(1)}deg)">
+      <i class="lamp${heating ? " on" : ""}" style="${pt(H.lamp)}"></i>
+      ${heating ? `<span class="heat" style="${pt(H.top)}">${[20, 45, 70].map((x, i) => `<i style="left:${x}%;animation-delay:${(i * 0.6).toFixed(1)}s"></i>`).join("")}</span>` : ""}</div></div>`;
+  }
 
   render() {
     if (!this._hass || !this._config) return;
@@ -7850,8 +7928,18 @@ class RoostWaterHeater extends RoostBase {
     const line = !s ? "Device not found" : UNAVAILABLE.includes(s.state) ? "Offline" : on ? [heating ? "Heating" : "Hot and ready", tLeft != null ? `off in ${minsText(tLeft)}` : since != null && since >= 1 ? `on for ${minsText(since)}` : ""].filter(Boolean).join(" · ") : "Off";
     const hot = cur == null ? g[1] : cur >= 50 ? "#F43F6B" : cur >= 38 ? "#FF8F6B" : "#38BDF8";
     const modes = dom === "water_heater" ? a.operation_list || [] : [];
+    const photo = c.look === "photo";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, on)}${this.menuCss()}
-      .mid{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+      .mid{display:grid;grid-template-columns:${photo ? 112 : 96}px minmax(0,1fr);gap:18px;align-items:center}
+      .hp{position:relative;width:112px;height:196px;border-radius:18px;overflow:hidden;cursor:pointer;background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 80%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 80%)"}}
+      .hp .zm{position:absolute;left:-54px;top:-12px;width:220px;height:220px}
+      .hp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+      .hp .nd{transition:transform .12s linear}
+      .hp .lamp{position:absolute;width:5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+      .hp .lamp.on{background:#FF6B3D;box-shadow:0 0 8px 3px rgba(255,107,61,.8);animation:roost-breathe 1.6s ease-in-out infinite}
+      .hp .heat{position:absolute;width:30%;height:16%;transform:translate(-50%,-100%);pointer-events:none}
+      .hp .heat i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,143,107,.7),rgba(255,143,107,0));filter:blur(1.5px);animation:roost-heat 2s ease-out infinite}
+      @keyframes roost-heat{0%{opacity:0;transform:translateY(20%) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-40%) scaleY(1.2) translateX(3px)}}
       .tank{position:relative;width:96px;height:150px;border-radius:40px 40px 22px 22px;border:2px solid ${p.border};background:${p.inset};overflow:hidden}
       .wsv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
       .water{position:absolute;left:0;right:0;bottom:0;height:${(f * 100).toFixed(0)}%;pointer-events:none}
@@ -7872,9 +7960,9 @@ class RoostWaterHeater extends RoostBase {
     <div class="card">
       ${head("mdi:water-boiler", c.name || this.name(c.entity, "Water heater"), line)}
       <div class="mid">
-        <div class="tank" role="img" aria-label="Water ${cur == null ? "" : `${fmt(cur, 0)}°`}"><svg class="wsv" viewBox="0 0 96 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="whg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hot}"/><stop offset="1" stop-color="${hot}" stop-opacity=".45"/></linearGradient></defs><path data-wb="1" fill="${hot}" opacity=".35"/><path data-wf="1" fill="url(#whg)"/><path data-ws="1" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="water">${[18, 46, 70].map((x, i) => `<span class="bub" style="left:${x}%;animation-delay:${i * 0.8}s"></span>`).join("")}</div>
+        ${photo ? this.heaterPic(cur, heating, on) : `<div class="tank" role="img" aria-label="Water ${cur == null ? "" : `${fmt(cur, 0)}°`}"><svg class="wsv" viewBox="0 0 96 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="whg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hot}"/><stop offset="1" stop-color="${hot}" stop-opacity=".45"/></linearGradient></defs><path data-wb="1" fill="${hot}" opacity=".35"/><path data-wf="1" fill="url(#whg)"/><path data-ws="1" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="water">${[18, 46, 70].map((x, i) => `<span class="bub" style="left:${x}%;animation-delay:${i * 0.8}s"></span>`).join("")}</div>
           <div class="t2">${cur != null ? `<b data-tw="wt">${esc(fmt(cur, decOf(String(cur))))}°</b><span>Water</span>` : ""}</div>
-          <ha-icon class="flame" icon="mdi:fire" style="--mdc-icon-size:18px"></ha-icon></div>
+          <ha-icon class="flame" icon="mdi:fire" style="--mdc-icon-size:18px"></ha-icon></div>`}
         <div class="side">
           ${set != null ? `<div class="setr"><button class="pm" data-d="-1" aria-label="Cooler"><ha-icon icon="mdi:minus"></ha-icon></button><div class="sv"><b class="num">${esc(fmt(set, 0))}°</b><span>Set to</span></div><button class="pm" data-d="1" aria-label="Hotter"><ha-icon icon="mdi:plus"></ha-icon></button></div>` : ""}
           <button class="big ${on ? "off" : ""}" data-pw="1"><ha-icon icon="mdi:power"></ha-icon>${on ? "Turn off" : "Turn on"}</button>
@@ -7891,7 +7979,8 @@ class RoostWaterHeater extends RoostBase {
       return this.call(dom === "input_boolean" ? "input_boolean" : "switch", want ? "turn_on" : "turn_off", { entity_id: c.entity });
     };
     r.querySelector("[data-ic]").addEventListener("click", () => this.moreInfo(c.entity));
-    RoostWater.bind(this, "heater", r.querySelector(".wsv"), { x0: -2, x1: 98, top: 4, bottom: 150, level: f, stir: heating ? 0.8 : 0.05 });
+    r.querySelector("[data-hp]")?.addEventListener("click", () => this.moreInfo(c.entity));
+    if (r.querySelector(".wsv")) RoostWater.bind(this, "heater", r.querySelector(".wsv"), { x0: -2, x1: 98, top: 4, bottom: 150, level: f, stir: heating ? 0.8 : 0.05 });
     r.querySelector("[data-pw]").addEventListener("click", () => { this.vibrate(); turn(!on); if (on && c.timer && tm?.state === "active") this.call("timer", "cancel", { entity_id: c.timer }); });
     r.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); this.call(dom === "climate" ? "climate" : "water_heater", "set_temperature", { entity_id: c.entity, temperature: Math.max(lo, Math.min(hi, set + Number(b.dataset.d))) }); }));
     r.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => {
@@ -7984,6 +8073,10 @@ class RoostDoorbell extends ticking(RoostBase, 30000) {
 // A washer or dryer: the drum turns (water sloshes while washing, clothes tumble while drying), the steps of the cycle, time left, and "ready to unload".
 const WASH_STEPS = [["wash", /wash|main|pre/], ["rinse", /rins/], ["spin", /spin|drain/], ["done", /done|end|finish|complete|ready/]];
 const DRY_STEPS = [["dry", /dry|heat|tumble/], ["cool", /cool/], ["done", /done|end|finish|complete|ready/]];
+// the washer itself, made in Blender: the drum at every 30 deg with clothes in soapy water, the same with the clothes pressed
+// to the drum for the spin, still with the door shut, and the door open when it is done
+const LAUNDRY_PICS = { wash: Array.from({ length: 12 }, (_, i) => roostAsset(`laundry/wash-${String(i).padStart(2, "0")}.webp`)),
+  spin: Array.from({ length: 12 }, (_, i) => roostAsset(`laundry/spin-${String(i).padStart(2, "0")}.webp`)), idle: roostAsset("laundry/idle.webp"), open: roostAsset("laundry/open.webp") };
 class RoostLaundry extends ticking(RoostBase, 30000) {
   static get defaults() { return { kind: "washer", color: "blue", theme: "auto" }; }
 
@@ -7995,6 +8088,7 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
     return { schema: [
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
       { name: "kind", label: "It is a", selector: pick([["washer", "Washing machine"], ["dryer", "Dryer"], ["dishwasher", "Dishwasher"]]) },
+      { name: "look", label: "Look", selector: pick([["photo", "Realistic machine (the drum rocks, spins and the door opens)"], ["drawing", "Simple drawing"]]) },
       { name: "entity", label: "Running or not (its state, a power reading, or a switch)", required: true, selector: { entity: {} } },
       { type: "grid", name: "", schema: [{ name: "remaining", label: "Time left / finishes at", selector: { entity: { domain: "sensor" } } }, { name: "progress", label: "Progress (%)", selector: { entity: { domain: "sensor" } } }] },
       { type: "grid", name: "", schema: [{ name: "stage", label: "Step of the cycle", selector: { entity: { domain: ["sensor", "select"] } } }, { name: "door", label: "Door (optional)", selector: { entity: { domain: "binary_sensor" } } }] },
@@ -8003,7 +8097,28 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
     ], computeLabel };
   }
 
-  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((i) => /wash|laundry|dryer/.test(i)) || "" }; }
+  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((i) => /wash|laundry|dryer/.test(i)) || "", look: "photo" }; }
+
+  // which pictures to play: washing and rinsing rock the drum a quarter turn each way, the spin turns it fast while the
+  // machine shakes, a dryer tumbles slowly, and when it is done the door stands open
+  washPic(running, done, stage, line) {
+    const P = LAUNDRY_PICS, spin = running && (/spin|drain/.test(stage) || this._config.kind === "dryer");
+    const list = done ? [P.open] : !running ? [P.idle] : spin ? P.spin : P.wash;
+    const mode = done ? "open" : !running ? "idle" : spin ? (this._config.kind === "dryer" ? "tumble" : "spin") : "wash";
+    this._washMode = mode;
+    return `<div class="stg wpic ${mode === "spin" ? "shake" : ""}" role="img" aria-label="${esc(line)}"><div class="fb">${frameStack(list, "fr", 0)}</div></div>`;
+  }
+
+  washRun() {
+    const box = this.shadowRoot.querySelector(".wpic .fb"); if (!box) return;
+    const m = this._washMode;
+    // rocking: from straight up, a quarter turn one way, back, a quarter turn the other way, back (30 deg a picture)
+    const rock = [0, 1, 2, 3, 3, 2, 1, 0, 11, 10, 9, 9, 10, 11];
+    if (m === "wash") framePlayer(this, "_wT", box, rock, 260, 3);
+    else if (m === "spin") framePlayer(this, "_wT", box, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 45, 1);
+    else if (m === "tumble") framePlayer(this, "_wT", box, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 420, 3);
+    else framePlayer(this, "_wT", box, [0], 0);
+  }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -8023,8 +8138,13 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
     const line = !s ? "Device not found" : UNAVAILABLE.includes(s.state) ? "Offline" : running ? [at >= 0 ? steps[at][0].replace(/^./, (x) => x.toUpperCase()) : "Running", left != null && left > 0 ? `${minsText(left)} left` : ""].filter(Boolean).join(" · ") : done ? "Ready to unload" : "Off";
     const pct = prog != null ? prog : left != null && running ? null : done ? 100 : 0;
     const spin = /spin|drain/.test(stage) ? 0.5 : c.kind === "dryer" ? 2.2 : 3;
+    const photo = c.look === "photo" && c.kind !== "dishwasher";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, running || done)}
-      .mid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+      .mid{display:grid;grid-template-columns:${photo ? 140 : 120}px minmax(0,1fr);gap:16px;align-items:center}
+      ${stageCss(this.dark)}
+      .wpic{width:140px}.wpic .fb{position:absolute;inset:-6%}
+      .wpic.shake .fb{animation:roost-wshake .09s linear infinite}
+      @keyframes roost-wshake{0%,100%{transform:translate(0,0)}25%{transform:translate(.8px,-.4px)}50%{transform:translate(-.6px,.5px)}75%{transform:translate(.5px,.4px)}}
       .mach{position:relative;width:120px;height:130px;border-radius:18px;background:${p.inset};border:1px solid ${p.border}}
       .mach .panel{position:absolute;left:10px;right:10px;top:8px;height:12px;display:flex;gap:6px;align-items:center}
       .mach .panel i{width:8px;height:8px;border-radius:50%;background:${running ? g[1] : p.track}}
@@ -8051,9 +8171,9 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
     <div class="card">
       ${head(icon, c.name || this.name(c.entity, c.kind === "dryer" ? "Dryer" : c.kind === "dishwasher" ? "Dishwasher" : "Washing machine"), line)}
       <div class="mid">
-        <div class="mach" role="img" aria-label="${esc(line)}"><div class="panel"><i></i><i></i><i></i></div>
+        ${photo ? this.washPic(running, done, stage, line) : `<div class="mach" role="img" aria-label="${esc(line)}"><div class="panel"><i></i><i></i><i></i></div>
           <div class="door"><div class="wv"></div><div class="heat"></div><div class="drum">
-            <span class="cl" style="left:18px;top:20px;background:#F43F6B99"></span><span class="cl" style="left:42px;top:44px;background:#38BDF899;transform:rotate(30deg)"></span><span class="cl" style="left:22px;top:50px;background:#F5B94A99;transform:rotate(-20deg)"></span></div></div></div>
+            <span class="cl" style="left:18px;top:20px;background:#F43F6B99"></span><span class="cl" style="left:42px;top:44px;background:#38BDF899;transform:rotate(30deg)"></span><span class="cl" style="left:22px;top:50px;background:#F5B94A99;transform:rotate(-20deg)"></span></div></div></div>`}
         <div class="side">
           <div class="steps">${steps.map(([n], i) => `<div class="sp ${i < at ? "past" : i === at ? "now" : ""}"><i></i><span class="t">${esc(n.replace(/^./, (x) => x.toUpperCase()))}</span></div>`).join("")}</div>
           ${pct != null && running ? `<div class="bar" role="progressbar" aria-valuenow="${Math.round(pct)}"><i data-bar="lp" style="width:${Math.min(100, Math.max(0, pct)).toFixed(0)}%"></i></div>` : ""}
@@ -8063,6 +8183,8 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
       </div>
     </div>`;
     this.shadowRoot.querySelector("[data-ic]").addEventListener("click", () => this.moreInfo(c.entity));
+    this.shadowRoot.querySelector(".wpic")?.addEventListener("click", () => this.moreInfo(c.entity));
+    if (photo) this.washRun();
   }
 }
 
@@ -8071,7 +8193,7 @@ class RoostLaundry extends ticking(RoostBase, 30000) {
 // The realistic garage, made in Blender: one camera, the door every 5 % from shut to open, and where the opening and
 // the lamp are in the picture (fractions of its width and height). The pictures sit beside this file in roost-assets.
 const GARAGE_PICS = { w: 820, h: 520, frames: Array.from({ length: 21 }, (_, i) => roostAsset(`garage/door-${String(i * 5).padStart(3, "0")}.webp`)),
-  opening: [[0.3209, 0.8255], [0.675, 0.806], [0.6754, 0.3412], [0.3205, 0.3321]], lamp: [[0.506, 0.2075]] };
+  opening: [[0.3303, 0.8116], [0.6674, 0.793], [0.6679, 0.3477], [0.3298, 0.3398]], lamp: [[0.5068, 0.221]] };
 class RoostGarage extends ticking(RoostBase, 30000) {
   static get defaults() { return { style: "garage", door: "classic", finish: "white", warn_after: 10, color: "amber", theme: "auto" }; }
 
@@ -8105,7 +8227,7 @@ class RoostGarage extends ticking(RoostBase, 30000) {
     const lit = !!c.light && this.on(c.light);
     const [ox0, oy0] = P.opening[3], [ox1, oy1] = P.opening[1];
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, open)}
-      .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${P.w}/${P.h};background:#888;box-shadow:inset 0 0 0 1px ${late ? "#F43F6B" : "transparent"}}
+      .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${P.w}/${P.h};background:${this.dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 75%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 75%)"};box-shadow:inset 0 0 0 1px ${late ? "#F43F6B" : "transparent"}}
       .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
       .ph .night{position:absolute;inset:0;background:radial-gradient(60% 70% at ${(P.lamp[0][0] * 100).toFixed(1)}% ${(P.lamp[0][1] * 100).toFixed(1)}%,rgba(0,0,0,0) 0,rgba(6,10,30,.62) 70%);mix-blend-mode:multiply}
       .ph .glow{position:absolute;left:${(P.lamp[0][0] * 100).toFixed(1)}%;top:${(P.lamp[0][1] * 100).toFixed(1)}%;width:34%;aspect-ratio:1.6;transform:translate(-50%,-22%);background:radial-gradient(closest-side,rgba(255,214,150,.75),rgba(255,214,150,0));mix-blend-mode:screen}
@@ -9091,6 +9213,8 @@ class RoostPlant extends RoostBase {
 
 // ------------------------------------------------------------------ Roost Printer
 // Ink or toner levels as little bottles, or a 3D print growing layer by layer with the nozzle moving, time left and temperatures.
+// the 3D printer itself, made in Blender: the print at every 5 %, the print head at its top; the nozzle glows while it prints
+const PRINT3D_PICS = { frames: Array.from({ length: 21 }, (_, i) => roostAsset(`printer3d/print-${String(i * 5).padStart(3, "0")}.webp`)), nozzle: [0.5, 0.5] };
 class RoostPrinter extends ticking(RoostBase, 60000) {
   static get defaults() { return { kind: "ink", inks: [], color: "purple", theme: "auto" }; }
 
@@ -9102,6 +9226,7 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
     return { schema: [
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
       { type: "grid", name: "", schema: [{ name: "kind", label: "Printer", selector: pick([["ink", "Paper printer (ink or toner)"], ["3d", "3D printer"]]) }, { name: "name", selector: { text: {} } }] },
+      { name: "look", label: "3D printer look", selector: pick([["photo", "Realistic printer: the print grows as it prints"], ["simple", "Simple drawing"]]) },
       { name: "entity", label: "Printer state (optional)", selector: { entity: {} } },
       { name: "inks", label: "Ink or toner levels", selector: { object: { multiple: true, label_field: "name", fields: {
         entity: { label: "Level (%)", required: true, selector: { entity: { domain: "sensor" } } }, name: { label: "Name", selector: { text: {} } },
@@ -9116,7 +9241,7 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
     ], computeLabel };
   }
 
-  static getStubConfig() { return { sample: true }; }
+  static getStubConfig() { return { sample: true, look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -9143,11 +9268,14 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
         .bar{height:8px;border-radius:4px;background:${p.track};overflow:hidden}
         .bar i{display:block;height:100%;background:linear-gradient(90deg,${g[0]},${g[1]})}
         .big2{font-size:32px;font-weight:700;font-family:${FONT_NUM}}
+        ${stageCss(this.dark, "0.95")}
+        .pr.p3{width:140px;height:auto}.p3 .fb{position:absolute;inset:0}
+        .p3 .hot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FF8F3D;box-shadow:0 0 10px 4px rgba(255,143,61,.7);animation:roost-breathe 1s ease-in-out infinite}
       </style>
       <div class="card">
         ${head("mdi:printer-3d", c.name || this.name(c.entity || c.progress, "3D printer"), line)}
         <div class="mid">
-          <div class="pr" role="img" aria-label="${esc(line)}">${cam ? `<img src="${esc(cam)}" alt="Printer camera">` : `<div class="gan"></div><div class="noz"></div><div class="bed"></div>
+          <div class="pr ${c.look === "photo" && !cam ? "stg p3" : ""}" role="img" aria-label="${esc(line)}">${cam ? `<img src="${esc(cam)}" alt="Printer camera">` : c.look === "photo" ? `<div class="fb">${frameStack(PRINT3D_PICS.frames, "fr", (pr ?? 0) / 100)}</div>${printing ? `<i class="hot" style="left:${(PRINT3D_PICS.nozzle[0] * 100).toFixed(1)}%;top:${(PRINT3D_PICS.nozzle[1] * 100).toFixed(1)}%"></i>` : ""}` : `<div class="gan"></div><div class="noz"></div><div class="bed"></div>
             ${Array.from({ length: done }, (_, i) => `<div class="lay" style="bottom:${19 + i * 6}px;background:${i % 2 ? g[1] : g[0]};width:${56 - Math.abs(i - layers / 2) * 2}px;margin-left:${-(56 - Math.abs(i - layers / 2) * 2) / 2}px"></div>`).join("")}`}</div>
           <div class="side">
             <div class="big2" data-tw="pp">${pr != null ? `${Math.round(pr)}%` : ""}</div>
@@ -9510,6 +9638,9 @@ class RoostTank extends RoostBase {
 
 // ------------------------------------------------------------------ Roost Pool
 // The pool from above with moving light on the water, how warm it is, chlorine and pH on a scale with the good zone, and the pump, heater and light.
+// the pool itself, made in Blender: its water moving through one ripple (8 pictures, played round), and the same with
+// the underwater lamp on
+const POOL_PICS = { water: Array.from({ length: 8 }, (_, i) => roostAsset(`pool/water-${i}.webp`)), light: Array.from({ length: 8 }, (_, i) => roostAsset(`pool/light-${i}.webp`)), water_c: [0.5, 0.4473], lamp: [0.4033, 0.4266] };
 class RoostPool extends RoostBase {
   static get defaults() { return { color: "blue", look: "classic", tiles: "blue", theme: "auto" }; }
 
@@ -9525,13 +9656,13 @@ class RoostPool extends RoostBase {
       { type: "grid", name: "", schema: [{ name: "pump", selector: { entity: { domain: ["switch", "fan"] } } }, { name: "heater", selector: { entity: { domain: ["switch", "climate", "water_heater"] } } }] },
       { name: "light", label: "Pool light", selector: { entity: { domain: ["light", "switch"] } } },
       { type: "grid", name: "", schema: [
-        { name: "look", label: "Look", selector: pick([["classic", "Classic (water and two scales)"], ["top", "From above: tiles, steps and moving light"], ["side", "Side view: shallow to deep end"], ["gauges", "Water quality gauges"]]) },
+        { name: "look", label: "Look", selector: pick([["photo", "Realistic pool: moving water, the lamp glows at night"], ["classic", "Classic (water and two scales)"], ["top", "From above: tiles, steps and moving light"], ["side", "Side view: shallow to deep end"], ["gauges", "Water quality gauges"]]) },
         { name: "tiles", label: "Pool tiles", selector: pick([["blue", "Blue mosaic"], ["turquoise", "Turquoise"], ["slate", "Dark slate"], ["white", "White plaster"]]) }] },
       ...colourFields("color"), THEME_FIELD,
     ], computeLabel };
   }
 
-  static getStubConfig() { return { sample: true }; }
+  static getStubConfig() { return { sample: true, look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -9594,7 +9725,19 @@ class RoostPool extends RoostBase {
     const tip = ph != null && ph > 7.6 ? "pH is high: add a little pH minus and run the pump for an hour." : ph != null && ph < 7.2 ? "pH is low: add a little pH plus and run the pump for an hour." : cl != null && cl < 1 ? "Chlorine is low: add chlorine and run the pump." : cl != null && cl > 3 ? "Chlorine is high: wait before swimming." : "All good.";
     const mini = [ph != null ? ["pH", fmt(ph, 1), !okPh] : null, cl != null ? ["Chlorine", `${fmt(cl, decOf(String(cl)))}`, !okCl] : null, c.pump ? ["Pump", pump ? "On" : "Off", false] : null].filter(Boolean);
     let body = "";
-    if (c.look === "top") {
+    if (c.look === "photo") {
+      const P = POOL_PICS, pt = ([x, y]) => `left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%`;
+      body = `<style>${stageCss(this.dark, "1.333")}.ppic .fb{position:absolute;inset:0}
+        .ppic .tt3{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:12px;font-size:20px;font-weight:700;background:${this.dark ? "rgba(11,13,23,.6)" : "rgba(255,255,255,.8)"}}
+        .ppic .lg2{position:absolute;width:44%;aspect-ratio:2.2;transform:translate(-30%,-30%);border-radius:50%;background:radial-gradient(closest-side,rgba(190,235,255,.55),rgba(190,235,255,0));mix-blend-mode:screen;animation:roost-breathe 3s ease-in-out infinite;pointer-events:none}
+        .ppic .bb{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);animation:roost-pbub 2.2s ease-in infinite}
+        @keyframes roost-pbub{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}</style>
+        <div class="stg ppic" role="img" aria-label="${esc(line)}"><div class="fb">${frameStack(light ? P.light : P.water, "fr", 0)}</div>
+          ${light ? `<i class="lg2" style="${pt(P.lamp)}"></i>` : ""}
+          ${pump ? [[0.46, 0.52], [0.55, 0.47], [0.5, 0.56]].map((q, k) => `<i class="bb" style="${pt(q)};animation-delay:${(k * 0.6).toFixed(1)}s"></i>`).join("") : ""}
+          ${tt ? `<b class="tt3 num" data-tw="pt">${esc(tt)}</b>` : ""}</div>
+        ${mini.length ? `<div class="mini">${mini.map(([n, v, bad]) => `<div class="mi ${bad ? "bad" : ""}"><b class="num">${esc(v)}</b><span>${n}</span></div>`).join("")}</div>` : ""}`;
+    } else if (c.look === "top") {
       body = `<div class="pv" role="img" aria-label="${esc(line)}"><i class="tl"></i><i class="wt"></i><i class="cs" style="${caus}"></i><i class="stp"></i><i class="lad"></i>
         ${light ? '<i class="lg"></i>' : ""}${tt ? `<b class="tt2 num" data-tw="pt">${esc(tt)}</b>` : ""}</div>
         ${mini.length ? `<div class="mini">${mini.map(([n, v, bad]) => `<div class="mi ${bad ? "bad" : ""}"><b class="num">${esc(v)}</b><span>${n}</span></div>`).join("")}</div>` : ""}`;
@@ -9656,6 +9799,7 @@ class RoostPool extends RoostBase {
     </div>`;
     const r = this.shadowRoot;
     r.querySelector("[data-ic]")?.addEventListener("click", () => this.moreInfo(c.temperature || c.pump));
+    { const fb = r.querySelector(".ppic .fb"); if (fb) { framePlayer(this, "_pT", fb, [0, 1, 2, 3, 4, 5, 6, 7], 260, 4); r.querySelector(".ppic").addEventListener("click", () => this.moreInfo(c.temperature || c.pump)); } }
     r.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); const id = b.dataset.t; const d = id.split("."); this.call(["climate", "water_heater"].includes(d[0]) ? "homeassistant" : d[0], "toggle", { entity_id: id }); }));
     return undefined;
   }
@@ -9889,6 +10033,8 @@ class RoostNursery extends RoostBase {
 
 // ------------------------------------------------------------------ Roost Network
 // The internet or a home server: download and upload speed with signal waves, devices online, or CPU, memory, disk and heat as rings; a safe restart.
+// the router itself, made in Blender; its six front lights are drawn by the card (green and blinking while online, red when the internet is down)
+const ROUTER_PICS = { pic: roostAsset("network/router.webp"), leds: [[0.42, 0.63], [0.45, 0.63], [0.48, 0.64], [0.51, 0.64], [0.54, 0.65], [0.57, 0.65]] };
 class RoostNetwork extends RoostBase {
   static get defaults() { return { kind: "router", color: "blue", theme: "auto" }; }
 
@@ -9900,6 +10046,7 @@ class RoostNetwork extends RoostBase {
     return { schema: [
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
       { type: "grid", name: "", schema: [{ name: "kind", label: "It is", selector: pick([["router", "Internet and router"], ["server", "Server or NAS"]]) }, { name: "name", selector: { text: {} } }] },
+      { name: "look", label: "Router look", selector: pick([["photo", "Realistic router: its lights blink while online, red when down"], ["simple", "Simple drawing"]]) },
       { type: "expandable", name: "", title: "Internet", icon: "mdi:router-wireless", schema: [
         { type: "grid", name: "", schema: [{ name: "download", selector: { entity: { domain: "sensor" } } }, { name: "upload", selector: { entity: { domain: "sensor" } } }] },
         { type: "grid", name: "", schema: [{ name: "ping", selector: { entity: { domain: "sensor" } } }, { name: "clients", label: "Devices online", selector: { entity: { domain: "sensor" } } }] },
@@ -9915,7 +10062,7 @@ class RoostNetwork extends RoostBase {
     ], computeLabel };
   }
 
-  static getStubConfig() { return { sample: true }; }
+  static getStubConfig() { return { sample: true, look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -9934,7 +10081,12 @@ class RoostNetwork extends RoostBase {
       const dl = this.n(c.download), ul = this.n(c.upload), up = c.online ? this.on(c.online) : dl == null || dl > 0;
       const fast = dl == null ? 1.6 : Math.max(0.5, 2.4 - Math.log10(Math.max(1, dl)) * 0.7);
       line = up ? [dl != null ? `${fmt(dl, 0)} down` : "", ul != null ? `${fmt(ul, 0)} up` : "", this.val(c.clients) ? `${this.val(c.clients)} devices` : ""].filter(Boolean).join(" · ") || "Online" : "Internet is down";
-      body = `<div class="rt"><svg viewBox="0 0 160 90" aria-hidden="true">
+      const rpic = c.look === "photo" ? `<div class="stg rph" role="img" aria-label="${esc(up ? "Router online" : "Router offline")}"><img src="${esc(ROUTER_PICS.pic)}" alt="" draggable="false">
+          ${ROUTER_PICS.leds.map(([x, y], k) => `<i class="rl ${up ? "ok" : "bad"}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;animation-delay:${(k * 0.23).toFixed(2)}s;animation-duration:${up ? (k === 5 ? fast : 0.9 + k * 0.17).toFixed(2) : "1.4"}s"></i>`).join("")}
+          ${up ? [0, 1, 2].map((k) => `<span class="rw" style="animation-delay:${(k * fast) / 3}s;animation-duration:${fast}s"></span>`).join("") : ""}</div>` : "";
+      body = rpic ? `<div class="rt">${rpic}
+        <div class="sp">${dl != null ? `<div><small>Download</small><b class="num">${esc(fmt(dl, dl < 10 ? 1 : 0))}</b><span>${esc(this.sx(c.download).attributes.unit_of_measurement || "Mbit/s")}</span></div>` : ""}${ul != null ? `<div><small>Upload</small><b class="num">${esc(fmt(ul, ul < 10 ? 1 : 0))}</b><span>${esc(this.sx(c.upload).attributes.unit_of_measurement || "Mbit/s")}</span></div>` : ""}${!up ? '<div><b style="color:#F43F6B;font-size:20px">Offline</b></div>' : ""}</div></div>
+        <div class="stat">${stat("Ping", this.val(c.ping))}${stat("Devices online", this.val(c.clients))}</div>` : `<div class="rt"><svg viewBox="0 0 160 90" aria-hidden="true">
           ${up ? [0, 1, 2].map((k) => `<path class="wv2" style="animation-delay:${(k * fast) / 3}s;animation-duration:${fast}s" d="M${50 - k * 0} 30 Q80 ${2 - k * 0} 110 30" fill="none" stroke="${g[1]}" stroke-width="3" stroke-linecap="round"/>`).join("") : ""}
           <rect x="34" y="50" width="92" height="28" rx="10" fill="${p.inset}" stroke="${p.border}" stroke-width="2"/>
           <line x1="50" y1="50" x2="44" y2="32" stroke="${p.muted}" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="50" x2="116" y2="32" stroke="${p.muted}" stroke-width="4" stroke-linecap="round"/>
@@ -9945,6 +10097,13 @@ class RoostNetwork extends RoostBase {
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, true)}
       .rt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
       .rt svg{width:150px}
+      ${stageCss(this.dark, "1.46")}
+      .rph{width:150px}
+      .rph .rl{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%}
+      .rph .rl.ok{background:#4ADE80;box-shadow:0 0 6px 2px rgba(74,222,128,.75);animation:roost-blink 1.2s steps(2,jump-none) infinite}
+      .rph .rl.bad{background:#F43F6B;box-shadow:0 0 6px 2px rgba(244,63,107,.8);animation:roost-breathe 1.4s ease-in-out infinite}
+      @keyframes roost-blink{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+      .rph .rw{position:absolute;left:50%;top:8%;width:46%;aspect-ratio:2;margin-left:-23%;border-radius:50% 50% 0 0;border:2px solid ${g[1]};border-bottom:0;opacity:0;animation:roost-wifi 1.6s ease-out infinite}
       .wv2{opacity:0;transform-box:fill-box;transform-origin:center bottom;animation:roost-wifi 1.6s ease-out infinite}
       @keyframes roost-wifi{0%{opacity:0;transform:translateY(16px) scale(.4)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px) scale(1.2)}}
       .bl2{animation:roost-breathe 1.2s ease-in-out infinite}
@@ -9973,6 +10132,8 @@ class RoostNetwork extends RoostBase {
 // ------------------------------------------------------------------ Roost Bins
 // Which bin goes out next, drawn as coloured wheelie bins; the one for tonight bounces.
 const BIN_COLOURS = { blue: "#2F6BFF", green: "#10B981", black: "#3A4170", grey: "#94A3B8", yellow: "#F5B94A", brown: "#A16207", red: "#F43F6B", purple: "#8B6CFF" };
+// the wheelie bin itself, made in Blender in every colour the card offers, with its lid shut and lifting in 3 steps
+const BIN_PICS = (col, k) => roostAsset(`bins/bin-${col}-${k}.webp`);
 class RoostBins extends ticking(RoostBase, 300000) {
   static get defaults() { return { bins: [], color: "green", theme: "auto" }; }
 
@@ -9983,6 +10144,7 @@ class RoostBins extends ticking(RoostBase, 300000) {
   static getConfigForm() {
     return { schema: [
       { name: "name", selector: { text: {} } },
+      { name: "look", label: "Look", selector: pick([["photo", "Real wheelie bins (tonight's lifts its lid)"], ["simple", "Simple drawings"]]) },
       { name: "bins", label: "Bins", selector: { object: { multiple: true, label_field: "name", fields: {
         name: { label: "Name", required: true, selector: { text: {} } },
         colour: { label: "Colour", selector: { select: { mode: "dropdown", options: Object.keys(BIN_COLOURS) } } },
@@ -9995,7 +10157,7 @@ class RoostBins extends ticking(RoostBase, 300000) {
     ], computeLabel };
   }
 
-  static getStubConfig() { return { bins: [{ name: "General", colour: "black", days: ["Sunday", "Wednesday"] }, { name: "Recycling", colour: "blue", days: ["Thursday"], every: 2, start: "2026-01-01" }] }; }
+  static getStubConfig() { return { look: "photo", bins: [{ name: "General", colour: "black", days: ["Sunday", "Wednesday"] }, { name: "Recycling", colour: "blue", days: ["Thursday"], every: 2, start: "2026-01-01" }] }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -10037,14 +10199,17 @@ class RoostBins extends ticking(RoostBase, 300000) {
       .bn svg{width:52px;height:66px}
       .bn.go{background:${g[0]}26;box-shadow:inset 0 0 0 1.5px ${g[1]}}
       .bn.go svg{animation:roost-bounce 1.6s ease-in-out infinite}
+      .bp{position:relative;width:64px;aspect-ratio:0.8;border-radius:12px;overflow:hidden;background:${stageBg(this.dark)}}
+      .bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
       .bn b{font-size:13px}.bn span{font-size:12px;color:${p.muted}}
       .tn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]};font-weight:700;font-size:14px}
     </style>
     <div class="card">
       ${head("mdi:delete-variant", c.name || "Bins", tonight.length ? `Put out ${tonight.map((b) => `the ${String(b.colour || "").toLowerCase()} bin`.replace("the  bin", b.name)).join(" and ")} ${tonight[0].days === 0 ? "now" : "tonight"}` : list[0]?.d ? `Next: ${list[0].name}, ${when(list[0]).toLowerCase()}` : "No pick-ups found")}
       ${tonight.length ? `<div class="tn"><ha-icon icon="mdi:weather-night"></ha-icon><span class="t">${esc(tonight.map((b) => b.name).join(" and "))} ${tonight[0].days === 0 ? "goes out this morning" : "goes out tonight"}</span></div>` : ""}
-      <div class="bins">${list.map((b) => `<div class="bn ${tonight.includes(b) ? "go" : ""}">${bin(b.col, tonight.includes(b))}<b class="t">${esc(b.name)}</b><span class="t">${esc(when(b))}</span></div>`).join("")}</div>
+      <div class="bins">${list.map((b) => `<div class="bn ${tonight.includes(b) ? "go" : ""}">${c.look === "photo" && BIN_COLOURS[b.colour || b.color] ? `<div class="bp" data-bp="${tonight.includes(b) ? 1 : 0}">${[0, 1, 2, 3].map((k) => `<img data-fr="${k}" src="${esc(BIN_PICS(b.colour || b.color, k))}" alt="" draggable="false" style="opacity:${k ? 0 : 1}">`).join("")}</div>` : bin(b.col, tonight.includes(b))}<b class="t">${esc(b.name)}</b><span class="t">${esc(when(b))}</span></div>`).join("")}</div>
     </div>`;
+    this.shadowRoot.querySelectorAll('[data-bp="1"]').forEach((el, k) => framePlayer(this, `_bT${k}`, el, [0, 0, 1, 2, 3, 3, 3, 2, 1, 0], 240, 3));
   }
 }
 
@@ -10922,6 +11087,9 @@ class RoostGrocy extends ticking(RoostBase, 60000) {
 
 // ------------------------------------------------------------------ Roost Lock
 // A lock (or garage door): slide to open, tap to lock. Says when it is jammed, and can show the door's sensor.
+// the lock itself, made in Blender on a real oak door: the bolt in 5 steps from out (locked) to in (open), and the door
+// swung open; the keypad light shows the state
+const LOCK_PICS = { bolt: Array.from({ length: 5 }, (_, i) => roostAsset(`lock/bolt-${i}.webp`)), open: roostAsset("lock/open.webp"), led: [0.62, 0.38] };
 class RoostLock extends RoostBase {
   static get defaults() { return { color: "green", radius: 22, theme: "auto" }; }
 
@@ -10935,6 +11103,7 @@ class RoostLock extends RoostBase {
         { name: "sample", label: "Show sample data (try the card without the device)", selector: { boolean: {} } },
         { name: "entity", required: true, selector: { entity: { domain: ["lock", "cover"] } } },
         { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "door", label: "Door sensor (optional)", selector: { entity: { domain: "binary_sensor" } } }] },
+        { name: "look", label: "Look", selector: pick([["photo", "Realistic door (the bolt slides, the door swings open)"], ["simple", "Simple"]]) },
         ...colourFields("color", "Colour when locked"),
         { type: "grid", name: "", schema: [{ name: "radius", selector: slider(0, 40, 2) }, THEME_FIELD] },
       ],
@@ -10942,7 +11111,21 @@ class RoostLock extends RoostBase {
     };
   }
 
-  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("lock.")) || "" }; }
+  static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("lock.")) || "", look: "photo" }; }
+
+  // the bolt slides in or out over half a second whenever the lock changes; an open door shows the door swung open
+  lockRun(target, doorOpen) {
+    const box = this.shadowRoot.querySelector(".lph .fb"); if (!box) return;
+    const n = LOCK_PICS.bolt.length, op = box.querySelector("[data-open]");
+    if (op) op.style.opacity = doorOpen ? 1 : 0;
+    this._lkNow = this._lkNow ?? target; clearInterval(this._lkT);
+    const draw = () => box.querySelectorAll("[data-fr]").forEach((im) => { im.style.opacity = doorOpen ? 0 : frameOpacity(+im.dataset.fr, this._lkNow, n).toFixed(3); });
+    draw();
+    this._lkT = setInterval(() => {
+      if (!box.isConnected || Math.abs(this._lkNow - target) < 0.01) { this._lkNow = target; draw(); clearInterval(this._lkT); return; }
+      this._lkNow += Math.sign(target - this._lkNow) * 0.05; draw();
+    }, 30);
+  }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -10977,15 +11160,21 @@ class RoostLock extends RoostBase {
       .wait{position:relative;height:58px;border-radius:999px;background:${p.inset};border:1px solid ${p.border};overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:${p.muted}}
       .wait::before{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,${ACTIVE[2]},transparent);opacity:.5;animation:roost-sweep 1.2s linear infinite}
       @keyframes roost-sweep{from{left:-40%}to{left:100%}}
+      ${stageCss(this.dark, "0.86")}
+      .lph .fb{position:absolute;inset:0}
+      .lph .led{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:${jam ? "#F43F6B" : shut ? "#34D399" : "#F5B94A"};box-shadow:0 0 10px 3px ${jam ? "rgba(244,63,107,.8)" : shut ? "rgba(52,211,153,.7)" : "rgba(245,185,74,.7)"};${busy || jam ? "animation:roost-breathe .8s ease-in-out infinite" : ""}}
       .lockb{height:52px;border-radius:999px;border:0;background:linear-gradient(135deg,${COLORS.green[0]},${COLORS.green[1]});color:${COLORS.green[3]};font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
     </style>
     <div class="card">
       <div class="top"><span class="ic" data-pop="${esc(st)}" data-popkey="ic"><ha-icon icon="${esc(cover ? (shut ? "mdi:garage-variant-lock" : "mdi:garage-open-variant") : shut ? "mdi:lock" : jam ? "mdi:lock-alert" : "mdi:lock-open-variant")}"></ha-icon></span>
         <span><div class="n t">${esc(this.name(c.entity, "Lock"))}</div><div class="w t">${esc(word)}</div>${ds ? `<div class="d t">Door ${ds.state === "on" ? "open" : "closed"}</div>` : ""}</span></div>
+      ${c.look === "photo" && !cover ? `<div class="stg lph" role="img" aria-label="${esc(`${word}${ds?.state === "on" ? ", door open" : ""}`)}"><div class="fb">${frameStack(LOCK_PICS.bolt, "fr", shut ? 0 : 1)}<img data-open="1" src="${esc(LOCK_PICS.open)}" alt="" draggable="false" style="opacity:0"></div>
+        ${ds?.state === "on" ? "" : `<i class="led" style="left:${(LOCK_PICS.led[0] * 100).toFixed(1)}%;top:${(LOCK_PICS.led[1] * 100).toFixed(1)}%"></i>`}</div>` : ""}
       ${s && !busy ? (shut ? `<div class="track"><span class="hint"><span class="long">Slide to ${cover ? "open" : "unlock"} ›››</span><span class="short">›››</span></span><span class="knob"><ha-icon icon="mdi:chevron-double-right"></ha-icon></span></div>`
         : `<button class="lockb"><ha-icon icon="${esc(cover ? "mdi:arrow-down" : "mdi:lock")}"></ha-icon>${cover ? "Close" : "Lock"}</button>`) : busy ? `<div class="wait" role="status">${word}</div>` : ""}
     </div>`;
     const r = this.shadowRoot;
+    if (c.look === "photo" && !cover) { r.querySelector(".lph").addEventListener("click", () => this.moreInfo(c.entity)); this.lockRun(st === "locking" ? 0 : st === "unlocking" ? 1 : shut ? 0 : 1, ds?.state === "on"); }
     r.querySelector(".lockb")?.addEventListener("click", () => { this.vibrate(); this.call(cover ? "cover" : "lock", cover ? "close_cover" : "lock", { entity_id: c.entity }); });
     const track = r.querySelector(".track"), knob = r.querySelector(".knob");
     if (track && knob) {
@@ -14374,6 +14563,10 @@ class RoostAnnounce extends RoostBase {
 // ------------------------------------------------------------------ Roost Kitchen
 // The oven, air fryer, dishwasher and coffee machine in one place: what each is doing, time left, and "ready".
 const READY_WORDS = /^(done|ready|finished|finish|complete|completed|end|ended|cooked)$/i;
+// the kitchen machines, made in Blender; an appliance is matched by its kind, its icon or its name
+const KITCHEN_PICS = { oven: roostAsset("kitchen/oven-off.webp"), ovenOn: roostAsset("kitchen/oven-on.webp"), fryer: roostAsset("kitchen/fryer.webp"), dishwasher: roostAsset("kitchen/dishwasher.webp"), coffee: roostAsset("kitchen/coffee.webp") };
+const kitchenKind = (a, icon) => { const t = `${a.kind || ""} ${icon} ${a.name || ""} ${a.entity}`.toLowerCase();
+  return /oven|stove|bake/.test(t) ? "oven" : /fryer|pot-steam/.test(t) ? "fryer" : /dish/.test(t) ? "dishwasher" : /coffee|espresso/.test(t) ? "coffee" : ""; };
 class RoostKitchen extends ticking(RoostBase, 60000) {
   static get defaults() { return { color: "amber", theme: "auto" }; }
 
@@ -14384,9 +14577,11 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
   static getConfigForm() {
     return { schema: [
       { name: "sample", label: "Show sample data", selector: { boolean: {} } },
+      { name: "look", label: "Look", selector: pick([["photo", "Realistic machines (oven glows, coffee steams)"], ["icons", "Icons"]]) },
       { name: "appliances", label: "Appliances", required: true, selector: { object: { multiple: true, label_field: "name", fields: {
         entity: { label: "The appliance (its state, or its switch)", required: true, selector: { entity: {} } },
         name: { label: "Name", selector: { text: {} } },
+        kind: { label: "It is a (for its picture)", selector: pick([["oven", "Oven"], ["fryer", "Air fryer"], ["dishwasher", "Dishwasher"], ["coffee", "Coffee machine"]]) },
         icon: { label: "Icon", selector: { icon: {} } },
         remaining: { label: "Time left (optional)", selector: { entity: { domain: ["sensor", "timer"] } } },
         progress: { label: "Progress % (optional)", selector: { entity: { domain: "sensor" } } },
@@ -14398,7 +14593,7 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
     ], computeLabel };
   }
 
-  static getStubConfig() { return { sample: true }; }
+  static getStubConfig() { return { sample: true, look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -14428,8 +14623,11 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
         : running && frac != null ? `<svg class="rg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="${p.track}" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="${g[1]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * Math.max(0, Math.min(1, frac))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 20 20)"/></svg><ha-icon class="ri" icon="${esc(icon)}"></ha-icon>`
         : `<span class="bd ${running ? "run" : ""}"><ha-icon icon="${esc(icon)}"></ha-icon></span>`;
       const start = a.start && !running && !ready ? `<button class="go" data-st="${i}"><span class="t">Start</span></button>` : "";
+      const kk = c.look === "photo" ? kitchenKind(a, icon) : "";
+      const kpic = kk ? `<div class="kp ${running ? `run ${kk}` : ""}"><img src="${esc(kk === "oven" && running ? KITCHEN_PICS.ovenOn : KITCHEN_PICS[kk])}" alt="" draggable="false">
+        ${running && kk === "coffee" ? '<span class="steam"><i></i><i></i><i></i></span>' : ""}${running && kk === "oven" ? '<i class="og"></i>' : ""}<span class="kb">${badge}</span></div>` : "";
       return `<div class="ap ${ready ? "ready" : ""}" data-ap="${i}" role="button" tabindex="0">
-        <div class="bx">${badge}</div>
+        ${kpic || `<div class="bx">${badge}</div>`}
         <div class="tx"><b class="t">${esc(a.name || s?.attributes?.friendly_name || a.entity)}</b><span class="t ${ready ? "okt" : ""}">${esc(ready ? "Ready to serve" : [word, temp].filter(Boolean).join(" · "))}</span></div>
         ${left != null && running ? `<span class="left num t">${esc(minsText(left))}</span>` : ready ? `<span class="left2 t">now</span>` : start}
       </div>`;
@@ -14455,6 +14653,14 @@ class RoostKitchen extends ticking(RoostBase, 60000) {
       .left2{font-size:12px;color:${p.muted}}
       .go{min-height:40px;padding:0 14px;border-radius:12px;border:0;background:${p.track};color:${p.text};font:inherit;font-size:13px;font-weight:600;cursor:pointer}
       ${nReady ? ".ap.ready .bd{animation:roost-breathe 1.4s ease-in-out infinite}" : ""}
+      .kp{position:relative;width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:${stageBg(this.dark)}}
+      .kp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+      .kp .kb{position:absolute;right:-6px;bottom:-6px;transform:scale(.6);transform-origin:bottom right}
+      .kp .og{position:absolute;left:28%;top:42%;width:44%;height:30%;border-radius:6px;background:radial-gradient(closest-side,rgba(255,170,80,.75),rgba(255,120,40,0));mix-blend-mode:screen;animation:roost-breathe 2s ease-in-out infinite}
+      .kp .steam{position:absolute;left:38%;top:8%;width:24%;height:40%}
+      .kp .steam i{position:absolute;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(0deg,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(1px);animation:roost-heat 2.2s ease-out infinite}
+      .kp .steam i:nth-child(2){left:40%;animation-delay:.7s}.kp .steam i:nth-child(3){left:80%;animation-delay:1.4s}
+      @keyframes roost-heat{0%{opacity:0;transform:translateY(20%) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-40%) scaleY(1.2) translateX(3px)}}
     </style>
     <div class="card">
       ${head("mdi:stove", c.name || "Kitchen", line)}
@@ -14752,6 +14958,9 @@ class RoostDeliveries extends ticking(RoostBase, 300000) {
 
 // ------------------------------------------------------------------ Roost Power backup
 // The UPS: battery, how long the home keeps running if the power goes out, and what it keeps on.
+// the power backup itself, made in Blender: the card writes the battery on its screen and lights its power ring
+// (blue on mains power, amber and pulsing on battery)
+const UPS_PICS = { pic: roostAsset("backup/ups.webp"), screen: { l: 0.56, r: 0.68, t: 0.24, b: 0.33 }, led: [0.62, 0.42] };
 class RoostBackup extends ticking(RoostBase, 60000) {
   static get defaults() { return { color: "green", theme: "auto" }; }
 
@@ -14766,12 +14975,13 @@ class RoostBackup extends ticking(RoostBase, 60000) {
       { type: "grid", name: "", schema: [{ name: "status", label: "On battery or on mains", selector: { entity: { domain: ["sensor", "binary_sensor"] } } }, { name: "power", label: "Power used (W)", selector: { entity: { domain: "sensor" } } }] },
       { name: "load", label: "Load (%)", selector: { entity: { domain: "sensor" } } },
       { name: "covered", label: "What it keeps on, one per line (for example Router)", selector: { text: { multiline: true } } },
+      { name: "look", label: "Look", selector: pick([["photo", "The real backup box (battery on its screen)"], ["ring", "A ring"]]) },
       { name: "name", selector: { text: {} } },
       ...colourFields("color"), THEME_FIELD,
     ], computeLabel };
   }
 
-  static getStubConfig() { return { sample: true }; }
+  static getStubConfig() { return { sample: true, look: "photo" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
 
@@ -14806,14 +15016,23 @@ class RoostBackup extends ticking(RoostBase, 60000) {
       .tag{min-height:36px;padding:0 12px;border-radius:999px;background:${p.inset};font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
       .tag ha-icon{--mdc-icon-size:16px;color:${col}}
       ${onBat ? ".ring .arc{animation:roost-breathe 1.4s ease-in-out infinite}" : ""}
+      ${stageCss(this.dark, "0.89")}
+      .uph{width:118px;flex:none}
+      .uph .scr{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:${col};text-shadow:0 0 6px ${col}aa;line-height:1}
+      .uph .scr b{font-size:12px;font-family:${FONT_NUM}}
+      .uph .scr i{display:block;height:3px;border-radius:2px;background:${col};box-shadow:0 0 4px ${col}}
+      .uph .pl{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:2px solid ${onBat ? "#F5A623" : "#38BDF8"};box-shadow:0 0 8px 2px ${onBat ? "rgba(245,166,35,.7)" : "rgba(56,189,248,.6)"};${onBat ? "animation:roost-breathe 1.2s ease-in-out infinite" : ""}}
     </style>
     <div class="card">
       ${head(onBat ? "mdi:battery-alert-variant-outline" : "mdi:lightning-bolt-outline", c.name || "Power backup", line)}
       <div class="main">
-        <div class="ring" role="img" aria-label="Battery ${lvl == null ? "unknown" : `${Math.round(lvl)}%`}">
+        ${c.look === "photo" ? (() => { const S = UPS_PICS.screen, pc = (x) => (x * 100).toFixed(1);
+          return `<div class="stg uph" role="img" aria-label="Battery ${lvl == null ? "unknown" : `${Math.round(lvl)}%`}${onBat ? ", on battery" : ""}"><img src="${esc(UPS_PICS.pic)}" alt="" draggable="false">
+            <span class="scr" style="left:${pc(S.l)}%;top:${pc(S.t)}%;width:${pc(S.r - S.l)}%;height:${pc(S.b - S.t)}%"><b>${lvl == null ? "–" : `${Math.round(lvl)}%`}</b><i style="width:${(frac * 70).toFixed(0)}%"></i></span>
+            <i class="pl" style="left:${pc(UPS_PICS.led[0])}%;top:${pc(UPS_PICS.led[1])}%"></i></div>`; })() : `<div class="ring" role="img" aria-label="Battery ${lvl == null ? "unknown" : `${Math.round(lvl)}%`}">
           <svg viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="50" fill="none" stroke="${p.track}" stroke-width="10"/><circle class="arc" cx="59" cy="59" r="50" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 59 59)"/></svg>
           <div class="in"><b class="num">${lvl == null ? "–" : `${Math.round(lvl)}%`}</b><span class="t">battery</span></div>
-        </div>
+        </div>`}
         <div class="info">
           ${rt != null ? `<small class="t">${onBat ? "Runs for" : "If the power goes out"}</small><b class="num t">${esc(minsText(rt))}</b>` : ""}
           ${w != null ? `<small class="t">Using ${esc(fmt(w, 0))} W now</small>` : ld != null ? `<small class="t">Load ${esc(fmt(ld, 0))}%</small>` : ""}
