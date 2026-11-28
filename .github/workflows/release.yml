@@ -1,6 +1,8 @@
 name: Release
 
 # A new version number in package.json makes a new release, with its notes taken from CHANGELOG.md.
+# No file is attached on purpose: without one, HACS installs the whole dist folder, so the 3D pictures in
+# dist/roost-assets come along with roost-cards.js. With the file attached, HACS would install only that file.
 on:
   push:
     branches: [main]
@@ -45,4 +47,4 @@ jobs:
             exit 0
           fi
           python3 .github/scripts/release_notes.py "$V" > notes.md
-          gh release create "v$V" dist/roost-cards.js --title "Roost Cards $V" --notes-file notes.md --target "$GITHUB_SHA"
+          gh release create "v$V" --title "Roost Cards $V" --notes-file notes.md --target "$GITHUB_SHA"

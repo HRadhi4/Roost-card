@@ -19,8 +19,8 @@ That's it. HACS also tells you when there is a new version.
 
 ## Without HACS
 
-1. Download `roost-cards.js` from the [latest release](https://github.com/HRadhi4/Roost-card/releases/latest).
-2. Put it in your Home Assistant `config/www` folder (with the *File editor* or *Samba* add-on).
+1. Download the **Source code (zip)** of the [latest release](https://github.com/HRadhi4/Roost-card/releases/latest) and open it.
+2. Copy everything in its `dist` folder, `roost-cards.js` **and** the `roost-assets` folder (the 3D pictures), into your Home Assistant `config/www` folder (with the *File editor* or *Samba* add-on).
 3. **Settings → Dashboards → three dots (top right) → Resources → Add resource**.
    URL: `/local/roost-cards.js` · Type: **JavaScript module** → **Create**.
 4. Reload the page (on a phone: close and reopen the app).

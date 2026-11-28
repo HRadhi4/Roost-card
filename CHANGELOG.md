@@ -16,6 +16,7 @@ Every version of Roost Cards, newest first.
 - **Roost Swipe:** put any cards in it and swipe between them, with dots under (or over) them. It can move on by itself and waits while you touch it.
 - **Sensor chips in Roost Chips:** readings get their own icon and colour (cold blue, warm orange, low battery red, poor air orange), and motion, leak, smoke and gas sensors become chips that turn red when they go off.
 - Fixes: the kitchen card's rows stay together on narrow screens; the washing machine at rest no longer asks for a missing picture.
+- **Fix for HACS installs:** HACS now installs the 3D pictures together with the card file. Before, only the card file came along, so the 3D models could not show.
 
 ## 1.32.0
 
