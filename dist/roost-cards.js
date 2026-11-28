@@ -605,6 +605,15 @@ function holdHint(card) {
   } catch (e) { /* no storage: no tip */ }
 }
 
+// Cards that have a 3D model (made in Blender) and a 2D drawing: which setting picks it, the 3D value, and the drawing used when 3D is off
+const THREE_D = {
+  "roost-thermostat": ["show_unit", true, false], "roost-fan": ["show_unit", true, false], "roost-vacuum": ["view", "photo", "robot"],
+  "roost-air": ["look", "photo", "ring"], "roost-water-heater": ["look", "photo", "tank"], "roost-laundry": ["look", "photo", "drawing", (d) => d.kind !== "dishwasher"],
+  "roost-garage": ["door", "photo", "classic", (d) => (d.style || "garage") === "garage"], "roost-printer": ["look", "photo", "simple"], "roost-tank": ["look", "photo", "classic", (d) => (d.kind || "water") === "water"],
+  "roost-pool": ["look", "photo", "classic"], "roost-network": ["look", "photo", "simple"], "roost-bins": ["look", "photo", "simple"],
+  "roost-lock": ["look", "photo", "simple"], "roost-kitchen": ["look", "photo", "icons"], "roost-backup": ["look", "photo", "ring"],
+};
+
 class RoostBase extends HTMLElement {
   static get defaults() { return {}; }
 
@@ -1277,7 +1286,9 @@ class RoostEditor extends HTMLElement {
       : STYLE_KEYS.find((k) => { const f = findField(form.schema, k); const o = f?.selector?.select?.options; return o && o.length >= 2 && o.length <= 8; }) || null;
     this._look = { styleKey, style: styleKey ? findField(form.schema, styleKey) : null, color: findField(form.schema, "color"), theme: findField(form.schema, "theme") };
     if (this._look.color && !this._look.color.selector?.select) this._look.color = null;
-    const sections = arrangeSchema(form.schema, more, styleKey);
+    // the 3D model has its own switch in Look, so an on/off for it is not listed again below
+    const td = THREE_D[cls.tag], drop = (list) => list.filter((f) => !(td && f.name === td[0] && f.name !== styleKey && f.selector?.boolean)).map((f) => (f.schema ? { ...f, schema: drop(f.schema) } : f));
+    const sections = arrangeSchema(drop(form.schema), more, styleKey);
     const top = sections.filter((x) => x.title === "Device"), rest = sections.filter((x) => x.title !== "Device");
     this._shows = (sections.find((x) => x.title === "What it shows")?.schema || []).flatMap((f) => (f.type === "grid" ? f.schema : [f])).filter((f) => f.selector?.boolean).map((f) => f.name);
     this._data = { ...cls.defaults, ...this._config };
@@ -1434,15 +1445,29 @@ class RoostEditor extends HTMLElement {
   // Look, picked by sight: live small pictures of each style, colour dots, Auto / Light / Dark
   drawLook() {
     const { styleKey, style, color, theme } = this._look, box = this._lookBox, d = this._data, cls = this.cardClass;
-    const key = JSON.stringify([styleKey, d[styleKey], d.color, d.theme, !!style, !!color, !!theme]);
+    const td0 = THREE_D[cls.tag], td = td0 && (!td0[3] || td0[3](d)) ? td0 : null, on3 = td ? d[td[0]] === td[1] || (d[td[0]] === undefined && cls.defaults?.[td[0]] === td[1]) : false;
+    const key = JSON.stringify([styleKey, d[styleKey], d.color, d.theme, !!style, !!color, !!theme, on3]);
     if (box._key !== key) {
       box._key = key; box.innerHTML = ""; this._pics = [];
-      if (!style && !color && !theme) return;
+      if (!style && !color && !theme && !td) return;
       const h = document.createElement("div"); h.className = "roost-h"; h.textContent = "Look"; box.appendChild(h);
-      if (style) {
+      if (td) { // the 3D model on or off; off shows the 2D drawings
+        const lab = document.createElement("div"); lab.className = "roost-sub"; lab.style.marginTop = "0"; lab.textContent = "3D model";
+        const seg = document.createElement("div"); seg.className = "roost-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "3D model");
+        for (const [v, t] of [[true, "On"], [false, "Off: 2D drawing"]]) {
+          const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(on3 === v)); b.textContent = t;
+          b.addEventListener("click", () => { if (on3 !== v) this.setKeys({ [td[0]]: v ? td[1] : (this._last2d?.[td[0]] ?? td[2]) }); });
+          seg.appendChild(b);
+        }
+        const sub = document.createElement("div"); sub.className = "roost-sub"; sub.textContent = on3 ? "A realistic 3D model that moves with the device. Turn it off to pick a 2D drawing." : "Simple 2D drawing. Pick one below.";
+        box.append(lab, seg, sub);
+        if (!on3 && d[td[0]] !== undefined) this._last2d = { [td[0]]: d[td[0]] };
+      }
+      if (style && !(td && td[0] === styleKey && on3)) {
         const lab = document.createElement("div"); lab.className = "roost-sub"; lab.style.marginTop = "0"; lab.textContent = computeLabel(style) === "Look" ? "Style" : computeLabel(style);
         const grid = document.createElement("div"); grid.className = "roost-pics"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", computeLabel(style));
         for (const o of style.selector.select.options) {
+          if (td && td[0] === styleKey && o.value === td[1]) continue; // the 3D model has its own switch above
           const b = document.createElement("button"); b.type = "button"; b.className = "roost-pic"; b.setAttribute("aria-pressed", String(d[styleKey] === o.value));
           const win = document.createElement("div"); win.className = "win";
           try {
