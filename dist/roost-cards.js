@@ -21,11 +21,9 @@ const ROOST_ASSETS = (() => {
 const roostAsset = (path) => ROOST_ASSETS + path;
 // A stack of pictures of the same thing at even steps (a door every 5 %, a tank every 5 %): the two nearest to the real
 // number are shown, the upper one faded by how far between them it is, so every value shows exactly.
-const frameStack = (frames, cls = "fr") => frames.map((src, i) => `<img class="${cls}" data-fr="${i}" src="${esc(src)}" alt="" draggable="false" style="opacity:0">`).join("");
-const showFrame = (root, v, n) => {
-  const x = Math.max(0, Math.min(1, v)) * (n - 1), lo = Math.floor(x), t = x - lo;
-  root.querySelectorAll("[data-fr]").forEach((im) => { const i = +im.dataset.fr; im.style.opacity = i === lo ? "1" : i === lo + 1 ? t.toFixed(3) : "0"; });
-};
+const frameOpacity = (i, v, n) => { const x = Math.max(0, Math.min(1, v)) * (n - 1), lo = Math.floor(x), t = x - lo; return i === lo ? 1 : i === lo + 1 ? t : 0; };
+const frameStack = (frames, cls = "fr", v = 0) => frames.map((src, i) => `<img class="${cls}" data-fr="${i}" src="${esc(src)}" alt="" draggable="false" style="opacity:${frameOpacity(i, v, frames.length).toFixed(3)}">`).join("");
+const showFrame = (root, v, n) => root.querySelectorAll("[data-fr]").forEach((im) => { im.style.opacity = frameOpacity(+im.dataset.fr, v, n).toFixed(3); });
 
 // ------------------------------------------------------------------ look
 const PALETTE = {
@@ -1948,6 +1946,10 @@ class RoostChips extends RoostBase {
 }
 
 // ------------------------------------------------------------------ Roost Thermostat
+// The air conditioner, made in Blender: one camera, the flap every 5 % from shut to open, and where its outlet and
+// display are in the picture
+const AC_PICS = { w: 1230, h: 560, frames: Array.from({ length: 21 }, (_, i) => roostAsset(`ac/ac-${String(i * 5).padStart(3, "0")}.webp`)),
+  outlet_l: [0.1884, 0.6545], outlet_r: [0.7972, 0.6726], display: [0.721, 0.4896] };
 class RoostThermostat extends RoostBase {
   static get defaults() {
     return { style: "nest", color: "blue", show_power: true, show_plus_minus: true, modes: ["cool", "dry", "fan_only", "heat_cool", "auto"], lock: "off", relock: 15, theme: "auto", radius: 24 };
@@ -1966,6 +1968,7 @@ class RoostThermostat extends RoostBase {
         { name: "name", selector: { text: {} } },
         { name: "sensor", selector: { entity: { domain: "sensor", device_class: "temperature" } } },
         { name: "style", label: "Look", selector: pick([["nest", "Nest dial, like the phone dashboard (glows and breathes when on)"], ["classic", "Classic (your own dial colour)"]]) },
+        { name: "show_unit", label: "Show the air conditioner (realistic, its flap opens with the fan speed)", selector: { boolean: {} } },
         { type: "expandable", name: "", title: "Colour and size", icon: "mdi:palette", schema: [
           ...colourFields("color", "Dial colour"),
           { name: "max_width", selector: { number: { min: 160, max: 360, step: 10, mode: "slider", unit_of_measurement: "px" } } },
@@ -2001,6 +2004,34 @@ class RoostThermostat extends RoostBase {
       set: a.temperature ?? null, modes: (this._config.modes || []).filter((m) => (a.hvac_modes || []).includes(m)) };
   }
 
+  // the air conditioner itself, made in Blender: its flap opens further the faster the fan runs (and sweeps when
+  // swing is on), its display shows the set temperature, and cold (or warm) air flows out while it runs
+  acRun() {
+    {
+      const n = AC_PICS.frames.length, root = this.shadowRoot;
+      this._acNow = this._acNow ?? this._acTarget; showFrame(root, this._acNow, n);
+      clearInterval(this._acT); let dir = -1;
+      this._acT = setInterval(() => {
+        let tgt = this._acTarget;
+        if (this._acSwing) { tgt = dir > 0 ? 1 : 0.35; if (Math.abs(this._acNow - tgt) < 0.02) dir = -dir; }
+        if (Math.abs(this._acNow - tgt) < 0.005) { if (!this._acSwing) { clearInterval(this._acT); return; } }
+        this._acNow += Math.sign(tgt - this._acNow) * Math.min(0.02, Math.abs(tgt - this._acNow)); showFrame(root, this._acNow, n);
+      }, 60);
+    }
+  }
+
+  unitPic(a, on, set, un) {
+    const U = AC_PICS, fan = String(a.fan_mode || "").toLowerCase();
+    const open = !on || un ? 0 : /low|quiet|silent|1/.test(fan) ? 0.45 : /mid|medium|2/.test(fan) ? 0.7 : 1;
+    const swing = on && a.swing_mode && !/^off$/i.test(String(a.swing_mode));
+    const warm = /heat/.test(String(this.info.s?.state)), col = warm ? "255,170,110" : "150,215,255";
+    const [lx, ly] = U.outlet_l, [rx, ry] = U.outlet_r, [dx, dy] = U.display;
+    this._acTarget = open; this._acSwing = swing;
+    return `<div class="acu" role="img" aria-label="${on ? "Air conditioner running" : "Air conditioner off"}">${frameStack(U.frames, "fr", this._acNow ?? open)}
+      ${on ? `<div class="air" style="left:${(lx * 100).toFixed(1)}%;width:${((rx - lx) * 100).toFixed(1)}%;top:${(((ly + ry) / 2) * 100 + 4).toFixed(1)}%">${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<i style="left:${6 + k * 12.5}%;animation-delay:${(k * 0.27).toFixed(2)}s;background:linear-gradient(180deg,rgba(${col},.4),rgba(${col},0))"></i>`).join("")}</div>` : ""}
+      ${(setTimeout(() => this.acRun(), 0), "")}<span class="acd num" style="left:${(dx * 100).toFixed(1)}%;top:${(dy * 100).toFixed(1)}%">${on && set != null ? esc(fmt(set, set % 1 ? 1 : 0)) + "°" : ""}</span></div>`;
+  }
+
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, nest = c.style !== "classic";
@@ -2029,6 +2060,12 @@ class RoostThermostat extends RoostBase {
     const breeze = nest && on ? [100, 125, 150].map((x, i) => `<rect x="${x - 1}" y="70" width="2" height="12" rx="1" fill="${this.dark ? "#9CD8FF" : "#1E5FB8"}" style="animation:roost-breathe 1.4s ease-in-out ${i * 0.4}s infinite"/>`).join("") : "";
     const pillOn = nest ? `background:${this.dark ? "#1F3A66" : "#DCEBFF"};color:${this.dark ? "#9CD8FF" : "#1E5FB8"}` : `background:${g[0]}33;color:${g[1]}`;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .acu{position:relative;aspect-ratio:${AC_PICS.w}/${AC_PICS.h};margin:-6px -6px 4px}
+      .acu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,${this.dark ? 0.5 : 0.16}))}
+      .acu .acd{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:700;letter-spacing:.5px;color:#8FD3FF;text-shadow:0 0 6px rgba(120,200,255,.9)}
+      .acu .air{position:absolute;height:34%}
+      .acu .air i{position:absolute;top:0;width:5%;height:100%;border-radius:999px;filter:blur(3px);transform-origin:top;animation:roost-acair 2.2s ease-in infinite}
+      @keyframes roost-acair{0%{opacity:0;transform:translateY(-10%) scaleY(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(40%) scaleY(1.2)}}
       .card{${c.plain ? `padding:0;background:none;border:0;color:${p.text}` : `border-radius:${c.radius}px;padding:${c.compact ? 16 : nest ? 24 : 18}px;background:${p.panel};${p.fx || ""};border:1px solid ${p.border};color:${p.text}`}}
       .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
       .hd .n{font-size:15px;font-weight:600}
@@ -2057,6 +2094,7 @@ class RoostThermostat extends RoostBase {
       ${nest ? ".md{min-height:40px;padding:10px 0}" : ""}
     </style>
     <div class="card${this.locked() ? ` locked${this.lockKind() === "all" ? " locked-all" : ""}` : ""}">
+      ${c.show_unit ? this.unitPic(a, on, set, un) : ""}
       <div class="hd"><span class="n t">${esc(this.name(c.entity))}</span><span class="hr">${this.lockKind() ? `<button class="lk${this.locked() ? "" : " open"}" aria-label="${this.locked() ? "Unlock to change" : "Lock"}"><ha-icon icon="${this.locked() ? "mdi:lock" : "mdi:lock-open-variant"}"></ha-icon></button>` : ""}<span class="pill">${esc(status)}</span></span></div>
       <svg viewBox="0 0 250 250" class="${on ? "on" : ""}">
         <defs><linearGradient id="gon" x1="0" y1="1" x2="1" y2="0">${nest ? '<stop offset="0" stop-color="#38BDF8"/><stop offset=".55" stop-color="#6D4BFF"/><stop offset="1" stop-color="#C084FC"/>' : `<stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/>`}</linearGradient>
@@ -7029,6 +7067,9 @@ class RoostTimer extends RoostBase {
 
 // ------------------------------------------------------------------ Roost Fan
 // A fan that spins as fast as it is set, with speed buttons, swing and its modes.
+// The pedestal fan, made in Blender from the front: the body, the blades and the guard as three pictures, so the
+// blades can turn at the fan's real speed between the motor and the guard
+const FAN_PICS = { back: roostAsset("fan/back.webp"), blades: roostAsset("fan/blades.webp"), guard: roostAsset("fan/guard.webp"), hub: [0.5, 0.36], r: 0.2 };
 class RoostFan extends RoostBase {
   static get defaults() { return { color: "teal", radius: 22, style: "dial", theme: "auto" }; }
 
@@ -7045,6 +7086,7 @@ class RoostFan extends RoostBase {
         { name: "sample", label: "Show sample data (try the card without the device)", selector: { boolean: {} } },
         { name: "entity", required: true, selector: { entity: { domain: "fan" } } },
         { name: "style", label: "Look", selector: pick([["dial", "Dial beside the name"], ["big", "Big dial in a square card (like the thermostat)"], ["buttons", "A button for each speed and mode"]]) },
+        { name: "show_unit", label: "Show the fan (realistic, its blades turn at its speed)", selector: { boolean: {} } },
         { type: "grid", name: "", schema: [{ name: "temperature", label: "Room temperature (optional)", selector: { entity: { domain: "sensor" } } }, { name: "humidity", label: "Room humidity (optional)", selector: { entity: { domain: "sensor" } } }] },
         { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "radius", selector: slider(0, 40, 2) }] },
         ...colourFields("color"),
@@ -7057,6 +7099,14 @@ class RoostFan extends RoostBase {
   static getStubConfig(hass) { return { entity: Object.keys(hass.states).find((id) => id.startsWith("fan.")) || "" }; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  // the fan itself: the blades turn at the real speed (a full turn takes longer the slower it runs) and the head
+  // sweeps from side to side while it oscillates
+  fanPic(on, pct, osc) {
+    const F = FAN_PICS, spin = on && pct > 0 ? Math.max(0.12, 1.4 - (pct / 100) * 1.28) : 0;
+    return `<div class="fpic ${osc && on ? "osc" : ""}" role="img" aria-label="${on ? `Fan at ${Math.round(pct)}%` : "Fan off"}">
+      <img src="${esc(F.back)}" alt="" draggable="false"><img class="bl" src="${esc(F.blades)}" alt="" draggable="false" style="transform-origin:${(F.hub[0] * 100).toFixed(1)}% ${(F.hub[1] * 100).toFixed(1)}%;${spin ? `animation:roost-spin ${spin.toFixed(2)}s linear infinite` : ""}"><img src="${esc(F.guard)}" alt="" draggable="false"></div>`;
+  }
 
   render() {
     if (!this._hass || !this._config) return;
@@ -7082,6 +7132,10 @@ class RoostFan extends RoostBase {
     const stops = smooth ? [0, 1] : Array.from({ length: speeds + 1 }, (_, i) => i / speeds);
     const spin = (v) => (v > 0 ? Math.max(0.28, 2.4 - (v / 100) * 2.1).toFixed(2) : 0);
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .fpic{position:relative;width:62%;margin:0 auto 6px;aspect-ratio:1;transform-origin:50% 100%}
+      .fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+      .fpic.osc{animation:roost-fanosc 7s ease-in-out infinite}
+      @keyframes roost-fanosc{0%,100%{transform:perspective(600px) rotateY(-16deg)}50%{transform:perspective(600px) rotateY(16deg)}}
       .card{${panelCss(p, c.radius)};padding:16px 18px;display:grid;grid-template-columns:${D}px minmax(0,1fr);align-items:center;column-gap:18px;row-gap:12px;position:relative}
       .chips{grid-column:1/-1}
       @container (max-width: 330px){:host .card{grid-template-columns:minmax(0,1fr)}:host .dial{justify-self:center}}
@@ -7127,6 +7181,7 @@ class RoostFan extends RoostBase {
       .mi:hover,.mi.on{background:${g[0]}2E}
     </style>
     <div class="card">
+      ${this._config.show_unit ? this.fanPic(on, pct, !!a.oscillating) : ""}
       <div class="dial ${on ? "on" : ""}" role="slider" tabindex="0" aria-label="Fan speed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-valuetext="${esc(word(pct))}"
         style="--spin:${spin(pct)}s;--air:${on ? Math.max(0.7, 2.6 - (pct / 100) * 1.8).toFixed(2) : 2}s">
         <svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}" aria-hidden="true">
