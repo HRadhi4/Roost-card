@@ -9327,7 +9327,7 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
       const cam = this.sx(c.camera)?.attributes.entity_picture;
       const line = [state ? state.charAt(0).toUpperCase() + state.slice(1) : printing ? "Printing" : "Idle", printing && left != null ? `${minsText(left)} left` : ""].filter(Boolean).join(" · ");
       this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, printing)}
-        .mid{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
+        .mid{display:grid;grid-template-columns:${c.look === "photo" && !cam ? 176 : 140}px minmax(0,1fr);gap:16px;align-items:center}
         .pr{position:relative;width:140px;height:130px;border-radius:16px;background:${p.inset};overflow:hidden}
         .pr img{width:100%;height:100%;object-fit:cover}
         .gan{position:absolute;left:10px;right:10px;top:16px;height:6px;border-radius:3px;background:${p.track}}
@@ -9340,13 +9340,13 @@ class RoostPrinter extends ticking(RoostBase, 60000) {
         .bar i{display:block;height:100%;background:linear-gradient(90deg,${g[0]},${g[1]})}
         .big2{font-size:32px;font-weight:700;font-family:${FONT_NUM}}
         ${stageCss(this.dark, "0.95")}
-        .pr.p3{width:140px;height:auto}.p3 .fb{position:absolute;inset:0}
+        .pr.p3{width:176px;height:auto}.p3 .fb{position:absolute;inset:0}
         .p3 .hot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#FF8F3D;box-shadow:0 0 10px 4px rgba(255,143,61,.7);animation:roost-breathe 1s ease-in-out infinite}
       </style>
       <div class="card">
         ${head("mdi:printer-3d", c.name || this.name(c.entity || c.progress, "3D printer"), line)}
         <div class="mid">
-          <div class="pr ${c.look === "photo" && !cam ? "stg p3" : ""}" role="img" aria-label="${esc(line)}">${cam ? `<img src="${esc(cam)}" alt="Printer camera">` : c.look === "photo" ? `<div class="fb">${frameStack(PRINT3D_PICS.frames, "fr", (pr ?? 0) / 100)}</div>${printing ? `<i class="hot" style="left:${(PRINT3D_PICS.nozzle[0] * 100).toFixed(1)}%;top:${(PRINT3D_PICS.nozzle[1] * 100).toFixed(1)}%"></i>` : ""}` : `<div class="gan"></div><div class="noz"></div><div class="bed"></div>
+          <div class="pr ${c.look === "photo" && !cam ? "stg p3" : ""}" role="img" aria-label="${esc(line)}">${cam ? `<img src="${esc(cam)}" alt="Printer camera">` : c.look === "photo" ? `<div class="fb">${frameStack(PRINT3D_PICS.frames, "fr", (pr ?? 0) / 100)}</div>` : `<div class="gan"></div><div class="noz"></div><div class="bed"></div>
             ${Array.from({ length: done }, (_, i) => `<div class="lay" style="bottom:${19 + i * 6}px;background:${i % 2 ? g[1] : g[0]};width:${56 - Math.abs(i - layers / 2) * 2}px;margin-left:${-(56 - Math.abs(i - layers / 2) * 2) / 2}px"></div>`).join("")}`}</div>
           <div class="side">
             <div class="big2" data-tw="pp">${pr != null ? `${Math.round(pr)}%` : ""}</div>
