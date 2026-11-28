@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.31.0";
+const ROOST_VERSION = "1.32.0";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -7357,7 +7357,7 @@ class RoostFan extends RoostBase {
     const spin = (v) => (v > 0 ? Math.max(0.28, 2.4 - (v / 100) * 2.1).toFixed(2) : 0);
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       ${stageCss(this.dark, "0.75")}
-      .fpic{width:62%;margin:0 auto 6px}
+      .fpic{grid-column:1/-1;justify-self:center;width:min(62%,240px);margin:0 auto 6px}
       .card{${panelCss(p, c.radius)};padding:16px 18px;display:grid;grid-template-columns:${D}px minmax(0,1fr);align-items:center;column-gap:18px;row-gap:12px;position:relative}
       .chips{grid-column:1/-1}
       @container (max-width: 330px){:host .card{grid-template-columns:minmax(0,1fr)}:host .dial{justify-self:center}}

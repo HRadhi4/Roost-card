@@ -2,6 +2,21 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.32.0
+
+- **3D models for the machines in your home**, made in Blender, each moving with what the device is doing:
+  - **Air conditioner** (Roost Thermostat): the flap follows the swing (fixed, up and down, or left and right), blue air when cooling, orange when heating.
+  - **Fan**: the blades turn at the fan's speed, and it swings left and right when it oscillates.
+  - **Washing machine**: the drum rocks while washing, spins fast, and the door opens when it is done.
+  - **Air purifier**: the light ring shows how clean the air is; the fan turns faster at higher speeds.
+  - **Water heater**: its dial points to the water temperature and the lamp glows while it heats.
+  - **Garage door, rooftop water tank, pool, 3D printer, kitchen machines, router, power backup, wheelie bins, robot vacuum and front door with its smart lock.**
+- **3D model on or off.** Every one of these cards has a **3D model** switch at the top of its Look settings. Off brings back the 2D drawings, and you pick which one.
+- **Three new cards:** **Roost Sun** (sunrise to sunset, midday, and how much longer or shorter the day is than yesterday), **Roost Fridge** (fridge and freezer temperatures, open-door warnings, eco or quick-freeze modes) and **Roost Activity** (which rooms had something happen, and how long ago).
+- **Roost Agenda** has a month view. **Roost Graph** has look-back buttons (day, week, month, year). **Roost Automations** can check itself: automations that are not working, switched off, never ran, or quiet for a month.
+- **Snappier.** Card settings no longer redraw on every change in the home, and the 3D cards keep only two pictures on the page at a time and pause their motion when they are off screen.
+- The power backup's battery number sits straight on its little screen.
+
 ## 1.31.0
 
 - **Roost Car from every side.** The realistic petrol and electric cars now also come seen from the side, from the back corner and from above. Buttons under the car turn it: Front, Side, Back, Above.

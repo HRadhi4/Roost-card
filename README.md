@@ -119,8 +119,9 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 14. [Real-looking curtains, blinds, garage, plant, pet and pool](docs/tutorials/14-real-looks.md)
 15. [Guest Wi-Fi, Announce, Kitchen, Kids' internet, notes, deliveries, power backup](docs/tutorials/15-new-cards.md)
 16. [Your car: realistic, and more than one](docs/tutorials/16-your-car.md)
+17. [3D models of your machines, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
 
-## All 64 cards
+## All 67 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -181,6 +182,9 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Family notes** | Short sticky notes everyone sees on the tablet ("Buy milk", "Back at 8"), with who wrote them and when. Kept in a Home Assistant to-do list, so they are the same on every screen. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/notes.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/notes.gif" width="180" alt="Roost Family notes"></picture> |
 | **Roost Deliveries** | Parcels on their way, each with a step bar (ordered, on its way, out for delivery, delivered) and the day it comes. Works with parcel-tracking sensors such as 17TRACK. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/deliveries.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/deliveries.gif" width="180" alt="Roost Deliveries"></picture> |
 | **Roost Power backup** | The UPS: battery ring, how long the home keeps running in a power cut, power used, and what it keeps on. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/backup.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/backup.gif" width="180" alt="Roost Power backup"></picture> |
+| **Roost Sun** | Sunrise to sunset on an arc, midday, and how much longer or shorter the day is than yesterday. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/sun.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/sun.gif" width="180" alt="Roost Sun"></picture> |
+| **Roost Fridge** | Fridge and freezer temperatures, a warning when a door stays open, and eco or quick-freeze modes. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/fridge.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/fridge.gif" width="180" alt="Roost Fridge"></picture> |
+| **Roost Activity** | Which rooms had something happen, and how long ago. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/activity.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/activity.gif" width="180" alt="Roost Activity"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |
 | **Roost Values** | Your own settings in one card: numbers to slide, choices to tap, switches, short texts. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/values.gif" width="180" alt="Roost Values"> |

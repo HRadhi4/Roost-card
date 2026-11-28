@@ -1464,3 +1464,43 @@ cards:
 ```
 
 [← Back to the README](../README.md)
+
+### Roost Sun
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/sun.gif" width="320" alt="Roost sun card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/sun.gif" width="320" alt="Roost sun card in action, dark">
+
+Uses your home's location in Home Assistant; no device needed.
+```yaml
+type: custom:roost-sun
+show_noon: true      # when the sun is highest
+show_change: true    # minutes longer or shorter than yesterday
+```
+
+### Roost Fridge
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/fridge.gif" width="320" alt="Roost fridge card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/fridge.gif" width="320" alt="Roost fridge card in action, dark">
+
+```yaml
+type: custom:roost-fridge
+fridge: sensor.fridge_temperature
+fridge_target: 4                 # a number, or the fridge's climate
+freezer: sensor.freezer_temperature
+door: binary_sensor.fridge_door
+freezer_door: binary_sensor.freezer_door
+warn_after: 2                    # minutes a door may stay open
+modes: [switch.fridge_eco, switch.fridge_quick_freeze]
+```
+
+### Roost Activity
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/activity.gif" width="320" alt="Roost activity card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/activity.gif" width="320" alt="Roost activity card in action, dark">
+
+```yaml
+type: custom:roost-activity
+max: 8
+rooms:
+  - name: Living room
+    entities: [binary_sensor.living_motion, light.living]
+  - name: Kitchen
+    entities: [binary_sensor.kitchen_motion, binary_sensor.fridge_door]
+```
+
+### 3D model or 2D drawing
+The air conditioner, fan, washing machine, purifier, water heater, garage, tank, pool, 3D printer, kitchen, router, power backup, bins, robot vacuum and lock cards show a realistic 3D model. Turn it off under **Look → 3D model** to get the 2D drawings back. In YAML it is the card's `look: photo` (`show_unit: true` for the thermostat and fan, `door: photo` for the garage, `view: photo` for the vacuum).
