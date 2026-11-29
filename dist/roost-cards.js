@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.34.0";
+const ROOST_VERSION = "1.34.1";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -3026,7 +3026,7 @@ class RoostNav extends RoostBase {
     window.addEventListener("location-changed", this._onLoc);
     window.addEventListener("hashchange", this._onLoc);
     window.addEventListener("resize", this._onLoc);
-    // inside a Roost Dashboard screen the bar stays in its own space and fills it: across when the space is wide,
+    // inside a Roost Builder screen the bar stays in its own space and fills it: across when the space is wide,
     // down (a rail) when it is tall. Everywhere else nothing changes.
     this._inScreen = RoostNav.inScreen(this);
     if (this._inScreen) {
@@ -3038,7 +3038,7 @@ class RoostNav extends RoostBase {
   }
 
   static inScreen(el) {
-    for (let n = el; n; n = n.parentNode || n.host) if (n.localName === "roost-dashboard" || n.localName === "roost-dashboard-builder" || n.dataset?.roostScreen != null) return true;
+    for (let n = el; n; n = n.parentNode || n.host) if (/^roost-(dashboard|dashboard-builder|builder-screen|builder-studio)$/.test(n.localName || "") || n.dataset?.roostScreen != null) return true;
     return false;
   }
 
@@ -3300,7 +3300,7 @@ class RoostTopBar extends RoostBase {
 
   watched() { return []; }
 
-  extraSignature() { return `${this.followLook("roost-top-bar")}|${location.pathname}${location.hash}|${RoostFull.isOn() ? 1 : 0}|${this._hass?.themes?.darkMode ? 1 : 0}|${this.editing()}|${RoostNav.sideEdge()}|${RoostNav.topEdge()}|${this.canGo()}|${this._config?.show_clock ? new Date().getMinutes() : ""}`; }
+  extraSignature() { return `${this.isConnected && RoostNav.inScreen(this)}|${this.followLook("roost-top-bar")}|${location.pathname}${location.hash}|${RoostFull.isOn() ? 1 : 0}|${this._hass?.themes?.darkMode ? 1 : 0}|${this.editing()}|${RoostNav.sideEdge()}|${RoostNav.topEdge()}|${this.canGo()}|${this._config?.show_clock ? new Date().getMinutes() : ""}`; }
 
   editing() { return !!(this.preview || this.editMode || /[?&]edit=1/.test(location.search) || this.closest?.("hui-card-preview, hui-dialog-edit-card")); }
   set preview(v) { this._preview = v; this._sig = null; if (this._hass) this.hass = this._hass; }
@@ -3341,7 +3341,7 @@ class RoostTopBar extends RoostBase {
 
   getGridOptions() { return { columns: 12, rows: "auto" }; }
 
-  getCardSize() { return this._config?.fixed && !this.editing() ? 0 : 1; }
+  getCardSize() { return this._config?.fixed && !this.editing() && !RoostNav.inScreen(this) ? 0 : 1; }
 
   // which way you can go: the browser knows on most screens; elsewhere back works once you have moved
   canGo() {
@@ -3369,6 +3369,7 @@ class RoostTopBar extends RoostBase {
     window.addEventListener("hashchange", this._onLoc);
     window.addEventListener("resize", this._onLoc);
     if (this._config?.show_clock) this._tick = setInterval(this._onLoc, 20000);
+    this._onLoc(); // drawn again where it now is: on a page, or inside a Roost Builder screen
   }
 
   disconnectedCallback() {
@@ -3391,7 +3392,8 @@ class RoostTopBar extends RoostBase {
 
   render() {
     if (!this._hass || !this._config) return;
-    const c = this._config, p = this.p, g = this.colour(), editing = this.editing(), fixed = c.fixed && !editing;
+    // inside a Roost Builder screen the bar stays in its own space (never pinned over the whole page)
+    const c = this._config, p = this.p, g = this.colour(), scr = this.isConnected && RoostNav.inScreen(this), editing = this.editing() && !scr, fixed = c.fixed && !editing && !scr;
     const edge = fixed ? RoostNav.sideEdge() : 0, top = fixed ? RoostNav.topEdge() : 0, h = Number(c.bar_height) || 54;
     const [back, fwd] = this.canGo().split("").map((x) => x === "1");
     const title = String(c.title || "").trim() || this.pageName();

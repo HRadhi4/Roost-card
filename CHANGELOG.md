@@ -2,6 +2,11 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.34.1
+
+- **Top Bar inside a Roost Builder screen:** it stays in its own space on the screen (and in the builder's list of cards) instead of pinning itself to the top of the whole page, and shows no editing notes there. On dashboards nothing changes.
+- The navigation bar and the Top Bar recognise Roost Builder screens under the new name too.
+
 ## 1.34.0
 
 - **Robot vacuum, more real:**
