@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.34.1";
+const ROOST_VERSION = "1.35.0";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -976,10 +976,20 @@ class RoostBase extends HTMLElement {
   // Holding a card opens Roost's own details sheet; details: home-assistant keeps Home Assistant's window.
   moreInfo(entityId) {
     if (!entityId) return;
-    const d = this._config?.details || window.RoostDetails;
-    if (d === "home-assistant" || !window.RoostSheet) this.fire("hass-more-info", { entityId });
+    const c = this._config || {}, d = c.details || window.RoostDetails;
+    if (d === "off") return; // this card opens no pop-up
+    if (d === "home-assistant" || !window.RoostSheet) { this.fire("hass-more-info", { entityId }); return; }
     // the sheet uses the name and icon given on the card ("Living room AC"), not the device's own name ("Hvac")
-    else window.RoostSheet.open(entityId, null, entityId === this._config?.entity ? { name: this._config.name, icon: this._config.icon } : null);
+    const own = entityId === c.entity, pop = this.popLook();
+    window.RoostSheet.open(entityId, null, { ...(own ? { name: c.popup_title || c.name, icon: c.icon } : {}), pop });
+  }
+
+  // the pop-up's look, from the card's settings (nothing set: the pop-up as it always was)
+  popLook() {
+    const c = this._config || {}, n = (v) => (v === undefined || v === null || v === "" ? undefined : Number(v));
+    let g = null; try { if (c.popup_color && c.popup_color !== "lamp") g = this.colour("popup_color"); } catch (e) { g = null; }
+    return { place: c.popup_place, size: c.popup_size, glass: c.popup_background === "glass", radius: n(c.popup_radius), dim: n(c.popup_dim), g,
+      open: !!c.popup_open, more: c.popup_more !== false, close: n(c.popup_close) || 0 };
   }
 
   // text set while the card runs (not in its markup) goes through the same translation as the markup
@@ -1184,6 +1194,30 @@ function fitSchema(schema, data) {
 const BROKEN_FIELDS = { type: "expandable", name: "", title: "Not working right now", icon: "mdi:alert-circle-outline", schema: [
   { name: "out_of_order", label: "Not working: a note over the card", selector: { text: {} } },
 ] };
+// The pop-up a card opens when it is held: Roost's own (its look set here), Home Assistant's window, or none.
+const POPUP_FIELDS = { type: "expandable", name: "", title: "Pop-up (holding the card)", icon: "mdi:card-bulleted-outline", schema: [
+  { name: "details", label: "Pop-up", selector: pick([["roost", "Roost pop-up (its look below)"], ["home-assistant", "Home Assistant's own window"], ["off", "No pop-up"]]) },
+  { type: "grid", name: "", schema: [
+    { name: "popup_place", label: "Where it opens", selector: pick([["bottom", "From the bottom"], ["center", "In the middle"], ["side", "From the side"]]) },
+    { name: "popup_size", label: "Size", selector: pick([["small", "Small"], ["medium", "Medium"], ["large", "Large"], ["full", "Full screen"]]) },
+  ] },
+  { type: "grid", name: "", schema: [
+    { name: "popup_background", label: "Background", selector: pick([["solid", "Solid"], ["glass", "Frosted glass"]]) },
+    { name: "popup_radius", label: "Roundness", selector: slider(0, 40, 2) },
+  ] },
+  { name: "popup_dim", label: "Darkness behind it", selector: slider(0, 90, 5, "%") },
+  ...colourFields("popup_color", "Colour (empty: the device's own colour)"),
+  { name: "popup_title", label: "Title (empty: the card's name)", selector: { text: {} } },
+  { type: "grid", name: "", schema: [
+    { name: "popup_open", label: "Opens with everything shown", selector: { boolean: {} } },
+    { name: "popup_more", label: "History and details (more)", selector: { boolean: {} } },
+  ] },
+  { name: "popup_close", label: "Closes by itself after (0: stays open)", selector: slider(0, 120, 5, "s") },
+] };
+// what the settings show before they are changed (a card keeps today's pop-up until one is changed)
+const POPUP_SHOWN = { details: "roost", popup_place: "bottom", popup_size: "medium", popup_background: "solid", popup_radius: 32, popup_dim: 45, popup_more: true, popup_close: 0 };
+const NO_POPUP = ["roost-nav", "roost-top-bar", "roost-page", "roost-fullscreen", "roost-title", "roost-theme", "roost-popup", "roost-swipe"];
+
 const SURFACE_FIELDS = (nav) => ({ type: "expandable", name: "", title: "See-through (frosted glass)", icon: "mdi:blur", schema: [
   ...(nav ? [] : [{ name: "surface", label: "Background", selector: pick([["solid", "Solid"], ["frosted", "Frosted glass"], ["clear", "Clear (no background)"]]) }]),
   { type: "grid", name: "", schema: [{ name: "opacity", label: "How solid (%)", selector: slider(0, 100, 5, "%") }, { name: "blur", label: "Blur", selector: slider(0, 40, 2) }] },
@@ -1342,7 +1376,7 @@ class RoostEditor extends HTMLElement {
     const LANG = { name: "language", label: "Language of this card", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: "Like Home Assistant (or this screen's choice)" }, { value: "en", label: "English" }, { value: "ar", label: "العربية · Arabic, right to left" }] } } };
     const NUMS = { name: "numerals", label: "Numbers in Arabic", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: "Like this screen's choice" }, { value: "western", label: "Arabic numerals · 1 2 3" }, { value: "eastern", label: "Indian numerals · ١ ٢ ٣" }] } } };
     const ownNums = ["roost-clock", "roost-prayer"].includes(cls.tag);
-    const more = [...(noBroken ? [] : BROKEN_FIELDS.schema), ...(noSurface ? [] : SURFACE_FIELDS(cls.tag === "roost-nav").schema), WHO, LANG, ...(ownNums ? [] : [NUMS])];
+    const more = [...(noBroken ? [] : BROKEN_FIELDS.schema), ...(noSurface ? [] : SURFACE_FIELDS(cls.tag === "roost-nav").schema), ...(NO_POPUP.includes(cls.tag) ? [] : [POPUP_FIELDS]), WHO, LANG, ...(ownNums ? [] : [NUMS])];
     // the card's main look choice, drawn as small live pictures (not for bars that stick to the screen edge)
     const styleKey = ["roost-nav", "roost-top-bar", "roost-page", "roost-panel", "roost-fullscreen", "roost-popup"].includes(cls.tag) ? null
       : STYLE_KEYS.find((k) => { const f = findField(form.schema, k); const o = f?.selector?.select?.options; return o && o.length >= 2 && o.length <= 8; }) || null;
@@ -1353,7 +1387,7 @@ class RoostEditor extends HTMLElement {
     const sections = arrangeSchema(drop(form.schema), more, styleKey);
     const top = sections.filter((x) => x.title === "Device"), rest = sections.filter((x) => x.title !== "Device");
     this._shows = (sections.find((x) => x.title === "What it shows")?.schema || []).flatMap((f) => (f.type === "grid" ? f.schema : [f])).filter((f) => f.selector?.boolean).map((f) => f.name);
-    this._data = { ...cls.defaults, ...this._config };
+    this._data = { ...(NO_POPUP.includes(cls.tag) ? {} : POPUP_SHOWN), ...cls.defaults, ...this._config };
     if (!this._form) {
       const onChange = (ev) => {
         ev.stopPropagation();
@@ -3162,7 +3196,7 @@ class RoostNav extends RoostBase {
       ${full ? `nav{align-items:center;padding:16px 12px;gap:10px;box-sizing:border-box;${fixed ? "" : "min-height:480px;"}}a{width:48px;min-width:48px;min-height:48px;padding:0}a span{display:none}` : ""}
       .grow{flex:1 1 auto}
       ${scr ? `:host{height:100%}nav{width:100%!important;height:100%;max-width:none!important;margin:0!important;box-sizing:border-box;min-height:0!important}
-        ${rail ? "nav{justify-content:space-evenly;align-items:stretch}nav a{width:auto}" : "nav{align-items:center;align-content:center}"}` : ""}
+        ${rail ? (full ? ":host nav{align-items:center;padding:16px 12px;gap:10px}" : "nav{justify-content:space-evenly;align-items:center}") : "nav{align-items:center;align-content:center}"}` : ""}
       .logo{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden;
         background:linear-gradient(135deg,${g[0]},#38BDF8);color:#fff;font-weight:700;font-size:20px;box-shadow:0 8px 24px -6px ${g[2]}}
       .logo img{width:100%;height:100%;object-fit:cover}
@@ -12343,7 +12377,11 @@ const RoostSheet = {
     const root = host.attachShadow({ mode: "open" });
     document.body.appendChild(host);
     RoostLayer.hold(host);
-    this.el = { host, root, id: entityId, room: room || null, full: false, hist: null, last: null, own: own || null };
+    const pop = own?.pop || {};
+    this.el = { host, root, id: entityId, room: room || null, full: !!pop.open && pop.more !== false, hist: null, last: null, own: own || null, pop };
+    // closes by itself after a while; touching it starts the wait again
+    if (pop.close > 0) { const el = this.el, wait = () => { clearTimeout(el.shut); el.shut = setTimeout(() => { if (this.el === el) this.close(); }, pop.close * 1000); };
+      wait(); root.addEventListener("pointerdown", wait, true); root.addEventListener("keydown", wait, true); }
     this._key = (e) => { if (e.key === "Escape") this.close(); };
     window.addEventListener("keydown", this._key);
     this._tick = setInterval(() => {
@@ -12357,7 +12395,7 @@ const RoostSheet = {
   },
   close() {
     if (!this.el) return;
-    clearInterval(this._tick); window.removeEventListener("keydown", this._key);
+    clearInterval(this._tick); clearTimeout(this.el.shut); window.removeEventListener("keydown", this._key);
     RoostLayer.free(this.el.host); this.el.host.remove(); this.el = null;
   },
   // a short settle at the end of a drag: quick at first, gentle at the end
@@ -12610,6 +12648,20 @@ const RoostSheet = {
     el.root.querySelector('[data-act="go"]')?.addEventListener("click", () => { const path = rm.path; this.close(); history.pushState(null, "", path); window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } })); });
   },
   iconFor(d) { return { light: "mdi:lightbulb", switch: "mdi:power-socket-uk", fan: "mdi:fan", climate: "mdi:snowflake", cover: "mdi:curtains", media_player: "mdi:television", humidifier: "mdi:air-humidifier", input_boolean: "mdi:toggle-switch", lock: "mdi:lock", vacuum: "mdi:robot-vacuum" }[d] || "mdi:circle-outline"; },
+  // the look chosen on the card: where it opens, its size, glass, roundness and how dark it gets behind it
+  popCss(el, dark) {
+    const o = el.pop || {}; if (!o.place && !o.size && !o.glass && o.radius == null && o.dim == null) return "";
+    const W = { small: 380, medium: 560, large: 760 }[o.size] || 560, r = o.radius != null ? o.radius : 32, place = o.place || "bottom", full = o.size === "full";
+    let css = "";
+    if (o.dim != null) css += `.dim{background:rgba(${dark ? "5,6,16" : "22,25,54"},${Math.max(0, Math.min(90, o.dim)) / 100})}`;
+    if (o.glass) css += `.sh{background:${dark ? "rgba(20,24,49,.72)" : "rgba(255,255,255,.72)"};-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}`;
+    if (full) css += `.sh{inset:0;max-width:none;max-height:none;height:100%;border-radius:0;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}`;
+    else if (place === "center") css += `.sh{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(${W}px,calc(100vw - 24px));max-width:none;border-radius:${r}px;padding-bottom:24px;max-height:${el.full ? 88 : 70}vh}.hd{display:none}`;
+    else if (place === "side") css += `.sh{top:0;bottom:0;left:auto;right:auto;inset-inline-start:auto;inset-inline-end:0;margin:0;width:min(${W}px,calc(100vw - 24px));max-width:none;max-height:none;border-radius:0;border-start-start-radius:${r}px;border-end-start-radius:${r}px;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}`;
+    else css += `.sh{max-width:${W}px;border-radius:${r}px ${r}px 0 0}`;
+    return css;
+  },
+
   css(p, g, dark, el) {
     const sheetBg = dark ? "#141831" : "#FFFFFF";
     return `
@@ -12666,21 +12718,21 @@ const RoostSheet = {
     el.last = s;
     if (el.hist === null) { el.hist = []; this.history(el.id); }
     const dark = !!h.themes?.darkMode, p = PALETTE[dark ? "dark" : "light"], dom = el.id.split(".")[0];
-    const { g } = this.look(dom, s), a = s.attributes;
+    let { g } = this.look(dom, s); const a = s.attributes; if (el.pop?.g) g = el.pop.g;
     const name = el.own?.name || a.friendly_name || el.id;
     const icon = el.own?.icon || a.icon || { light: "mdi:lightbulb", switch: "mdi:power-socket-uk", climate: "mdi:snowflake", cover: "mdi:curtains", lock: "mdi:lock", media_player: "mdi:television", fan: "mdi:fan", sensor: "mdi:thermometer", binary_sensor: "mdi:door", scene: "mdi:palette", script: "mdi:script-text-play", automation: "mdi:robot",
       camera: "mdi:cctv", alarm_control_panel: "mdi:shield-home", vacuum: "mdi:robot-vacuum", water_heater: "mdi:water-boiler", person: "mdi:account", device_tracker: "mdi:cellphone-marker", weather: "mdi:weather-partly-cloudy",
       select: "mdi:format-list-bulleted", input_select: "mdi:format-list-bulleted", number: "mdi:ray-vertex", input_number: "mdi:ray-vertex", update: "mdi:package-up", humidifier: "mdi:air-humidifier", siren: "mdi:bullhorn" }[dom] || "mdi:information-outline";
     const attrs = Object.entries(a).filter(([k, v]) => !["friendly_name", "icon", "entity_picture", "supported_features", "supported_color_modes", "color_mode", "hvac_modes", "fan_modes", "preset_modes", "swing_modes", "effect_list", "source_list", "sound_mode_list", "entity_id", "attribution", "device_class", "state_class", "unit_of_measurement", "restored", "editable", "id", "min_mireds", "max_mireds", "min_color_temp_kelvin", "max_color_temp_kelvin", "xy_color", "hs_color", "rgb_color", "rgbw_color", "rgbww_color"].includes(k) && v != null && (typeof v !== "object")).slice(0, 14);
-    el.root.innerHTML = `<style>${this.css(p, g, dark, el)}</style>
+    el.root.innerHTML = `<style>${this.css(p, g, dark, el)}${this.popCss(el, dark)}</style>
     <div class="dim" data-act="close"></div>
     <div class="sh" role="dialog" aria-modal="true" aria-label="${esc(name)}">
       <button class="hd" data-act="grow" aria-label="${el.full ? "Show less" : "Show more"}"></button>
       <div class="hdr"><span class="ic"><ha-icon icon="${esc(icon)}"></ha-icon></span><span class="nm"><b>${esc(name)}</b><span>${esc(this.headLine(s))}</span></span>
         <button class="x" data-act="close" aria-label="Close"><ha-icon icon="mdi:close"></ha-icon></button></div>
       ${this.main(s, g, p)}
-      ${el.full ? this.more(s, g, p, attrs)
-    : `<button class="more" data-act="grow">Swipe up for more</button>`}
+      ${el.pop?.more === false ? "" : el.full ? this.more(s, g, p, attrs)
+    : `<button class="more" data-act="grow">${!el.pop?.place || el.pop.place === "bottom" ? "Swipe up for more" : "Show more"}</button>`}
     </div>`;
     this.wire(s, g);
     try { RoostLang.apply(el.host, el.root, {}); } catch (e) { /* words stay */ }
@@ -12768,6 +12820,7 @@ const RoostSheet = {
     const sheet = () => root.querySelector(".sh");
     const start = (x, y, t) => {
       if (t.closest?.("[data-bar]") || el.g?.active) return;
+      if ((el.pop?.place && el.pop.place !== "bottom") || el.pop?.size === "full") return; // only the sheet from the bottom is pulled
       const n = sheet(); n.getAnimations?.().forEach((an) => an.cancel());
       el.g = { active: true, x0: x, y0: y, h0: n.getBoundingClientRect().height, mode: null, wasFull: el.full, ly: y, lt: performance.now(), v: 0, dy: 0 };
       el.busy = true;
@@ -13634,6 +13687,8 @@ const RoostFull = {
     if (el.dataset.icon !== icon) { el.dataset.icon = icon; el.innerHTML = `<ha-icon icon="${esc(icon)}" style="--mdc-icon-size:22px"></ha-icon>`; }
   },
 };
+// Roost Builder screens hand their wall screen to this, so the full screen buttons work on them too
+if (!window.RoostFull) window.RoostFull = RoostFull;
 
 RoostFull.start();
 

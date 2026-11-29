@@ -2,6 +2,18 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.35.0
+
+- **Pop-up settings on every card** (Pop-up, in the card's settings):
+  - **Pop-up on or off:** Roost's pop-up, Home Assistant's own window, or no pop-up at all when the card is held.
+  - **Where it opens:** from the bottom (as before), in the middle, or from the side (the other side in Arabic).
+  - **Size:** small, medium, large or full screen.
+  - **Look:** solid or frosted glass, how round its corners are, how dark it gets behind it, and its own colour.
+  - **Title** of your own, **opens with everything shown**, **history and details** on or off, and **closes by itself** after a number of seconds.
+  - Nothing changes on a card until one of these is set.
+- **Navigation rail inside a Roost Builder screen:** its buttons and picture are centred and spaced exactly as on a dashboard.
+- **Full screen buttons work on Roost Builder wall screens:** switching full screen off brings Home Assistant's top bar and side menu back, and on again hides them.
+
 ## 1.34.1
 
 - **Top Bar inside a Roost Builder screen:** it stays in its own space on the screen (and in the builder's list of cards) instead of pinning itself to the top of the whole page, and shows no editing notes there. On dashboards nothing changes.
