@@ -866,6 +866,24 @@ class RoostBase extends HTMLElement {
    * A coloured pill that slides from the old choice to the new one (bottom bar, room pills).
    * `box` holds the buttons; the pill is drawn behind `on`. `memo` remembers where it was, across pages too.
    */
+  fitPills() {
+    const c = this._config || {}, size = Math.max(9, Number(c.pill_text_size) || 13);
+    this.shadowRoot?.querySelectorAll(".pill").forEach((b) => {
+      const lb = b.querySelector("span.lb"); if (!lb) return;
+      Object.assign(lb.style, { fontSize: "", whiteSpace: "", lineHeight: "", textAlign: "" }); b.style.removeProperty("min-width"); let fs = size;
+      const over = () => b.scrollWidth > b.clientWidth + 1 || lb.scrollWidth > lb.clientWidth + 1;
+      // smaller first; then a name of two or more words may take two lines (never more); then smaller again;
+      // if it still does not fit, the button grows to its name, and the bar scrolls
+      while (over() && fs > Math.min(size, 11)) { fs -= 0.5; lb.style.fontSize = `${fs}px`; }
+      if (over() && /\s/.test(lb.textContent.trim())) {
+        Object.assign(lb.style, { whiteSpace: "normal", lineHeight: "1.1", textAlign: "center" });
+        if (lb.getBoundingClientRect().height > fs * 1.1 * 2 + 2 || over()) Object.assign(lb.style, { whiteSpace: "", lineHeight: "", textAlign: "" });
+      }
+      while (over() && fs > 9) { fs -= 0.5; lb.style.fontSize = `${fs}px`; }
+      if (over()) b.style.setProperty("min-width", `${Math.ceil(b.scrollWidth)}px`, "important");
+    });
+  }
+
   slidePill(box, on, memo, css) {
     if (!box || !on) return;
     let ind = box.querySelector(":scope > .ind");
@@ -3608,7 +3626,7 @@ class RoostRooms extends RoostBase {
   static get roomCards() { return true; }
   static get defaults() {
     return { rooms: [], columns: 2, gap: 8, color: "active", show_names: "active", active_style: "filled", background: "solid",
-      pill_shape: "pill", pill_height: 40, pill_icon_size: 20, pill_align: "spread", show_count: false,
+      pill_shape: "pill", pill_height: 40, pill_icon_size: 20, pill_text_size: 13, fit_text: true, pill_align: "spread", show_count: false,
       tile_size: "large", tile_shape: "square", tile_fill: "gradient", tile_glow: "soft", tile_radius: 22, auto_colors: true,
       swipe: true, remember: true, start_room: "", theme: "auto", follow: false, follow_pause: 2, follow_tracker: "" };
   }
@@ -3715,6 +3733,10 @@ class RoostRooms extends RoostBase {
           { type: "grid", name: "", schema: [
             { name: "pill_height", label: "Button height", selector: slider(32, 64, 2) },
             { name: "pill_icon_size", label: "Icon size", selector: slider(14, 32) },
+          ] },
+          { type: "grid", name: "", schema: [
+            { name: "pill_text_size", label: "Text size", selector: slider(9, 22) },
+            { name: "fit_text", label: "Shrink a long name to fit its button", selector: { boolean: {} } },
           ] },
           { name: "show_count", label: "Show how many things are on in each room", selector: { boolean: {} } },
         ] },
@@ -3868,7 +3890,7 @@ class RoostRooms extends RoostBase {
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .bar{border-radius:${c.pill_shape === "pill" ? 999 : rad + 4}px;border:1px solid ${c.background === "none" ? "transparent" : p.border};background:${c.background === "none" ? "transparent" : c.background === "glass" ? `color-mix(in srgb, ${p.panel} 60%, transparent);backdrop-filter:blur(14px)` : p.panel};padding:4px;margin-bottom:16px}
       .pills{display:flex;gap:2px;justify-content:${c.pill_align === "start" ? "flex-start" : c.pill_align === "center" ? "center" : "space-between"};overflow-x:auto;scrollbar-width:none;padding:8px 12px 18px;margin:-8px -12px -18px}
-      ${Number(c.pill_width) > 0 ? `.pill{flex:0 0 ${Number(c.pill_width)}px!important;padding:0 8px!important;white-space:normal!important;line-height:1.15;text-align:center}` : c.pill_align === "fill" ? ".pill{flex:1 1 0!important;padding:0 8px!important;min-width:0;white-space:normal!important;line-height:1.15;text-align:center}" : ""}
+      ${Number(c.pill_width) > 0 ? `.pill{flex:0 0 ${Number(c.pill_width)}px!important;padding:0 8px!important;white-space:normal!important;line-height:1.15;text-align:center}` : c.pill_align === "fill" ? `.pill{flex:1 1 0!important;padding:0 8px!important;min-width:0;white-space:normal!important;line-height:1.15;text-align:center}${c.show_names === "active" ? ".pill.on{flex:0 1 auto!important;min-width:0!important;padding:0 14px!important;white-space:nowrap!important}" : ""}` : ""}
       .pills::-webkit-scrollbar{display:none}
       .head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
       .head .bar{flex:${c.pill_align === "fill" ? "1 1 440px" : "0 1 auto"};min-width:0;padding:4px}
@@ -3876,7 +3898,8 @@ class RoostRooms extends RoostBase {
       .clim{display:flex;gap:16px;font-size:14px;color:${p.muted};flex:none}
       .clim span{display:flex;align-items:center;gap:6px}.clim ha-icon{--mdc-icon-size:16px}
       .pill{position:relative;flex:0 0 auto;min-height:${ph}px;min-width:${ph + 8}px;border-radius:${rad}px;border:0;background:transparent;color:${p.muted};
-        display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+        display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;font:inherit;font-size:${Math.max(9, Number(c.pill_text_size) || 13)}px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+      .pill>span.lb{min-width:0}
       ${c.active_style === "soft" ? `.pill.on{background:${g[0]}2E;color:${g[this.dark ? 1 : 0]}}`
     : c.active_style === "line" ? `.pill.on{color:${g[this.dark ? 1 : 0]}}.pill.on::after{content:"";position:absolute;bottom:4px;left:28%;right:28%;height:3px;border-radius:3px;background:linear-gradient(90deg,${g[0]},${g[1]})}`
       : `.pill.on{color:${g[3]}}`}
@@ -3892,7 +3915,7 @@ class RoostRooms extends RoostBase {
       .empty{grid-column:1/-1;padding:22px;border-radius:20px;border:1px dashed ${p.border};color:${p.muted};text-align:center;font-size:14px;line-height:1.4}
     </style>
     ${clim ? '<div class="head">' : ""}<div class="bar"><div class="pills" role="tablist">${c.rooms.map((r, i) => (r.hidden ? "" : `<button class="pill ${i === this._active ? "on" : ""}" role="tab" aria-selected="${i === this._active}" data-i="${i}" aria-label="${esc(r.name)}">
-      ${r.icon && c.show_names !== "names" ? `<ha-icon icon="${esc(r.icon)}"></ha-icon>` : ""}${showName(i) || !r.icon ? `<span>${esc(r.name)}</span>` : ""}${counts[i] ? `<span class="cnt">${counts[i]}</span>` : ""}</button>`)).join("")}</div></div>${clim ? `${clim}</div>` : ""}
+      ${r.icon && c.show_names !== "names" ? `<ha-icon icon="${esc(r.icon)}"></ha-icon>` : ""}${showName(i) || !r.icon ? `<span class="lb">${esc(r.name)}</span>` : ""}${counts[i] ? `<span class="cnt">${counts[i]}</span>` : ""}</button>`)).join("")}</div></div>${clim ? `${clim}</div>` : ""}
     ${c.rooms.map((r, i) => `<div class="room" data-room="${i}" ${i === this._active ? "" : "hidden"}>${(this._cards[i] || []).length ? "" : '<div class="empty t">No devices in this room yet. Edit the card and pick some under “Devices in this room”.</div>'}</div>`).join("")}`;
     this.shadowRoot.querySelectorAll(".room").forEach((box) => {
       const i = +box.dataset.room;
@@ -3921,6 +3944,10 @@ class RoostRooms extends RoostBase {
       }
     });
     this.shadowRoot.querySelectorAll(".pill").forEach((b) => b.addEventListener("click", () => this.go(+b.dataset.i)));
+    // a name that does not fit its button gets smaller until it does (never cut off), and the bar is checked again when
+    // fonts load or it changes size
+    if (c.fit_text !== false) { const fit = () => this.fitPills(); fit(); document.fonts?.ready?.then(fit);
+      if (window.ResizeObserver) { this._fitRo?.disconnect(); const bar = this.shadowRoot.querySelector(".pills"); if (bar) { this._fitRo = new ResizeObserver(() => fit()); this._fitRo.observe(bar); } } }
     if (c.active_style !== "soft" && c.active_style !== "line") {
       const box = this.shadowRoot.querySelector(".pills"), onp = box?.querySelector(".pill.on");
       (window.requestAnimationFrame || setTimeout)(() => this.slidePill(box, onp, this._pillMemo || (this._pillMemo = {}),

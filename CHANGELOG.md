@@ -2,6 +2,11 @@
 
 Every version of Roost Cards, newest first.
 
+## Next
+
+- **Roost Rooms Selector: names always fit their buttons.** A name too long for its button gets smaller (a name of two words may take two lines); if it still does not fit, the button grows to it. Never cut off, never spilling out. With "Same width, filling the bar", the chosen room's button takes the room its name needs.
+- **Text size** for the room buttons, and a switch to turn the shrinking off.
+
 ## 1.36.0
 
 - **The card settings in Arabic.** When Home Assistant (or the screen's Roost language button) is set to Arabic, every Roost card's settings form speaks Arabic and runs right to left: labels, section titles, help lines and choices.
