@@ -2,8 +2,12 @@
 
 Every version of Roost Cards, newest first.
 
-## Next
+## 1.37.0
 
+- **Box and text, on every card:** a new section in each card's settings to pick the box colour (the Roost style, one colour of your own, or a Roost colour with the same soft gradient as the Roost buttons), the text colour, the box shape (rounded corners, square corners, pill or a **circle**), the font, and the size of the text and buttons. On a chosen box colour the text turns dark or light by itself so it stays easy to read. A card that lights up when on keeps its colour.
+- **Nothing runs into anything:** with a circle or bigger text, everything inside the card is made smaller together until it fits in its box, so words and buttons never overlap or get cut off.
+- **Your own pop-up, made of blocks:** a card can open a pop-up you make yourself in Roost Builder: titles, text, icons, buttons that do anything (switch a device, run a scene or script, call any action, open a page or a link), switches, sliders, values, pictures, space, and whole Roost cards, side by side on a grid. A button can close the pop-up after it runs.
+- **Pop-ups can be changed fully:** besides where it opens, its size, roundness and darkness, a card's pop-up now has its own box colour, text colour, font and size of text and buttons.
 - **Roost Rooms Selector: names always fit their buttons.** A name too long for its button gets smaller (a name of two words may take two lines); if it still does not fit, the button grows to it. Never cut off, never spilling out. With "Same width, filling the bar", the chosen room's button takes the room its name needs.
 - **Text size** for the room buttons, and a switch to turn the shrinking off.
 
