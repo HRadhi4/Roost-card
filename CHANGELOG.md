@@ -2,6 +2,10 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.36.0
+
+- **The card settings in Arabic.** When Home Assistant (or the screen's Roost language button) is set to Arabic, every Roost card's settings form speaks Arabic and runs right to left: labels, section titles, help lines and choices.
+
 ## 1.35.0
 
 - **Pop-up settings on every card** (Pop-up, in the card's settings):
