@@ -2,11 +2,14 @@ import json, re, sys
 sys.path.insert(0, '.')
 from icons import ICONS
 from icons2 import ICONS2
-ICONS = {**ICONS, **ICONS2}
+from icons3 import ICONS3
+from icons4 import ICONS4
+ICONS = {**ICONS, **ICONS2, **ICONS3, **{k: (v[0], v[1], '') for k, v in ICONS4.items()}}
 from picosvg.svg import SVG
 def paths(inner, stroke, w=1.7):
+    if not inner: return ""
     g = f'<g fill="none" stroke="#000" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{inner}</g>' if stroke else f'<g fill="#000">{inner}</g>'
-    svg = SVG.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{g}</svg>').topicosvg(ndigits=2)
+    svg = SVG.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{g}</svg>').topicosvg(ndigits=1)
     ds = [p.d for p in svg.shapes()]
     return " ".join(ds)
 out = {}
