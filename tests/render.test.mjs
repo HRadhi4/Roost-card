@@ -204,6 +204,14 @@ const cases = [
   ["roost-sensors", { style: "scale", entities: ["sensor.cabinet", { entity: "sensor.hum", comfort_min: 35, comfort_max: 55 }, "sensor.power"] }],
   ["roost-sensors", { style: "rows", color_by: "fixed", color: "teal", entities: ["sensor.cabinet", "sensor.hum", { entity: "sensor.power", min: 0, max: 3000 }] }],
   ["roost-sensors", { style: "line", show_icon: false, show_name: false, entities: [{ entity: "sensor.cabinet", above: 30 }] }],
+  ["roost-scenes", { layout: "list", items: [{ entity: "scene.missing", name: "Night kitchen", color: "amber", subtitle: "Kitchen" }, { name: "Run", color: "green" }] }],
+  ["roost-scenes", { layout: "list", list_mark: "icon", list_columns: "2", items: [{ entity: "script.missing", name: "Close blinds" }] }],
+  ["roost-light", { entity: "light.evil", look: "colour", entities: ["light.missing"] }],
+  ["roost-light", { entity: "light.missing", look: "colour" }],
+  ["roost-notes", { sample: true, look: "pad" }],
+  ["roost-media", { entity: "media_player.missing", cover_colours: true }],
+  ["roost-device", { device: "missing", look: "small" }],
+  ["roost-device", { device: "missing", name: "Fridge", icon: "roost:fridge" }],
 ];
 let fails = 0;
 for (const dark of [true, false]) {

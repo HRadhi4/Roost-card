@@ -5882,6 +5882,7 @@ class RoostMedia extends RoostBase {
   // text always reads well. A cover from another website that may not be read leaves the card as it is.
   artTint(url) {
     const put = (t) => { const card = this.shadowRoot.querySelector(".card"); if (!t || !card) return; card.style.setProperty("--tb", t.bg); card.style.setProperty("--tg", t.glow); card.classList.add("tint"); };
+    this._artWant = url;
     if (this._art?.url === url) return put(this._art.t);
     const im = new Image(); im.crossOrigin = "anonymous";
     im.onload = () => { let t = null; try {
@@ -5894,8 +5895,8 @@ class RoostMedia extends RoostBase {
       const deep = (c3) => { const l = luma(c3), f = l > 0.32 ? 0.32 / l : 1; return c3.map((v) => Math.round(v * f)); };
       t = { bg: `linear-gradient(135deg,rgb(${deep(left).join(",")}),rgb(${deep(right).map((v) => Math.round(v * 0.75)).join(",")}))`, glow: `rgb(${all.map(Math.round).join(",")})` };
     } catch (e) { t = null; }
-      this._art = { url, t }; put(t); };
-    im.onerror = () => { this._art = { url, t: null }; };
+      this._art = { url, t }; if (this._artWant === url) put(t); };
+    im.onerror = () => { if (this._artWant === url) this._art = { url, t: null }; };
     im.src = url;
   }
 
@@ -11550,7 +11551,7 @@ class RoostDevice extends RoostValues {
     const settable = d === "number" || d === "input_number", now = num(s?.state), dec = String(step).includes(".") ? String(step).split(".")[1].length : 0;
     if (this._want != null && now != null && Math.abs(now - this._want) < step / 2) this._want = null;
     const want = this._want, moving = want != null, show = (v) => `${fmt(v, Math.max(dec, 1))}${unit === "°C" || unit === "°F" ? "°" : unit ? ` ${unit}` : ""}`;
-    const val = !s ? "—" : now == null ? nice(s.state) : moving ? `${show(now)} → ${show(want)}` : show(now);
+    const val = !s ? "Not found" : now == null ? nice(s.state) : moving ? `${show(now)} → ${show(want)}` : show(now);
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .sm{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;cursor:pointer;transition:background .12s;
         background:${moving ? "linear-gradient(135deg,#FF7A45,#E8452C)" : p.off};border:1px solid ${moving ? "transparent" : p.border};${moving ? "" : p.fx || ""};color:${moving ? "#fff" : p.text}}
