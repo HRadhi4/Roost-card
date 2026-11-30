@@ -26,7 +26,7 @@ MAP = {
  "washing-machine":"washer","printer-outline":"printer","speaker":"speaker","power-socket":"plug","flower":"garden","balcony":"balcony","silverware-fork-knife":"dining","shower":"shower","gate-arrow-right":"gate",
  "radar":"presence","shield-check-outline":"alarm","import":"download","arrow-up-bold-circle-outline":"arrow-up","arrow-down-bold-circle-outline":"arrow-down","chevron-up-box-outline":"chevron-up","chevron-down-box-outline":"chevron-down",
  "arrow-expand-horizontal":"expand","arrow-collapse-horizontal":"collapse","arrow-expand-vertical":"expand","arrow-collapse-up":"collapse","view-split-vertical":"split","eye-off":"eye-off",
- "open-in-app":"expand","pencil-outline":"pencil","phone-rotate-portrait":"rotate","crop-portrait":"phone","crop-landscape":"tablet","download-outline":"download","numeric":"text","chip-outline":"chip",
+ "open-in-app":"expand","view-column-outline":"grid","view-agenda-outline":"grid","view-split-vertical":"split","crop-portrait":"phone","pencil-outline":"pencil","phone-rotate-portrait":"rotate","crop-portrait":"phone","crop-landscape":"tablet","download-outline":"download","numeric":"text","chip-outline":"chip",
 }
 missing=[v for v in MAP.values() if v not in d]
 assert not missing, missing
