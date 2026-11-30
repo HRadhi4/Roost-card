@@ -4,14 +4,14 @@ from icons import ICONS
 from icons2 import ICONS2
 ICONS = {**ICONS, **ICONS2}
 from picosvg.svg import SVG
-def paths(inner, stroke):
-    g = f'<g fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{inner}</g>' if stroke else f'<g fill="#000">{inner}</g>'
+def paths(inner, stroke, w=1.7):
+    g = f'<g fill="none" stroke="#000" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{inner}</g>' if stroke else f'<g fill="#000">{inner}</g>'
     svg = SVG.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{g}</svg>').topicosvg(ndigits=2)
     ds = [p.d for p in svg.shapes()]
     return " ".join(ds)
 out = {}
 for name, (kw, line, tone) in ICONS.items():
-    out[name] = {"p": paths(line, True), "s": paths(tone, False), "k": kw}
+    out[name] = {"p": paths(line, True), "s": paths(tone, False), "k": kw, "t": paths(line, True, 1.2)}
 json.dump(out, open('/tmp/icv/roost-icons.json', 'w'))
 # preview sheet
 cells = []

@@ -239,9 +239,16 @@ Every setting of every card, with YAML to copy: **[docs/cards.md](docs/cards.md)
 
 ## Roost icons
 
-Roost Cards comes with its own two-tone icon pack, drawn for Roost: a line drawing with a soft filled part. Type **roost:** in any icon picker in Home Assistant (in any card, not only Roost) to see them all, for example `roost:fridge`, `roost:ac`, `roost:majlis` or `roost:sandstorm`. There are 210: every room, furniture, kitchen and bathroom things, lights, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, garden, transport, family, health, cleaning, travel and places. They are part of Roost Cards, so nothing is loaded from the internet.
+Roost Cards comes with its own icon pack, drawn for Roost: 210 icons for the home (every room, furniture, kitchen and bathroom things, lights, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, garden, transport, family, health, cleaning, travel and places). It comes in two sets:
 
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/icons.png" width="640" alt="The Roost icons">
+- **roost:** thin lines, light and calm on a tile, for example `roost:fridge`, `roost:ac` or `roost:majlis`.
+- **roost-duo:** the same drawings in a bolder line with a soft filled part, for example `roost-duo:fridge`.
+
+Type **roost** in any icon picker in Home Assistant to see them (they work in any card, not only Roost). They are part of Roost Cards, so nothing is loaded from the internet.
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/icons.png" width="640" alt="The Roost icons, thin lines">
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/icons-duo.png" width="640" alt="The Roost icons, two-tone">
 
 ## Keep your Home Assistant up to date automatically
 

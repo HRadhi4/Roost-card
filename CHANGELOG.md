@@ -2,6 +2,10 @@
 
 Every version of Roost Cards, newest first.
 
+## Next
+
+- **Roost icons in thin lines:** `roost:` icons are now thin, line-only drawings, light and calm on a tile, and the main devices (fridge, oven, microwave, washer, dryer, dishwasher, AC, TV, speaker, router, car, fan, lock, door and more) have more detail. The two-tone set is still there as `roost-duo:`.
+
 ## 1.38.0
 
 - **Roost icons:** a two-tone icon pack drawn for Roost (a line drawing with a soft filled part), 210 icons for the home: every room and piece of furniture, kitchen and bathroom things, lights, AC and heating, curtains and blinds, doors, locks and every kind of sensor, energy and water, electronics, weather, the garden, cars and bikes, family, health, cleaning, travel and places, and local touches such as a dallah, incense burner, majlis, mosque, crescent and prayer mat. Type **roost:** in any icon picker in Home Assistant to use them in any card.
