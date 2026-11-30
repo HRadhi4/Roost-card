@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Next
 
+- **On and off, your way:** cards with an on/off control (Tile, Light, Values, Device, Automations, Curtain, Kids) have a new choice in **Box and text**: a switch, the words On and Off, a round power button, or a pill that fills with colour when on. It follows the card's colours and speaks Arabic.
 - **Roost icons in thin lines:** `roost:` icons are now thin, line-only drawings, light and calm on a tile, and the main devices (fridge, oven, microwave, washer, dryer, dishwasher, AC, TV, speaker, router, car, fan, lock, door and more) have more detail. The two-tone set is still there as `roost-duo:`.
 
 ## 1.38.0

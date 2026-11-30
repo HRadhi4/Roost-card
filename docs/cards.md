@@ -82,6 +82,12 @@ blur: 18           # blur behind the card, in pixels
 out_of_order: The curtain remote's battery is dead
 ```
 
+
+**Box and text (every card):** box colour, text colour, box shape (rounded, square, pill or circle), font, and the size of text and buttons. Cards with an on/off control also choose how it shows:
+```yaml
+onoff_style: switch      # switch, words (On / Off), button (round power button) or pill (fills with colour when on)
+```
+
 ### Roost Tile
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/tile.gif" width="320" alt="Roost tile card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/tile.gif" width="320" alt="Roost tile card in action, dark">
 
