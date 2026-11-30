@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Next
+## 1.39.0
 
 - **On and off, your way:** cards with an on/off control (Tile, Light, Values, Device, Automations, Curtain, Kids) have a new choice in **Box and text**: a switch, the words On and Off, a round power button, or a pill that fills with colour when on. It follows the card's colours and speaks Arabic.
 - **Roost icons in thin lines, 445 of them:** `roost:` icons are now thin, line-only drawings, light and calm on a tile, and the main devices have more detail. The pack grew from 210 to 445: the furniture, light fittings and stairs from Roost Atelier, and the everyday controls (play, pause, volume, undo, redo, search, copy, save, arrows, RF, infrared, 3D, floor plan and more). The two-tone set is still there as `roost-duo:`.
