@@ -122,7 +122,7 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 17. [3D models you tap and swipe, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
 18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
 
-## All 69 cards
+## All 82 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -190,6 +190,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |
+| **Roost Device** | One device with everything it can do, found by itself. A small look shows its main value with up and down arrows. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/device.gif" width="180" alt="Roost Device"> |
 | **Roost Values** | Your own settings in one card: numbers to slide, choices to tap, switches, short texts. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/values.gif" width="180" alt="Roost Values"> |
 | **Roost Bins** | Which bin goes out next, drawn as coloured wheelie bins; tonight's one bounces. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/bins.gif" width="180" alt="Roost Bins"> |
 | **Roost Medicine** | Today's doses as pills to tick off, the next dose, and a warning for a missed one. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/medicine.gif" width="180" alt="Roost Medicine"> |
@@ -235,6 +236,12 @@ Every setting of every card, with YAML to copy: **[docs/cards.md](docs/cards.md)
 ![Room, presence map, to-do and automations](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/rooms.png)
 
 </details>
+
+## Roost icons
+
+Roost Cards comes with its own two-tone icon pack, drawn for Roost: a line drawing with a soft filled part. Type **roost:** in any icon picker in Home Assistant (in any card, not only Roost) to see them all, for example `roost:fridge`, `roost:ac`, `roost:majlis` or `roost:sandstorm`. There are 210: every room, furniture, kitchen and bathroom things, lights, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, garden, transport, family, health, cleaning, travel and places. They are part of Roost Cards, so nothing is loaded from the internet.
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/icons.png" width="640" alt="The Roost icons">
 
 ## Keep your Home Assistant up to date automatically
 

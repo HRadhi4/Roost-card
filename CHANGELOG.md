@@ -2,6 +2,16 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.38.0
+
+- **Roost icons:** a two-tone icon pack drawn for Roost (a line drawing with a soft filled part), 210 icons for the home: every room and piece of furniture, kitchen and bathroom things, lights, AC and heating, curtains and blinds, doors, locks and every kind of sensor, energy and water, electronics, weather, the garden, cars and bikes, family, health, cleaning, travel and places, and local touches such as a dallah, incense burner, majlis, mosque, crescent and prayer mat. Type **roost:** in any icon picker in Home Assistant to use them in any card.
+- **New: Roost Device.** Pick a device and the card shows everything it can do by itself: temperatures, modes, switches, buttons and readings. A small look shows its main value with up and down arrows, and the change (3.0° → 3.5°) in orange until the device has it.
+- **Roost Light: a colour look.** The whole card takes the colour the light gives, with a slim brightness bar. Add more lights to the same card: they switch and dim together, and their colours blend from one side to the other.
+- **Roost Scenes: a list layout.** Rows with a colour dot (or the icon in its colour), the name, and a small line with its room, in as many columns as fit. Good for moods and for scripts you run often.
+- **Roost Media: colours from the album cover.** The card takes its colours from what is playing, with a big cover picture.
+- **Roost Family notes: one yellow pad, written by hand.**
+- **Roost Values:** switches, lights and buttons can be added too, readings get fitting icons, and switches slide the right way in Arabic.
+
 ## 1.37.0
 
 - **Box and text, on every card:** a new section in each card's settings to pick the box colour (the Roost style, one colour of your own, or a Roost colour with the same soft gradient as the Roost buttons), the text colour, the box shape (rounded corners, square corners, pill or a **circle**), the font, and the size of the text and buttons. On a chosen box colour the text turns dark or light by itself so it stays easy to read. A card that lights up when on keeps its colour.
@@ -322,7 +332,7 @@ Every version of Roost Cards, newest first.
 
 ## 1.10.2
 - **Rooms:** the highlight behind the chosen room could end up narrower than its name, leaving the text outside it. It now follows its pill whenever the bar changes size.
-- **Same icon style everywhere (like Homey):** icons on a switched-on tile are always white on a see-through background, and amber and green tiles now use white text too.
+- **Same icon style everywhere:** icons on a switched-on tile are always white on a see-through background, and amber and green tiles now use white text too.
 
 ## 1.10.1
 Bugs fixed:
@@ -353,12 +363,12 @@ Real-looking styles for six cards, chosen in each card's editor.
   - Timeline: in-between steps such as “Locking” or “Arming” are left out.
 
 ## 1.8.0
-Ideas taken from Homey's app, made the Roost way.
+More ideas, made the Roost way.
 - **New: Roost Batteries.** Every battery in the home, lowest first. Low ones glow orange, ones that stopped reporting say so. It finds them by itself.
 - **New: Roost Timeline.** What happened at home, newest first: “Front door opened · 5 min ago”, “Layla arrived home”, “Kitchen leak sensor: water found”. The newest one pulses.
 - **New: Roost Values.** Your own settings in one card: slide a number, tap a choice, flip a switch, type a short note.
 - **Tile:**
-  - **Round quick button (like Homey):** the button in the corner switches; tapping the tile opens all the controls.
+  - **Round quick button:** the button in the corner switches; tapping the tile opens all the controls.
   - **Groups:** several lights or curtains in one tile, switched together. It says “2 of 3 on · 70%” with a dot for each one.
   - **“Not seen for 2 days”:** an orange clock when a device stops reporting, often a flat battery.
 - **Room:** “Someone here” with a soft pulsing dot (and which sensor saw them), or “Empty · movement 12 min ago”. One slider for all the room's lights.

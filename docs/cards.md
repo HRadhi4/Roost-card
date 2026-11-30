@@ -104,7 +104,7 @@ off_tint: false        # true: a hint of the colour when off
 show_state: true       # "On · 78%"
 problem: ""            # e.g. "Not working · battery" greys the tile out
 quick: switch          # switch (a switch in the corner; tap the tile to switch),
-                       # button (a round button in the corner switches; tap the tile for all its controls, like Homey) or none
+                       # button (a round button in the corner switches; tap the tile for all its controls) or none
 entities: [light.ceiling, light.lamp]   # optional group: they switch together, the tile says “2 of 3 on · 70%”
 stale_hours: 24        # optional: “Not seen for 2 days” when the device stops reporting (often a flat battery)
 show_since: true       # "for 5 min"
@@ -181,7 +181,9 @@ All your scenes as round buttons in one card. **Spread** keeps them evenly space
 
 ```yaml
 type: custom:roost-scenes
-layout: spread          # spread, or stack
+layout: spread          # spread, stack, or list (rows with a colour dot or icon, the name and its room)
+list_mark: dot          # list only: dot, or icon (the icon in its colour)
+list_columns: auto      # list only: auto, 1, 2 or 3
 show_names: true        # spread only; stacked buttons show their name when touched
 button_size: 58
 shape: rounded          # rounded, circle or square
@@ -189,7 +191,7 @@ fill: gradient          # gradient, solid, glass or outline
 items:
   - { name: Good night, icon: mdi:weather-night, entity: scene.good_night, color: purple }
   - { name: Movie time, icon: mdi:movie-open, entity: scene.movie_time, color: blue }
-  - { name: Leave home, icon: mdi:exit-run, entity: script.leave_home, color: coral }
+  - { name: Leave home, icon: mdi:exit-run, entity: script.leave_home, color: coral, subtitle: Hall }   # subtitle: the small line in the list (else its room)
 ```
 
 ### Roost Top Bar
@@ -507,6 +509,8 @@ type: custom:roost-light
 entity: light.desk_lamp
 show_presets: true       # warm / neutral / cool
 show_colors: true
+look: card               # card, or colour: the whole card takes the light's colour, with a slim bar at the bottom
+entities: [light.kitchen_spots, light.kitchen_strip]   # optional: more lights that switch and dim together; their colours blend
 ```
 
 ### Roost Media
@@ -518,6 +522,7 @@ entity: media_player.living_room_tv
 volume_entity: media_player.soundbar   # optional
 power_entity: switch.tv_plug           # optional
 max_sources: 6
+cover_colours: true                    # the card takes its colours from the album cover, with a big cover picture
 ```
 
 ### Roost Alarm
@@ -1111,6 +1116,7 @@ Tap **+** to write a note; tap a note twice to remove it. The notes live in a to
 type: custom:roost-notes
 entity: todo.family_notes
 max: 6
+look: notes              # notes (a sticky note each), or pad (one yellow pad, written by hand)
 ```
 
 ### Roost Deliveries
@@ -1177,6 +1183,21 @@ entities:
   - input_select.who_is_visiting
   - { entity: input_boolean.guest_mode, name: Guests, icon: mdi:account-heart }
   - input_text.note_for_the_cleaner
+```
+
+### Roost Device
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/device.gif" width="320" alt="Roost device card in action">
+
+Pick a device and the card finds everything it can do by itself: a fridge's temperatures, modes and switches, a washer's settings, a router's readings. Names are shortened (the device's name is left out). The **small** look shows only its main value with up and down arrows; while the device catches up, the card turns orange and shows the change (3.0° → 3.5°). Tap it to open the whole list.
+```yaml
+type: custom:roost-device
+device: 1a2b3c4d5e6f          # picked from a list in the card's settings
+name: Fridge
+icon: roost:fridge
+look: list                    # list, or small
+main: number.fridge_target    # optional, for the small look
+show_extra: false             # also its technical readings (signal strength, firmware…)
+hide: [switch.fridge_child_lock]
 ```
 
 ### Roost Bins
