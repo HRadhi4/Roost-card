@@ -719,6 +719,30 @@ const tapSheen = (el) => {
   setTimeout(() => box.remove(), 1300);
 };
 const st0 = (c) => { const id = c._config?.entity; return id && typeof id === "string" ? c._hass?.states?.[id] : null; };
+// a soft light that runs once across a row (an automation that just ran)
+const sweepLight = (el, rgb = "52,211,153") => {
+  if (!el || !document.body.animate) return; let r = null, rad = "16px"; try { r = el.getBoundingClientRect(); rad = getComputedStyle(el).borderRadius || rad; } catch (e) { r = null; }
+  if (!r || r.width < 40) return; const rtl = (() => { try { return getComputedStyle(el).direction === "rtl"; } catch (e) { return false; } })();
+  const box = document.createElement("div"); box.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};overflow:hidden;pointer-events:none;z-index:2147482000`;
+  box.innerHTML = `<span style="position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(90deg,rgba(${rgb},0),rgba(${rgb},.35),rgba(${rgb},0))"></span>`; document.body.appendChild(box);
+  const a = -130, b = r.width + 10; try { box.firstChild.animate([{ transform: `translateX(${rtl ? b : a}px)` }, { transform: `translateX(${rtl ? a : b}px)` }], { duration: 800, easing: "ease-out", fill: "forwards" }); } catch (e) { /* no light */ }
+  setTimeout(() => box.remove(), 900);
+};
+// a button that was pressed: a ripple from its middle, its icon turns while it works, then a tick confirms
+const tapWork = (el) => {
+  if (!el || !document.body.animate) return; let r = null, rad = "20px"; try { r = el.getBoundingClientRect(); rad = getComputedStyle(el).borderRadius || rad; } catch (e) { r = null; }
+  if (!r || r.width < 30 || r.height < 30) return;
+  const box = document.createElement("div"); box.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${rad};overflow:hidden;pointer-events:none;z-index:2147482000`;
+  const ic = el.querySelector("ha-icon, ha-state-icon"); let ib = null; try { ib = ic ? ic.getBoundingClientRect() : null; } catch (e) { ib = null; }
+  const tx = ib ? ib.left + ib.width / 2 - r.left : r.width / 2, ty = ib ? ib.top + ib.height / 2 - r.top : r.height / 2;
+  box.innerHTML = `<span style="position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.4)"></span><svg viewBox="0 0 24 24" style="position:absolute;left:${(tx - 12).toFixed(0)}px;top:${(ty - 12).toFixed(0)}px;width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"/></svg>`;
+  document.body.appendChild(box);
+  try { box.firstChild.animate([{ transform: "scale(0)", opacity: 1 }, { transform: `scale(${(Math.max(r.width, r.height) / 12).toFixed(1)})`, opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" });
+    if (ic) { ic.animate([{ rotate: "0deg" }, { rotate: "720deg" }], { duration: 800, easing: "ease-in-out" }); ic.animate([{ opacity: 1 }, { opacity: 0, offset: 0.12 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: 1000, delay: 800 }); }
+    box.querySelector("path").animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0, offset: 0.3 }, { strokeDashoffset: 0, offset: 0.8 }, { strokeDashoffset: 0, opacity: 0 }], { duration: 1000, delay: 800, fill: "forwards" });
+  } catch (e) { /* no answer */ }
+  setTimeout(() => box.remove(), 1900);
+};
 const MOVE_WASH = ["roost-tile", "roost-light", "roost-lock", "roost-room"];
 const MOVE_SHEEN = ["roost-scene", "roost-scenes", "roost-moods", "roost-buttons"];
 const MOVE_DRAW = ["roost-graph", "roost-sensors", "roost-energy", "roost-sleep", "roost-values", "roost-batteries", "roost-row", "roost-sun"];
@@ -756,7 +780,8 @@ class RoostBase extends HTMLElement {
       // the dip: the button under the finger, or the whole card when it is a small one that is tapped as a whole
       let pressed = null, pressedOwn = false;
       const up = (ev) => { const el = pressed; pressed = null; if (!el || !el.isConnected || moveLevel() === "off") return;
-        if (ev && ev.type === "pointerup" && moveLevel() === "lively" && MOVE_SHEEN.includes(this.localName) && Date.now() - (this._tapAt || 0) < 500) tapSheen(el === this ? [...this.shadowRoot.children].find((x) => !["STYLE", "LINK"].includes(x.tagName)) : el);
+        if (ev && ev.type === "pointerup" && moveLevel() === "lively" && MOVE_SHEEN.includes(this.localName) && Date.now() - (this._tapAt || 0) < 500) (this.localName === "roost-buttons" ? tapWork : tapSheen)(el === this ? [...this.shadowRoot.children].find((x) => !["STYLE", "LINK"].includes(x.tagName)) : el);
+        if (ev && ev.type === "pointerup" && this.localName === "roost-announce" && el.matches && el.matches("[data-go]") && Date.now() - (this._tapAt || 0) < 600) { const sp = this.shadowRoot.querySelector(".top .ic"); if (sp) [0, 1, 2].forEach((i) => go(sp, [{ boxShadow: "0 0 0 0 rgba(139,108,255,.7)" }, { boxShadow: "0 0 0 20px rgba(139,108,255,0)" }], { duration: 900, delay: i * 300, iterations: moveLevel() === "lively" ? 3 : 1, easing: "ease-out", composite: "add" })); }
         if (pressedOwn) { if (moveLevel() === "lively") go(el, [{ scale: "1" }, { scale: "1.03" }, { scale: ".995" }, { scale: "1" }], { duration: 380, easing: "ease-out" }); return; }
         go(el, moveLevel() === "lively" ? [{ scale: ".95" }, { scale: "1.035" }, { scale: ".99" }, { scale: "1" }] : [{ scale: ".97" }, { scale: "1" }], { duration: moveLevel() === "lively" ? 420 : 160, easing: "ease-out" }); };
       this.addEventListener("pointermove", () => { if (this._drag || this._dragging) this._dragAt = Date.now(); }, { passive: true });
@@ -923,6 +948,37 @@ class RoostBase extends HTMLElement {
     if (bellId) mem.bell = bellOn;
     // something that wants attention (a dose that is due, ink running low, a thirsty plant) breathes softly
     if (lively) { const want = [...root.querySelectorAll(".miss, .due, .low, .bad, .thirsty .pic, .day.hot")].filter((el) => el.offsetWidth <= 560); if (want.length <= 4) want.forEach((el) => go(el, [{ filter: "brightness(1)" }, { filter: "brightness(1.28)" }, { filter: "brightness(1)" }], { duration: 2400, iterations: Infinity, easing: "ease-in-out" })); }
+    // an automation (or anything that marks a fresh event) that just ran: a light runs across its row and its dot beats once
+    const fl = [...root.querySelectorAll(".row[data-flash]")], flNow = fl.map((el) => `${el.dataset.id || ""}|${el.dataset.flash}`);
+    if (lively && !editing2 && mem.fl && mem.fl.length === flNow.length) fl.forEach((el, i) => { if (flNow[i] === mem.fl[i] || flNow[i].split("|")[0] !== mem.fl[i].split("|")[0]) return; sweepLight(el);
+      const ic = el.querySelector(".ic"); if (ic) go(ic, [{ scale: "1", boxShadow: "0 0 0 0 rgba(52,211,153,.8)" }, { scale: "1.25", boxShadow: "0 0 0 10px rgba(52,211,153,0)" }, { scale: "1" }], { duration: 700, easing: "ease-out" }); });
+    mem.fl = flNow;
+    // a live graph: a new reading glides in from the side instead of the whole line jumping, and the dot at its end beats
+    if (/^roost-(graph|sensors)$/.test(this.localName)) { const lines = [...root.querySelectorAll("path.ln, svg.sp path")], dNow = lines.map((l) => l.getAttribute("d") || "");
+      if (!quiet && mem.ln && mem.ln.length === dNow.length) lines.forEach((l, i) => { if (dNow[i] === mem.ln[i] || !mem.ln[i]) return; const svg = l.ownerSVGElement; if (!svg) return; let w = 0; try { w = svg.getBoundingClientRect().width; } catch (e) { w = 0; }
+        const n = Math.max(8, (dNow[i].match(/[LC]/g) || []).length), step = Math.max(6, Math.min(40, w / n)) * (getComputedStyle(this).direction === "rtl" ? -1 : 1);
+        if (svg.parentElement) svg.parentElement.style.overflow = "hidden";
+        go(svg, [{ transform: `translateX(${step.toFixed(1)}px)` }, { transform: "translateX(0)" }], { duration: lively ? 600 : 260, easing: "cubic-bezier(.3,.8,.3,1)" });
+        const dot = root.querySelector(".nd i, .nd"); if (dot && lively && i === lines.length - 1) go(dot, [{ scale: "1" }, { scale: "1.8" }, { scale: "1" }], { duration: 500, easing: "ease-out" }); });
+      mem.ln = dNow; }
+    // what comes next (the next prayer, the next thing in the agenda) glows softly; when the list moves on, it steps up
+    if (/^roost-(prayer|agenda)$/.test(this.localName)) { const nxt = root.querySelector(".pr:not(.past), .ev.hot"), key = nxt ? (nxt.dataset.k || nxt.textContent.slice(0, 30)) : "";
+      if (nxt && lively) { go(nxt, [{ boxShadow: "0 0 0 0 rgba(139,108,255,.55)" }, { boxShadow: "0 0 0 10px rgba(139,108,255,0)" }], { duration: 1600, iterations: Infinity, easing: "ease-out" });
+        if (mem.nxt && mem.nxt !== key) go(nxt, [{ scale: ".96", translate: "0 8px" }, { scale: "1.03", translate: "0 -2px", offset: 0.6 }, { scale: "1", translate: "0 0" }], { duration: 480, easing: "ease-out" }); }
+      mem.nxt = key; }
+    // the alarm's keypad: each digit typed drops in as a dot
+    if (this.localName === "roost-alarm") { const dots = root.querySelectorAll(".code span"), n = dots.length; if (n && mem.code != null && n > mem.code) go(dots[n - 1], lively ? [{ scale: ".3", opacity: 0.2 }, { scale: "1.5", opacity: 1, offset: 0.6 }, { scale: "1" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: lively ? 280 : 140, easing: "ease-out" }); mem.code = n; }
+    // a dose marked as taken: the pill drops into its place and the tick pops
+    if (this.localName === "roost-medicine") { const ds = [...root.querySelectorAll("button.d")], okNow = ds.map((el) => el.classList.contains("ok"));
+      if (mem.dose && mem.dose.length === okNow.length) ds.forEach((el, i) => { if (!okNow[i] || mem.dose[i]) return; const pill = el.querySelector(".pill"), ck = el.querySelector(".ck");
+        if (pill) go(pill, lively ? [{ translate: "0 -20px", rotate: "-28deg", opacity: 0.3 }, { translate: "0 3px", rotate: "7deg", opacity: 1, offset: 0.65 }, { translate: "0 -1px", rotate: "-2deg", offset: 0.85 }, { translate: "0 0", rotate: "0deg" }] : [{ opacity: 0.4 }, { opacity: 1 }], { duration: lively ? 520 : 200, easing: "ease-out" });
+        if (ck && lively) go(ck, [{ scale: "0" }, { scale: "1.35", offset: 0.6 }, { scale: "1" }], { duration: 420, delay: 260, easing: "ease-out", fill: "backwards" }); });
+      mem.dose = okNow; }
+    // a child's internet paused: their picture dims and settles; resumed: it wakes up
+    if (this.localName === "roost-kids") { const ks = [...root.querySelectorAll(".kd")], psNow = ks.map((el) => !!el.querySelector(".ps"));
+      if (mem.kids && mem.kids.length === psNow.length) ks.forEach((el, i) => { if (psNow[i] === mem.kids[i]) return; const av = el.querySelector(".av") || el;
+        go(av, psNow[i] ? [{ filter: "saturate(1.5) brightness(1.25)", scale: "1.06" }, { filter: "saturate(.4) brightness(.8)", scale: ".94", offset: 0.6 }, { filter: "none", scale: "1" }] : [{ filter: "grayscale(1) brightness(.6)", scale: ".92" }, { filter: "none", scale: lively ? "1.08" : "1", offset: 0.65 }, { filter: "none", scale: "1" }], { duration: lively ? 620 : 260, easing: "ease-out" }); });
+      mem.kids = psNow; }
     // a thermostat that is working breathes; a timer beats softly through its last seconds and ends with a quiet tick
     if (lively && this.localName === "roost-thermostat") { const arc = root.getElementById("arc"), act = st0(this)?.attributes?.hvac_action; if (arc && act && !/^(idle|off)$/.test(act)) go(arc, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); }
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring"), active = s?.state === "active";
@@ -4752,7 +4808,8 @@ class RoostSwipe extends RoostBase {
     tr.style.transition = anim && !roostStill(this) ? "transform .12s ease-out" : "none";
     tr.style.transform = `translateX(${rtl * -this._at * (vp.clientWidth + gap)}px)`;
     const sl = tr.children[this._at]; if (sl) vp.style.height = `${sl.offsetHeight}px`;
-    r.querySelectorAll(".dot").forEach((d, k) => d.setAttribute("aria-current", String(k === this._at)));
+    r.querySelectorAll(".dot").forEach((d, k) => { const was = d.getAttribute("aria-current") === "true"; d.setAttribute("aria-current", String(k === this._at));
+      if (!was && k === this._at && moveLevel() === "lively") { try { d.animate([{ width: "8px" }, { width: "27px", offset: 0.55 }, { width: "18px", offset: 0.8 }, { width: "20px" }], { duration: 420, easing: "ease-out", pseudoElement: "::after" }); } catch (e) { /* plain */ } } });
     [...tr.children].forEach((x, k) => { x.inert = k !== this._at; x.setAttribute("aria-hidden", String(k !== this._at)); });
   }
   render() {
@@ -7073,7 +7130,7 @@ class RoostAlarm extends RoostBase {
     <div class="card">
       <div class="top"><span class="sh" data-pop="${esc(s?.state || "")}" data-popkey="sh"><ha-icon icon="${esc(icon)}"></ha-icon></span>
         <span><div class="n t">${esc(this.name(c.entity, "Alarm"))}</div><div class="w t">${esc(word)}</div>${doors.length ? `<div class="d t">${open.length ? `${open.length} open: ${esc(open.map((d) => d.attributes.friendly_name).join(", "))}` : "All doors closed"}</div>` : ""}</span></div>
-      ${this._pending ? `<div class="code num">${"•".repeat(this._code.length) || "&nbsp;"}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "✓"].map((k) => `<button data-k="${k}">${k}</button>`).join("")}</div>` : `
+      ${this._pending ? `<div class="code num">${[...this._code].map(() => '<span style="display:inline-block">•</span>').join("") || "&nbsp;"}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "✓"].map((k) => `<button data-k="${k}">${k}</button>`).join("")}</div>` : `
       <div class="btns">${(c.modes || []).map((m) => `<button class="b ${s?.state === m.replace("arm_", "armed_") ? "on" : ""}" data-m="${esc(m)}"><ha-icon icon="${esc(label[m]?.[1] || "mdi:shield")}"></ha-icon>${esc(label[m]?.[0] || m)}</button>`).join("")}
         <button class="b ${s?.state === "disarmed" ? "on" : ""}" data-m="disarm"><ha-icon icon="mdi:shield-off-outline"></ha-icon>Off</button></div>`}
       ${doors.length ? `<div class="doors">${doors.map((d) => `<span class="dr" data-e="${esc(d.entity_id)}"><ha-icon icon="${esc(d.state === "on" ? "mdi:door-open" : "mdi:door-closed")}" style="color:${d.state === "on" ? "#FF9F6B" : "#3DD68C"}"></ha-icon>${esc(d.attributes.friendly_name || d.entity_id)}</span>`).join("")}</div>` : ""}
@@ -7130,7 +7187,7 @@ class RoostAlarm extends RoostBase {
     <div class="card">
       <div class="top"><span class="sh" data-pop="${esc(s?.state || "")}" data-popkey="sh"><ha-icon icon="${esc(icon)}"></ha-icon></span>
         <span class="tx"><div class="w t">${esc(c.name || this.name(c.entity, "Alarm"))} · ${esc(word === "Alarm!" ? word : word.replace("Armed · ", "armed ").replace(/^Disarmed$/, "off").toLowerCase())}</div>${doors.length ? `<div class="d t">${open.length ? `${open.length} open: ${esc(open.map((d) => d.attributes.friendly_name).join(", "))}` : "All doors closed"}</div>` : ""}</span></div>
-      ${this._pending ? `<div class="code num">${"•".repeat(this._code.length) || "&nbsp;"}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "✓"].map((k) => `<button data-k="${k}">${k}</button>`).join("")}</div>`
+      ${this._pending ? `<div class="code num">${[...this._code].map(() => '<span style="display:inline-block">•</span>').join("") || "&nbsp;"}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "×", 0, "✓"].map((k) => `<button data-k="${k}">${k}</button>`).join("")}</div>`
     : `<div class="seg" role="radiogroup">${modes.map((m) => { const on = m === "disarm" ? s?.state === "disarmed" : s?.state === m.replace("arm_", "armed_"); const [w, ic] = m === "disarm" ? ["Off", "mdi:shield-off-outline"] : label[m] || [m, "mdi:shield"]; return `<button class="b ${on ? "on" : ""}" data-m="${esc(m)}" role="radio" aria-checked="${on}" aria-label="${esc(w)}"><ha-icon icon="${esc(ic)}"></ha-icon><span>${esc(w)}</span></button>`; }).join("")}</div>`}
       ${c.show_doors && doors.length ? `<div class="doors">${doors.map((d) => `<span class="dr" data-e="${esc(d.entity_id)}"><ha-icon icon="${esc(d.state === "on" ? "mdi:door-open" : "mdi:door-closed")}" style="color:${d.state === "on" ? "#FF9F6B" : "#3DD68C"}"></ha-icon>${esc(d.attributes.friendly_name || d.entity_id)}</span>`).join("")}</div>` : ""}
     </div>`;
@@ -7149,7 +7206,9 @@ class RoostAlarm extends RoostBase {
       const k = b.dataset.k;
       this.vibrate(8);
       if (k === "×") { this._pending = null; this._code = ""; }
-      else if (k === "✓") { const m = this._pending; this._pending = null; this.call("alarm_control_panel", m === "disarm" ? "alarm_disarm" : `alarm_${m}`, { entity_id: c.entity, code: this._code }); this._code = ""; }
+      else if (k === "✓") { const m = this._pending; this._pending = null; const before = this._hass?.states?.[c.entity]?.state; this.call("alarm_control_panel", m === "disarm" ? "alarm_disarm" : `alarm_${m}`, { entity_id: c.entity, code: this._code }); this._code = "";
+        // a code that changed nothing was wrong: the card shakes its head
+        setTimeout(() => { try { if (moveLevel() === "off" || !this.isConnected || this._hass?.states?.[c.entity]?.state !== before) return; const t = this.shadowRoot.querySelector(".card"); if (t) t.animate([{ translate: "0 0" }, { translate: "-12px 0" }, { translate: "10px 0" }, { translate: "-7px 0" }, { translate: "4px 0" }, { translate: "0 0" }], { duration: 420, easing: "ease-out" }); } catch (e) { /* stays still */ } }, 2200); }
       else this._code += k;
       this._sig = null; this.render();
     }));

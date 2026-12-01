@@ -13,6 +13,8 @@ Every version of Roost Cards, newest first.
   - **Choices:** in a row of choices the highlight comes over from the one chosen before. In Rooms and Room list, a room's cards come in one after another from the side the room is on.
   - **Lists:** an entry that moves glides to its new place, a new one lands (a family note lands like paper), and the card's icon swings when something new arrives in Alerts, Activity, Timeline, Deliveries, Notes and To-do.
   - **People:** someone coming home sends two soft waves out from their ring. **Doorbell:** a ring sends waves out from the picture. **Weather and Sun:** the sky changes over instead of swapping. **Timer:** the last ten seconds beat softly and it ends with a quiet tick. **Title:** a section title writes itself in when the page opens.
+  - **Automations:** when one runs, a light runs across its row and its icon beats once. **Buttons:** a press sends a ripple from the middle, the icon turns while it works, and a tick confirms. **Graphs:** a new reading glides in from the side and the dot at the end beats.
+  - **Prayer times and Agenda:** what comes next glows softly and steps up when the list moves on. **Alarm:** each digit typed drops in, and a wrong code makes the card shake its head. **Medicine:** a dose marked as taken drops its pill into place. **Kids:** pausing dims the child's picture; resuming wakes it. **Announce:** sending a message sends waves out from the speaker. **Swipe:** the page dots stretch with a spring.
   - **Attention:** something that is waiting for you (a dose that is due, ink running low, a thirsty plant, a delivery arriving today) breathes softly.
   - Calm keeps all of this short and plain; Off stops it, and so does the device's own "reduce motion" setting.
 
