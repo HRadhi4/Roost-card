@@ -851,6 +851,8 @@ class RoostBase extends HTMLElement {
       // the card is measured once the page has laid it out; until then it waits unseen (never longer than half a second)
       this.style.opacity = "0"; let done = false;
       const show = () => { if (done) return; done = true; this.style.opacity = "";
+        // now that the page has laid the card out, anything that needs its real size gets a second look
+        setTimeout(() => { try { if (this.isConnected) this.liveMotion(); } catch (e) { /* movement is never worth a broken card */ } }, 720);
         let r = null; try { r = this.getBoundingClientRect(); } catch (e) { r = null; }
         if (!r || !r.width || r.top >= window.innerHeight || r.bottom <= 0) return;
         const delay = Math.max(0, Math.min(420, (r.top / Math.max(1, window.innerHeight)) * 280 + (r.left / Math.max(1, window.innerWidth)) * 120));
@@ -1097,6 +1099,15 @@ class RoostBase extends HTMLElement {
     if (this.localName === "roost-timeline" && lively) { const evs = [...root.querySelectorAll(".ev.in")]; evs.slice(0, 2).forEach((ev) => { const dot = ev.querySelector(".dot"); if (dot) go(dot, [{ scale: "0" }, { scale: "1.7", offset: 0.6 }, { scale: "1" }], { duration: 420, delay: 260, easing: "ease-out", fill: "backwards" }); go(ev, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 380, easing: "ease-out" }); }); }
     // alerts: the count pops when it changes
     if (this.localName === "roost-alerts") { const c = root.querySelector(".cnt, .badge, .count, .c"); const v = c ? c.textContent : ""; if (c && mem.alc != null && mem.alc !== v) go(c, lively ? [{ scale: "1" }, { scale: "1.6", offset: 0.5 }, { scale: "1" }] : [{ opacity: 0.4 }, { opacity: 1 }], { duration: lively ? 420 : 180, easing: "ease-out" }); mem.alc = v; }
+    // the media player: the bar flows on by itself while something plays
+    if (this.localName === "roost-media") { const bar = root.querySelector(".mpos i"), left = bar ? Number(bar.dataset.left) : 0; if (bar && left > 0.5) go(bar, [{ width: bar.style.width }, { width: "100%" }], { duration: left * 1000, easing: "linear", fill: "forwards" }); }
+    // deliveries: a glowing dot sits where the parcel is, and glides on when it moves a step
+    if (this.localName === "roost-deliveries") root.querySelectorAll(".steps").forEach((st, si) => { const nowEl = st.querySelector(".sp.now i, .sp.now") || [...st.querySelectorAll(".sp.past i, .sp.past, i.on")].pop(); if (!nowEl || st.querySelector("[data-ghost]")) return;
+      try { const a = st.getBoundingClientRect(), b = nowEl.getBoundingClientRect(), rtl = getComputedStyle(st).direction === "rtl", x = (rtl ? b.left : b.right) - a.left, y = b.top + b.height / 2 - a.top; if (!a.width) return;
+        const dot = document.createElement("span"); dot.setAttribute("data-ghost", ""); dot.style.cssText = `position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;pointer-events:none;z-index:2`;
+        if (getComputedStyle(st).position === "static") st.style.position = "relative"; st.appendChild(dot);
+        dot.animate([{ boxShadow: "0 0 0 0 rgba(167,139,250,.8)" }, { boxShadow: "0 0 0 8px rgba(167,139,250,0)" }], { duration: 1500, iterations: Infinity, easing: "ease-out" });
+        const key = `dl${si}`, was = mem[key]; if (was != null && Math.abs(was - x) > 4) dot.animate([{ translate: `${(was - x).toFixed(0)}px 0` }, { translate: "0 0" }], { duration: lively ? 700 : 300, easing: "cubic-bezier(.3,1.2,.4,1)" }); mem[key] = x; } catch (e) { /* bars only */ } });
     // a thermostat that is working breathes; a timer beats softly through its last seconds and ends with a quiet tick
     if (lively && this.localName === "roost-thermostat") { const arc = root.getElementById("arc"), act = st0(this)?.attributes?.hvac_action; if (arc && act && !/^(idle|off)$/.test(act)) go(arc, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); }
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring"), active = s?.state === "active";
@@ -6668,6 +6679,8 @@ class RoostMedia extends RoostBase {
         <span class="tx"><div class="n t">${esc(this.name(c.entity))}</div><div class="l t">${playing ? '<span class="eq"><i></i><i></i><i></i></span>' : ""}${esc(line)}</div></span>
         <button class="pw" data-a="power" aria-label="Power"><ha-icon icon="mdi:power"></ha-icon></button></div>
       ${on && now ? `<div class="now t">${esc(now)}</div>` : ""}
+      ${(() => { const dur = Number(a.media_duration) || 0; if (!on || !(dur > 0) || a.media_position == null) return ""; let pos = Number(a.media_position) || 0; const at = Date.parse(a.media_position_updated_at || ""); if (playing && at) pos += (Date.now() - at) / 1000; pos = Math.max(0, Math.min(dur, pos));
+        return `<div class="mpos" aria-hidden="true" style="height:4px;border-radius:2px;background:rgba(127,127,160,.28);overflow:hidden"><i data-left="${playing ? (dur - pos).toFixed(1) : 0}" style="display:block;height:100%;border-radius:2px;background:currentColor;width:${((pos / dur) * 100).toFixed(2)}%"></i></div>`; })()}
       ${on && c.show_volume && vs ? `<div class="row">${vol == null ? '<button class="b" data-a="down" aria-label="Volume down"><ha-icon icon="mdi:volume-minus"></ha-icon></button>' : ""}
         ${vol != null ? `<div class="vol" role="slider" aria-valuenow="${Math.round(vol * 100)}"><span class="f" data-bar="vol" style="width:${(vol * 100).toFixed(0)}%"></span><span class="v num" ${muted ? "" : 'data-tw="vol"'}>${muted ? "Muted" : `${Math.round(vol * 100)}%`}</span></div>` : '<span style="flex:1"></span>'}
         <button class="b ${muted ? "on" : ""}" data-a="mute" aria-label="Mute"><ha-icon icon="${esc(muted ? "mdi:volume-off" : "mdi:volume-mute")}"></ha-icon></button>
@@ -17303,7 +17316,7 @@ class RoostDeliveries extends ticking(RoostBase, 300000) {
       const say = bad ? "Problem with this parcel" : x.step === 3 ? "Out for delivery" : x.step === 2 ? "On its way" : "Ordered";
       return `<div class="pc" data-e="${esc(x.id)}" role="button" tabindex="0">
         <div class="r1"><b class="t">${esc(x.name)}</b>${day ? `<span class="day t ${day === "Today" ? "hot" : ""}">${esc(day)}</span>` : ""}</div>
-        <div class="steps" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i style="background:${bad ? "#F43F6B" : k <= x.step ? g[1] : p.track}"></i>`).join("")}</div>
+        <div class="steps" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= x.step ? "on" : ""}" style="background:${bad ? "#F43F6B" : k <= x.step ? g[1] : p.track}"></i>`).join("")}</div>
         <span class="nt t">${esc(say)}</span>
       </div>`;
     };
