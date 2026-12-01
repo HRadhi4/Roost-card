@@ -51,6 +51,7 @@ const showFrame = (root, v, n) => { const [lo, hi, t] = framePos(v, n); framePai
 const roostIdle = (el) => document.hidden || !el.isConnected || !el.offsetParent;
 const roostStill = (host) => !!host?._still || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
 // The soft backdrop the made-in-Blender objects sit on: white to light grey by day, deep blue at night.
+const GLASS_STAGE = "radial-gradient(circle at 50% 38%,rgba(255,255,255,.3),rgba(255,255,255,.06) 78%)";
 const stageBg = (dark) => (dark ? "radial-gradient(circle at 50% 38%,#2B3354,#11152A 78%)" : "radial-gradient(circle at 50% 38%,#FFFFFF,#E4E8EF 78%)");
 const stageCss = (dark, ratio = "1") => `.stg{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:${ratio};background:${stageBg(dark)};cursor:pointer}
   .stg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}`;
@@ -649,7 +650,7 @@ const boxLookCSS = (c) => {
   let css = "";
   const gr = fillOf(c).grad;
   if (gr && c.surface !== "clear") css += `${BOX_TOP}{background:linear-gradient(135deg,${gr[0]} 0%,${gr[1]} 100%)!important;border-color:transparent!important;box-shadow:0 14px 30px -18px ${gr[2]}!important}`;
-  if (c.surface === "glass") css += `${BOX_TOP}{border-color:rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5)}`;
+  if (c.surface === "glass") css += `${BOX_TOP}{border-color:rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5)}:host .ph,:host .hp,:host .stg,:host .stage.photo,:host .pic.photo{background:${GLASS_STAGE}!important}`;
   if (font) css += `${BOX_TOP},${BOX_TOP} *{font-family:${font}!important}`;
   if (shape === "square") css += `${BOX_TOP}{border-radius:0!important}`;
   if (shape === "pill") css += `${BOX_TOP}{border-radius:999px!important}`;
@@ -2033,7 +2034,7 @@ class RoostTile extends RoostBase {
       .card:active{transform:scale(.96)}
       .ic{width:${box}px;height:${box}px;border-radius:${shapeRadius(c.icon_shape, box)};display:flex;align-items:center;justify-content:center;flex:none;
         background:${c.icon_shape === "none" ? "transparent" : on ? (look.light ? "rgba(255,255,255,.24)" : `color-mix(in srgb, ${g[0]} 30%, transparent)`) : c.off_tint ? `color-mix(in srgb, ${g[0]} 18%, ${p.inset})` : p.inset};
-        color:${on ? (look.light ? look.fg : g[this.dark ? 1 : 0]) : un ? p.muted : c.off_tint ? g[this.dark ? 1 : 0] : p.muted}}
+        color:${on ? (look.light ? look.fg : c.surface === "glass" && this.dark ? "#fff" : g[this.dark ? 1 : 0]) : un ? p.muted : c.off_tint ? g[this.dark ? 1 : 0] : p.muted}}
       .ic ha-icon,.ic ha-state-icon{--mdc-icon-size:${isz}px;${anim}}
       .bars{position:absolute;right:18px;bottom:18px;display:flex;align-items:flex-end;gap:3px;height:22px}
       .bars i{display:block;width:4px;height:22px;border-radius:2px;background:currentColor;transform-origin:bottom;animation:roost-eq .9s ease-in-out infinite}
@@ -3315,7 +3316,7 @@ class RoostHero extends RoostBase {
       pill = `<div class="pill"><span class="dot"><span></span></span><span class="t" style="flex:1">${esc(c.upcoming_title || "Next")} <b>${esc(nx.name)}</b> at ${esc(at)}</span><b class="cd">in ${esc(left)}</b></div>`;
     }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
-      .card{position:relative;overflow:hidden;border-radius:${c.radius}px;padding:20px;min-height:${Number(c.min_height) || 180}px;color:#fff;background:${sky}}
+      .card{position:relative;overflow:hidden;border-radius:${c.radius}px;padding:20px;min-height:${Number(c.min_height) || 180}px;color:#fff;background:${c.surface === "glass" ? `${this.dark ? "rgba(255,255,255,.13)" : "rgba(40,50,80,.28)"};${p.fx};border:1px solid rgba(255,255,255,.34)` : sky}}
       .star{position:absolute;border-radius:50%;background:#fff;animation:roost-twinkle 3s ease-in-out infinite}
       .sheen{position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.12),rgba(255,255,255,0));animation:roost-sheen 8s ease-in-out 1s infinite;pointer-events:none}
       @container (max-width: 300px){:host .orb{width:34px;height:34px;right:14px;top:14px}:host .hi{padding:0;font-size:min(${Number(c.greeting_size) || 25}px,13cqw)}:host .top{padding:0 44px 0 0}:host .card{padding:16px}}
@@ -4142,7 +4143,7 @@ class RoostRooms extends RoostBase {
     if (token !== this._buildToken) return;
     const make = (cfg0) => {
       let el;
-      const all = this._config.cards_surface, cfg = withTheme(all && all !== "own" && /^custom:roost-/.test(cfg0?.type || "") && !cfg0.surface ? { ...cfg0, surface: all } : cfg0, this._config.theme);
+      const cfg = withTheme(withLook(cfg0, this._config), this._config.theme);
       try {
         el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, ""));
         if (!helpers) el.setConfig?.(cfg);
@@ -4420,7 +4421,7 @@ class RoostSwipe extends RoostBase {
   async make() {
     const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null, list = Array.isArray(this._config.cards) ? this._config.cards : [];
     this._els = list.map((cfg0) => {
-      let el; const cfg = withTheme(cfg0, this._config.theme);
+      let el; const cfg = withTheme(withLook(cfg0, this._config), this._config.theme);
       try { el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); }
       catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; }
       if (this._hass) el.hass = rawHass(this._hass);
@@ -4942,6 +4943,9 @@ function ago(iso) {
 }
 
 // Roost cards inside another Roost card follow its light/dark setting unless they have their own.
+// a card inside another card takes the same background (window glass, frosted, clear) unless it has its own
+const withLook = (cfg, parent) => { const all = parent && (parent.cards_surface && parent.cards_surface !== "own" ? parent.cards_surface : parent.surface);
+  return all && all !== "solid" && cfg && typeof cfg.type === "string" && cfg.type.startsWith("custom:roost-") && !cfg.surface ? { ...cfg, surface: all } : cfg; };
 const withTheme = (cfg, theme) => (cfg && typeof cfg.type === "string" && cfg.type.startsWith("custom:roost-") && !cfg.theme && theme && theme !== "auto" ? { ...cfg, theme } : cfg);
 // a number, or null. A time such as "2026-11-17T08:00" is not the number 2026.
 const num = (v) => { if (typeof v === "number") return Number.isFinite(v) ? v : null; const t = String(v ?? "").trim(); if (!/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t)) return null; const n = parseFloat(t); return Number.isFinite(n) ? n : null; };
@@ -6212,7 +6216,7 @@ class RoostRoom extends RoostBase {
     const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null;
     if (token !== this._kidsToken) return;
     this._kids = list.map((cfg0) => {
-      let el; const cfg = withTheme(cfg0, config.theme);
+      let el; const cfg = withTheme(withLook(cfg0, config), config.theme);
       try { el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); }
       catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; }
       if (this._hass) el.hass = rawHass(this._hass);
@@ -14107,7 +14111,7 @@ class RoostPopupLayer extends RoostBase {
     const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null;
     if (this._item !== item) return;
     this._cards = item.cards.map((cfg0) => {
-      let el; const cfg = withTheme(cfg0, item.theme);
+      let el; const cfg = withTheme(withLook(cfg0, item.surface ? item : this._config), item.theme);
       try { el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); }
       catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; }
       el.hass = rawHass(this._hass); return el;
@@ -14816,7 +14820,7 @@ class RoostPage extends RoostBase {
     const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null;
     this._cards = (this._config.cards || []).map((cfg0) => {
       let el;
-      const all = this._config.cards_surface, cfg = withTheme(all && all !== "own" && /^custom:roost-/.test(cfg0?.type || "") && !cfg0.surface ? { ...cfg0, surface: all } : cfg0, this._config.theme);
+      const cfg = withTheme(withLook(cfg0, this._config), this._config.theme);
       try {
         el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, ""));
         if (!helpers) el.setConfig?.(cfg);
