@@ -4,6 +4,10 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Page: soft blurry backgrounds.** Twelve ready-made backgrounds made of soft colour (Evening glow, Sunset haze, Dawn, Ocean mist, Aurora, Forest light, Rose, City lights, Storm, Midnight, and two light ones), made for window glass cards. No picture files needed.
+- **Pop-ups arrive with a movement.** Up from the bottom, growing in the middle, or in from the side, matching where the pop-up opens. A new setting, "How it arrives", lets you pick another movement or none. The Roost Popup card has it too.
+- **Roost Curtain: a proper rod.** The curtain now hangs from the rod instead of sitting behind it: rings that go around the rod, a rod that threads through the curtain (eyelets), or a track with gliders. New settings: "What it hangs from" and "Rod or track finish" (steel, brass, copper, black, white, wood).
+- **Window glass:** accents turn a calm white (or dark in the light theme) unless a card has its own colour, the weather card follows the glass by itself, and the "set me up" placeholder follows the theme.
 - **New: Roost Moods.** Lighting moods for a room. Each tile shows the colours its scene gives the lights, the mood used last wears a ring, and the colours drift slowly.
 - **Window glass on every card.** A new background choice in every card (More look settings): a light, shiny sheet of glass that blurs what is behind it, like the weather window. Roost Page can give it to all its cards at once.
 - **Roost Weather: five new looks.** Glass (frosted glass over a sky that follows the time of day), Line (thin drawn weather that moves gently), Window (real-looking rain running down the glass), Day arc (the sun moving from sunrise to sunset) and Wall (one wide line for a tablet).
