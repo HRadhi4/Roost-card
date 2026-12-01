@@ -7861,9 +7861,9 @@ class RoostWeather extends RoostBase {
         const px = d.x, py = d.y, dy = d.v * dt; d.y += dy; d.x += Math.sin(d.y * 0.045 + d.ph) * 0.5 + Math.sin(d.y * 0.013 + d.ph * 2) * 0.3 + d.drift * dt;
         m.globalCompositeOperation = "destination-out"; m.beginPath(); m.ellipse(d.x, d.y - dy / 2, d.r * 0.95, d.r + dy / 2, 0, 0, TAU); m.fill(); m.globalCompositeOperation = "source-over";
         // the wet path it leaves: a darker channel with a light edge, like water on glass
-        m.lineCap = "round"; m.beginPath(); m.moveTo(px, py); m.lineTo(d.x, d.y); m.strokeStyle = "rgba(12,18,32,.2)"; m.lineWidth = d.r * 0.85; m.stroke();
-        m.beginPath(); m.moveTo(px - d.r * 0.28, py); m.lineTo(d.x - d.r * 0.28, d.y); m.strokeStyle = "rgba(235,242,255,.3)"; m.lineWidth = Math.max(0.6, d.r * 0.14); m.stroke();
-        if (d.y - d.last > 7 + rnd() * 14) { d.last = d.y; bead(m, d.x + (rnd() - 0.5) * 2, d.y - d.r - 2, 0.7 + rnd() * 1.3); d.r -= 0.06; }
+        m.lineCap = "round"; m.beginPath(); m.moveTo(px, py); m.lineTo(d.x, d.y); m.strokeStyle = "rgba(12,18,32,.09)"; m.lineWidth = d.r * 0.8; m.stroke();
+        m.beginPath(); m.moveTo(px - d.r * 0.28, py); m.lineTo(d.x - d.r * 0.28, d.y); m.strokeStyle = "rgba(235,242,255,.22)"; m.lineWidth = Math.max(0.6, d.r * 0.12); m.stroke();
+        if (d.y - d.last > 22 + rnd() * 34) { d.last = d.y; bead(m, d.x + (rnd() - 0.5) * 2, d.y - d.r - 2, 0.7 + rnd() * 1.3); d.r -= 0.06; }
         return d.y < h + d.r * 2 && d.r > 2;
       });
     }, paint = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(R.mist, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -8011,10 +8011,10 @@ class RoostWeather extends RoostBase {
       @keyframes roost-wfall{from{transform:translate(0,-20px)}to{transform:translate(18px,320px)}}
       @keyframes roost-wfog{0%,100%{opacity:.75}50%{opacity:.35}}
       @keyframes roost-wbeam{0%,100%{transform:translateX(-12%) rotate(18deg);opacity:.35}50%{transform:translateX(12%) rotate(18deg);opacity:.6}}
-      .card{position:relative;isolation:isolate;border-radius:${c.radius + 6}px;padding:8px;color:#fff;border:0;
+      .card{position:relative;isolation:isolate;border-radius:${c.radius + 3}px;padding:4px;color:#fff;border:0;display:flex;flex-direction:column;
         background:linear-gradient(160deg,#C9CED6,#6B7280 30%,#3A3F48 60%,#9AA1AC);box-shadow:0 26px 50px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.45)}
-      .glassw{position:relative;overflow:hidden;border-radius:${Math.max(4, c.radius - 2)}px;isolation:isolate;
-        background:${!day ? "linear-gradient(180deg,#1E2638,#2B3347 55%,#3A3B45)" : grey ? "linear-gradient(180deg,#9AA8BA,#5F6C7E 55%,#3E4450)" : "linear-gradient(180deg,#8EC5F5,#B9D7F0 50%,#7E8EA3)"};box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+      .glassw{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:${Math.max(4, c.radius)}px;isolation:isolate;
+        background:${!day ? "linear-gradient(180deg,#1E2638,#2B3347 55%,#3A3B45)" : grey ? "linear-gradient(180deg,#9AA8BA,#5F6C7E 55%,#3E4450)" : "linear-gradient(180deg,#8EC5F5,#B9D7F0 50%,#7E8EA3)"};box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
       .out{position:absolute;inset:0;z-index:-1;overflow:hidden}
       .out::before{content:"";position:absolute;inset:-6%;filter:blur(16px);background:${grey || !day ? `linear-gradient(90deg,rgba(38,44,58,.85) 0,rgba(52,58,72,.8) 20%,rgba(120,140,165,0) 36%,rgba(120,140,165,0) 58%,rgba(92,78,74,.75) 72%,rgba(58,52,56,.85) 100%),linear-gradient(180deg,rgba(150,172,196,.55),rgba(60,66,80,0) 70%)` : "none"}}
       .out i{position:absolute;display:block}
@@ -8026,7 +8026,7 @@ class RoostWeather extends RoostBase {
       .beam{top:-30%;left:20%;width:40%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,244,214,.55),transparent);filter:blur(10px);${moving ? "animation:roost-wbeam 16s ease-in-out infinite" : "transform:rotate(18deg);opacity:.45"}}
       .sr{width:2px;height:2px;border-radius:50%;background:#fff;animation:roost-twinkle 3s ease-in-out infinite}
       .rc{position:absolute;inset:0;width:100%;height:100%;display:block}
-      .glassw::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%),linear-gradient(180deg,transparent 45%,rgba(10,14,24,.45));pointer-events:none}
+      .glassw::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%),linear-gradient(180deg,transparent 45%,rgba(10,14,24,.28));pointer-events:none}
       .now{background:none;color:#fff;min-height:0;padding:120px 24px 18px}
       .info{text-shadow:0 2px 14px rgba(0,0,0,.45);padding-right:0}
       .nm{display:none}
@@ -8034,8 +8034,10 @@ class RoostWeather extends RoostBase {
       .cd{font-size:24px;font-weight:600;margin-top:6px}
       .dt{gap:8px;margin-top:14px}
       .dt span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.75);color:#fff;padding:4px 12px;font-size:13px}
-      .fc{margin:0 8px 8px;padding:10px 6px 12px;border-radius:${Math.max(4, c.radius - 6)}px;background:rgba(40,46,60,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);gap:0}
-      .fc .d{color:#fff;border-left:1px solid rgba(255,255,255,.16)}.fc .d:first-child{border-left:0}
+      .fc{position:relative;margin:0 10px 10px;padding:12px 6px 14px;border-radius:${Math.max(4, c.radius - 4)}px;gap:0;
+        background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+        border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5)}
+      .fc .d{color:#fff;border-left:1px solid rgba(255,255,255,.24)}.fc .d:first-child{border-left:0}
       .d small{color:#fff;font-size:15px}.d b{color:#fff}.d em{color:rgba(255,255,255,.7)}
       .d .lw{width:30px;height:30px;color:#fff}.dd{display:flex;align-items:baseline}.dd em::before{content:"/"}` : ""}
       ${wall ? `@keyframes roost-wwash{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,4%) scale(1.08)}}
