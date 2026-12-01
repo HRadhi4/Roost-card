@@ -209,6 +209,7 @@ const cases = [
   ["roost-tile", { entity: "light.kitchen", surface: "frosted", glass_style: "liquid", glass_tint: "own", glass_color: [255, 120, 40], glass_grain: 60 }],
   ["roost-thermostat", { entity: "climate.ac", surface: "glass", glass_edge: "lit", glass_grain: 30, glass_shine: 40 }],
   ["roost-page", { cards_surface: "frosted", cards_glass: "milky", cards: [{ type: "custom:roost-curtain", entity: "cover.curtain" }] }],
+  ["roost-page", { motion: "calm", cards: [{ type: "custom:roost-tile", entity: "light.kitchen" }] }],
   ["roost-page", { backdrop: "glow", cards_surface: "glass", cards: [{ type: "custom:roost-curtain", entity: "cover.curtain" }, { type: "custom:roost-weather", entity: "weather.home" }, { type: "custom:roost-air" }] }],
   ["roost-page", { cards_surface: "glass", cards: [{ type: "custom:roost-tile", entity: "light.hall" }, { type: "custom:roost-clock" }] }],
   ["roost-tile", { entity: "light.kitchen", icon_shape: "none", icon_size: 72, align: "center", show_switch: false }],

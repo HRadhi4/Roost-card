@@ -36,6 +36,8 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
     /x0 = e\.clientX; y0 = e\.clientY; held = false/, /Math\.hypot\(e\.clientX - x0/, /const dx = e\.clientX - x0, dy = e\.clientY - y0; end\(\)/,
     // Roost Swipe: the start of a swipe; which way is next is turned round in Arabic where the finger is read (rtlX on that line)
     /x0 = e\.clientX; y0 = e\.clientY; dx = 0/, /if \(x0 == null\) return; dx = e\.clientX - x0;/,
+    // the hold ring: drawn where the finger is, the same place in every language
+    /e\.clientX == null/, /left:\$\{e\.clientX\}px/,
     /this\._x0 = e\.clientX; this\._held/, /Math\.abs\(e\.clientX - this\._x0\) > 12/, /const dx = e\.clientX - this\._x0; this\._x0 = null/];
   const bad = [];
   lines.forEach((l, i) => { if (/clientX/.test(l) && !/rtlX\(/.test(l) && !allowed.some((r) => r.test(l))) bad.push(i + 1); });

@@ -4,6 +4,8 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Movement everywhere, with one setting.** Cards arrive one after another when a page opens, a button or small card dips under the finger and springs back, switches stretch as they flip, a bar swells while it is dragged, more numbers count to their new value, a ring fills round the finger while a card is held, and a device that comes back online flashes once. Roost Page has one setting for the whole dashboard: Lively, Calm or Off. Devices set to reduce motion always get Off.
+- **Roost Clock, flip face:** the flap now falls with a shadow and lands with a small bounce.
 - **Frosted glass: glass styles and fine controls.** Five ready-made styles (Smoked, Milky, Liquid, Crystal, Tinted with the card's colour), and new settings to fine-tune any of them: glass tint (or your own colour), grain, a lit or liquid edge, shine across the top, and how much colour comes through from behind. Blur now goes up to 60. Roost Page can give one glass style to every card. Window glass takes the grain, edge and shine too.
 - **Roost Page: soft blurry backgrounds.** Twelve ready-made backgrounds made of soft colour (Evening glow, Sunset haze, Dawn, Ocean mist, Aurora, Forest light, Rose, City lights, Storm, Midnight, and two light ones), made for window glass cards. No picture files needed.
 - **Pop-ups arrive with a movement.** Up from the bottom, growing in the middle, or in from the side, matching where the pop-up opens. It springs: it runs a little past its place and settles, what is inside follows row by row, and it leaves quickly the way it came. Two settings: "How it arrives" (the movement, or none) and "Feel of the movement" (bouncy, jelly or smooth). The Roost Popup card has both too.
