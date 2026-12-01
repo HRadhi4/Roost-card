@@ -710,8 +710,9 @@ class RoostBase extends HTMLElement {
     if (!this._moveWired) {
       this._moveWired = true;
       // the dip: the button under the finger, or the whole card when it is a small one that is tapped as a whole
-      let pressed = null;
+      let pressed = null, pressedOwn = false;
       const up = () => { const el = pressed; pressed = null; if (!el || !el.isConnected || moveLevel() === "off") return;
+        if (pressedOwn) { if (moveLevel() === "lively") go(el, [{ scale: "1" }, { scale: "1.03" }, { scale: ".995" }, { scale: "1" }], { duration: 380, easing: "ease-out" }); return; }
         go(el, moveLevel() === "lively" ? [{ scale: ".95" }, { scale: "1.035" }, { scale: ".99" }, { scale: "1" }] : [{ scale: ".97" }, { scale: "1" }], { duration: moveLevel() === "lively" ? 420 : 160, easing: "ease-out" }); };
       this.addEventListener("pointerdown", (e) => {
         if (moveLevel() === "off" || this._still) return;
@@ -721,7 +722,9 @@ class RoostBase extends HTMLElement {
         const box = [...this.shadowRoot.children].find((x) => !["STYLE", "LINK"].includes(x.tagName));
         if (el === box || (!el && box && this.offsetHeight <= 200 && this.offsetWidth <= 420 && getComputedStyle(box).cursor === "pointer")) el = this;
         if (!el) return;
-        pressed = el; go(el, [{ scale: "1" }, { scale: moveLevel() === "lively" ? ".95" : ".97" }], { duration: 110, fill: "forwards", easing: "ease-out" });
+        // a card or button that already dips by itself (its own :active) is not dipped twice: it only gets the spring back
+        let own = false; try { own = getComputedStyle(el === this ? box : el).transitionProperty.includes("transform"); } catch (err) { own = false; }
+        pressed = el; pressedOwn = own; if (!own) go(el, [{ scale: "1" }, { scale: moveLevel() === "lively" ? ".95" : ".97" }], { duration: 110, fill: "forwards", easing: "ease-out" });
       });
       ["pointerup", "pointercancel", "pointerleave"].forEach((t) => this.addEventListener(t, up));
       // a bar being dragged swells a little, and settles when it is let go
@@ -736,6 +739,8 @@ class RoostBase extends HTMLElement {
     }
     if (lvl === "off") { this._arrived = true; return; }
     // arriving: once, when the page opens; cards further down and to the side come a moment later
+    let editing = false; try { editing = /[?&]edit=1/.test(location.search) || !!this.closest?.("hui-card-preview, hui-card-options, hui-dialog-edit-card"); } catch (e) { editing = false; }
+    if (editing) this._arrived = true; // while a dashboard is being edited the cards stay put: the preview is redrawn at every change
     if (!this._arrived && top) {
       this._arrived = true;
       // the card is measured once the page has laid it out; until then it waits unseen (never longer than half a second)
@@ -765,6 +770,7 @@ class RoostBase extends HTMLElement {
     const now = nums.map(read);
     if (old.length === now.length) nums.forEach((el, i) => {
       const a = old[i], b = now[i]; if (!a || !b || a[1] === b[1] || a[0] !== b[0] || a[2] !== b[2]) return;
+      if (Math.abs(a[1] - b[1]) <= 1 && !a[3] && !b[3]) return; // a clock or countdown moving one step is a tick, not a change to count
       const t0 = performance.now(), D = lively ? 700 : 350, dec = Math.max(a[3], b[3]);
       const step = () => { const k = Math.min(1, (performance.now() - t0) / D), e = 1 - (1 - k) ** 3; if (!el.isConnected) return; el.textContent = b[0] + (k < 1 ? (a[1] + (b[1] - a[1]) * e).toFixed(dec) : b[1].toFixed(b[3])) + b[2]; if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
@@ -1185,7 +1191,9 @@ class RoostBase extends HTMLElement {
     const op = G.opacity / 100, blur = G.blur;
     const fx = blur ? `backdrop-filter:blur(${blur}px) saturate(${G.saturate}%);-webkit-backdrop-filter:blur(${blur}px) saturate(${G.saturate}%)` : "";
     // a pale sheet in the dark theme takes dark words, a dark sheet in the light theme takes light words
-    const pale = luma(tn) > 0.6, flip = op >= 0.45 && G.tint !== "auto" && G.tint !== "clear" && pale === this.dark;
+    const pale = luma(tn) > 0.6, named = G.tint !== "auto" && G.tint !== "clear";
+    // a dark sheet always takes light words (even a thin one, in the light theme); a pale sheet takes dark words once it is solid enough to carry them
+    const flip = named && (pale ? op >= 0.45 && this.dark : !this.dark);
     // on a tinted sheet the small parts inside (chips, bars, buttons) are glass too, not the theme's navy
     const o0 = flip ? (pale ? PALETTE.light : PALETTE.dark) : base, lightWords = flip ? !pale : this.dark;
     const parts = G.tint === "auto" || glassNav ? {} : lightWords ? { inset: "rgba(255,255,255,.13)", track: "rgba(255,255,255,.2)", dial: "rgba(0,0,0,.18)", knob: "rgba(255,255,255,.75)" } : { inset: "rgba(22,25,54,.08)", track: "rgba(22,25,54,.14)", dial: "rgba(255,255,255,.5)" };
