@@ -71,9 +71,25 @@ Every card's settings follow the same layout: **Start from** (Simple or Detailed
 - **See-through (frosted glass)**, on every card: solid, frosted glass or fully clear, with sliders for how see-through it is and how strong the blur is. On the nav bar the same sliders tune its frosted glass.
 
 ```yaml
-surface: frosted   # solid, frosted or clear
+surface: frosted   # solid, glass (window glass), frosted or clear
 opacity: 55        # 0 = fully see-through, 100 = solid
-blur: 18           # blur behind the card, in pixels
+blur: 18           # blur behind the card, in pixels (up to 60)
+glass_style: smoked   # a ready mix: smoked, milky, liquid, crystal or tinted (leave out for your own settings)
+glass_tint: smoke     # auto, smoke, light, clear, warm, cool, color (the card's colour) or own
+glass_color: [255, 120, 40]   # with glass_tint: own
+glass_grain: 40       # 0 to 100: fine grain in the glass
+glass_edge: lit       # none, even, lit (bright on one side) or liquid (bright rim with a glow)
+glass_shine: 20       # 0 to 100: a soft shine across the top
+glass_saturate: 190   # 100 to 250: how strongly the colour behind comes through
+```
+
+Any setting you give wins over the style. Window glass (`surface: glass`) takes `glass_grain`, `glass_edge` and `glass_shine` too. [Pictures of every style](tutorials/19-glass-backgrounds-movement.md).
+
+**Pop-up movement**, on every card with a pop-up:
+
+```yaml
+popup_motion: auto    # auto (matches where it opens), up, grow, side, soft or none
+popup_feel: bouncy    # bouncy, jelly or smooth
 ```
 
 **Not working right now**, on every device card: when something is broken, write why, and a calm note covers that card so nobody keeps tapping it. Empty it again when it works.
@@ -201,6 +217,7 @@ items:
 ```
 
 ### Roost Moods
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/moods.gif" width="320" alt="Roost Moods">
 
 Lighting moods for a room, like a wall of colour swatches. Each tile is painted with the colours of its own lights: the colours the scene sets (read from the scene itself when it was made in Home Assistant's scene editor), else the colours you choose for it, else the colours the room's lights have now. The mood used last wears a ring and a tick. The colours drift slowly, like light moving on a wall. Tap to run it, hold for its details.
 
@@ -405,6 +422,9 @@ stop_action:            # optional: what Stop does as well as stopping the curta
 **Real-looking curtains and blinds.** Pick a look and a fabric or finish in the editor (*Look*):
 ```yaml
 look: pleat          # classic, pleat (pinch pleat drapes on a rod), wave (wave curtain on rings) or sheer (sheer behind a blackout)
+hang: auto           # what it hangs from: auto, rings (rod with rings), eyelets (rod through the curtain), track or motor (motorised track)
+rod: steel           # rod or track finish: steel, brass, copper, black, white or wood
+motor_side: right    # with hang: motor, the end the motor sits at: right or left
 blind_look: venetian # for style: blind: classic, venetian (slats that tilt), roller (rolls into a tube) or roman (soft folds)
 fabric: linen        # linen, sand, sage, navy, charcoal, blush, white, oak, walnut, grey, black (empty = the card colour)
 controls: slider     # slider (one slide bar and two arrows), buttons (Open, Stop, Close) or none
@@ -926,6 +946,8 @@ open_on:                         # opens by itself when...
     state: "on"                  # or above: / below: for numbers
 close_when_back: true            # ...and closes when the bell stops
 close_after: 60                  # or after 60 seconds (a thin bar shows the time left)
+motion: auto                     # how it arrives: auto, up, grow, side, soft or none
+feel: bouncy                     # bouncy, jelly or smooth
 users: [person.saeed]            # only on these people's screens (empty = everyone)
 sound: /local/chime.mp3          # optional
 buttons:                         # up to 4; a button with a colour is the main one
@@ -1490,6 +1512,10 @@ gap: 16           # space between cards
 side: 14          # space at the sides
 bottom: 130       # room for the bottom bar
 background_image: /local/roost/wall.jpg   # optional: your own picture behind the page; frosted-glass cards blur it
+backdrop: glow                  # or a soft blurry background with no picture: glow, sunset, dawn, oceanmist, aurora, forestlight, rose, city, storm, midnight, peach, skylight
+cards_surface: frosted          # every card on the page looks the same: own, glass, frosted or clear
+cards_glass: smoked             # with frosted: one glass style for every card (smoked, milky, liquid, crystal, tinted)
+motion: lively                  # movement for the whole dashboard: lively, calm or off
 image_dim: 35     # darken the picture (%)
 image_blur: 0     # soften the picture
 ```

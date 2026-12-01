@@ -12,6 +12,10 @@ Every card can be **solid**, **frosted glass** or **fully clear**. Open **See-th
 
 ![Frosted glass on a tile](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/tile.gif)
 
+Frosted glass also comes in ready **glass styles** (smoked, milky, liquid, crystal, tinted), with grain, a lit edge and shine to fine-tune. [See them all](19-glass-backgrounds-movement.md).
+
+![The glass styles](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/glass-styles.gif)
+
 The bottom bar (**Roost Nav**) is frosted glass already; the same sliders tune it. Set them on the bar of your first page: the bars on every other page follow it.
 
 ## Your own background picture
@@ -37,6 +41,6 @@ Every colour setting offers ready-made colours (purple, blue, coral, green, ambe
 
 ## Moving things
 
-Everything that moves is short and gentle, and **all animations stop** if *Reduce motion* is turned on in your phone's accessibility settings.
+Cards arrive one after another, buttons dip under your finger, switches stretch and pop-ups spring into place. **Roost Page** has one setting for all of it: **Lively**, **Calm** or **Off**. **All movement stops** if *Reduce motion* is turned on in your phone's accessibility settings. [More about movement](19-glass-backgrounds-movement.md#movement).
 
 [← Back to the README](../../README.md)

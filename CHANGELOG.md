@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.40.0
 
 - **Movement everywhere, with one setting.** Cards arrive one after another when a page opens, a button or small card dips under the finger and springs back, switches stretch as they flip, a bar swells while it is dragged, more numbers count to their new value, a ring fills round the finger while a card is held, and a device that comes back online flashes once. Roost Page has one setting for the whole dashboard: Lively, Calm or Off. Devices set to reduce motion always get Off.
 - **Roost Clock, flip face:** the flap now falls with a shadow and lands with a small bounce.
@@ -17,6 +17,7 @@ Every version of Roost Cards, newest first.
 - **Roost Weather: a plain look.** The card's own colour with one quiet weather icon (in a colour you pick), for calm dashboards.
 - **Roost Thermostat:** the dial colour now works in the Nest look too (arc, power button, mode and glow), and the status badge in the corner can be hidden.
 - **Roost Tile:** icons can be much bigger (up to 72).
+- **Fixes:** the water heater's boost button; a "set me up" card now follows the theme; words on dark glass stay readable in the light theme.
 
 ## 1.39.0
 

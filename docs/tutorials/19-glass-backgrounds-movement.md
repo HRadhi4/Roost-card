@@ -1,0 +1,88 @@
+# 19 · Styling: glass, backgrounds, moods and movement
+
+Everything here is chosen in the visual editor. No code.
+
+## Glass styles
+
+Every card can be glass. Open **See-through (frosted glass)** in a card's editor, set **Background** to **Frosted glass**, then pick a **Glass style**:
+
+| Style | What it looks like |
+|---|---|
+| **Smoked** | Dark, grainy glass with an edge that catches the light. Colour from behind glows through. |
+| **Milky** | Pale, soft glass. |
+| **Liquid** | Almost clear, with a bright rim and a soft glow inside it. |
+| **Crystal** | Nearly invisible: a thin lit edge and a little shine. |
+| **Tinted** | The glass takes the card's own colour. |
+
+![The glass styles on real cards](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/glass-styles.gif)
+
+A style is a ready mix. The settings under it fine-tune it, or build your own from nothing:
+
+- **How solid** and **Blur** (blur goes up to 60).
+- **Glass tint**: smoke, pale, clear, warm, cool, the card's colour, or your own colour.
+- **Grain**: a fine sandy texture in the glass.
+- **Edge**: none, thin and even, lit from one side, or liquid.
+- **Shine across the top**.
+- **Colour from behind**: how strongly the colour under the glass comes through.
+
+**Window glass** (the other glass choice, the one the weather window uses) takes the grain, edge and shine too.
+
+**One style for a whole page:** in **Roost Page**, set **All cards on this page look like** to *Frosted glass* and choose a **Glass style for all cards on this page**. Roost Builder has the same two choices in its **Screen** tab.
+
+Glass needs something behind it to show. Use your own picture, or one of the backgrounds below.
+
+## Soft blurry backgrounds
+
+**Roost Page** has twelve ready-made backgrounds made of soft colour, with no picture files: Evening glow, Sunset haze, Dawn, Ocean mist, Aurora, Forest light, Rose, City lights, Storm, Midnight, and two light ones (Peach and Sky). Pick one under **Soft blurry background**. Roost Builder lists the same ones in its **Background** tab.
+
+![The soft backgrounds behind glass cards](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/backdrops.gif)
+
+## Weather looks
+
+**Roost Weather** has seven looks under **Look**: Sky, Plain, Line, Window, Day arc, Glass and Wall. On a glass page the weather card turns to glass by itself.
+
+![The seven weather looks](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/weather-looks.gif)
+
+## Moods
+
+**Roost Moods** is a wall of colour swatches for a room. Each tile is painted with the colours its scene gives the lights, the colours drift slowly, and the mood used last wears a ring. Add the card, then add your scenes or scripts to it.
+
+![Roost Moods](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/moods.gif)
+
+## Movement
+
+Roost moves a little everywhere, and one setting decides how much.
+
+- **Cards arrive** one after another when a page opens.
+- A button, or a small card you tap as a whole, **dips under your finger** and springs back.
+- **Switches stretch** as they flip, and a bar swells slightly while you drag it.
+- **Numbers count** to their new value.
+- **Holding a card** fills a ring round your finger, so you can see its pop-up is coming.
+- A device that **comes back online** flashes once.
+
+![Movement on a real dashboard](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion.gif)
+
+In **Roost Page**, **Movement (for the whole dashboard)** is **Lively**, **Calm** or **Off**. Roost Builder has the same choice in its **Screen** tab. A phone or tablet set to *Reduce motion* always gets Off.
+
+## Pop-ups
+
+A card's pop-up arrives the way it opens: up from the bottom, growing in the middle, or in from the side. It runs a little past its place and settles, and what is inside follows row by row. Under **Pop-up** in a card's editor:
+
+- **How it arrives**: automatic, up, grow, from the side, soft, or no movement.
+- **Feel of the movement**: bouncy, jelly, or smooth.
+
+![Pop-ups arriving](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/popup-motion.gif)
+
+## Curtains that hang properly
+
+**Roost Curtain** hangs from something real. Under **What it hangs from** choose a **rod with rings**, a **rod through the curtain** (eyelets), a **track with gliders**, or a **motorised track** with its motor at the left or right end. **Rod or track finish** is steel, brass, copper, black, white or wood.
+
+![Rings, eyelets, a track and a motorised track](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/curtain-rods.gif)
+
+## The flip clock
+
+The **Flip** face of **Roost Clock** now falls like a real flap: it speeds up, casts a shadow on the half below, and lands with a small bounce.
+
+![The flip clock](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/clock-flip.gif)
+
+[← Back to the README](../../README.md)

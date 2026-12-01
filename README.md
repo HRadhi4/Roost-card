@@ -71,6 +71,11 @@ A popup opens by itself when water is found, the doorbell rings or the alarm goe
 ### 5 · Made for a wall tablet, too
 Full screen built in (no top bar or sidebar, no kiosk add-on), the bottom bar becomes a side rail, and every card rearranges itself for narrow columns. Light and dark follow your phone.
 
+### Glass, and movement you can feel
+Any card can be glass: smoked, milky, liquid, crystal or tinted with its own colour, over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger, switches stretch, and pop-ups spring into place. One setting makes it lively, calm or still. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/glass-styles.gif" width="240" alt="The glass styles on real cards"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion.gif" width="320" alt="Movement on a real dashboard">
+
 ### And everywhere
 - **No code:** every card has a visual editor: device, colours, look, size, what a tap does.
 - **Never cut off:** text wraps instead of ending in "…", checked automatically before every release.
@@ -100,6 +105,15 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 | [![Build a dashboard in the visual editor](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/video/roost-build-dashboard.jpg)](https://github.com/HRadhi4/Roost-card/blob/main/docs/video/roost-build-dashboard.mp4) | [![Every Roost card in action](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/video/roost-every-card.jpg)](https://github.com/HRadhi4/Roost-card/blob/main/docs/video/roost-every-card.mp4) |
 | Make a dashboard, add each card from the card list, pick your devices, open its options, save. Then use it on a phone. | Every card on one page, each one tapped, dragged or switched so you can see what it does. |
 
+### On YouTube
+
+| | |
+|---|---|
+| [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is, in under a minute. |
+| [Build a phone dashboard, step by step](https://youtu.be/Ln8Xb05E27g) | The full phone tutorial: a minimal dashboard in light and dark, with every card setting shown. |
+
+The phone tutorial, cut into shorts: [part 1](https://youtube.com/shorts/7O2JcCNlyMo) · [part 2](https://youtube.com/shorts/TsIY74s0HrY) · [part 3](https://youtube.com/shorts/_b5Oryty9_E) · [part 4](https://youtube.com/shorts/FXNvYHD-qO8) · [part 5](https://youtube.com/shorts/ljZ0lszTXRo)
+
 ### Written, with pictures
 
 0. [Videos: build a dashboard, and every card in action](docs/tutorials/00-video.md)
@@ -121,8 +135,9 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 16. [Your car: realistic, and more than one](docs/tutorials/16-your-car.md)
 17. [3D models you tap and swipe, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
 18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
+19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
 
-## All 82 cards
+## All 83 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -133,6 +148,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Thermostat** | An air conditioner card with a **dial you drag with your finger**, a power button, − and +, and mode buttons. A lock keeps it from being dialled by mistake. The Nest look glows and shows a breeze while it runs. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/thermostat.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/thermostat.gif" width="180" alt="Roost Thermostat"></picture> |
 | **Roost Scene** | A coloured card or round button that runs a scene or script. A tick shows when it is done. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/scene.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/scene.gif" width="180" alt="Roost Scene"></picture> |
 | **Roost Scenes** | A row of round scene buttons in one card, spread evenly and centred however many there are, names kept under their own button. Or stacked like a dock: the button under your finger lifts and shows its name. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/scenes.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/scenes.gif" width="180" alt="Roost Scenes"></picture> |
+| **Roost Moods** | Lighting moods for a room, like a wall of colour swatches. Each tile is painted with the colours its scene gives the lights, the colours drift slowly, and the mood used last wears a ring. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/moods.gif" width="180" alt="Roost Moods"> |
 | **Roost Top Bar** | A bar pinned to the top of the screen in the bottom bar's frosted glass: back and forward buttons, the page's name (or your own title), the time, and buttons of your own on the right. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/top-bar.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/top-bar.gif" width="180" alt="Roost Top Bar"></picture> |
 | **Roost Hero** | A greeting with a sky that follows the sun (stars at night), the time, date, weather and a "what's next" countdown. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/hero.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/hero.gif" width="180" alt="Roost Hero"></picture> |
 | **Roost Row** | A long row with a ring (an AC's temperature or any number), a name, a state line and an arrow. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/row.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/row.gif" width="180" alt="Roost Row"></picture> |

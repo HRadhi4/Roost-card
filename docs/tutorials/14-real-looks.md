@@ -44,4 +44,10 @@ Each has a **Look** setting with three choices.
 
 For the pool, also pick the **Pool tiles** colour: blue mosaic, turquoise, dark slate or white plaster.
 
+## What the curtain hangs from
+
+Under **What it hangs from** choose a rod with rings, a rod through the curtain (eyelets), a track with gliders, or a motorised track with its motor at either end. **Rod or track finish** is steel, brass, copper, black, white or wood.
+
+![Rings, eyelets, a track and a motorised track](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/curtain-rods.gif)
+
 [← Back to the README](../../README.md)
