@@ -214,6 +214,7 @@ const cases = [
   ["roost-tile", { entity: "light.kitchen", on_motion: "none" }],
   ["roost-title", { title: "Devices", link_text: "See all" }],
   ["roost-light", { entity: "light.kitchen", look: "bulb" }],
+  ["roost-fridge", { sample: true, show_picture: true }],
   ["roost-remote", { sample: true, athom_remote: "Sample TV", show_screen: true }],
   ["roost-page", { backdrop: "glow", cards_surface: "glass", cards: [{ type: "custom:roost-curtain", entity: "cover.curtain" }, { type: "custom:roost-weather", entity: "weather.home" }, { type: "custom:roost-air" }] }],
   ["roost-page", { cards_surface: "glass", cards: [{ type: "custom:roost-tile", entity: "light.hall" }, { type: "custom:roost-clock" }] }],

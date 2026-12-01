@@ -789,6 +789,7 @@ type: custom:roost-garage
 entity: cover.garage_door       # or a switch / button with sensor: binary_sensor.garage_open
 style: garage                   # garage, gate (slides) or swing (two wings)
 warn_after: 10                  # minutes open before it turns red
+show_picture: false      # a fridge picture whose door opens, with a ring that counts how long
 ```
 
 **Real-looking garage doors:**
