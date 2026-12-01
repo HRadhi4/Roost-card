@@ -7823,6 +7823,15 @@ class RoostWeather extends RoostBase {
 
   disconnectedCallback() { this._unsub?.then?.((u) => u()).catch(() => {}); this._subKey = null; this._rainTok = (this._rainTok || 0) + 1; }
 
+  // the temperatures of the hours already gone today, for the day arc (asked once every half hour)
+  arcPast(t0) {
+    const ent = this._config.entity, key = `${ent}|${Math.floor(Date.now() / 18e5)}`;
+    if (this._pastKey === key || !this._hass?.callWS) return; this._pastKey = key;
+    Promise.resolve(this._hass.callWS({ type: "history/history_during_period", start_time: new Date(t0).toISOString(), end_time: new Date().toISOString(), entity_ids: [ent], minimal_response: false, no_attributes: false, significant_changes_only: false }))
+      .then((r) => { const rows = (r && r[ent]) || []; const past = rows.map((x) => ({ t: (x.lu || x.lc || 0) * 1000, v: x.a?.temperature })).filter((x) => x.t && x.v != null);
+        if (past.length) { past.push({ t: Date.now(), v: past[past.length - 1].v }); const fill = []; for (let i = 0; i < past.length - 1; i++) for (let t = past[i].t; t < past[i + 1].t; t += 36e5) fill.push({ t, v: past[i].v }); this._past = fill; this._sig = null; this.hass = this._hass; } }).catch(() => {});
+  }
+
   // Rain on the window, drawn like real drops on glass: a fine mist of tiny beads, bigger drops that gather, then
   // run down in fits and starts along a wavering path, wiping the mist clean behind them and leaving small beads.
   rainRun(heavy, tries = 0) {
@@ -7914,7 +7923,7 @@ class RoostWeather extends RoostBase {
     // the wall: a soft, puffy drawing (sun, moon, cloud, rain, snow), and the next days on one line
     let puff = "";
     if (wall) {
-      const sunP = `<span class="ps"><span class="pr${moving ? " an" : ""}">${Array.from({ length: 8 }, (_, i) => `<i style="transform:rotate(${i * 45}deg) translateY(-195%)"></i>`).join("")}</span><b></b></span>`;
+      const sunP = `<span class="ps"><span class="pr${moving ? " an" : ""}">${Array.from({ length: 8 }, (_, i) => `<i style="transform:rotate(${i * 45}deg) translateY(-232%)"></i>`).join("")}</span><b></b></span>`;
       const cloudP = (cls) => `<span class="pc ${cls}"><i></i><i></i><i></i></span>`;
       const drops = (snow) => `<span class="pd">${[0, 1, 2].map((i) => `<i class="${snow ? "s" : ""}${moving ? " an" : ""}" style="animation-delay:${i * 0.4}s"></i>`).join("")}</span>`;
       puff = cond === "clear-night" ? `<span class="pm"></span>` : cond === "sunny" ? sunP : cond === "partlycloudy" ? (day ? sunP : '<span class="pm"></span>') + cloudP("front") :
@@ -7945,8 +7954,10 @@ class RoostWeather extends RoostBase {
       rise = hm(t0); set = hm(t1);
       const CX = 200, CY = 196, Rr = 164, at = (f) => { const a = Math.PI - f * Math.PI; return [CX + Rr * Math.cos(a), CY - Rr * Math.sin(a)]; };
       const fNow = Math.max(0, Math.min(1, (now - t0) / (t1 - t0))), [sx, sy] = at(fNow);
-      const hrs = (this._fc || a.forecast || []).map((f) => ({ t: Date.parse(f.datetime), v: f.temperature })).filter((h) => h.t > t0 && h.t < t1 && h.v != null);
-      const step = Math.max(1, Math.ceil(hrs.length / 6)), pick = hrs.filter((h, i) => i % step === 0);
+      this.arcPast(t0);
+      const all = [...(this._past || []), { t: now, v: a.temperature }, ...(this._fc || a.forecast || []).map((f) => ({ t: Date.parse(f.datetime), v: f.temperature }))].filter((h) => h.t >= t0 - 36e5 && h.t <= t1 + 36e5 && h.v != null);
+      const pick = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9].map((f) => { const t = t0 + f * (t1 - t0); let best = null; for (const h of all) if (!best || Math.abs(h.t - t) < Math.abs(best.t - t)) best = h;
+        return best && Math.abs(best.t - t) < 75 * 6e4 ? { t, v: best.v } : null; }).filter(Boolean);
       const dots = pick.map((h) => { const f = (h.t - t0) / (t1 - t0); if (Math.abs(f - fNow) < 0.07) return ""; const [x, y] = at(f), [lx, ly] = [CX + (Rr + 22) * Math.cos(Math.PI - f * Math.PI), CY - (Rr + 22) * Math.sin(Math.PI - f * Math.PI)];
         return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="${f < fNow ? "pd" : "fd"}"/><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" class="ht">${Math.round(h.v)}°</text>`; }).join("");
       const glyph = up ? `<g class="sun"><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="20" class="halo"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="10" class="core"/><g class="ry${moving ? " an" : ""}" style="transform-origin:${sx.toFixed(1)}px ${sy.toFixed(1)}px">${Array.from({ length: 8 }, (_, i) => { const q = (i * Math.PI) / 4; return `<line x1="${(sx + 14 * Math.cos(q)).toFixed(1)}" y1="${(sy + 14 * Math.sin(q)).toFixed(1)}" x2="${(sx + 19 * Math.cos(q)).toFixed(1)}" y2="${(sy + 19 * Math.sin(q)).toFixed(1)}"/>`; }).join("")}</g></g>`
@@ -8042,7 +8053,7 @@ class RoostWeather extends RoostBase {
       .d .lw{width:30px;height:30px;color:#fff}.dd{display:flex;align-items:baseline}.dd em::before{content:"/"}` : ""}
       ${wall ? `@keyframes roost-wwash{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,4%) scale(1.08)}}
       @keyframes roost-wspin{to{transform:rotate(360deg)}}
-      @keyframes roost-wglow{0%,100%{box-shadow:0 0 18px 6px rgba(255,236,200,.45)}50%{box-shadow:0 0 30px 12px rgba(255,236,200,.6)}}
+      @keyframes roost-wglow{0%,100%{box-shadow:0 0 22px 6px rgba(255,232,208,.32),inset -5px -8px 14px rgba(232,178,160,.4),inset 4px 5px 10px rgba(255,255,255,.7)}50%{box-shadow:0 0 34px 12px rgba(255,232,208,.46),inset -5px -8px 14px rgba(232,178,160,.4),inset 4px 5px 10px rgba(255,255,255,.7)}}
       @keyframes roost-wdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
       @keyframes roost-wcloud{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
       .card{position:relative;isolation:isolate;overflow:hidden;border-radius:${c.radius}px;border:1px solid rgba(255,255,255,.22);color:#fff;container-type:inline-size;
@@ -8050,11 +8061,13 @@ class RoostWeather extends RoostBase {
       .wsh{position:absolute;inset:-30%;z-index:-1;filter:blur(30px);background:radial-gradient(circle at 28% 40%,${wash[0]} 0,transparent 42%),radial-gradient(circle at 80% 30%,${wash[1]} 0,transparent 34%),${wash[2]};${moving ? "animation:roost-wwash 24s ease-in-out infinite" : ""}}
       .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02))}
       .row{display:flex;align-items:center;gap:20px;padding:22px 28px;flex-wrap:wrap;min-height:120px}
-      .big{font-size:clamp(48px,16cqw,104px);font-weight:400;line-height:1;letter-spacing:-2px}
-      .pf{position:relative;width:clamp(64px,13cqw,96px);aspect-ratio:1;flex:none}
-      .ps{position:absolute;inset:4%}.ps b{position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFFDF6,#F4E7D4 60%,#E9D2B6);${moving ? "animation:roost-wglow 5s ease-in-out infinite" : "box-shadow:0 0 22px 8px rgba(255,236,200,.5)"}}
-      .pr{position:absolute;inset:0}.pr.an{animation:roost-wspin 50s linear infinite}
-      .pr i{position:absolute;left:44.5%;top:41%;width:11%;height:18%;border-radius:999px;background:#FBEBD5;box-shadow:0 0 8px 2px rgba(255,230,200,.55);transform-origin:50% 50%}
+      .big{font-size:clamp(48px,16cqw,104px);font-weight:300;line-height:1;letter-spacing:-2px}
+      .pf{position:relative;width:clamp(84px,17cqw,140px);aspect-ratio:1;flex:none}
+      .ps{position:absolute;inset:0;filter:blur(.5px) drop-shadow(0 0 10px rgba(255,226,200,.35))}
+      .ps b{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 40% 34%,#FFFDF8 0,#FBEFE0 52%,#F1D6C4 100%);${moving ? "animation:roost-wglow 5s ease-in-out infinite" : "box-shadow:0 0 26px 8px rgba(255,232,208,.4),inset -5px -8px 14px rgba(232,178,160,.4),inset 4px 5px 10px rgba(255,255,255,.7)"}}
+      .pr{position:absolute;inset:0}.pr.an{animation:roost-wspin 60s linear infinite}
+      .pr i{position:absolute;left:45%;top:42.5%;width:10%;height:15%;border-radius:999px;background:linear-gradient(180deg,#FFF6EA,#F7DDCB);box-shadow:inset -1px -2px 3px rgba(232,178,160,.45),0 0 8px 1px rgba(255,228,204,.4);transform-origin:50% 50%}
+      .pr i:nth-child(even){background:linear-gradient(180deg,#FBE9DE,#F1CFC2)}
       .pm{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 70% 40%,transparent 38%,#F1EEFF 40%);box-shadow:0 0 26px 6px rgba(220,220,255,.25)}
       .pc{position:absolute;left:18%;right:4%;bottom:16%;height:34%;${moving ? "animation:roost-wcloud 8s ease-in-out infinite" : ""}}
       .pc.solo{left:8%;right:8%;bottom:26%;height:38%}
@@ -8062,7 +8075,7 @@ class RoostWeather extends RoostBase {
       .pc.grey i{background:linear-gradient(180deg,#E4E9F1,#AEB9C9)}
       .pc i:nth-child(1){left:0;right:0;height:62%}.pc i:nth-child(2){left:14%;width:44%;height:100%;border-radius:50%}.pc i:nth-child(3){left:46%;width:36%;height:80%;border-radius:50%}
       .pd{position:absolute;left:24%;right:24%;bottom:6%;height:22%;display:flex;justify-content:space-between}
-      .pd i{width:6%;min-width:4px;height:70%;border-radius:999px;background:#BFE0FF}.pd i.s{height:auto;aspect-ratio:1;background:#fff}
+      .pd i{width:6%;min-width:4px;height:70%;border-radius:999px;background:#BFE0FF}.pd i.s{height:auto;width:9%;min-width:6px;aspect-ratio:1;align-self:flex-start;border-radius:50%;background:#fff}
       .pd i.an{animation:roost-wdrop 1.4s ease-in infinite}
       .nx{margin-inline-start:auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:20px}
       .nx span{display:inline-flex;align-items:center;gap:6px}.nx .sep{opacity:.6}.nx b{font-weight:400}
