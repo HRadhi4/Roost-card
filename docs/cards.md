@@ -117,6 +117,7 @@ size: large            # compact (short, for wall panels), small, medium or larg
 radius: 22             # corner roundness in px
 animation: auto        # auto, none, glow, spin, pulse, bounce, wiggle or bars
 on_motion: auto        # how the colour changes when it turns on or off: auto, ripple, warm or none
+picture: none           # a small picture instead of the icon, for door and window sensors: none, auto, door or window
 fill: gradient         # gradient, solid, glass or outline
 glow: soft             # soft, strong or none
 icon_shape: rounded    # rounded, circle, square or none

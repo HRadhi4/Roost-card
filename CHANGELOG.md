@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Tile: door and window pictures.** A new setting, "A small picture instead of the icon (doors and windows)": a door that swings on its hinge with light spilling in, or a window whose pane slides open. Automatic picks the right one from the sensor's kind.
 - **Roost Fridge: a fridge picture.** A new setting, "A fridge picture whose door opens, with a ring that counts how long": a thick door with its own shelves swings open on its hinge, light comes on inside, and a ring fills until your warning time is reached, then turns red and the card pulses.
 - **Roost Remote: a small TV on the card.** A new setting, "A small TV on the card that answers each button": the arrows move the highlight across the screen, OK opens what is highlighted, the volume keys bring up a volume bar, and Power turns the screen off and on. Each button sinks under the finger with a soft light.
 - **Roost Light: a real bulb.** A new look, "Card with a real bulb that lights up": the filament warms first, the glass fills with light, and the glow spreads on the wall behind, in the light's own colour. Going off, it happens the other way round.
