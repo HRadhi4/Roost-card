@@ -40,6 +40,7 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
     /e\.clientX == null/, /left:\$\{e\.clientX\}px/,
     // where the card was touched, so its colour can spread from there (the same place in every language)
     /_tapXY = \[e\.clientX/,
+    /bub\.style\.left = `\$\{Math\.max\(r\.left/, /let pc = fill \? parseFloat/, // the value bubble sits above the finger wherever it is; the value it shows is read from the bar itself (and flipped for right-to-left when it has to be worked out)
     /this\._x0 = e\.clientX; this\._held/, /Math\.abs\(e\.clientX - this\._x0\) > 12/, /const dx = e\.clientX - this\._x0; this\._x0 = null/];
   const bad = [];
   lines.forEach((l, i) => { if (/clientX/.test(l) && !/rtlX\(/.test(l) && !allowed.some((r) => r.test(l))) bad.push(i + 1); });

@@ -553,7 +553,7 @@ type: custom:roost-light
 entity: light.desk_lamp
 show_presets: true       # warm / neutral / cool
 show_colors: true
-look: card               # card, or colour: the whole card takes the light's colour, with a slim bar at the bottom
+look: card               # card, colour (the whole card takes the light's colour, with a slim bar at the bottom), or bulb (a real bulb that lights up)
 entities: [light.kitchen_spots, light.kitchen_strip]   # optional: more lights that switch and dim together; their colours blend
 ```
 

@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Light: a real bulb.** A new look, "Card with a real bulb that lights up": the filament warms first, the glass fills with light, and the glow spreads on the wall behind, in the light's own colour. Going off, it happens the other way round.
 - **More movement, still under the one setting.**
   - **On and off:** on Tile, Light, Lock and Room cards the new colour spreads from where you touched, or warms up from the card's icon when the change came from somewhere else. The Tile card has a setting for it ("When it turns on or off": automatic, ripple, warm up, none).
   - **Scenes, moods and buttons** answer a tap with a shine that runs across and a small tick.
@@ -15,6 +16,7 @@ Every version of Roost Cards, newest first.
   - **People:** someone coming home sends two soft waves out from their ring. **Doorbell:** a ring sends waves out from the picture. **Weather and Sun:** the sky changes over instead of swapping. **Timer:** the last ten seconds beat softly and it ends with a quiet tick. **Title:** a section title writes itself in when the page opens.
   - **Automations:** when one runs, a light runs across its row and its icon beats once. **Buttons:** a press sends a ripple from the middle, the icon turns while it works, and a tick confirms. **Graphs:** a new reading glides in from the side and the dot at the end beats.
   - **Prayer times and Agenda:** what comes next glows softly and steps up when the list moves on. **Alarm:** each digit typed drops in, and a wrong code makes the card shake its head. **Medicine:** a dose marked as taken drops its pill into place. **Kids:** pausing dims the child's picture; resuming wakes it. **Announce:** sending a message sends waves out from the speaker. **Swipe:** the page dots stretch with a spring.
+  - **Sliders:** the value rides in a small bubble above your finger while you drag. **Lists:** an entry that is removed leaves in sight (a note lifts away, anything else sinks). **Sun:** the sun travels along its path to where it is now when the card arrives. **Lock on a tile or row:** the icon lifts open or drops shut. **Alarm:** the shield beats while it is arming. **Plant:** a thirsty plant droops and stands back up when watered. **Family map:** arriving somewhere sends out a ripple. **Deliveries:** a soft light travels along a parcel's line. **Remote:** a soft light under the button you press. **Loading:** a card whose device has not answered yet breathes.
   - **Attention:** something that is waiting for you (a dose that is due, ink running low, a thirsty plant, a delivery arriving today) breathes softly.
   - Calm keeps all of this short and plain; Off stops it, and so does the device's own "reduce motion" setting.
 
