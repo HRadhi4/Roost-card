@@ -64,6 +64,20 @@ Roost moves a little everywhere, and one setting decides how much.
 
 In **Roost Page**, **Movement (for the whole dashboard)** is **Lively**, **Calm** or **Off**. Roost Builder has the same choice in its **Screen** tab. A phone or tablet set to *Reduce motion* always gets Off.
 
+### What moves
+
+- **Touch:** a card dips under the finger; on Tile, Light, Lock and Room cards the new colour spreads from where you touched (or warms up from the icon when something else changed it). Scenes, moods and buttons answer with a shine and a small tick.
+- **Values:** numbers count, dials and rings sweep, bars grow, chart lines draw themselves when the card arrives, and a working thermostat breathes.
+- **Changes:** a state's word rolls over ("Off" to "On"), a new icon pops in, pictures melt into the next one, and the highlight in a row of choices comes over from the one before.
+- **Lists:** an entry that moves glides to its place and a new one lands; the card's icon swings when something new arrives.
+- **Moments:** someone coming home, a doorbell ringing, a timer's last ten seconds, the weather turning.
+
+The Tile card has its own setting for the colour change, **When it turns on or off**: automatic, ripple, warm up, or none (`on_motion`).
+
+![Touch: ripple, dial sweep and scene shine](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion-touch.gif)
+
+![Changes: people, weather, rooms, lists and locks](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion-changes.gif)
+
 ## Pop-ups
 
 A card's pop-up arrives the way it opens: up from the bottom, growing in the middle, or in from the side. It runs a little past its place and settles, and what is inside follows row by row. Under **Pop-up** in a card's editor:

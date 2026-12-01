@@ -116,6 +116,7 @@ color: amber           # or "custom" with color_start / color_end
 size: large            # compact (short, for wall panels), small, medium or large
 radius: 22             # corner roundness in px
 animation: auto        # auto, none, glow, spin, pulse, bounce, wiggle or bars
+on_motion: auto        # how the colour changes when it turns on or off: auto, ripple, warm or none
 fill: gradient         # gradient, solid, glass or outline
 glow: soft             # soft, strong or none
 icon_shape: rounded    # rounded, circle, square or none

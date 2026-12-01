@@ -2,6 +2,19 @@
 
 Every version of Roost Cards, newest first.
 
+## Not released yet
+
+- **More movement, still under the one setting.**
+  - **On and off:** on Tile, Light, Lock and Room cards the new colour spreads from where you touched, or warms up from the card's icon when the change came from somewhere else. The Tile card has a setting for it ("When it turns on or off": automatic, ripple, warm up, none).
+  - **Scenes, moods and buttons** answer a tap with a shine that runs across and a small tick.
+  - **Dials and rings** sweep to a new value (the thermostat's knob rides its arc, and the arc breathes while the unit is working), and rings fill when the card arrives. Bars grow and chart lines draw themselves when the card arrives.
+  - **Words roll over:** a state that changes its word ("Off" to "On", "Locked" to "Unlocked", "Away" to "Home") rolls in instead of swapping. A changed icon pops in with a small turn.
+  - **Pictures melt:** an album cover turns to the next one; other pictures fade over instead of blinking.
+  - **Choices:** in a row of choices the highlight comes over from the one chosen before. In Rooms and Room list, a room's cards come in one after another from the side the room is on.
+  - **Lists:** an entry that moves glides to its new place, a new one lands (a family note lands like paper), and the card's icon swings when something new arrives in Alerts, Activity, Timeline, Deliveries, Notes and To-do.
+  - **People:** someone coming home sends two soft waves out from their ring. **Doorbell:** a ring sends waves out from the picture. **Weather and Sun:** the sky changes over instead of swapping. **Timer:** the last ten seconds beat softly and it ends with a quiet tick. **Title:** a section title writes itself in when the page opens.
+  - Calm keeps all of this short and plain; Off stops it, and so does the device's own "reduce motion" setting.
+
 ## 1.40.0
 
 - **Movement everywhere, with one setting.** Cards arrive one after another when a page opens, a button or small card dips under the finger and springs back, switches stretch as they flip, a bar swells while it is dragged, more numbers count to their new value, a ring fills round the finger while a card is held, and a device that comes back online flashes once. Roost Page has one setting for the whole dashboard: Lively, Calm or Off. Devices set to reduce motion always get Off.
