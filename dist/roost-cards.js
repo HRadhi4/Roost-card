@@ -5818,7 +5818,7 @@ class RoostClockFace extends RoostClockClassic {
       const cells = [...ds].map((ch, i) => {
         const nw = num(ch.trim()), old = prev[i] ?? nw; nowFlip[i] = nw;
         const turn = old !== nw && !still;
-        return `<span class="fc ${ch === " " ? "blank" : ""}"><span class="hf up"><b>${nw}</b></span><span class="hf dn"><b>${turn ? old : nw}</b></span>
+        return `<span class="fc ${ch === " " ? "blank" : ""}${turn ? " turn" : ""}"><span class="hf up"><b>${nw}</b></span><span class="hf dn"><b>${turn ? old : nw}</b></span>
           ${turn ? `<span class="hf up flap f1"><b>${old}</b></span><span class="hf dn flap f2"><b>${nw}</b></span>` : ""}</span>${i === 1 || (i === 3 && c.seconds) ? '<span class="fs">:</span>' : ""}`;
       }).join("");
       this._flipPrev = nowFlip;
@@ -5875,7 +5875,7 @@ class RoostClockFace extends RoostClockClassic {
       .fc{position:relative;display:flex;align-items:center;justify-content:center;width:min(${Math.round(58 * S)}px,${c.seconds ? 12 : 15}cqw);height:min(${Math.round(80 * S)}px,${c.seconds ? 17 : 21}cqw);border-radius:12px;
         background:linear-gradient(180deg,${this.dark ? "#262C52" : "#FFFFFF"} 0 50%,${this.dark ? "#1D2244" : "#F1F3FB"} 50% 100%);box-shadow:0 8px 18px -10px rgba(0,0,0,.6),inset 0 0 0 1px ${p.border}}
       .fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35);z-index:3}
-      .fc{perspective:300px}
+      .fc{perspective:520px}
       .hf{position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;backface-visibility:hidden}
       .hf.up{top:0;border-radius:12px 12px 0 0;background:${this.dark ? "#262C52" : "#FFFFFF"};align-items:flex-start}
       .hf.dn{bottom:0;border-radius:0 0 12px 12px;background:${this.dark ? "#1D2244" : "#F1F3FB"};align-items:flex-end}
@@ -5883,10 +5883,16 @@ class RoostClockFace extends RoostClockClassic {
       .hf.up b{margin-top:0}
       .hf.dn b{margin-bottom:0}
       .flap{z-index:2}
-      .f1{transform-origin:bottom center;animation:roost-flip1 .3s ease-in forwards}
-      .f2{transform-origin:top center;transform:rotateX(90deg);animation:roost-flip2 .3s ease-out .3s forwards}
-      @keyframes roost-flip1{from{transform:rotateX(0)}to{transform:rotateX(-90deg);filter:brightness(.6)}}
-      @keyframes roost-flip2{from{transform:rotateX(90deg);filter:brightness(1.3)}to{transform:rotateX(0)}}
+      .hf{-webkit-backface-visibility:hidden}
+      .f1{transform-origin:50% 100%;animation:roost-flip1 .26s cubic-bezier(.5,0,1,.6) both}
+      .f2{transform-origin:50% 0;animation:roost-flip2 .44s cubic-bezier(.35,.4,.4,1) .26s both}
+      .fc.turn .hf:not(.flap)::after{content:"";position:absolute;inset:0;pointer-events:none}
+      .fc.turn .hf.up:not(.flap)::after{background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0));animation:roost-flipup .26s ease-in both}
+      .fc.turn .hf.dn:not(.flap)::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 85%);animation:roost-flipdn .26s ease-in both}
+      @keyframes roost-flip1{from{transform:rotateX(0)}to{transform:rotateX(-90deg);filter:brightness(.45)}}
+      @keyframes roost-flip2{0%{transform:rotateX(90deg);filter:brightness(1.5)}55%{transform:rotateX(-10deg);filter:brightness(1)}78%{transform:rotateX(4deg)}100%{transform:rotateX(0)}}
+      @keyframes roost-flipup{from{opacity:1}to{opacity:0}}
+      @keyframes roost-flipdn{from{opacity:0}to{opacity:1}}
       .fc b{font-family:${FONT_NUM};font-weight:700;font-size:min(${Math.round(54 * S)}px,${c.seconds ? 11 : 14}cqw)}
       .fc.blank{visibility:hidden;width:0;margin-left:-${Math.round(6 * S)}px}
       .fs{font-family:${FONT_NUM};font-weight:700;font-size:min(${Math.round(40 * S)}px,10cqw);color:${p.muted};animation:roost-breathe 2s ease-in-out infinite}
