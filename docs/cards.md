@@ -1617,3 +1617,26 @@ cards:
 
 ### 3D controls
 With the 3D model on, a card shows only the model, which you tap, swipe and hold. Add `controls: full` to get the full card with the 3D model in it.
+
+
+## New looks and settings added with the movement work
+
+```yaml
+# Roost Light
+look: bulb              # a real bulb: filament, glass and a glow on the wall
+# Roost Remote
+show_screen: true       # a small TV on the card that answers each button
+# Roost Fridge
+show_picture: true      # a fridge whose door opens, with a ring that counts how long
+# Roost Tile (door and window sensors)
+picture: auto           # none, auto, door or window
+on_motion: auto         # auto, ripple, warm or none
+# Roost Bins
+show_week: true         # the week ahead with a marker on the next collection day
+# Roost Now
+look: stack             # list or stack
+# Roost Gauge
+dial: needle            # ring or needle
+# Roost Modes
+show_house: true        # a small house that changes with the mode
+```

@@ -28,6 +28,7 @@ Every version of Roost Cards, newest first.
   - **Media:** a thin bar shows how far the track is and flows on by itself while it plays. **Deliveries:** a glowing dot sits where the parcel is and glides on when it moves a step.
   - **Irrigation:** a running zone fills along its bottom edge as its time runs down. **Room list:** the room that opens unrolls from its row. **Top bar:** the greeting and the clock roll over when they change. **Sleep:** the night's arc draws itself. **Swipe:** at the first and last card the page resists like rubber.
   - **Kids:** a ring runs round a child's picture while they are online and stands still while paused. **Medicine:** a dose not yet taken shows as an empty dashed slot. **Network:** signal bars fill one after another. **Device:** a dot on the icon breathes while the device is online, and an update shows its progress.
+  - **Grocy:** each thing in stock shows how fresh it still is as a thin line that drains towards its date, and an item taken off a list slips into the basket.
   - **Attention:** something that is waiting for you (a dose that is due, ink running low, a thirsty plant, a delivery arriving today) breathes softly.
   - Calm keeps all of this short and plain; Off stops it, and so does the device's own "reduce motion" setting.
 
