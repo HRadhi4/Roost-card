@@ -202,6 +202,7 @@ const cases = [
   ["roost-fan", { entity: "fan.ceiling", surface: "glass", style: "dial" }],
   ["roost-thermostat", { entity: "climate.living", surface: "glass", style: "classic" }],
   ["roost-curtain", { entity: "cover.curtain", look: "pleat", hang: "track", rod: "brass" }],
+  ["roost-curtain", { entity: "cover.curtain", look: "banded", hang: "motor", motor_side: "left", rod: "white" }],
   ["roost-curtain", { entity: "cover.curtain", look: "banded", band_wave: true, hang: "eyelets", rod: "black" }],
   ["roost-curtain", { entity: "cover.curtain", look: "wave", hang: "rings", style: "left" }],
   ["roost-page", { backdrop: "glow", cards_surface: "glass", cards: [{ type: "custom:roost-curtain", entity: "cover.curtain" }, { type: "custom:roost-weather", entity: "weather.home" }, { type: "custom:roost-air" }] }],
