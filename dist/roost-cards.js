@@ -794,6 +794,8 @@ class RoostBase extends HTMLElement {
         if (t) { const u = document.createElement("i"); u.style.cssText = `position:absolute;${rtl ? "right" : "left"}:0;bottom:-4px;width:100%;height:3px;border-radius:2px;background:currentColor;opacity:.5;pointer-events:none;transform-origin:${rtl ? "100%" : "0"} 50%`; if (getComputedStyle(t).position === "static") t.style.position = "relative"; t.appendChild(u);
           const a = u.animate([{ transform: "scaleX(0)", opacity: 0.6 }, { transform: "scaleX(1)", opacity: 0.6, offset: 0.45 }, { transform: "scaleX(1)", opacity: 0.6, offset: 0.8 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 1700, delay: 250, easing: "ease-out", fill: "both" }); const rm = () => u.remove(); a.finished.then(rm).catch(rm); }
         if (ln) ln.animate([{ opacity: 0, translate: rtl ? "10px 0" : "-10px 0" }, { opacity: 1, translate: "0 0" }], { duration: 420, delay: 380, easing: "ease-out", fill: "backwards" }); } catch (e) { /* stays as it is */ } }, 60); }
+    if (this.localName === "roost-top-bar" && lvl !== "off") { const m0 = this._mem || (this._mem = {}), els = [...root.querySelectorAll(".mid b, .mid small")], tx = els.map((e) => e.textContent);
+      if (m0.tb && m0.tb.length === tx.length) els.forEach((e, i) => { if (tx[i] === m0.tb[i]) return; try { e.animate(lvl === "lively" ? [{ opacity: 0, translate: "0 .6em" }, { opacity: 1, translate: "0 -.05em", offset: 0.7 }, { opacity: 1, translate: "0 0" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: lvl === "lively" ? 380 : 180, easing: "ease-out" }); e.style.display = e.style.display || "inline-block"; } catch (e2) { /* plain */ } }); m0.tb = tx; }
     if (MOVE_NO.includes(this.localName)) return;
     const mem = this._mem || (this._mem = {}), lively = lvl === "lively", go = (el, f, o, ps) => { try { return el.animate(f, ps ? { ...o, pseudoElement: ps } : o); } catch (e) { return null; } };
     const top = [...root.children].find((x) => !["STYLE", "LINK"].includes(x.tagName) && !x.hasAttribute("data-ghost") && !x.classList.contains("roost-broken") && !x.classList.contains("roost-boxfit"));
@@ -863,6 +865,7 @@ class RoostBase extends HTMLElement {
         this.shadowRoot.querySelectorAll("[data-bar]").forEach((b, i) => { const w = b.style.width; if (w) go(b, [{ width: "0%" }, { width: w }], { duration: 700, delay: delay + 160 + Math.min(i, 8) * 50, easing: "cubic-bezier(.3,1.1,.4,1)", fill: "backwards" }); });
         this.shadowRoot.querySelectorAll("circle[stroke-dasharray]").forEach((c) => { if (c.id === "arc") return; const m = /^\s*([\d.]+)[ ,]+([\d.]+)\s*$/.exec(c.getAttribute("stroke-dasharray") || ""); if (!m || Number(m[2]) < 60 || Number(m[1]) < 2) return;
           go(c, [{ strokeDasharray: `0 ${m[2]}` }, { strokeDasharray: `${m[1]} ${m[2]}` }], { duration: 900, delay: delay + 160, easing: "cubic-bezier(.3,1.15,.4,1)", fill: "backwards" }); });
+        if (this.localName === "roost-sleep") this.shadowRoot.querySelectorAll("svg path[stroke-dasharray]").forEach((pa) => { const m = /^\s*([\d.]+)[ ,]+999\s*$/.exec(pa.getAttribute("stroke-dasharray") || ""); if (m) go(pa, [{ strokeDasharray: "0 999" }, { strokeDasharray: `${m[1]} 999` }], { duration: 1100, delay: delay + 160, easing: "cubic-bezier(.3,.8,.3,1)", fill: "backwards" }); });
         if (this.localName === "roost-sun") { try { const orb = this.shadowRoot.querySelector(".orb"), path = this.shadowRoot.querySelector(".sky svg path"); const m = path && path.getScreenCTM && path.getScreenCTM(), ob = orb && orb.getBoundingClientRect();
             if (m && ob && ob.width) { const L = path.getTotalLength(), at = (l) => { const p0 = path.getPointAtLength(l); return [p0.x * m.a + p0.y * m.c + m.e, p0.x * m.b + p0.y * m.d + m.f]; }, cx = ob.left + ob.width / 2, cy = ob.top + ob.height / 2;
               let best = 0, bd = 1e9; for (let i = 0; i <= 80; i++) { const q = at((L * i) / 80), d0 = Math.hypot(q[0] - cx, q[1] - cy); if (d0 < bd) { bd = d0; best = i / 80; } }
@@ -1108,6 +1111,13 @@ class RoostBase extends HTMLElement {
         if (getComputedStyle(st).position === "static") st.style.position = "relative"; st.appendChild(dot);
         dot.animate([{ boxShadow: "0 0 0 0 rgba(167,139,250,.8)" }, { boxShadow: "0 0 0 8px rgba(167,139,250,0)" }], { duration: 1500, iterations: Infinity, easing: "ease-out" });
         const key = `dl${si}`, was = mem[key]; if (was != null && Math.abs(was - x) > 4) dot.animate([{ translate: `${(was - x).toFixed(0)}px 0` }, { translate: "0 0" }], { duration: lively ? 700 : 300, easing: "cubic-bezier(.3,1.2,.4,1)" }); mem[key] = x; } catch (e) { /* bars only */ } });
+    // irrigation: a running zone fills along its bottom edge as its time runs down
+    if (this.localName === "roost-irrigation") root.querySelectorAll(".z.on").forEach((z) => { if (z.querySelector("[data-ghost]")) return; const since = Number(z.dataset.since) || 0, left = z.dataset.left !== "" ? Number(z.dataset.left) : Math.max(0, (Number(z.dataset.min) || 10) - since), total = since + left; if (!(total > 0)) return;
+      try { const b = document.createElement("i"); b.setAttribute("data-ghost", ""); b.style.cssText = `position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.75);transform-origin:${getComputedStyle(z).direction === "rtl" ? "100%" : "0"} 50%;pointer-events:none`; z.appendChild(b);
+        b.animate([{ transform: `scaleX(${Math.min(1, since / total).toFixed(3)})` }, { transform: "scaleX(1)" }], { duration: Math.max(1000, left * 60000), easing: "linear", fill: "forwards" }); } catch (e) { /* drops only */ } });
+    // room list: the room that opens unrolls from its row
+    if (this.localName === "roost-room-list" && mem.rl != null) { const vis = [...root.querySelectorAll(".room")].findIndex((r) => r.offsetHeight > 0); if (vis >= 0 && vis !== mem.rl) { const r = root.querySelectorAll(".room")[vis]; go(r, lively ? [{ clipPath: "inset(0 0 100% 0)", translate: "0 -10px" }, { clipPath: "inset(0 0 0 0)", translate: "0 3px", offset: 0.7 }, { clipPath: "inset(0 0 0 0)", translate: "0 0" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: lively ? 420 : 180, easing: "ease-out" }); } }
+    if (this.localName === "roost-room-list") mem.rl = [...root.querySelectorAll(".room")].findIndex((r) => r.offsetHeight > 0);
     // a thermostat that is working breathes; a timer beats softly through its last seconds and ends with a quiet tick
     if (lively && this.localName === "roost-thermostat") { const arc = root.getElementById("arc"), act = st0(this)?.attributes?.hvac_action; if (arc && act && !/^(idle|off)$/.test(act)) go(arc, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); }
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring"), active = s?.state === "active";
@@ -4974,7 +4984,7 @@ class RoostSwipe extends RoostBase {
     });
     vp.addEventListener("pointermove", (e) => {
       if (x0 == null) return; dx = e.clientX - x0;
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { const rtl = rtlX(vp, 0) === 1 ? -1 : 1; tr.style.transition = "none"; tr.style.transform = `translateX(${rtl * -this._at * (vp.clientWidth + gap) + dx}px)`; }
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { const rtl = rtlX(vp, 0) === 1 ? -1 : 1; const last = (this._els || []).length - 1, edge = !this._config.loop && ((this._at <= 0 && dx * rtl > 0) || (this._at >= last && dx * rtl < 0)), pull = edge ? Math.sign(dx) * Math.min(90, Math.abs(dx) * 0.32) : dx; tr.style.transition = "none"; tr.style.transform = `translateX(${rtl * -this._at * (vp.clientWidth + gap) + pull}px)`; }
     });
     const end = () => { if (x0 == null) return; const rtl = rtlX(vp, 0) === 1 ? -1 : 1; x0 = null;
       if (Math.abs(dx) > 50) this.go(this._at + (dx * rtl < 0 ? 1 : -1)); else this.place(true); };
@@ -10449,7 +10459,7 @@ class RoostIrrigation extends ticking(RoostBase, 20000) {
     <div class="card">
       ${head("mdi:sprinkler-variant", c.name || "Garden", line)}
       ${rs ? `<div class="rain"><ha-icon icon="${esc(rainy ? "mdi:weather-pouring" : "mdi:weather-partly-cloudy")}"></ha-icon><span class="t">${rainy ? `Rain expected${rainMm != null ? ` (${fmt(rainMm, 1)} mm)` : ""}: no need to water today` : "No rain expected"}</span></div>` : ""}
-      <div class="zs">${zones.map((z, i) => `<button class="z ${z.on ? "on" : ""}" data-z="${i}" aria-pressed="${!!z.on}">
+      <div class="zs">${zones.map((z, i) => `<button class="z ${z.on ? "on" : ""}" data-z="${i}" aria-pressed="${!!z.on}" data-since="${z.on && z.since != null ? Number(z.since).toFixed(2) : ""}" data-left="${z.on && z.left != null ? Number(z.left).toFixed(2) : ""}" data-min="${fin(c.minutes)}">
         ${z.on ? [54, 66, 78, 90].map((x, k) => `<i class="drop" style="left:${x}%;animation-delay:${(k * 0.23).toFixed(2)}s"></i>`).join("") : ""}
         <ha-icon icon="${esc(z.icon || "mdi:sprinkler")}"></ha-icon><div><b class="t">${esc(z.name || this.name(z.entity))}</b><br><span class="t">${!z.s ? "Not found" : z.on ? (z.left != null ? `${minsText(z.left)} left` : z.since != null && z.since >= 1 ? `Watering for ${minsText(z.since)}` : "Watering") : `Tap: water ${c.minutes} min`}</span></div></button>`).join("")}</div>
     </div>`;
