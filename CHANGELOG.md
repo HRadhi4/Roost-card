@@ -4,6 +4,9 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Now: a stack look.** The most important thing sits in front with the next ones waiting behind; when it is over it lifts away and the next comes forward.
+- **Roost Gauge: a needle dial.** A half dial from green to red with a needle that swings to the reading and settles.
+- **Roost Modes: a house picture.** A small house whose sky and windows change with the mode (day, away, night).
 - **Roost Bins: the week ahead.** A new setting shows the next seven days with a dot on each collection day and a marker that glides to the next one.
 - **Roost Tile: door and window pictures.** A new setting, "A small picture instead of the icon (doors and windows)": a door that swings on its hinge with light spilling in, or a window whose pane slides open. Automatic picks the right one from the sensor's kind.
 - **Roost Fridge: a fridge picture.** A new setting, "A fridge picture whose door opens, with a ring that counts how long": a thick door with its own shelves swings open on its hinge, light comes on inside, and a ring fills until your warning time is reached, then turns red and the card pulses.
