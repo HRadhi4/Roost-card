@@ -214,6 +214,7 @@ const cases = [
   ["roost-tile", { entity: "light.kitchen", on_motion: "none" }],
   ["roost-title", { title: "Devices", link_text: "See all" }],
   ["roost-light", { entity: "light.kitchen", look: "bulb" }],
+  ["roost-bins", { look: "simple", show_week: true, bins: [{ name: "General", colour: "black", days: ["Sunday", "Wednesday"] }] }],
   ["roost-tile", { entity: "light.kitchen", picture: "door" }],
   ["roost-tile", { entity: "light.kitchen", picture: "window" }],
   ["roost-fridge", { sample: true, show_picture: true }],
