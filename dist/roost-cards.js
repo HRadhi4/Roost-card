@@ -912,7 +912,7 @@ class RoostBase extends HTMLElement {
         if ((Math.abs(dx) > 3 || Math.abs(dy) > 3) && Math.abs(dx) < 700 && Math.abs(dy) < 700 && n++ < 16) go(el, [{ translate: `${dx.toFixed(0)}px ${dy.toFixed(0)}px` }, { translate: "0 0" }], { duration: lively ? 440 : 220, easing: lively ? "cubic-bezier(.3,1.25,.4,1)" : "ease-out" });
         else if (lively && a[2] !== b[2] && !el.hasAttribute("data-flash") && el.matches("[data-uid], [data-id], .pr, .kd, .note")) go(el, [{ filter: "brightness(1.45)" }, { filter: "brightness(1)" }], { duration: 700, easing: "ease-out" }); });
       if (fresh && lively && MOVE_BELL.includes(this.localName)) { const bell = root.querySelector(".top .ic, .top ha-icon"); if (bell) go(bell, [{ rotate: "0deg" }, { rotate: "-16deg" }, { rotate: "13deg" }, { rotate: "-8deg" }, { rotate: "4deg" }, { rotate: "0deg" }], { duration: 700, easing: "ease-in-out" }); } }
-    mem.rows = rNow;
+    mem.rows = hostBox && hostBox.width ? rNow : null; // before the page has laid the card out there is nothing to compare with
     // someone comes home: their ring sends out two soft waves
     const rgs = [...root.querySelectorAll(".ring.home, .ring.away")], rgNow = rgs.map((el) => el.classList.contains("home"));
     if (mem.rgs && mem.rgs.length === rgNow.length) rgs.forEach((el, i) => { if (rgNow[i] && !mem.rgs[i]) go(el, [{ boxShadow: "0 0 0 0 rgba(52,211,153,.75)" }, { boxShadow: "0 0 0 16px rgba(52,211,153,0)" }], { duration: lively ? 900 : 500, iterations: lively ? 2 : 1, easing: "ease-out" }); });
@@ -921,6 +921,8 @@ class RoostBase extends HTMLElement {
     const bellId = this._config?.ring || this._config?.doorbell, bellOn = !!bellId && typeof bellId === "string" && this._hass?.states?.[bellId]?.state === "on";
     if (bellId && mem.bell === false && bellOn && top) { const tgt = root.querySelector(".cam, .view, .top .ic") || top; go(tgt, [{ boxShadow: "0 0 0 0 rgba(251,191,36,.8)" }, { boxShadow: "0 0 0 18px rgba(251,191,36,0)" }], { duration: 800, iterations: lively ? 3 : 1, easing: "ease-out" }); }
     if (bellId) mem.bell = bellOn;
+    // something that wants attention (a dose that is due, ink running low, a thirsty plant) breathes softly
+    if (lively) { const want = [...root.querySelectorAll(".miss, .due, .low, .bad, .thirsty .pic, .day.hot")].filter((el) => el.offsetWidth <= 560); if (want.length <= 4) want.forEach((el) => go(el, [{ filter: "brightness(1)" }, { filter: "brightness(1.28)" }, { filter: "brightness(1)" }], { duration: 2400, iterations: Infinity, easing: "ease-in-out" })); }
     // a thermostat that is working breathes; a timer beats softly through its last seconds and ends with a quiet tick
     if (lively && this.localName === "roost-thermostat") { const arc = root.getElementById("arc"), act = st0(this)?.attributes?.hvac_action; if (arc && act && !/^(idle|off)$/.test(act)) go(arc, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); }
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring"), active = s?.state === "active";

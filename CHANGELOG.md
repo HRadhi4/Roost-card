@@ -13,6 +13,7 @@ Every version of Roost Cards, newest first.
   - **Choices:** in a row of choices the highlight comes over from the one chosen before. In Rooms and Room list, a room's cards come in one after another from the side the room is on.
   - **Lists:** an entry that moves glides to its new place, a new one lands (a family note lands like paper), and the card's icon swings when something new arrives in Alerts, Activity, Timeline, Deliveries, Notes and To-do.
   - **People:** someone coming home sends two soft waves out from their ring. **Doorbell:** a ring sends waves out from the picture. **Weather and Sun:** the sky changes over instead of swapping. **Timer:** the last ten seconds beat softly and it ends with a quiet tick. **Title:** a section title writes itself in when the page opens.
+  - **Attention:** something that is waiting for you (a dose that is due, ink running low, a thirsty plant, a delivery arriving today) breathes softly.
   - Calm keeps all of this short and plain; Off stops it, and so does the device's own "reduce motion" setting.
 
 ## 1.40.0
