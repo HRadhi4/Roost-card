@@ -1316,7 +1316,8 @@ range: 6                        # metres
 ```yaml
 type: custom:roost-weather
 entity: weather.home
-look: sky                       # sky (animated, colourful) or plain (the card's own colour, one quiet icon)
+look: sky                       # sky (animated, colourful), plain, line (thin drawn weather that moves), glass (frosted, follows the time of day),
+                                # window (rain runs down the glass), arc (the sun from sunrise to sunset) or wall (one wide line for a tablet)
 color: teal                     # plain only: the icon colour (leave it out for the same colour as the words)
 forecast: daily                 # daily, hourly or none
 ---

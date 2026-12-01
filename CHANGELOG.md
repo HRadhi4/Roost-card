@@ -5,6 +5,7 @@ Every version of Roost Cards, newest first.
 ## Not released yet
 
 - **New: Roost Moods.** Lighting moods for a room. Each tile shows the colours its scene gives the lights, the mood used last wears a ring, and the colours drift slowly.
+- **Roost Weather: five new looks.** Glass (frosted glass over a sky that follows the time of day), Line (thin drawn weather that moves gently), Window (real-looking rain running down the glass), Day arc (the sun moving from sunrise to sunset) and Wall (one wide line for a tablet).
 - **Roost Weather: a plain look.** The card's own colour with one quiet weather icon (in a colour you pick), for calm dashboards.
 - **Roost Thermostat:** the dial colour now works in the Nest look too (arc, power button, mode and glow), and the status badge in the corner can be hidden.
 - **Roost Tile:** icons can be much bigger (up to 72).
