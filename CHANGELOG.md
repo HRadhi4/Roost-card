@@ -2,6 +2,13 @@
 
 Every version of Roost Cards, newest first.
 
+## Not released yet
+
+- **New: Roost Moods.** Lighting moods for a room. Each tile shows the colours its scene gives the lights, the mood used last wears a ring, and the colours drift slowly.
+- **Roost Weather: a plain look.** The card's own colour with one quiet weather icon (in a colour you pick), for calm dashboards.
+- **Roost Thermostat:** the dial colour now works in the Nest look too (arc, power button, mode and glow), and the status badge in the corner can be hidden.
+- **Roost Tile:** icons can be much bigger (up to 72).
+
 ## 1.39.0
 
 - **On and off, your way:** cards with an on/off control (Tile, Light, Values, Device, Automations, Curtain, Kids) have a new choice in **Box and text**: a switch, the words On and Off, a round power button, or a pill that fills with colour when on. It follows the card's colours and speaks Arabic.

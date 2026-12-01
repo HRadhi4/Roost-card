@@ -200,6 +200,23 @@ items:
   - { name: Leave home, icon: mdi:exit-run, entity: script.leave_home, color: coral, subtitle: Hall }   # subtitle: the small line in the list (else its room)
 ```
 
+### Roost Moods
+
+Lighting moods for a room, like a wall of colour swatches. Each tile is painted with the colours of its own lights: the colours the scene sets (read from the scene itself when it was made in Home Assistant's scene editor), else the colours you choose for it, else the colours the room's lights have now. The mood used last wears a ring and a tick. The colours drift slowly, like light moving on a wall. Tap to run it, hold for its details.
+
+```yaml
+type: custom:roost-moods
+name: Living room       # optional title
+columns: auto           # auto, 1, 2, 3 or 4
+height: 96              # tile height
+animation: drift        # drift or none
+show_active: true       # ring the mood used last
+items:
+  - { entity: scene.relax, name: Relax }
+  - { entity: scene.party, name: Party, icon: mdi:party-popper }
+  - { entity: script.reading, name: Reading, color1: [255, 200, 140], color2: [255, 240, 220] }   # your own colours
+```
+
 ### Roost Top Bar
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/top-bar.gif" width="320" alt="Roost Top Bar in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/top-bar.gif" width="320" alt="Roost Top Bar in action, dark">
 
@@ -1299,6 +1316,8 @@ range: 6                        # metres
 ```yaml
 type: custom:roost-weather
 entity: weather.home
+look: sky                       # sky (animated, colourful) or plain (the card's own colour, one quiet icon)
+color: teal                     # plain only: the icon colour (leave it out for the same colour as the words)
 forecast: daily                 # daily, hourly or none
 ---
 type: custom:roost-energy
