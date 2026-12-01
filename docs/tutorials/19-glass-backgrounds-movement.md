@@ -78,6 +78,21 @@ The Tile card has its own setting for the colour change, **When it turns on or o
 
 ![Changes: people, weather, rooms, lists and locks](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion-changes.gif)
 
+### Pictures that move (you switch these on)
+
+Each of these is a setting in its own card, off until you choose it, so nothing on your dashboard changes by surprise.
+
+- **Roost Light**, look **Card with a real bulb that lights up**: the filament warms first, the glass fills with light, and the glow spreads on the wall behind.
+- **Roost Remote**, **A small TV on the card that answers each button**: arrows move the highlight, OK opens it, volume shows a bar, Power turns the screen off.
+- **Roost Fridge**, **A fridge picture whose door opens**: the door swings on its hinge, the light comes on, and a ring counts how long it has been open.
+- **Roost Tile**, **A small picture instead of the icon**: a door that swings open or a window that slides, for door and window sensors.
+- **Roost Bins**, **The week ahead**: a dot on each collection day and a marker on the next one.
+- **Roost Now**, look **A stack**: the most important thing in front, the next ones waiting behind.
+- **Roost Gauge**, dial **A half dial with a needle**: the needle swings to the reading and settles.
+- **Roost Modes**, **A small house picture**: its sky and windows change with the mode.
+
+![The real bulb](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/light-bulb.gif)
+
 ## Pop-ups
 
 A card's pop-up arrives the way it opens: up from the bottom, growing in the middle, or in from the side. It runs a little past its place and settles, and what is inside follows row by row. Under **Pop-up** in a card's editor:
