@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Remote: a small TV on the card.** A new setting, "A small TV on the card that answers each button": the arrows move the highlight across the screen, OK opens what is highlighted, the volume keys bring up a volume bar, and Power turns the screen off and on. Each button sinks under the finger with a soft light.
 - **Roost Light: a real bulb.** A new look, "Card with a real bulb that lights up": the filament warms first, the glass fills with light, and the glow spreads on the wall behind, in the light's own colour. Going off, it happens the other way round.
 - **More movement, still under the one setting.**
   - **On and off:** on Tile, Light, Lock and Room cards the new colour spreads from where you touched, or warms up from the card's icon when the change came from somewhere else. The Tile card has a setting for it ("When it turns on or off": automatic, ripple, warm up, none).

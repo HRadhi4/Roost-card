@@ -724,6 +724,7 @@ show_volume: true       # volume and channel rockers
 show_media: false       # rewind, previous, play/pause, next, fast forward
 show_colors: false      # red, green, yellow, blue keys
 show_numbers: false
+show_screen: false       # a small TV on the card that answers each button
 key_size: 56
 shortcuts:              # your own buttons on top: apps, scenes, scripts
   - name: Netflix
