@@ -1671,4 +1671,13 @@ dial: needle            # ring or needle
 show_house: true        # a small house that changes with the mode
 # Roost Sleep
 score: sensor.sleep_score   # shows a score ring that fills
+stages: sensor.sleep_stages # the night's line; state or a "stages" attribute like awake:10,light:60,deep:45,rem:30
+# Roost Lock
+look: padlock           # a big padlock whose shackle opens
+# Roost Title
+underline: true         # a line under the title that draws itself
+# Roost Timer
+done_words: true        # says "Done" with the name when the timer ends
+# Roost Network
+devices: [device_tracker.tv, person.saeed]   # shown by name when they are on the network
 ```

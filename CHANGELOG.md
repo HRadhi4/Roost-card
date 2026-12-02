@@ -4,6 +4,8 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Extra looks you can switch on.** Roost Lock: a big padlock whose shackle opens. Roost Title: a line under the title that draws itself. Roost Timer: "Done" with the timer's name when it ends. Roost Network: chosen devices shown by name, popping in when they join. Roost Sleep: the night drawn as a line, from a sleep-stages sensor.
+- **Fixed:** the small TV on the remote now answers even when movement is Off; a ticked to-do item no longer overlaps the "Clear ticked" line.
 - **Fixed: Roost Sun's arc.** The bright part of the sun's path was drawn as a few broken strokes on some screens; it is one clean arc again.
 - **New card: Roost Backup.** Is the home backed up? When the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing; when it is done the ring closes into a tick.
 - **New card: Roost Photos.** A picture frame for your own photos: each drifts slowly, melts into the next, and thin bars show when it will change.

@@ -136,6 +136,7 @@ The phone tutorial, cut into shorts: [part 1](https://youtube.com/shorts/7O2JcCN
 17. [3D models you tap and swipe, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
 18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
 19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
+20. [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md)
 
 ## All 85 cards
 

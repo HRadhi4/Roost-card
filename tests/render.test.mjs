@@ -214,6 +214,8 @@ const cases = [
   ["roost-tile", { entity: "light.kitchen", on_motion: "none" }],
   ["roost-title", { title: "Devices", link_text: "See all" }],
   ["roost-light", { entity: "light.kitchen", look: "bulb" }],
+  ["roost-title", { title: "Devices", underline: true }],
+  ["roost-network", { sample: true, look: "simple" }],
   ["roost-ha-backup", { sample: true }],
   ["roost-photos", { sample: true }],
   ["roost-photos", { images: "/local/a.jpg | Beach\njavascript:alert(1)\nhttps://example.com/b.jpg" }],
