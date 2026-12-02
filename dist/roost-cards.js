@@ -665,7 +665,7 @@ const glassDeco = (c, sel, r) => { const G = glassOpts(c);
   if (noise || shine || glow) css += `${sel}::after{content:"";position:absolute;inset:0;border-radius:${r}px;${glow}background:${[shine, noise].filter(Boolean).join(",") || "none"};pointer-events:none;z-index:1}`;
   return { css, ring }; };
 // A bar (bottom bar, top bar) wearing a glass style: the sheet takes the style's blur and colour boost, and gets the same rim, shine and grain as the cards
-const barGlass = (c, sel, r, dark) => { const gl = c.surface === "glass" || c.surface === "frosted";
+const barGlass = (c, sel, r, dark) => { const gl = c.surface === "glass" || c.surface === "frosted" || c.background === "glass" || c.background === "window";   // a bar set to glass by its own "Background" wears the styles too
   if (!gl || c.background === "solid" || c.background === "none") return "";
   if (!["glass_style", "glass_edge", "glass_shine", "glass_grain"].some((k) => c[k] != null && c[k] !== "" && c[k] !== "none")) return "";
   const G = glassOpts(c), d = glassDeco(c, sel, r);
@@ -1659,7 +1659,7 @@ class RoostBase extends HTMLElement {
   get p() { return boxPalette(this._p0(), this._config || {}, this.dark); }
   _p0() {
     const base = this.dark ? PALETTE.dark : PALETTE.light, c = this._config || {};
-    const glassNav = this.localName === "roost-nav" && (c.background || "glass") === "glass";
+    const glassNav = (c.background || "glass") === "glass" && (this.localName === "roost-nav" || (this.localName === "roost-top-bar" && !!c.glass_style && c.glass_style !== "none"));
     const bar = /^roost-(nav|top-bar|rooms)$/.test(this.localName);
     if (bar && this.dark && (c.background === "window" || (c.surface === "glass" && c.background !== "solid" && c.background !== "none"))) return { ...base, text: "#FFFFFF", muted: "rgba(255,255,255,.72)", inset: "rgba(255,255,255,.14)", border: "rgba(255,255,255,.34)" };
     if (!glassNav && (!c.surface || c.surface === "solid")) return base;
@@ -2232,6 +2232,11 @@ class RoostEditor extends HTMLElement {
           if (sameValue(next[key], this._data[key])) continue;
           if (next[key] === undefined || next[key] === "" || next[key] === null || (Array.isArray(next[key]) && !next[key].length && key === "show_to")) delete config[key];
           else config[key] = next[key];
+        }
+        // a glass style only shows on glass: picking one on a solid (or clear) card or bar turns it to frosted glass, so the choice is seen at once
+        if (next.glass_style && next.glass_style !== "none" && !sameValue(next.glass_style, this._data.glass_style)) {
+          if (["roost-nav", "roost-top-bar"].includes(this.cardClass?.tag)) { if (config.background === "solid" || config.background === "none") config.background = "glass"; }
+          else if (!config.surface || config.surface === "solid" || config.surface === "clear") config.surface = "frosted";
         }
         this.commit(config);
       };
@@ -4229,7 +4234,7 @@ class RoostNav extends RoostBase {
       .share:active{transform:scale(.97)}
       nav{${pos};display:${rail ? "flex" : "grid"};${rail ? "flex-direction:column" : `grid-template-columns:repeat(${shown.length},minmax(0,1fr))`};gap:${rail ? 12 : 7}px;padding:${rail ? "14px 10px" : "8px"};border-radius:${Number(c.radius) + (rail ? 2 : 0)}px;
         ${(c.background === "window" || (c.surface === "glass" && c.background !== "solid" && c.background !== "none")) ? `background:${this.dark ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.5)"};border:1px solid ${this.dark ? "rgba(255,255,255,.34)" : "rgba(255,255,255,.85)"};backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5);` : c.background === "none" ? "background:transparent;border:0;" : c.background === "solid" ? `background:${this.dark ? "#141831" : "#FFFFFF"};border:1px solid ${p.border};box-shadow:0 18px 40px -16px ${this.dark ? "rgba(0,0,0,.5)" : "rgba(40,30,90,.16)"};`
-    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -12px ${this.dark ? "rgba(0,0,0,.6)" : "rgba(40,30,90,.18)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}
+    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -12px ${this.dark ? "rgba(0,0,0,.6)" : "rgba(40,30,90,.18)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}
         ${rail ? "width:max-content" : `width:${fixed ? "calc(100% - 24px)" : "100%"};max-width:536px`};${fixed ? "" : "margin:0 auto"}}
       a{position:relative;min-width:${rail ? 56 : 0}px;min-height:${Number(c.bar_height) || 54}px;border-radius:${c.active_style === "pill" ? 999 : Math.max(8, Number(c.radius) - 8)}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
         color:${p.muted};text-decoration:none;font-size:clamp(8.5px, 2.7vw, 10.5px);font-weight:600;-webkit-tap-highlight-color:transparent;padding:4px 6px;transition:background .12s}
@@ -4500,7 +4505,7 @@ class RoostTopBar extends RoostBase {
       .share:active{transform:scale(.97)}
       .bar{/*ltr*/${pos};max-width:536px;box-sizing:border-box;min-height:${h + 12}px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:6px;padding:6px;border-radius:${Number(c.radius)}px;color:${p.text};
         ${(c.background === "window" || (c.surface === "glass" && c.background !== "solid" && c.background !== "none")) ? `background:${this.dark ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.5)"};border:1px solid ${this.dark ? "rgba(255,255,255,.34)" : "rgba(255,255,255,.85)"};backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5);` : c.background === "none" ? "background:transparent;border:0;" : c.background === "solid" ? `background:${this.dark ? "#141831" : "#FFFFFF"};border:1px solid ${p.border};box-shadow:0 18px 40px -16px ${this.dark ? "rgba(0,0,0,.5)" : "rgba(40,30,90,.16)"};`
-    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -12px ${this.dark ? "rgba(0,0,0,.6)" : "rgba(40,30,90,.18)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}}
+    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -12px ${this.dark ? "rgba(0,0,0,.6)" : "rgba(40,30,90,.18)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}}
       .b{all:unset;box-sizing:border-box;flex:none;width:${h}px;height:${h}px;border-radius:${Math.max(8, Number(c.radius) - 8)}px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:${p.text};--mdc-icon-size:22px;-webkit-tap-highlight-color:transparent;transition:background .12s,transform .12s}
       .b:hover{background:${g[0]}2E}
       .b:active{transform:scale(.92);background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]}}
@@ -15391,7 +15396,7 @@ class RoostButtons extends RoostBase {
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .bar{border-radius:${c.radius}px;color:${p.text};padding:6px;display:grid;grid-template-columns:repeat(${Math.max(1, c.items.filter((it) => forPeople(this._hass, it.users)).length)},minmax(0,1fr));gap:4px;
         ${(c.background === "window" || (c.surface === "glass" && c.background !== "solid" && c.background !== "none")) ? `background:${this.dark ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.5)"};border:1px solid ${this.dark ? "rgba(255,255,255,.34)" : "rgba(255,255,255,.85)"};backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5);` : c.background === "none" ? "background:transparent;border:0;" : c.background === "solid" ? `background:${this.dark ? "#141831" : "#FFFFFF"};border:1px solid ${p.border};`
-    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -16px ${this.dark ? "rgba(0,0,0,.45)" : "rgba(40,30,90,.16)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}}
+    : `background:linear-gradient(180deg, ${g[0]}24, transparent 70%), ${p.panel};border:1px solid ${g[1]}47;backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);-webkit-backdrop-filter:blur(${Number(c.blur ?? GLASS_STYLES[c.glass_style]?.blur ?? 18)}px) saturate(150%);box-shadow:0 18px 40px -16px ${this.dark ? "rgba(0,0,0,.45)" : "rgba(40,30,90,.16)"}, 0 0 0 1px rgba(255,255,255,.04) inset;`}}
       @container (max-width: ${Math.max(1, c.items.filter((it) => forPeople(this._hass, it.users)).length) * 66}px){:host .b span{display:none}:host .b{min-height:48px}}
       .b{min-height:${c.show_names ? 62 : 48}px;border-radius:${Math.max(8, c.radius - 6)}px;border:0;background:transparent;color:${p.muted};font:inherit;font-size:11px;font-weight:600;cursor:pointer;
         display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;-webkit-tap-highlight-color:transparent;transition:transform .12s}
