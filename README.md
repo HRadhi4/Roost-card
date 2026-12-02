@@ -19,13 +19,66 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 <p align="center"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/tour.webp" width="300" alt="A tour of every Roost card on a phone"></p>
 
+<p align="center"><a href="https://youtu.be/gOsK1MPJfuo"><b>▶ See it in one minute</b></a></p>
+
+## At a glance
+
+| **84 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+|:-:|:-:|:-:|:-:|
+| one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
+
+| **Light and dark** | **Glass and movement** | **English and Arabic** | **Nothing else to install** |
+|:-:|:-:|:-:|:-:|
+| follows your phone, or one chip switches it | five glass styles, twelve backgrounds, cards that move when something changes | the whole dashboard turns right to left | pop-ups, full screen, a bottom bar and an icon pack are built in |
+
+## New here? Start in three steps
+
+1. **Install it.** Press the blue HACS button above, then **Download**. ([Step by step](docs/tutorials/01-install.md), 2 minutes.)
+2. **Let Roost build your dashboard.** Open Home Assistant and tap **Make them**. You get a phone dashboard and a tablet dashboard made from your own rooms and devices. ([How it works](docs/tutorials/12-ready-dashboards.md))
+3. **Make it yours.** Tap any card to change its device, colour, look or size. Nothing to type. ([Your first card](docs/tutorials/02-first-card.md), 1 minute.)
+
+Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/Ln8Xb05E27g) starts from an empty dashboard and shows every setting.
+
+## What you can build
+
+**A phone dashboard that feels like an app**
+
 ![Roost phone dashboard: home, rooms and a room page](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)
+
+**A wall tablet**
 
 ![Roost tablet dashboard](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/tablet.png)
 
-## Why Roost
+**A glass dashboard over your own picture**
 
-Built-in cards and other card sets give you clean building blocks, and you assemble the dashboard yourself. Roost gives you the finished thing:
+![A glass phone dashboard: home, rooms, climate and security](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/glass-phone.jpg)
+
+## What Roost does for you
+
+| You want | Roost gives you |
+|---|---|
+| A dashboard today, not next month | [Two ready dashboards](docs/tutorials/12-ready-dashboards.md) built from your home in one tap, kept up to date as you add devices |
+| To control things, not open pop-ups | A dial you drag for the AC, curtains that slide, a lock you slide to open, a bulb that warms up |
+| One screen that knows what matters | [Roost Now](#right-now-not-just-everything): the door, a leak, the next prayer, lights left on, most urgent first |
+| Every room without a page per room | [One card for all rooms](docs/tutorials/04-rooms.md): tap or swipe a room and see only its devices |
+| To be told when something happens | [Pop-ups that open by themselves](docs/tutorials/06-security.md) for water, the doorbell or the alarm, with a camera picture and the right button |
+| A screen on the wall | [Full screen built in](docs/tutorials/09-full-screen.md), a side rail, and cards that fit narrow columns |
+| It to look like your home | [Glass, backgrounds, colours and movement](docs/tutorials/19-glass-backgrounds-movement.md) on every card, set by sight |
+| Cards for a real home | Water tank, pool, car, plants, pets, prayer times, medicine, bins, deliveries, backup, photos and [many more](#all-84-cards) |
+| Arabic | [Right to left, Arabic words and numbers](#arabic-right-to-left), switched with one chip |
+
+### Roost and plain cards, side by side
+
+| | Building it from plain cards | With Roost |
+|---|---|---|
+| First dashboard | You place and set every card | Made for you in one tap, then you change what you like |
+| Settings | Often typed as code | Tapped in a visual editor, with pictures of each look |
+| Pop-ups, full screen, bottom bar | Extra add-ons from others | Built in |
+| Long names | Cut off with "…" | Always wrap; checked before every release |
+| Phone and tablet | Two separate layouts to build | The same cards rearrange themselves |
+| Movement | Mostly still | Things move when they change, and you choose lively, calm or still |
+
+## A closer look
 
 ### 1 · A whole dashboard in one tap
 Install, open Home Assistant, tap **Make them**: Roost builds a phone dashboard and a tablet dashboard from your own areas and devices, and keeps them up to date as you add things. Change anything later in the visual editor. [How it works](docs/tutorials/12-ready-dashboards.md)
@@ -72,7 +125,7 @@ A popup opens by itself when water is found, the doorbell rings or the alarm goe
 Full screen built in (no top bar or sidebar, no kiosk add-on), the bottom bar becomes a side rail, and every card rearranges itself for narrow columns. Light and dark follow your phone.
 
 ### Glass, and movement you can feel
-Any card can be glass: smoked, milky, liquid, crystal or tinted with its own colour, over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger, switches stretch, and pop-ups spring into place. One setting makes it lively, calm or still. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
+Any card can be glass: smoked, milky, liquid, crystal or tinted with its own colour, over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger, switches stretch, and pop-ups spring into place. The bottom bar and top bar wear the same glass, and the bottom bar has three ready-made glass looks of its own: a liquid capsule, an aurora glow and a prism edge. One setting makes it lively, calm or still. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/glass-styles.gif" width="240" alt="The glass styles on real cards"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion.gif" width="320" alt="Movement on a real dashboard">
 

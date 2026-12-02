@@ -156,9 +156,14 @@ size: medium             # small, medium or large
 align: stretch           # stretch (one row, equal sizes; default), center or start
 chip_shape: pill      # pill, rounded or square
 background: solid     # solid, glass or none
-show_theme: true        # a light and dark mode chip
+show_theme: true        # a light and dark mode chip: a sun in light, a moon in dark; it turns as it changes
+theme_word: true        # show the word next to it (Light / Dark)
+theme_auto: true        # a third step, "Automatic": follow the phone's own setting
+theme_entity: input_boolean.dashboard_dark_mode   # optional: switched on in dark, off in light, for automations or other screens
 show_fullscreen: true   # a full screen chip
 ```
+
+The light and dark chip replaces the old Roost Light/Dark card. With glass switched on for the card, every chip wears the glass by itself.
 
 ### Roost Thermostat
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/thermostat.gif" width="320" alt="Roost thermostat card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/thermostat.gif" width="320" alt="Roost thermostat card in action, dark">
@@ -320,6 +325,7 @@ items:
 show_labels: true     # names under the icons
 active_style: filled  # filled, soft, pill, line, dot or icon
 background: glass     # glass, solid or none
+look: capsule         # optional ready-made glass bar: capsule (a clear lens slides to the chosen page), aurora (your colour glows from below) or prism (a rim that splits light into colours)
 bar_height: 54
 icon_size: 22
 own_look: false       # the bar on every page looks like the one on the dashboard's first page; true keeps this one's own
@@ -693,8 +699,8 @@ rules:
   - { entity: sensor.cabinet_temperature, above: 32, message: Server cabinet too hot }
 ```
 
-### Roost Title and Roost Light/Dark
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/title.gif" width="240" alt="Roost title card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/title.gif" width="240" alt="Roost title card in action, dark"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/theme.gif" width="240" alt="Roost theme card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/theme.gif" width="240" alt="Roost theme card in action, dark">
+### Roost Title
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/title.gif" width="240" alt="Roost title card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/title.gif" width="240" alt="Roost title card in action, dark">
 
 ```yaml
 type: custom:roost-title
@@ -704,11 +710,9 @@ humidity: sensor.living_humidity
 link_text: See all
 back: "#rooms"           # optional: a back button (a page, or "back")
 tap_action: { action: navigate, navigation_path: "#devices" }
----
-type: custom:roost-theme
-show_label: true
-entity: input_boolean.dashboard_dark_mode   # optional: switched on in dark, off in light, for automations or other screens
 ```
+
+**Light and dark** is now a chip in Roost Chips (see there). Dashboards that still use the old `custom:roost-theme` card keep working: it shows that one chip.
 
 ### Roost Remote
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/remote.gif" width="320" alt="Roost remote card in action">

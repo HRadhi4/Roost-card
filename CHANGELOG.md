@@ -2,6 +2,14 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.42.0
+
+- **Three glass looks for the bottom bar.** A new "Glass look" setting on Roost Nav: **Liquid capsule** (a clear lens slides to the chosen page), **Aurora** (your colour glows up from under the chosen page) and **Prism edge** (a rim that splits light into colours).
+- **The bottom bar and the top bar wear the glass styles.** Liquid, crystal, smoked, milky and tinted now give the bars the same bright rim, shine and grain as the cards, and the same blur.
+- **Chips and the room strip wear glass piece by piece.** The rim used to be drawn around the empty space; now every chip and the room strip is its own piece of glass.
+- **Light and dark is now a chip.** The Roost Light/Dark card has moved into Roost Chips: a sun in light, a moon in dark, and it turns as it changes. The chip can show its word, offer "Automatic" (follow the phone) and switch a helper for automations. Dashboards that still use the old card keep working and show that one chip; it is no longer offered in the card list.
+- **Arabic:** about a hundred more words and phrases across the cards ("3 days ago", "Next: General, Thursday", "Watering Front lawn"), the bins week letters, photo captions, and all the new settings.
+
 ## 1.41.0
 
 - **Extra looks you can switch on.** Roost Lock: a big padlock whose shackle opens. Roost Title: a line under the title that draws itself. Roost Timer: "Done" with the timer's name when it ends. Roost Network: chosen devices shown by name, popping in when they join. Roost Sleep: the night drawn as a line, from a sleep-stages sensor.

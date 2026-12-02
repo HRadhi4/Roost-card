@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.41.0";
+const ROOST_VERSION = "1.42.0";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {

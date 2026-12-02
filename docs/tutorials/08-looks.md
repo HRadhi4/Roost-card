@@ -2,9 +2,9 @@
 
 ## Light and dark
 
-Every card follows Home Assistant's light or dark mode by itself. Add a **Roost Light/Dark** button to switch the mode on this screen with one tap (it can also offer *Automatic*). To keep a card always dark or always light, set **Theme** in its editor.
+Every card follows Home Assistant's light or dark mode by itself. To switch the mode on this screen with one tap, open **Roost Chips** and turn on **A light and dark mode chip**: a sun in light, a moon in dark, and it turns as it changes. It can show its word, and offer *Automatic* (follow the phone). To keep a card always dark or always light, set **Theme** in its editor.
 
-![The Light/Dark button](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/theme.gif)
+![The light and dark chip](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/theme.gif)
 
 ## Frosted glass
 
