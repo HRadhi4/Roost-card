@@ -21,7 +21,7 @@ Every card on one page, each one used: the top bar, buttons, a scene and a row o
 
 - [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo)
 - [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU): a minimal phone dashboard in light and dark, with every card setting shown.
-- Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
+- The same tutorial in shorts: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [light, dark and scenes](https://youtube.com/shorts/XUqNBSqfKBA) · [the tiles](https://youtube.com/shorts/M0Au175t8q0) · [the bottom bar](https://youtube.com/shorts/weCy02YbB64) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [thermostat, curtain and fan](https://youtube.com/shorts/VeipJlYSJfM) · [alarm and door lock](https://youtube.com/shorts/rhhFrgz5xzI) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
 
 Prefer to read? [Build a phone home screen](03-phone-home-screen.md) covers the same steps in writing.
 
