@@ -20,8 +20,8 @@ Every card on one page, each one used: the top bar, buttons, a scene and a row o
 ## On YouTube
 
 - [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo)
-- [Build a phone dashboard, step by step](https://youtu.be/Ln8Xb05E27g): a minimal phone dashboard in light and dark, with every card setting shown.
-- The same tutorial in shorts: [part 1](https://youtube.com/shorts/7O2JcCNlyMo), [part 2](https://youtube.com/shorts/TsIY74s0HrY), [part 3](https://youtube.com/shorts/_b5Oryty9_E), [part 4](https://youtube.com/shorts/FXNvYHD-qO8), [part 5](https://youtube.com/shorts/ljZ0lszTXRo)
+- [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU): a minimal phone dashboard in light and dark, with every card setting shown.
+- Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
 
 Prefer to read? [Build a phone home screen](03-phone-home-screen.md) covers the same steps in writing.
 

@@ -80,7 +80,7 @@ Any card can be glass: smoked, milky, liquid, crystal or tinted with its own col
 - **No code:** every card has a visual editor: device, colours, look, size, what a tap does.
 - **Never cut off:** text wraps instead of ending in "…", checked automatically before every release.
 - **Calm motion:** things glow, spin and count, and all of it stops when *Reduce motion* is on.
-- **Cards for real homes:** water tank, pool, pet feeder, prayer times, medicine, Grocy, bins and more, for when you need them. [See them all](#all-64-cards).
+- **Cards for real homes:** water tank, pool, pet feeder, prayer times, medicine, Grocy, bins and more, for when you need them. [See them all](#all-84-cards).
 
 ## Install
 
@@ -110,9 +110,9 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 | | |
 |---|---|
 | [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is, in under a minute. |
-| [Build a phone dashboard, step by step](https://youtu.be/Ln8Xb05E27g) | The full phone tutorial: a minimal dashboard in light and dark, with every card setting shown. |
+| [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) | The full phone tutorial: a minimal dashboard in light and dark, with every card setting shown. |
 
-The phone tutorial, cut into shorts: [part 1](https://youtube.com/shorts/7O2JcCNlyMo) · [part 2](https://youtube.com/shorts/TsIY74s0HrY) · [part 3](https://youtube.com/shorts/_b5Oryty9_E) · [part 4](https://youtube.com/shorts/FXNvYHD-qO8) · [part 5](https://youtube.com/shorts/ljZ0lszTXRo)
+Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
 
 ### Written, with pictures
 
@@ -138,7 +138,7 @@ The phone tutorial, cut into shorts: [part 1](https://youtube.com/shorts/7O2JcCN
 19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
 20. [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md)
 
-## All 85 cards
+## All 84 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -167,7 +167,6 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Prayer Times** | Today's prayer times, the next one with a countdown and the Hijri date: calculated with any method, from your sensors, or online. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/prayer.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/prayer.gif" width="180" alt="Roost Prayer Times"></picture> |
 | **Roost Alerts** | Only shows when something needs you: a low battery, a device gone offline, a door left open, or your own rules. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/alerts.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/alerts.gif" width="180" alt="Roost Alerts"></picture> |
 | **Roost Title** | A section heading with an optional line under it, a badge and a "See all" link. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/title.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/title.gif" width="180" alt="Roost Title"></picture> |
-| **Roost Light/Dark** | A sun / moon button that switches this screen between light and dark. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/theme.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/theme.gif" width="180" alt="Roost Light/Dark"></picture> |
 | **Roost Remote** | A remote-control pad for an Athom Hub remote, any remote, or a TV: round arrow pad or a swipe touch pad, volume and channels, play and skip, coloured keys, numbers and your own app shortcuts. Show only the parts you want. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/remote.gif" width="180" alt="Roost Remote"> |
 | **Roost Presence Map** | The room from above as a presence radar sees it (for example the LD2450 in an Athom sensor): people as glowing moving dots, and its zones with how many are inside. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/presence.gif" width="180" alt="Roost Presence Map"> |
 | **Roost Weather** | The weather now on an animated sky (rain falls, clouds drift, storms flash, stars at night), and the next days or hours. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/weather.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/weather.gif" width="180" alt="Roost Weather"></picture> |
