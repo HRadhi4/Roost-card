@@ -4,6 +4,9 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **New card: Roost Backup.** Is the home backed up? When the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing; when it is done the ring closes into a tick.
+- **New card: Roost Photos.** A picture frame for your own photos: each drifts slowly, melts into the next, and thin bars show when it will change.
+- **Roost Sleep: a score ring.** When a sleep score is set, a ring fills to it. **Roost Row:** its number rolls digit by digit, its state word stretches, and a ring that fills up ends on a tick. **Roost Tank:** the water keeps a gentle wave. **Roost Water heater:** the reading gives one beat when the water is ready.
 - **Roost Now: a stack look.** The most important thing sits in front with the next ones waiting behind; when it is over it lifts away and the next comes forward.
 - **Roost Gauge: a needle dial.** A half dial from green to red with a needle that swings to the reading and settles.
 - **Roost Modes: a house picture.** A small house whose sky and windows change with the mode (day, away, night).

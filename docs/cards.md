@@ -1106,6 +1106,36 @@ show_share: true              # share it, or copy it on a computer
 ```
 Tip: use **Only show this card to these people** (under More) if the password should only show on the family's screens.
 
+### Roost Backup
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/ha-backup.gif" width="320" alt="Roost backup card in action">
+
+Is the home backed up? The ring shows it at a glance: when the last backup was, when the next one is due, and a button to back up now. While a backup runs it shows itself climbing; when it is done the ring closes into a tick. It finds Home Assistant's own backup sensors by itself.
+```yaml
+type: custom:roost-ha-backup
+show_button: true        # the "Back up now" button
+# state: sensor.backup_backup_manager_state                     # only if it is not found by itself
+# last: sensor.backup_last_successful_automatic_backup
+# next: sensor.backup_next_scheduled_automatic_backup
+```
+For the battery that keeps the home running in a power cut, see **Roost Power backup**.
+
+### Roost Photos
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/photos.gif" width="320" alt="Roost photos card in action">
+
+A picture frame for your own photos. Each one drifts slowly, melts into the next, and thin bars on top show when it will change. Tap to go to the next one.
+```yaml
+type: custom:roost-photos
+images: |                # one per line: the picture's address, then | and a caption if you want one
+  /local/photos/beach.jpg | Summer at the beach
+  /local/photos/garden.jpg
+seconds: 8               # how long each photo stays
+height: 260
+drift: true              # photos drift slowly while they show
+show_bars: true
+show_caption: true
+```
+Put your pictures in Home Assistant's `www` folder; they are then reached as `/local/...`.
+
 ### Roost Announce
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/announce.gif" width="320" alt="Roost announce card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/announce.gif" width="320" alt="Roost announce card in action, dark">
 
@@ -1639,4 +1669,6 @@ look: stack             # list or stack
 dial: needle            # ring or needle
 # Roost Modes
 show_house: true        # a small house that changes with the mode
+# Roost Sleep
+score: sensor.sleep_score   # shows a score ring that fills
 ```

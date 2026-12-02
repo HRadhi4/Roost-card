@@ -137,7 +137,7 @@ The phone tutorial, cut into shorts: [part 1](https://youtube.com/shorts/7O2JcCN
 18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
 19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
 
-## All 83 cards
+## All 85 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -193,6 +193,8 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Nursery** | The baby's room: camera, warmth and humidity, a banner when the baby cries, night light and lullaby. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/nursery.gif" width="180" alt="Roost Nursery"> |
 | **Roost Network** | The internet (download, upload, ping, devices online) or a server (CPU, memory, disk, heat), with a restart you tap twice. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/network.gif" width="180" alt="Roost Network"> |
 | **Roost Guest Wi-Fi** | A QR code guests point their phone camera at to join your Wi-Fi. Show the password or share it with one tap; turn the guest network on if it is off. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/wifi.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/wifi.gif" width="180" alt="Roost Guest Wi-Fi"></picture> |
+| **Roost Backup** | Is the home backed up: when the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing, then closes into a tick. |
+| **Roost Photos** | A picture frame: your photos one after another, each drifting slowly and melting into the next, with thin bars that show when it will change. |
 | **Roost Announce** | Type, pick a ready message or speak, choose the rooms, and it plays on those speakers like an intercom ("Dinner is ready"). Works with smart speakers and Home Assistant voice devices. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/announce.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/announce.gif" width="180" alt="Roost Announce"></picture> |
 | **Roost Kitchen** | The oven, air fryer, dishwasher and coffee machine in one card: what each is doing, time left with a ring, and a green "Ready to serve". | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/kitchen.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/kitchen.gif" width="180" alt="Roost Kitchen"></picture> |
 | **Roost Kids' internet** | Each child's phone or tablet: online or paused, one tap to pause or resume (tap twice if you like), and a bedtime switch. Uses your router's internet switch for each device. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/kids.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/kids.gif" width="180" alt="Roost Kids' internet"></picture> |
