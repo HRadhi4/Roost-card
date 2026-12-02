@@ -1090,14 +1090,14 @@ class RoostBase extends HTMLElement {
     if (bellId) mem.bell0 = bellOn;
     // a timer that ends: for a moment the ring turns green with a tick, "done"
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring");
-      if (ring && s && mem.tmr === "active" && s.state === "idle" && Date.now() - (this._tapAt || 0) > 1500) { try { const o = document.createElement("div"); o.setAttribute("data-ghost", ""); o.style.cssText = "position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;background:rgba(15,23,42,.94);box-shadow:0 0 26px rgba(52,211,153,.55)";
+      if (ring && s && mem.tmr === "active" && s.state === "idle" && Date.now() - (this._tapAt || 0) > 1500) { try { const o = document.createElement("div"); o.setAttribute("data-ghost", ""); o.style.cssText = `position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;background:${this.dark ? "#0F172A" : "#F1F5F9"};box-shadow:0 0 26px rgba(52,211,153,.55)`;
         o.innerHTML = '<svg viewBox="0 0 100 100" style="width:100%;height:100%"><circle cx="50" cy="50" r="44" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-dasharray="277" stroke-dashoffset="277" transform="rotate(-90 50 50)"/><path d="M34 51l11 11 21-23" fill="none" stroke="#34D399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>';
         if (/^(|static)$/.test(getComputedStyle(ring).position)) ring.style.setProperty("position", "relative", "important"); ring.appendChild(o);
         o.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 3000, fill: "forwards" });
         o.querySelector("circle").animate([{ strokeDashoffset: 277 }, { strokeDashoffset: 0 }], { duration: lively ? 600 : 250, easing: "ease-out", fill: "forwards" });
         o.querySelector("path").animate([{ strokeDashoffset: 50 }, { strokeDashoffset: 0 }], { duration: 320, delay: lively ? 450 : 200, easing: "ease-out", fill: "forwards" }); setTimeout(() => o.remove(), 3100); } catch (e) { /* it just ends */ } }
       // its last ten seconds: the ring warms to pink
-      if (lively && ring && s && s.state === "active" && s.attributes?.finishes_at) { const left = (Date.parse(s.attributes.finishes_at) - Date.now()) / 1000; if (left > 0.5 && left <= 10.5) { const arc = ring.querySelector(".arc"); if (arc) go(arc, [{ filter: "hue-rotate(0deg) saturate(1)" }, { filter: "hue-rotate(75deg) saturate(1.4)" }], { duration: 1200, fill: "forwards", easing: "ease-out" }); } }
+      if (lively && ring && s && s.state === "active" && s.attributes?.finishes_at) { const left = (Date.parse(s.attributes.finishes_at) - Date.now()) / 1000; if (left > 0.5 && left <= 10.5) { const arc = ring.querySelector(".arc"); if (arc) go(arc, [{ stroke: "#A78BFA" }, { stroke: "#F472B6" }], { duration: 900, fill: "forwards", easing: "ease-out" }); } }
       if (s) mem.tmr = s.state; }
     // the alarm getting ready: an arc runs round the shield until it is set
     if (this.localName === "roost-alarm") { const s = st0(this), sh = root.querySelector(".sh"); if (sh && s && /^(arming|pending)$/.test(s.state) && !sh.querySelector("[data-ghost]")) { try { const o = document.createElement("span"); o.setAttribute("data-ghost", ""); o.style.cssText = "position:absolute;inset:-7px;pointer-events:none"; o.innerHTML = '<svg viewBox="0 0 100 100" style="width:100%;height:100%"><circle cx="50" cy="50" r="46" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)"/></svg>';
@@ -1217,7 +1217,7 @@ class RoostBase extends HTMLElement {
     if (lively && this.localName === "roost-thermostat") { const arc = root.getElementById("arc"), act = st0(this)?.attributes?.hvac_action; if (arc && act && !/^(idle|off)$/.test(act)) go(arc, [{ opacity: 1 }, { opacity: 0.6 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); }
     if (this.localName === "roost-timer") { const s = st0(this), ring = root.querySelector(".ring"), active = s?.state === "active";
       if (lively && active && ring && s.attributes?.finishes_at) { const left = (Date.parse(s.attributes.finishes_at) - Date.now()) / 1000; if (left > 0.5 && left <= 10.5) go(ring, [{ scale: "1" }, { scale: "1.035", offset: 0.18 }, { scale: "1", offset: 0.5 }, { scale: "1" }], { duration: 1000, iterations: Math.ceil(left), easing: "ease-out" }); }
-      if (mem.timerOn === true && s && s.state === "idle" && ring && Date.now() - (this._tapAt || 0) > 1500) tapSheen(ring);
+      
       if (s) mem.timerOn = active; }
     // numbers count to their new value (those not already counted by the card itself)
     const nums = [...root.querySelectorAll(".num:not([data-tw])")].filter((el) => !el.children.length && !el.closest("[data-tw]")), old = mem.nums || [];
@@ -17770,7 +17770,7 @@ class RoostSun extends ticking(RoostBase, 60000) {
       const x = 6 + f * 88, y = 34 - Math.sin(f * Math.PI) * 24;
       body = `<div class="sky ${up ? "day" : "night"}" role="img" aria-label="${esc(line)}">
           <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 34 Q50 -14 94 34" fill="none" stroke="${p.track}" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
-            ${up ? `<path d="M6 34 Q50 -14 94 34" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="${(f * 100).toFixed(1)} 100"/>` : ""}
+            ${up ? `<path d="M6 34 Q50 -14 94 34" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="${(f * 100).toFixed(1)} 100"/>` : ""}
             <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#FB923C"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#F472B6"/></linearGradient></defs>
             <line x1="2" y1="34" x2="98" y2="34" stroke="${p.border}" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
           <span class="orb ${up ? "sun" : "moon"}" style="inset-inline-start:${up ? x : 6}%;top:${((up ? y : 34) / 40 * 100).toFixed(1)}%"></span></div>

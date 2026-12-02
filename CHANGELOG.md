@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Fixed: Roost Sun's arc.** The bright part of the sun's path was drawn as a few broken strokes on some screens; it is one clean arc again.
 - **New card: Roost Backup.** Is the home backed up? When the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing; when it is done the ring closes into a tick.
 - **New card: Roost Photos.** A picture frame for your own photos: each drifts slowly, melts into the next, and thin bars show when it will change.
 - **Roost Sleep: a score ring.** When a sleep score is set, a ring fills to it. **Roost Row:** its number rolls digit by digit, its state word stretches, and a ring that fills up ends on a tick. **Roost Tank:** the water keeps a gentle wave. **Roost Water heater:** the reading gives one beat when the water is ready.
