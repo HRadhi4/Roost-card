@@ -653,6 +653,26 @@ const FONTS = { rounded: "ui-rounded, 'SF Pro Rounded', Nunito, 'Varela Round', 
   simple: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif", classic: "Georgia, Cambria, 'Times New Roman', 'Noto Naskh Arabic', serif",
   narrow: "'Roboto Condensed', 'Arial Narrow', 'Sofia Sans Condensed', sans-serif", typewriter: "ui-monospace, Menlo, Consolas, 'Courier New', monospace" };
 const BOX_TOP = ":host>:not(style):not(link):not(.roost-broken):not(.roost-boxfit)";
+// The parts that make a sheet look like glass (rim, shine, grain, liquid glow), drawn on any box: a card, or a bar inside its card
+const glassDeco = (c, sel, r) => { const G = glassOpts(c);
+  const ring = { even: ["1px", "rgba(255,255,255,.34)"], lit: ["1.5px", "linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.2) 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.28))"],
+    liquid: ["2px", "linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 26%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.5))"] }[G.edge];
+  const noise = G.grain ? `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 ${(G.grain / 100 * 0.5).toFixed(3)} 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` : "";
+  const shine = G.shine ? `linear-gradient(155deg,rgba(255,255,255,${(G.shine / 100 * 0.42).toFixed(3)}) 0,rgba(255,255,255,0) 44%)` : "";
+  const glow = G.edge === "liquid" ? "box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 18px -10px rgba(255,255,255,.2),inset 0 0 24px rgba(255,255,255,.08),inset 1px 0 0 rgba(255,90,90,.16),inset -1px 0 0 rgba(90,170,255,.18);" : "";
+  let css = "";
+  if (ring) css += `${sel}::before{content:"";position:absolute;inset:0;border-radius:${r}px;padding:${ring[0]};background:${ring[1]};-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:1}`;
+  if (noise || shine || glow) css += `${sel}::after{content:"";position:absolute;inset:0;border-radius:${r}px;${glow}background:${[shine, noise].filter(Boolean).join(",") || "none"};pointer-events:none;z-index:1}`;
+  return { css, ring }; };
+// A bar (bottom bar, top bar) wearing a glass style: the sheet takes the style's blur and colour boost, and gets the same rim, shine and grain as the cards
+const barGlass = (c, sel, r, dark) => { const gl = c.surface === "glass" || c.surface === "frosted";
+  if (!gl || c.background === "solid" || c.background === "none") return "";
+  if (!["glass_style", "glass_edge", "glass_shine", "glass_grain"].some((k) => c[k] != null && c[k] !== "" && c[k] !== "none")) return "";
+  const G = glassOpts(c), d = glassDeco(c, sel, r);
+  let css = d.css;
+  if (c.surface === "frosted") css += `${sel}{backdrop-filter:blur(${G.blur}px) saturate(${G.saturate}%);-webkit-backdrop-filter:blur(${G.blur}px) saturate(${G.saturate}%)}`;
+  if (d.ring) css += `${sel}{border-color:transparent}`;
+  return css; };
 const boxLookCSS = (c) => {
   const shape = c.box_shape || "", size = Math.max(60, Math.min(160, Number(c.text_size) || 100)) / 100, font = FONTS[c.font];
   let css = "";
@@ -662,17 +682,10 @@ const boxLookCSS = (c) => {
   if ((c.surface === "glass" || c.surface === "frosted") && !/roost-(nav|top-bar)$/.test(String(c.type || ""))) {
     // what makes glass look like glass: fine grain in the sheet, a rim that catches the light and a soft shine across the top
     const G = glassOpts(c), r = shape === "square" ? 0 : shape === "pill" ? 999 : Number.isFinite(Number(c.radius)) && c.radius !== "" && c.radius != null ? Number(c.radius) : 22;
-    const ring = { even: ["1px", "rgba(255,255,255,.34)"], lit: ["1.5px", "linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.2) 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.28))"],
-      liquid: ["2px", "linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 26%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.5))"] }[G.edge];
-    const noise = G.grain ? `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 ${(G.grain / 100 * 0.5).toFixed(3)} 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` : "";
-    const shine = G.shine ? `linear-gradient(155deg,rgba(255,255,255,${(G.shine / 100 * 0.42).toFixed(3)}) 0,rgba(255,255,255,0) 44%)` : "";
-    const glow = G.edge === "liquid" ? "box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 18px -10px rgba(255,255,255,.2),inset 0 0 24px rgba(255,255,255,.08),inset 1px 0 0 rgba(255,90,90,.16),inset -1px 0 0 rgba(90,170,255,.18);" : "";
-    if (ring || noise || shine || glow) {
-      css += `@layer roostglass{:host{position:relative}}`;
-      if (ring) css += `:host::before{content:"";position:absolute;inset:0;border-radius:${r}px;padding:${ring[0]};background:${ring[1]};-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:1}`;
-      if (noise || shine || glow) css += `:host::after{content:"";position:absolute;inset:0;border-radius:${r}px;${glow}background:${[shine, noise].filter(Boolean).join(",") || "none"};pointer-events:none;z-index:1}`;
-      if (ring && c.surface === "frosted") css += `${BOX_TOP}{border-color:transparent}`;
-    }
+    // cards that are a row of small pieces wear the glass on each piece, not on the empty space around them
+    const ty = String(c.type || ""), part = /roost-chips$/.test(ty) ? [":host .chip", c.chip_shape === "square" ? 10 : c.chip_shape === "rounded" ? 16 : 999] : /roost-rooms$/.test(ty) ? [":host .bar", c.pill_shape && c.pill_shape !== "pill" ? 18 : 999] : null;
+    const d = glassDeco(c, part ? part[0] : ":host", part ? part[1] : r);
+    if (d.css) { css += (part ? `@layer roostglass{${part[0]}{position:relative}}` : `@layer roostglass{:host{position:relative}}`) + d.css; if (d.ring && c.surface === "frosted") css += `${part ? part[0] : BOX_TOP}{border-color:transparent}`; }
   }
   if (font) css += `${BOX_TOP},${BOX_TOP} *{font-family:${font}!important}`;
   if (shape === "square") css += `${BOX_TOP}{border-radius:0!important}`;
@@ -4197,7 +4210,8 @@ class RoostNav extends RoostBase {
   }[c.active_style] || ""}
       a:active{transform:scale(.94)}
       nav{position:${fixed ? "fixed" : "relative"}}
-      a{z-index:1}
+      a{z-index:2}
+      ${barGlass(c, "nav", Number(c.radius) + (rail ? 2 : 0), this.dark)}
       a ha-icon{--mdc-icon-size:${Number(c.icon_size) || 22}px}
       a{min-width:0}
       @container (max-width: ${shown.length * 64}px){:host a span{display:none}:host a{padding:4px 2px}:host nav{padding:4px;gap:2px}}
@@ -4456,6 +4470,7 @@ class RoostTopBar extends RoostBase {
       .b:hover{background:${g[0]}2E}
       .b:active{transform:scale(.92);background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]}}
       .b[disabled]{opacity:.35;cursor:default;pointer-events:none}
+      ${barGlass(c, ".bar", Number(c.radius), this.dark)}${c.surface === "glass" || c.surface === "frosted" ? ".bar>*{position:relative;z-index:2}" : ""}
       .b.on{background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]};box-shadow:0 10px 24px -8px color-mix(in srgb, ${g[0]} 95%, transparent)}
       .mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:0 6px}
       .mid b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
