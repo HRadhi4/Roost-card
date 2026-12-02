@@ -90,6 +90,13 @@ Each of these is a setting in its own card, off until you choose it, so nothing 
 - **Roost Now**, look **A stack**: the most important thing in front, the next ones waiting behind.
 - **Roost Gauge**, dial **A half dial with a needle**: the needle swings to the reading and settles.
 - **Roost Modes**, **A small house picture**: its sky and windows change with the mode.
+- **Roost Lock**, look **A big padlock whose shackle opens**: green when locked, amber when open.
+- **Roost Title**, **A line under the title**: it draws itself when the page opens.
+- **Roost Timer**, **Say “Done” with the name**: shown on the green ring when the timer ends.
+- **Roost Network**, **Devices to show by name**: each pops in when it joins the network.
+- **Roost Sleep**, **Sleep stages**: the night drawn as a line.
+
+![The padlock](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/lock-padlock.gif)
 
 ![The real bulb](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/light-bulb.gif)
 
