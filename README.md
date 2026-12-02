@@ -165,7 +165,7 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 | [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is, in under a minute. |
 | [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) | The full phone tutorial, starting from an empty dashboard: every card added and every setting shown, in light and dark. |
 
-The phone tutorial, cut into shorts: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [light, dark and scenes](https://youtube.com/shorts/XUqNBSqfKBA) · [the tiles](https://youtube.com/shorts/M0Au175t8q0) · [the bottom bar](https://youtube.com/shorts/weCy02YbB64) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [thermostat, curtain and fan](https://youtube.com/shorts/VeipJlYSJfM) · [alarm and door lock](https://youtube.com/shorts/rhhFrgz5xzI) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI) · [a card for every device](https://youtu.be/gtg1xyxtOb8) · [make every card your own](https://youtu.be/MksCZBLRq6o)
+Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
 
 ### Written, with pictures
 
