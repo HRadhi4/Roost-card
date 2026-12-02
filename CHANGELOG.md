@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.41.0
 
 - **Extra looks you can switch on.** Roost Lock: a big padlock whose shackle opens. Roost Title: a line under the title that draws itself. Roost Timer: "Done" with the timer's name when it ends. Roost Network: chosen devices shown by name, popping in when they join. Roost Sleep: the night drawn as a line, from a sleep-stages sensor.
 - **Fixed:** the small TV on the remote now answers even when movement is Off; a ticked to-do item no longer overlaps the "Clear ticked" line.
