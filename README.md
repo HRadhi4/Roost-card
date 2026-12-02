@@ -37,7 +37,7 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 2. **Let Roost build your dashboard.** Open Home Assistant and tap **Make them**. You get a phone dashboard and a tablet dashboard made from your own rooms and devices. ([How it works](docs/tutorials/12-ready-dashboards.md))
 3. **Make it yours.** Tap any card to change its device, colour, look or size. Nothing to type. ([Your first card](docs/tutorials/02-first-card.md), 1 minute.)
 
-Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/Ln8Xb05E27g) starts from an empty dashboard and shows every setting.
+Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) starts from an empty dashboard and shows every setting.
 
 ## What you can build
 
@@ -163,9 +163,9 @@ Recorded on a real Home Assistant (its built-in demo devices), so everything you
 | | |
 |---|---|
 | [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is, in under a minute. |
-| [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) | The full phone tutorial: a minimal dashboard in light and dark, with every card setting shown. |
+| [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) | The full phone tutorial, starting from an empty dashboard: every card added and every setting shown, in light and dark. |
 
-Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
+The phone tutorial, cut into shorts: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [light, dark and scenes](https://youtube.com/shorts/XUqNBSqfKBA) · [the tiles](https://youtube.com/shorts/M0Au175t8q0) · [the bottom bar](https://youtube.com/shorts/weCy02YbB64) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [thermostat, curtain and fan](https://youtube.com/shorts/VeipJlYSJfM) · [alarm and door lock](https://youtube.com/shorts/rhhFrgz5xzI) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI) · [a card for every device](https://youtu.be/gtg1xyxtOb8) · [make every card your own](https://youtu.be/MksCZBLRq6o)
 
 ### Written, with pictures
 
