@@ -12661,7 +12661,7 @@ class RoostValues extends RoostBase {
         const v = hasD && !hasT ? s.state : hasT && !hasD ? String(s.state).slice(0, 5) : "";
         return `<div class="v">${ic}<div class="nm"><b class="t">${nm}</b></div>${v ? `<input class="dt" type="${hasD ? "date" : "time"}" value="${esc(v)}" data-k="${k}" aria-label="${nm}">` : `<span class="val small">${esc(s.state)}</span>`}</div>`;
       }
-      return `<div class="v">${ic}<div class="nm"><b class="t">${nm}</b></div><span class="val small">${esc(nice(s.state))}${esc(unit ? ` ${unit}` : "")}</span></div>`;
+      return `<div class="v">${ic}<div class="nm"><b class="t">${nm}</b></div><span class="val small" ${num(s.state) != null ? `data-tw="s${k}"` : `data-pop="${esc(s.state)}" data-popkey="st${k}"`}>${esc(nice(s.state))}${esc(unit ? ` ${unit}` : "")}</span></div>`;
     };
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, false)}
       .ls{display:flex;flex-direction:column;gap:8px}
@@ -12783,26 +12783,40 @@ class RoostDevice extends RoostValues {
       .ar button:active{transform:scale(.92)}
     </style>
     <div class="sm" role="button" tabindex="0" aria-label="${esc(this.devName())}"><span class="ic"><ha-icon icon="${esc(c.icon || s?.attributes.icon || "mdi:devices")}"></ha-icon></span>
-      <span class="tx"><div class="n">${esc(this.devName())}</div><div class="v num">${esc(val)}</div></span>
+      <span class="tx"><div class="n">${esc(this.devName())}</div><div class="v num" ${!moving && now != null ? 'data-tw="main"' : ""}>${esc(val)}</div></span>
       ${settable ? `<span class="ar"><button data-st="1" aria-label="Up"><ha-icon icon="mdi:chevron-up"></ha-icon></button><button data-st="-1" aria-label="Down"><ha-icon icon="mdi:chevron-down"></ha-icon></button></span>` : ""}</div>`;
     const R = this.shadowRoot;
-    R.querySelector(".sm").addEventListener("click", () => { this._open = true; this._sig = null; this.render(); });
+    // movement: the value steps up or down with the arrow, the icon breathes while the device is catching up, and a ring
+    // and a small bounce say "done" when it has the new value. The card settles back in when the list is closed.
+    { const lvl = moveLevel(), sm = R.querySelector(".sm"), vEl = R.querySelector(".v"), icEl = R.querySelector(".ic"), mv = this._mv || (this._mv = {});
+      const go = (el, f, o) => { try { return el && lvl !== "off" ? el.animate(f, o) : null; } catch (e) { return null; } };
+      const hex = /^#[0-9a-f]{6}$/i.test(g[0]) ? g[0] : "#ffffff";
+      if (this._fx === "close") go(sm, lvl === "lively" ? [{ opacity: 0, scale: ".95" }, { opacity: 1, scale: "1.01", offset: 0.7 }, { opacity: 1, scale: "1" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: lvl === "lively" ? 300 : 150, easing: "ease-out" });
+      if (this._fx === "up" || this._fx === "down") go(vEl, lvl === "lively" ? [{ opacity: 0, translate: `0 ${this._fx === "up" ? 10 : -10}px` }, { opacity: 1, translate: "0 0" }] : [{ opacity: 0.4 }, { opacity: 1 }], { duration: lvl === "lively" ? 220 : 120, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      if (moving && lvl === "lively") go(icEl, [{ scale: "1" }, { scale: "1.1" }, { scale: "1" }], { duration: 1200, iterations: Infinity, easing: "ease-in-out" });
+      if (mv.moving && !moving && now != null) { go(sm, [{ boxShadow: `0 0 0 0 ${hex}b3` }, { boxShadow: `0 0 0 12px ${hex}00` }], { duration: 700, easing: "ease-out" }); if (lvl === "lively") go(vEl, [{ scale: "1" }, { scale: "1.12" }, { scale: "1" }], { duration: 380, easing: "ease-out" }); }
+      mv.moving = moving; this._fx = null; }
+    R.querySelector(".sm").addEventListener("click", () => { this._open = true; this._fx = "open"; this._sig = null; this.render(); this.motion(); });
     R.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", (e) => {
       e.stopPropagation(); const a = s.attributes, mn = Number(a.min ?? -1e9), mx = Number(a.max ?? 1e9);
       const v = Math.min(mx, Math.max(mn, Math.round(((this._want ?? now ?? 0) + Number(b.dataset.st) * step) / step) * step));
-      this._want = Number(v.toFixed(4)); this._sig = null; this.render();
+      this._want = Number(v.toFixed(4)); this._fx = Number(b.dataset.st) > 0 ? "up" : "down"; this._sig = null; this.render();
       clearTimeout(this._wt); this._wt = setTimeout(() => this.set({ entity: id }, this._want), 700);
-      clearTimeout(this._wt2); this._wt2 = setTimeout(() => { this._want = null; this._sig = null; this.render(); }, 15000);
+      clearTimeout(this._wt2); this._wt2 = setTimeout(() => { this._want = null; this._sig = null; this.render(); this.motion(); }, 15000);
     }));
     return true;
   }
 
   render() {
     super.render();
+    // the list arrives row by row: when the card first shows, and when the small card is opened
+    const rows = this.shadowRoot ? [...this.shadowRoot.querySelectorAll(".ls > .v")] : [], lvl = moveLevel();
+    if (rows.length && (this._fx === "open" || !this._rowsIn) && lvl !== "off" && !this._still) rows.forEach((el, i) => { try { el.animate(lvl === "lively" ? [{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: lvl === "lively" ? 300 : 160, delay: Math.min(i, 10) * 35, easing: "ease-out", fill: "backwards" }); } catch (e) { /* stays as it is */ } });
+    if (rows.length) { this._rowsIn = true; if (this._fx === "open") this._fx = null; }
     if (this._config?.look === "small" && this._open) {
       const card = this.shadowRoot.querySelector(".card"); if (!card) return;
       const b = document.createElement("button"); b.className = "op"; b.style.cssText = "align-self:center;margin-top:8px;display:flex;align-items:center;gap:6px;--mdc-icon-size:18px"; b.innerHTML = '<ha-icon icon="mdi:chevron-up"></ha-icon><span>Show less</span>';
-      b.addEventListener("click", () => { this._open = false; this._sig = null; this.render(); }); card.appendChild(b);
+      b.addEventListener("click", () => { this._open = false; this._fx = "close"; this._sig = null; this.render(); this.motion(); }); card.appendChild(b);
     }
   }
 }
