@@ -2,6 +2,11 @@
 
 Every version of Roost Cards, newest first.
 
+## Next
+
+- **Fixed: the task bar's top strip in full screen.** With Home Assistant's bars hidden, the strip along the top covered the top of the first card. The cards now keep their room.
+- **Task bar: the floating ball becomes the line.** A ball has no room to rise over so thin a bar, so on the task bar that movement shows as the line.
+
 ## 1.42.1
 
 - **The task bar inside Roost Builder screens.** Placed on a Builder screen, the task bar now fills the edge it is given: across the top or bottom, or standing down a side, with its panels opening next to it.

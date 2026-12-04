@@ -4072,8 +4072,8 @@ class RoostNav extends RoostBase {
       let el = root.getElementById("roost-nav-room");
       if (!px) { if (el) el.remove(); return; }
       if (!el) { el = document.createElement("style"); el.id = "roost-nav-room"; root.appendChild(el); }
-      if (typeof px === "object") { const b = px;   // the task bar: room on any side
-        el.textContent = `#view{${b.top ? `padding-top:${b.top}px!important;` : ""}${b.bottom ? `padding-bottom:calc(${b.bottom}px + env(safe-area-inset-bottom))!important;` : ""}${b.left ? `padding-left:${b.left}px!important;` : ""}${b.right ? `padding-right:${b.right}px!important;` : ""}box-sizing:border-box}`; return; }
+      if (typeof px === "object") { const b = px;   // the task bar: room on any side (said twice so it also holds in full screen, which sets its own top padding)
+        el.textContent = `#view#view{${b.top ? `padding-top:${b.top}px!important;` : ""}${b.bottom ? `padding-bottom:calc(${b.bottom}px + env(safe-area-inset-bottom))!important;` : ""}${b.left ? `padding-left:${b.left}px!important;` : ""}${b.right ? `padding-right:${b.right}px!important;` : ""}box-sizing:border-box}`; return; }
       el.textContent = side === "bottom" ? `#view{padding-bottom:calc(${px}px + env(safe-area-inset-bottom))!important;box-sizing:border-box}` : `#view{padding-left:${px}px!important;box-sizing:border-box}`;
     } catch (e) { /* nothing to move */ }
   }
@@ -4773,12 +4773,12 @@ class RoostNav extends RoostBase {
       ${side ? `.pg{flex-direction:column;gap:6px}a{padding:0;width:44px}nav .sp{width:22px;height:1px}.pin{padding:0;width:44px}a.pp{min-width:44px;min-height:26px}a.pp.dots.on i{width:8px;height:22px}a.pp.lines i{width:3px;height:14px}a.pp.lines.on i{width:4px;height:24px}` : ""}
       ${sideT ? `.tray{flex-direction:column;gap:10px}.wx{flex-direction:column;gap:2px}.ck{align-items:center;text-align:center}.ck .tm{font-size:12px}.ck .dt{font-size:11px}.sts{flex-direction:column}.si{min-height:32px;min-width:44px}.np{flex-direction:column;padding:4px 0}` : ""}
       ${barGlass(c, "nav", split || float || isl ? R : 0, d)}
-      ${this.moveCss(c.motion, g, side, labels, !pager && ["filled", "pill", "soft"].includes(c.active_style)).replace(/nav\{display:flex\}/, "").replace(/a\{flex:1 1 0\}/, "")}
+      ${this.moveCss(c.motion === "ball" ? "line" : c.motion, g, side, labels, !pager && ["filled", "pill", "soft"].includes(c.active_style)).replace(/nav\{display:flex\}/, "").replace(/a\{flex:1 1 0\}/, "")}
     </style>
     ${editing && c.fixed && !scr ? `<div class="edit t">Task bar · shown here while editing, pinned to the ${pos} of the screen when you are done</div>` : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}${html}${hnd}${toast}`;
     this.shadowRoot.querySelectorAll("[data-ent]").forEach((el) => this.icon(el, "", el.dataset.ent));
     if (c.tb_roost_icons !== false) RoostNav.packIcons(this.shadowRoot, false);
-    this.drawMark({ ...c, look: "", ...(pager ? { active_style: "icon" } : {}) }, g, side);
+    this.drawMark({ ...c, look: "", ...(c.motion === "ball" ? { motion: "line" } : {}), ...(pager ? { active_style: "icon" } : {}) }, g, side); // a ball has no room to rise over so thin a bar: it becomes the line
     // the clock keeps time without drawing the bar again
     clearInterval(this._tbT);
     if (ck) this._tbT = setInterval(() => { if (!this.isConnected) { clearInterval(this._tbT); return; } const k = this.tbClock(sideT || phone), R2 = this.shadowRoot; R2.querySelectorAll(".tm").forEach((e) => { if (e.textContent !== k.time) e.textContent = k.time; }); R2.querySelectorAll(".dt").forEach((e) => { if (e.textContent !== k.date) e.textContent = k.date; }); const dn = c.tb_day_line !== false ? this.tbDay() : null, de = R2.querySelector(".day"); if (dn && de) { de.style.setProperty("--f", dn.f); de.classList.toggle("ngt", dn.night); } }, 10000);
