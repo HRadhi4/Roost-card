@@ -326,7 +326,7 @@ show_labels: true     # names under the icons
 active_style: filled  # filled, soft, pill, line, dot or icon
 background: glass     # glass, solid or none
 look: capsule         # optional ready-made glass bar: capsule (a clear lens slides to the chosen page), aurora (your colour glows from below), prism (a rim that splits light into colours), shelf (joined to the bottom edge), cradle (the middle button is raised) or smoked (dark glass for bright wallpapers)
-motion: glide         # optional movement of the chosen page: glide, name, grow, ball, line, spot, fill, pulse, glow, ink, weight, frame, band or breath (replaces active_style)
+motion: glide         # optional movement of the chosen page: glide, name, grow, ball, line, spot, fill, pulse, glow, ink, weight, frame, band or breath (added to active_style, nothing is replaced)
 bar_height: 54
 icon_size: 22
 own_look: false       # the bar on every page looks like the one on the dashboard's first page; true keeps this one's own
