@@ -9,7 +9,7 @@
  * Every card has a visual editor (colours, size, icon, shape and more).
  */
 
-const ROOST_VERSION = "1.42.0";
+const ROOST_VERSION = "1.42.1";
 // Realistic pictures ship beside this file in roost-assets/ (HACS copies the whole dist folder). Where this file was
 // loaded from is read once from an error's stack, which names it; without one, HACS's own folder is assumed.
 const ROOST_ASSETS = (() => {
@@ -4591,7 +4591,9 @@ class RoostNav extends RoostBase {
     // shapes: an edge to edge panel, a dock with a separate tray, one floating island, or a side dock with a strip along the top
     const dockS = c.tb_shape === "split" && free, isl = c.tb_shape === "island" && free;
     const pos = dockS ? (c.tb_position === "right" ? "right" : "left") : ["top", "left", "right"].includes(c.tb_position) ? c.tb_position : "bottom";
-    const side = free && (pos === "left" || pos === "right"), sideT = side && !dockS;
+    // inside a Roost Builder screen the bar fills the place it was given: a tall place makes it stand like a side bar
+    const hostR = scr ? this.getBoundingClientRect() : null, tallS = scr && !!this._tall, scrSide = tallS ? (hostR.left + hostR.width / 2 < window.innerWidth / 2 ? "sl" : "sr") : "";
+    const side = (free && (pos === "left" || pos === "right")) || tallS, sideT = side && !dockS;
     const float = c.tb_shape === "floating" && free, split = phone;
     const edge = fixed ? RoostNav.sideEdge() : 0, top = fixed ? RoostNav.topEdge() : 0;
     if (fixed) this.watchSide();
@@ -4601,7 +4603,7 @@ class RoostNav extends RoostBase {
     const h = this._hass, live = (id) => h.states[id], nm = (st) => st.attributes.friendly_name || st.entity_id;
     const pinsL = (c.tb_pins || []).map(live).filter(Boolean), stats = (c.tb_status || []).map(live).filter((x) => this.tbActive(x)), np = c.tb_player ? this.tbPlaying() : null;
     const quick = (c.tb_quick || []).some(live) || !!live(c.tb_quick_volume);
-    const room = Math.max(320, window.innerWidth - edge), labels = !!c.show_labels && !side && (phone ? shown.length + pinsL.length <= 5 : room > (shown.length + pinsL.length) * 118 + 330 + stats.length * 30 + (np ? 240 : 0));
+    const room = scr && hostR.width > 0 ? (tallS ? 9999 : Math.max(160, hostR.width)) : Math.max(320, window.innerWidth - edge), labels = !!c.show_labels && !side && (phone ? shown.length + pinsL.length <= 5 : room > (shown.length + pinsL.length) * 118 + 330 + stats.length * 30 + (np ? 240 : 0));
     const est = (c.tb_start || c.tb_search ? 62 : 0) + shown.length * (labels ? 118 : 50) + pinsL.length * (labels ? 112 : 50) + stats.length * 30 + (np ? 60 : 0) + (quick ? 46 : 0) + (wx ? 70 : 0) + (notes ? 50 : 0) + (ck ? 96 : 0) + 70 + (cap ? 24 * [stats.length, np, quick, wx, notes, ck].filter(Boolean).length : 0);
     const npTitle = !!np && room > est + 210, wxWord = room > est + (npTitle ? 210 : 0) + 70;
     const pager = ["dots", "lines", "numbers"].includes(c.tb_pager) ? c.tb_pager : "";
@@ -4638,7 +4640,7 @@ class RoostNav extends RoostBase {
     const dl = c.tb_day_line !== false ? this.tbDay() : null;
     const day = dl ? `<i class="day${dl.night ? " ngt" : ""}" aria-hidden="true" style="--f:${dl.f}"></i>` : "";
     const pgs = `${pagerB || pages}${pins ? `${phone ? "" : sp}${pins}` : ""}`;
-    const kind = split ? "phone" : float ? "dock" : "panel", where = editing || scr ? "inline" : pos;
+    const kind = split ? "phone" : float ? "dock" : "panel", where = scr ? `inline in-scr${scrSide ? ` ${scrSide}` : ""}` : editing ? "inline" : pos;
     const pgB = `<div class="pg">${pgs}</div>`, gr = '<span class="grow"></span>', trayP = `<div class="tray${cap ? " cap" : ""}">${tray(centred ? "" : cB(oneL))}</div>`;
     const stripD = dockS ? `<div class="tray strip stp ds${cap ? " cap" : ""}">${ck || cal ? `<span class="mid">${cB(true)}</span>` : ""}${lay === "end" ? `${tray("")}${gr}` : `${gr}${tray("")}`}</div>` : "";
     const html = split
@@ -4710,6 +4712,10 @@ class RoostNav extends RoostBase {
       .toast .ta{flex:none;min-height:44px;margin:-6px 0;padding:0 10px;border-radius:10px;color:${g[d ? 1 : 0]};font-weight:600;font-size:13px}
       .toast{/*ltr*/${split ? `left:12px;right:12px;bottom:calc(${navH + 12 + 10 + (stripM === "bottom" ? 50 : 0)}px + ${safe})` : pos === "bottom" ? `right:18px;bottom:calc(${navH + (float ? 30 : 10)}px + ${safe})` : pos === "top" ? `right:18px;top:${top + navH + (float ? 22 : 6)}px` : pos === "left" ? `left:${edge + 64 + (float ? 24 : 12)}px;bottom:18px` : `right:${64 + (float ? 24 : 12)}px;bottom:18px`}}
       nav.panel.inline{min-height:${bh + 4}px;padding:0 14px;border-radius:${R}px;flex-wrap:wrap}
+      ${scr ? `:host{display:block;height:100%}nav.panel.in-scr{width:100%;height:100%;box-sizing:border-box;flex-wrap:nowrap;min-height:0;border-radius:${c.tb_shape === "island" || c.tb_shape === "floating" ? R : 0}px}nav.panel.in-scr.sl,nav.panel.in-scr.sr{flex-direction:column;align-items:center;padding:12px 0}` : ""}
+      nav.sl .day{/*ltr*/right:-1px}
+      nav.sr .day{/*ltr*/left:-1px}
+      nav.sl .sd1,nav.sr .sd1{flex-direction:column}
       nav.panel.bottom{/*ltr*/position:fixed;left:${edge}px;right:0;bottom:0;min-height:${bh + 4}px;padding:0 14px ${safe};border-width:1px 0 0 0;border-radius:0}
       nav.panel.top{/*ltr*/position:fixed;left:${edge}px;right:0;top:${top}px;min-height:${Math.max(44, bh - 8)}px;padding:0 14px;border-width:0 0 1px 0;border-radius:0}
       nav.panel.left,nav.panel.right{/*ltr*/position:fixed;top:${top}px;bottom:0;width:64px;flex-direction:column;padding:12px 0 calc(12px + ${safe});border-radius:0}
@@ -4848,7 +4854,7 @@ class RoostNav extends RoostBase {
     const root = host.attachShadow({ mode: "open" });
     document.body.appendChild(host); RoostLayer.hold(host);
     if (c.tb_roost_icons !== false) RoostNav.packIcons(root, true);
-    const W = kind === "notes" ? 340 : kind === "start" ? (c.tb_search ? 300 : 260) : 320, pos = btn.closest(".left") ? "left" : btn.closest(".right") ? "right" : "";
+    const W = kind === "notes" ? 340 : kind === "start" ? (c.tb_search ? 300 : 260) : 320, pos = btn.closest(".left,.sl") ? "left" : btn.closest(".right,.sr") ? "right" : "";
     let place;
     if (phone) place = "left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))";
     else if (pos === "left" || pos === "right") place = `${pos === "left" ? `left:${Math.round(r.right + 14)}px` : `right:${Math.round(vw - r.left + 14)}px`};${r.top > vh / 2 ? `bottom:${Math.max(8, Math.round(vh - r.bottom))}px` : `top:${Math.max(8, Math.round(r.top))}px`};width:${W}px`;

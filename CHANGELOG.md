@@ -2,6 +2,10 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.42.1
+
+- **The task bar inside Roost Builder screens.** Placed on a Builder screen, the task bar now fills the edge it is given: across the top or bottom, or standing down a side, with its panels opening next to it.
+
 ## 1.42.0
 
 - **Three glass looks for the bottom bar.** A new "Glass look" setting on Roost Nav: **Liquid capsule** (a clear lens slides to the chosen page), **Aurora** (your colour glows up from under the chosen page) and **Prism edge** (a rim that splits light into colours).

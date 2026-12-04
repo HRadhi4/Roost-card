@@ -62,7 +62,7 @@ check(5, /rtlX\(box, 0\) === 1 \? dx > 0 : dx < 0/.test(src), "swiping between r
   // which rises clockwise); a media player's previous / play / next (the same everywhere)
   const ok = [/\.bar\{\/\*ltr\*\/\$\{pos\}/, /\.pad \.(k|k:active|up|ok)\{\/\*ltr\*\//, /\.ctl\{\/\*ltr\*\/direction:ltr;display:grid;grid-template-columns:1fr auto 1fr/, /\.ctl\{\/\*ltr\*\/direction:ltr;display:flex;justify-content:center;gap:14px\}/,
     // the task bar: "left side" and "right side" are the sides the person chose, so they stay those sides
-    /^\s*(nav\.(panel|dock|phone|left|right)|\.tray\.(fl|strip)|\.hnd\.(bottom|top|left|right)|\.toast)[^{]*\{\/\*ltr\*\//];
+    /^\s*(nav\.(panel|dock|phone|left|right|sl|sr)|\.tray\.(fl|strip)|\.hnd\.(bottom|top|left|right)|\.toast)[^{]*\{\/\*ltr\*\//];
   const bad = [];
   lines.forEach((l, i) => { if (/\/\*ltr\*\//.test(l) && !ok.some((r) => r.test(l))) bad.push(i + 1); });
   check(6, !bad.length, `kept left-to-right without a listed reason on line ${bad.join(", ")}`);
