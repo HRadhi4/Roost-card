@@ -326,6 +326,10 @@ show_labels: true     # names under the icons
 active_style: filled  # filled, soft, pill, line, dot or icon
 background: glass     # glass, solid or none
 look: capsule         # optional ready-made glass bar: capsule (a clear lens slides to the chosen page), aurora (your colour glows from below), prism (a rim that splits light into colours), shelf (joined to the bottom edge), cradle (the middle button is raised) or smoked (dark glass for bright wallpapers)
+# look: taskbar makes it a desktop-style task bar, with these extra settings:
+#   tb_position: bottom | top | left | right      tb_shape: panel | floating
+#   tb_clock, tb_calendar, tb_weather, tb_notifications, tb_start: true or false
+#   tb_calendars: [calendar.family]   tb_weather_entity: weather.home   tb_alerts: [lock.front_door]
 motion: glide         # optional movement of the chosen page: glide, name, grow, ball, line, spot, fill, pulse, glow, ink, weight, frame, band or breath (added to active_style, nothing is replaced)
 bar_height: 54
 icon_size: 22
