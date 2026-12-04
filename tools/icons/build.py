@@ -4,7 +4,8 @@ from icons import ICONS
 from icons2 import ICONS2
 from icons3 import ICONS3
 from icons4 import ICONS4
-ICONS = {**ICONS, **ICONS2, **ICONS3, **{k: (v[0], v[1], '') for k, v in ICONS4.items()}}
+from icons5 import ICONS5
+ICONS = {**ICONS, **ICONS2, **ICONS3, **{k: (v[0], v[1], '') for k, v in ICONS4.items()}, **ICONS5}
 from picosvg.svg import SVG
 def paths(inner, stroke, w=1.7):
     if not inner: return ""

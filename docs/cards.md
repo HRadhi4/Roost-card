@@ -326,16 +326,65 @@ show_labels: true     # names under the icons
 active_style: filled  # filled, soft, pill, line, dot or icon
 background: glass     # glass, solid or none
 look: capsule         # optional ready-made glass bar: capsule (a clear lens slides to the chosen page), aurora (your colour glows from below), prism (a rim that splits light into colours), shelf (joined to the bottom edge), cradle (the middle button is raised) or smoked (dark glass for bright wallpapers)
-# look: taskbar makes it a desktop-style task bar, with these extra settings:
-#   tb_position: bottom | top | left | right      tb_shape: panel | floating
-#   tb_clock, tb_calendar, tb_weather, tb_notifications, tb_start: true or false
-#   tb_calendars: [calendar.family]   tb_weather_entity: weather.home   tb_alerts: [lock.front_door]
+# look: taskbar turns it into a task bar (see "Task bar" below)
 motion: glide         # optional movement of the chosen page: glide, name, grow, ball, line, spot, fill, pulse, glow, ink, weight, frame, band or breath (added to active_style, nothing is replaced)
 bar_height: 54
 icon_size: 22
 own_look: false       # the bar on every page looks like the one on the dashboard's first page; true keeps this one's own
 # a button that switches full screen on and off (its icon follows); put it on the side rail, only for you:
 #  - { name: Full screen, icon: mdi:fullscreen, action: fullscreen, bottom: true, users: [person.me] }
+```
+
+#### Movements and glass looks
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/nav-movements.gif" width="320" alt="The bar's movements, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/nav-movements.gif" width="320" alt="The bar's movements, dark">
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/nav-looks.gif" width="320" alt="The glass looks of the bar, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/nav-looks.gif" width="320" alt="The glass looks of the bar, dark">
+
+#### Task bar
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/taskbar.gif" width="640" alt="The task bar: pages, tray, calendar, notifications, quick controls, forecast and start menu">
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/taskbar-shapes.gif" width="640" alt="The task bar's shapes, arrangements and pagers">
+
+Set **Glass look** to **Task bar**. A **Task bar** section appears in the editor with everything below. [Step by step](tutorials/21-task-bar.md).
+
+```yaml
+look: taskbar
+tb_position: bottom        # bottom, top, left or right
+tb_shape: panel            # panel (edge to edge), island (one floating bar), floating (a dock and a separate tray) or split (a side dock with a strip along the top)
+tb_layout: start           # start (pages first), middle, or end (tray first)
+tb_pager: icons            # pages shown as icons, dots, lines or numbers
+tb_tray_order: [status, player, quick, weather, notes, clock]   # any order; what you leave out keeps its usual place
+tb_tray_style: plain       # plain or capsule
+tb_day_line: true          # a thin line that fills from sunrise to sunset, then through the night
+tb_roost_icons: true       # Roost's own icon drawings wherever there is one
+tb_autohide: 0             # seconds before it hides by itself (0: always shown)
+tb_phone_strip: top        # on a phone, the small strip with the time and tray: top, bottom or off
+tb_clock: true
+tb_clock_format: auto      # auto, 12 or 24
+tb_date: true
+tb_clock_lines: two        # two, or one (side by side)
+tb_calendar: true          # the clock opens a calendar
+tb_calendars: [calendar.family]   # empty: all of them
+tb_cal_add: true           # add events from the calendar
+tb_weather: true
+tb_weather_entity: weather.home
+tb_notifications: true
+tb_alerts: [lock.front_door, binary_sensor.balcony]   # shown as notifications while on or open
+tb_group: true             # group notifications by kind
+tb_actions: true           # a button on a notification (Lock, Close, Turn off)
+tb_toast: true             # a new notification shows briefly beside the bar
+tb_quick: [light.kitchen, fan.ceiling_fan, scene.good_night]   # the quick controls panel
+tb_quick_volume: media_player.living_room
+tb_quick_theme: true       # a light and dark switch in the panel
+tb_status: [lock.front_door, person.layla]   # an icon while on, open, home or low
+tb_player: true            # a small player while something is playing
+tb_players: []             # empty: all of them
+tb_pins: [scene.movie, light.bed_light]   # shortcuts beside the pages
+tb_start: true             # a start button with a menu of all pages
+tb_search: true            # search pages and devices in that menu
+tb_start_icon: roost:nest
 ```
 
 ### Roost Rooms Selector

@@ -190,6 +190,7 @@ Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo)
 18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
 19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
 20. [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md)
+21. [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md)
 
 ## All 84 cards
 
