@@ -2,8 +2,12 @@
 
 Every version of Roost Cards, newest first.
 
-## Next
+## 1.43.0
 
+- **The task bar is its own choice now.** It used to hide in More look settings, as a glass look. Now the first thing in the bar's settings is **What kind of bar**: two pictures, Navigation bar or Task bar. Pick Task bar and its ready-made arrangements appear right under it, and everything it holds has its own section, straight after the buttons: where it sits, clock and calendar, weather, music, notifications, quick controls, status icons, pinned shortcuts, start button and search, and behaviour. Settings that only make sense for the other kind are hidden. Bars already set up as a task bar keep working as they are.
+- **Task bar music:** show or hide the song name, choose previous/play/next or only play, and whether the player stays while paused. Picking Task bar now turns the player and the start button on.
+- **Task bar weather:** the weather in words can be switched off, and it is in Arabic when the card is.
+- **Fixed: the task bar while editing.** Its page names now follow the width it really has, so they no longer run into each other in the editor's preview.
 - **Fixed: the task bar's top strip in full screen.** With Home Assistant's bars hidden, the strip along the top covered the top of the first card. The cards now keep their room.
 - **Task bar: the floating ball becomes the line.** A ball has no room to rise over so thin a bar, so on the task bar that movement shows as the line.
 

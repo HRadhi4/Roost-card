@@ -18,13 +18,13 @@ The dashboard's movement setting (lively, calm or off) applies here too.
 
 ## The task bar
 
-Set **Glass look** to **Task bar**. The bar becomes a task bar: your pages, and a tray with the weather, notifications, quick controls and the time. A new **Task bar** section opens in the editor.
+Open the bar's settings. The very first choice, **What kind of bar**, has two pictures: **Navigation bar** and **Task bar**. Pick **Task bar**. The bar becomes a task bar: your pages, and a tray with the weather, notifications, music, quick controls and the time. Each of those gets its own section in the editor, right under the buttons.
 
 ![The task bar in use](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/taskbar.gif)
 
 ### 1. Pick a starting point
 
-**Ready-made arrangement** sets the bar up in one tap:
+Right under the two pictures, **Ready-made arrangement** sets the bar up in one tap:
 
 | Arrangement | What you get |
 |---|---|
@@ -38,27 +38,36 @@ Then change anything you like. Nothing is locked.
 
 ### 2. Make it yours
 
+Under **Task bar: where it sits**:
+
+
 - **Where it sits:** bottom, top, left or right.
 - **Shape:** edge to edge panel, island, a dock with a separate tray, or a side dock with a top strip.
 - **Arrangement:** pages first, pages in the middle, or tray first.
 - **Pages shown as:** icons, or a small pager of dots, lines or numbers.
 - **Order of the tray:** tick the items in the order you want them.
 - **Tray items:** plain with thin lines, or each in a soft capsule.
+
+Under **Task bar: behaviour**:
+
 - **Day line:** a thin line that fills from sunrise to sunset, then again through the night.
 - **Roost's own icon drawings:** on by default.
 - **Hide by itself:** the bar slides away after the seconds you set and leaves a thin handle. Touch the handle to bring it back.
+- **On a phone:** where the small strip with the time and tray goes.
 - The chosen-button style, the movement, the colours, the bar height and the glass style above all still apply.
 
 ### 3. Choose what the tray holds
 
+Each of these is its own section, open them one by one:
+
 | Section | What it adds |
 |---|---|
 | **Clock and calendar** | The time and date. Tapping it opens a calendar; pick a day to see its events, and add one if your calendar accepts new events. |
-| **Weather** | The temperature, and a forecast when tapped. |
+| **Weather** | The temperature, the weather in words when there is room, and a forecast when tapped. |
 | **Notifications** | A bell with a count. Add doors, locks or anything else under "Also show as notifications" and they appear while open or on, grouped by kind, with a button to lock, close or turn off. |
 | **Quick controls** | A panel of the devices and scenes you choose, a volume slider and a light and dark switch. |
 | **Status icons** | Small icons that appear only while something is on, open, home or low. |
-| **Now playing** | A small player while something is playing. |
+| **Music (now playing)** | A small player while music or a video is playing: the name, and previous, play and next, or only play. It can stay while paused. |
 | **Pinned shortcuts** | Scenes and devices beside the pages: one tap, from any page. |
 | **Start button and search** | A menu of every page, with a search for pages and devices. |
 

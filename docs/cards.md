@@ -347,7 +347,7 @@ own_look: false       # the bar on every page looks like the one on the dashboar
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/taskbar-shapes.gif" width="640" alt="The task bar's shapes, arrangements and pagers">
 
-Set **Glass look** to **Task bar**. A **Task bar** section appears in the editor with everything below. [Step by step](tutorials/21-task-bar.md).
+In the bar's settings, pick **Task bar** under **What kind of bar** (the first choice). Its sections appear right under the buttons: where it sits, clock and calendar, weather, music, notifications, quick controls, status icons, pinned shortcuts, start button and search, and behaviour. [Step by step](tutorials/21-task-bar.md).
 
 ```yaml
 look: taskbar
@@ -370,6 +370,7 @@ tb_calendars: [calendar.family]   # empty: all of them
 tb_cal_add: true           # add events from the calendar
 tb_weather: true
 tb_weather_entity: weather.home
+tb_weather_word: true      # the weather in words beside the temperature, when there is room
 tb_notifications: true
 tb_alerts: [lock.front_door, binary_sensor.balcony]   # shown as notifications while on or open
 tb_group: true             # group notifications by kind
@@ -380,6 +381,9 @@ tb_quick_volume: media_player.living_room
 tb_quick_theme: true       # a light and dark switch in the panel
 tb_status: [lock.front_door, person.layla]   # an icon while on, open, home or low
 tb_player: true            # a small player while something is playing
+tb_player_title: true      # the song or video name
+tb_player_buttons: full    # full (previous, play, next) or play (only play or pause)
+tb_player_paused: true     # stay while paused
 tb_players: []             # empty: all of them
 tb_pins: [scene.movie, light.bed_light]   # shortcuts beside the pages
 tb_start: true             # a start button with a menu of all pages
