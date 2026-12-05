@@ -150,7 +150,7 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 
 ### Shorts: the navigation bar
 
-[A bar that glides](https://youtube.com/shorts/MhFCOYMNVwY) · [Floating ball](https://youtube.com/shorts/CqUnLRb02IE) · [Ink dot](https://youtube.com/shorts/5aajlpkZB88) · [Liquid capsule glass](https://youtube.com/shorts/6r7vTOLypws) · [Aurora glass](https://youtube.com/shorts/CY_Gh79v7d4) · [The task bar](https://youtube.com/shorts/tPO4uImt4I4)
+[A bar that glides](https://youtube.com/shorts/MhFCOYMNVwY) · [Floating ball](https://youtube.com/shorts/CqUnLRb02IE) · [Ink dot](https://youtube.com/shorts/5aajlpkZB88) · [Liquid capsule glass](https://youtube.com/shorts/6r7vTOLypws) · [Aurora glass](https://youtube.com/shorts/CY_Gh79v7d4) · [The task bar](https://youtube.com/shorts/tPO4uImt4I4) · [Side dock, page dots and full screen](https://youtube.com/shorts/WeRLmfF2ID4)
 
 ### The rest of the Roost family
 
