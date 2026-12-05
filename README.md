@@ -136,6 +136,7 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 | [Build a phone dashboard, step by step](https://youtu.be/839N983eysw) | From an empty dashboard: every card added and every setting shown, in light and dark. |
 | [Build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo) | A tablet dashboard from scratch: tiles, flows, the side rail, gauges, energy and full screen. |
 | [A glass phone dashboard](https://youtu.be/AwW9T3BcAUY) | Frosted glass cards over your own picture. |
+| [The navigation bar and the task bar](https://youtu.be/j8BLiAif1G4) | The bottom bar, the side rail, every movement and glass look, and the task bar with clock, weather, music and more. |
 | [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
 | [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
 
@@ -146,6 +147,10 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 ### Shorts: wall tablet
 
 [Greeting](https://youtube.com/shorts/9YJNqkKQhzk) · [White tiles](https://youtube.com/shorts/8-0Jl1zQLV4) · [Flows](https://youtube.com/shorts/E2rD7cJe3Yc) · [Lamp, curtain and speaker](https://youtube.com/shorts/IDWebzTGvpM) · [Thermostat, graph and sensors](https://youtube.com/shorts/HVgKHS14g-o) · [Side rail](https://youtube.com/shorts/v9GxbW2daJI) · [Gauges and energy](https://youtube.com/shorts/60ZL8-TF-u8) · [Alarm, lock and people](https://youtube.com/shorts/cBMNQKNHGzQ) · [Fan, hot water and weather](https://youtube.com/shorts/eeX5JZe3zf8) · [The finished tablet](https://youtube.com/shorts/nbgJSvkqcx0) · [Full screen](https://youtube.com/shorts/fQY8ADcVf_M)
+
+### Shorts: the navigation bar
+
+[A bar that glides](https://youtube.com/shorts/MhFCOYMNVwY) · [Floating ball](https://youtube.com/shorts/CqUnLRb02IE) · [Ink dot](https://youtube.com/shorts/5aajlpkZB88) · [Liquid capsule glass](https://youtube.com/shorts/6r7vTOLypws) · [Aurora glass](https://youtube.com/shorts/CY_Gh79v7d4) · [The task bar](https://youtube.com/shorts/tPO4uImt4I4)
 
 ### The rest of the Roost family
 
@@ -178,7 +183,7 @@ Written, with pictures. Each one links its video where there is one.
 | 18 | [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md) | |
 | 19 | [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md) | [Glass phone dashboard](https://youtu.be/AwW9T3BcAUY) |
 | 20 | [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md) | |
-| 21 | [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md) | [Bottom bar](https://youtube.com/shorts/vvTw3guFBrg) |
+| 21 | [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md) | [Navigation bar tutorial](https://youtu.be/j8BLiAif1G4) |
 
 ## All 84 cards
 

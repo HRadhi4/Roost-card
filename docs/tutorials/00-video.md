@@ -23,6 +23,7 @@ Every card on one page, each one used: the top bar, buttons, a scene and a row o
 - [Build a phone dashboard, step by step](https://youtu.be/839N983eysw): from an empty dashboard, every card added and every setting shown, in light and dark.
 - [Build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo): a tablet dashboard from scratch, ending in full screen.
 - [A glass phone dashboard](https://youtu.be/AwW9T3BcAUY): frosted glass cards over your own picture.
+- [The navigation bar and the task bar](https://youtu.be/j8BLiAif1G4): the bottom bar, the side rail, every movement and glass look, and the task bar.
 - Every short, phone and tablet: see [Videos in the README](../../README.md#videos).
 - All playlists: [YouTube channel](https://www.youtube.com/@HRadhi4/playlists).
 
