@@ -1182,21 +1182,28 @@ show_button: true        # the "Back up now" button
 For the battery that keeps the home running in a power cut, see **Roost Power backup**.
 
 ### Roost Photos
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/photos.gif" width="320" alt="Roost photos card in action">
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/photos.webp" width="320" alt="Roost photos card in action">
 
-A picture frame for your own photos. Each one drifts slowly, melts into the next, and thin bars on top show when it will change. Tap to go to the next one.
+A picture frame. Each photo drifts slowly, melts into the next, and thin bars on top show when it will change. Tap the right side or swipe for the next one, the left side to go back, and hold to pause. The photos come from a folder in My media, from image and camera devices, or from web addresses. [Tutorial](tutorials/20-backup-and-photos.md#roost-photos-a-picture-frame)
 ```yaml
 type: custom:roost-photos
-images: |                # one per line: the picture's address, then | and a caption if you want one
-  /local/photos/beach.jpg | Summer at the beach
-  /local/photos/garden.jpg
+source: folder           # sample, folder, devices or addresses
+photo:                   # picked in the editor: every photo in this photo's folder is shown
+  media_content_id: media-source://media_source/local/Family/beach.jpg
+  media_content_type: image/jpeg
+# folder: Family         # or name the folder in My media yourself
+subfolders: false        # also the photos in the folders inside it
+# entities: [image.holiday, camera.front_door]      # with source: devices
+# images: |              # with source: addresses; one per line, then | and a caption if you want one
+#   /local/photos/beach.jpg | Summer at the beach
+order: list              # list or shuffle
+fit: cover               # cover (fills the frame) or contain (the whole photo)
 seconds: 8               # how long each photo stays
-height: 260
+height: 280              # outside a Sections view; in Sections it fills the size set in Layout
 drift: true              # photos drift slowly while they show
-show_bars: true
+show_bars: true          # more than 12 photos show a count instead
 show_caption: true
 ```
-Put your pictures in Home Assistant's `www` folder; they are then reached as `/local/...`.
 
 ### Roost Announce
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/announce.gif" width="320" alt="Roost announce card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/announce.gif" width="320" alt="Roost announce card in action, dark">

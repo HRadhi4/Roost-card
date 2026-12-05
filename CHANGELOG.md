@@ -2,6 +2,14 @@
 
 Every version of Roost Cards, newest first.
 
+## Not released yet
+
+- **Roost Photos: your own photos without typing addresses.** Choose **A folder in My media**, pick any photo in it, and every photo in that folder is shown (and the folders inside it, if you like). Photos can also come from image and camera devices. Typing web addresses still works.
+- **Roost Photos: real sample pictures** instead of drawn ones.
+- **Roost Photos: go back, swipe and pause.** Tap the right side or swipe for the next photo, the left side to go back (the other way round in Arabic), and hold to pause. Arrows show when you point at it on a computer, and the arrow keys and space bar work.
+- **Roost Photos: shuffled or in order, and photos shown whole.** Upright photos can be shown whole over a soft blurred copy instead of being cut.
+- **Fixed: Roost Photos' size in the editor.** In a Sections view the Layout tab now shows its real size, and the photos fill whatever size you drag it to.
+
 ## 1.43.0
 
 - **The task bar is its own choice now.** It used to hide in More look settings, as a glass look. Now the first thing in the bar's settings is **What kind of bar**: two pictures, Navigation bar or Task bar. Pick Task bar and its ready-made arrangements appear right under it, and everything it holds has its own section, straight after the buttons: where it sits, clock and calendar, weather, music, notifications, quick controls, status icons, pinned shortcuts, start button and search, and behaviour. Settings that only make sense for the other kind are hidden. Bars already set up as a task bar keep working as they are.

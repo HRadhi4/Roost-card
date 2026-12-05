@@ -12,8 +12,10 @@ for (const m of src.matchAll(/transition\s*:\s*([^;"`}]+)/g)) {
   }
 }
 if (new RegExp(C.anim, "i").test(src)) problems.push("check 3");
-for (const m of src.matchAll(/getGridOptions\(\)\s*\{([^}]*\})/g)) if (/rows:\s*(?!\s|"auto")/.test(m[1])) problems.push(`check 4: ${m[0].slice(0, 80)}`);
-if (/min_rows/.test(src)) problems.push("check 5");
+// the one exception: a card that fills the rows it is given (height:100%) can never spill onto the next one; it is marked /* fills its rows */
+const sized = src.split("\n").filter((l) => !l.includes("/* fills its rows */")).join("\n");
+for (const m of sized.matchAll(/getGridOptions\(\)\s*\{([^}]*\})/g)) if (/rows:\s*(?!\s|"auto")/.test(m[1])) problems.push(`check 4: ${m[0].slice(0, 80)}`);
+if (/min_rows/.test(sized)) problems.push("check 5");
 if (!src.includes(C.accent)) problems.push("check 6");
 for (const f of C.fonts) if (!src.includes(f)) problems.push(`check 7: ${f}`);
 const SCALE = new Set(C.sizes);

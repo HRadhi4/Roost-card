@@ -264,6 +264,8 @@ const cases = [
   ["roost-network", { sample: true, look: "simple" }],
   ["roost-ha-backup", { sample: true }],
   ["roost-photos", { sample: true }],
+  ["roost-photos", { source: "folder", photo: { media_content_id: "media-source://media_source/local/photos/a.jpg", media_content_type: "image/jpeg" }, subfolders: true, order: "shuffle" }],
+  ["roost-photos", { source: "devices", entities: ["camera.front_door", "image.nothing"], fit: "contain", grid_options: { rows: 5 } }],
   ["roost-photos", { images: "/local/a.jpg | Beach\njavascript:alert(1)\nhttps://example.com/b.jpg" }],
   ["roost-modes", { show_house: true, modes: [{ name: "Home", icon: "mdi:home" }, { name: "Night", icon: "mdi:weather-night" }] }],
   ["roost-gauge", { entity: "sensor.temp", dial: "needle", min: 0, max: 50 }],
