@@ -17570,7 +17570,8 @@ class RoostTour extends RoostBase {
       // smaller outlines sit on top, so a lamp in front of a big curtain can still be tapped
       el.style.zIndex = String(Math.max(1, 10000 - Math.round(Math.sqrt(bw * bh))));
       el.style.setProperty("--w", `${bw}px`); el.style.setProperty("--h", `${bh}px`);
-      el.style.setProperty("--r", ["light", "fan", "vacuum"].includes(s.d.kind || "light") ? "999px" : "14px");
+      // a device that is part of a piece of furniture is outlined round the furniture: a rounded box, not a circle
+      el.style.setProperty("--r", ["light", "fan", "vacuum"].includes(s.d.kind || "light") && !(s.d.item && s.d.outline !== "device") ? "999px" : "14px");
       el.classList.toggle("small", bw < 64 && bh < 64);
       const st = S[s.d.entity], on = !!st && !UNAVAILABLE.includes(st.state) && !OFF_STATES.includes(st.state), kind = s.d.kind || "light";
       el.classList.toggle("on", on); el.style.setProperty("--c", TOUR_COLOURS[kind] || ACTIVE[1]);
