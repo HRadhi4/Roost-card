@@ -1,5 +1,7 @@
 # 19 · Styling: glass, backgrounds, moods and movement
 
+▶ **Watch:** [A glass phone dashboard](https://youtu.be/AwW9T3BcAUY)
+
 Everything here is chosen in the visual editor. No code.
 
 ## Glass styles

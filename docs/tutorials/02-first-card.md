@@ -1,5 +1,7 @@
 # 2 · Add your first card
 
+▶ **Watch:** [Make every card your own (short)](https://youtube.com/shorts/mHt9a7KqIPQ)
+
 **Time: 1 minute.** We'll add a **Roost Tile** for a light. Every Roost card works the same way.
 
 1. Open the dashboard you want to change.

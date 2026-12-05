@@ -1,5 +1,7 @@
 # 3 · Build a phone home screen
 
+▶ **Watch:** [Build a phone dashboard, step by step](https://youtu.be/839N983eysw) · [the finished phone dashboard (short)](https://youtube.com/shorts/31fBbCbKQHI)
+
 **Time: 10 minutes.** At the end you'll have this:
 
 ![A full Roost home screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)

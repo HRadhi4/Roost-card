@@ -29,15 +29,17 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 | **Light and dark** | **Glass and movement** | **English and Arabic** | **Nothing else to install** |
 |:-:|:-:|:-:|:-:|
-| follows your phone, or one chip switches it | five glass styles, twelve backgrounds, cards that move when something changes | the whole dashboard turns right to left | pop-ups, full screen, a bottom bar and an icon pack are built in |
+| follows your phone, or one chip switches it | five glass styles, twelve backgrounds, cards that move when something changes | the whole dashboard turns right to left | pop-ups, full screen, a bottom bar, a task bar and an icon pack are built in |
 
-## New here? Start in three steps
+## Start in three steps
 
-1. **Install it.** Press the blue HACS button above, then **Download**. ([Step by step](docs/tutorials/01-install.md), 2 minutes.)
-2. **Let Roost build your dashboard.** Open Home Assistant and tap **Make them**. You get a phone dashboard and a tablet dashboard made from your own rooms and devices. ([How it works](docs/tutorials/12-ready-dashboards.md))
-3. **Make it yours.** Tap any card to change its device, colour, look or size. Nothing to type. ([Your first card](docs/tutorials/02-first-card.md), 1 minute.)
+1. **Install it.** Press the blue HACS button above, then **Download**. ([Install guide](docs/tutorials/01-install.md), also without HACS.)
+2. **Let Roost build your dashboard.** Open Home Assistant and tap **Make them**. You get a phone dashboard and a tablet dashboard made from your own rooms and devices, kept up to date as you add devices. ([How it works](docs/tutorials/12-ready-dashboards.md))
+3. **Make it yours.** Tap any card to change its device, colour, look or size. ([Your first card](docs/tutorials/02-first-card.md))
 
-Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) starts from an empty dashboard and shows every setting.
+Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/839N983eysw) and [build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo) both start from an empty dashboard and show every setting. [All videos](#videos)
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/auto-dashboard.gif" width="240" alt="Roost makes a dashboard from your own devices">
 
 ## What you can build
 
@@ -45,27 +47,13 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/pF_C7Y
 
 ![Roost phone dashboard: home, rooms and a room page](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)
 
-**A wall tablet**
+**A wall tablet**: full screen with no top bar or sidebar, the bottom bar becomes a side rail, and cards fit narrow columns. [Full screen](docs/tutorials/09-full-screen.md)
 
 ![Roost tablet dashboard](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/tablet.png)
 
 **A glass dashboard over your own picture**
 
 ![A glass phone dashboard: home, rooms, climate and security](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/glass-phone.jpg)
-
-## What Roost does for you
-
-| You want | Roost gives you |
-|---|---|
-| A dashboard today, not next month | [Two ready dashboards](docs/tutorials/12-ready-dashboards.md) built from your home in one tap, kept up to date as you add devices |
-| To control things, not open pop-ups | A dial you drag for the AC, curtains that slide, a lock you slide to open, a bulb that warms up |
-| One screen that knows what matters | [Roost Now](#right-now-not-just-everything): the door, a leak, the next prayer, lights left on, most urgent first |
-| Every room without a page per room | [One card for all rooms](docs/tutorials/04-rooms.md): tap or swipe a room and see only its devices |
-| To be told when something happens | [Pop-ups that open by themselves](docs/tutorials/06-security.md) for water, the doorbell or the alarm, with a camera picture and the right button |
-| A screen on the wall | [Full screen built in](docs/tutorials/09-full-screen.md), a side rail, and cards that fit narrow columns |
-| It to look like your home | [Glass, backgrounds, colours and movement](docs/tutorials/19-glass-backgrounds-movement.md) on every card, set by sight |
-| Cards for a real home | Water tank, pool, car, plants, pets, prayer times, medicine, bins, deliveries, backup, photos and [many more](#all-84-cards) |
-| Arabic | [Right to left, Arabic words and numbers](#arabic-right-to-left), switched with one chip |
 
 ### Roost and plain cards, side by side
 
@@ -76,64 +64,55 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/pF_C7Y
 | Pop-ups, full screen, bottom bar | Extra add-ons from others | Built in |
 | Long names | Cut off with "…" | Always wrap; checked before every release |
 | Phone and tablet | Two separate layouts to build | The same cards rearrange themselves |
-| Movement | Mostly still | Things move when they change, and you choose lively, calm or still |
+| Movement | Mostly still | Things move when they change: lively, calm or still, and off with *Reduce motion* |
 
 ## A closer look
 
-### 1 · A whole dashboard in one tap
-Install, open Home Assistant, tap **Make them**: Roost builds a phone dashboard and a tablet dashboard from your own areas and devices, and keeps them up to date as you add things. Change anything later in the visual editor. [How it works](docs/tutorials/12-ready-dashboards.md)
-
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/auto-dashboard.gif" width="240" alt="Roost makes a dashboard from your own devices">
-
-### 2 · Controls you use, not just switches
-Drag the AC dial, dim with your finger, watch the curtains slide, slide to unlock, arm the alarm with a question first. Fewer taps into pop-up dialogs.
+### Controls you use, not just switches
+Drag the AC dial, dim with your finger, watch the curtains slide, slide to unlock, arm the alarm with a question first. [Air conditioners, curtains and lights](docs/tutorials/05-climate-and-curtains.md)
 
 | | | |
 |:-:|:-:|:-:|
 | ![Drag the dial](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/thermostat-drag.gif)<br>**Drag the dial** | ![Curtains slide](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/curtain-slide.gif)<br>**Curtains really slide** | ![Slide to unlock](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/lock-slide.gif)<br>**Slide to unlock** |
 
-Hold any card and Roost's own details sheet slides up: the name, the state and one main control, nothing else. Swipe up for history and details.
+Hold any card and its details sheet slides up: the name, the state and one main control. Swipe up for history.
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/details-sheet.png" width="720" alt="Roost details sheets, dark and light">
 
-### Right now, not just everything
-**Roost Now** shows only what matters at this moment, most urgent first: someone at the door, a leak, the next prayer or the iftar countdown, a door open in the heat, lights left on when everyone is out (one tap turns them off). When all is well, one calm line.
+### Rooms in one card
+Swipe between rooms and get each room's devices, temperature, “Someone here” and one slider for all its lights, instead of one long page per room. [Rooms](docs/tutorials/04-rooms.md)
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/rooms-switch.gif" width="240" alt="Switch rooms instantly">
+
+### What matters right now
+**Roost Now** shows only what needs you, most urgent first: someone at the door, a leak, the next prayer or the iftar countdown, a door open in the heat, lights left on when everyone is out (one tap turns them off). When all is well, one calm line.
+
+When something happens, a pop-up opens by itself (water, the doorbell, the alarm) with a camera picture and the right button, like **Turn the water off**. [Security and alerts](docs/tutorials/06-security.md)
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/now.png" width="360" alt="Roost Now: a door open while nobody is home, lights left on, a low battery">
 
 ### Your home in 3D
-**Roost Home Tour** shows your home as the finished pictures [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier) makes: the whole floor, and every room in 360°, like a street-view tour. Tap a room to step in, drag to look around, follow the arrows on the doors, and tap any light, AC, curtain or TV right on the picture to control it. Lights that are on glow. In the card's settings, choose what tapping a room does: go inside it in 360°, or zoom in on it from above (the whole-home picture flies in to the room so every device is close up). No 3D engine is loaded, so it is quick on phones and tablets.
+With [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier):
 
-**Roost 3D Home** brings your home from [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier) onto the dashboard: one calm line about what is going on, the live 3D view (tap a device to control it), and the realistic photos Atelier made of the whole floor and every room. Tap a photo to see it big.
+- **Roost Home Tour** shows the whole floor and every room in 360°. Tap a room to step in (or zoom in on it from above), follow the arrows on the doors, and tap any light, AC, curtain or TV on the picture to control it.
+- **Roost 3D Home** puts the live 3D view and Atelier's photos of every room on the dashboard.
+
+Both are quick on phones and tablets. [3D models](docs/tutorials/17-3d-models.md)
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/3d-home.gif" width="360" alt="Roost 3D Home: the live 3D home and photos of every room">
 
-### Arabic, right to left
-Every card follows your Home Assistant language. In Arabic the whole dashboard turns right to left, with Arabic words and, if you like, Arabic numbers. Switch between Arabic and English on any screen with one chip.
-
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/arabic.png" width="720" alt="Roost in Arabic, right to left: home, rooms and a details sheet">
-
-### 3 · Rooms in one card
-Swipe between rooms and get each room's devices, temperature, “Someone here” and one slider for all its lights, instead of one long page per room.
-
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/rooms-switch.gif" width="240" alt="Switch rooms instantly">
-
-### 4 · The home tells you, on its own
-A popup opens by itself when water is found, the doorbell rings or the alarm goes off, with a camera picture and buttons like **Turn the water off**. A timeline shows what happened, and a battery card warns before a sensor dies. No extra add-ons needed for popups.
-
-### 5 · Made for a wall tablet, too
-Full screen built in (no top bar or sidebar, no kiosk add-on), the bottom bar becomes a side rail, and every card rearranges itself for narrow columns. Light and dark follow your phone.
-
-### Glass, and movement you can feel
-Any card can be glass: smoked, milky, liquid, crystal or tinted with its own colour, over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger, switches stretch, and pop-ups spring into place. The bottom bar and top bar wear the same glass, and the bottom bar has three ready-made glass looks of its own: a liquid capsule, an aurora glow and a prism edge. One setting makes it lively, calm or still. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
+### Glass and movement
+Any card can be glass (smoked, milky, liquid, crystal or tinted) over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger and pop-ups spring into place. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/glass-styles.gif" width="240" alt="The glass styles on real cards"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/motion.gif" width="320" alt="Movement on a real dashboard">
 
-### And everywhere
-- **No code:** every card has a visual editor: device, colours, look, size, what a tap does.
-- **Never cut off:** text wraps instead of ending in "…", checked automatically before every release.
-- **Calm motion:** things glow, spin and count, and all of it stops when *Reduce motion* is on.
-- **Cards for real homes:** water tank, pool, pet feeder, prayer times, medicine, Grocy, bins and more, for when you need them. [See them all](#all-84-cards).
+### A bottom bar, a side rail or a task bar
+**Roost Nav** is a bar at the bottom on phones and a rail at the side on tablets, with fourteen movements and three glass looks. Or make it a task bar along the edge of the screen, with the clock and calendar, weather, music, notifications, quick controls and pinned shortcuts, in three ready-made arrangements. [The navigation bar](docs/tutorials/21-task-bar.md)
+
+### Arabic, right to left
+Every card follows your Home Assistant language. In Arabic the whole dashboard turns right to left, with Arabic words and, if you like, Arabic numbers. One chip switches between Arabic and English.
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/arabic.png" width="720" alt="Roost in Arabic, right to left: home, rooms and a details sheet">
 
 ## Install
 
@@ -145,52 +124,61 @@ Any card can be glass: smoked, milky, liquid, crystal or tinted with its own col
 
 Step by step, and without HACS: **[Install guide](docs/tutorials/01-install.md)**.
 
-**No time to build?** The first time you open Home Assistant after installing, Roost offers to make two ready dashboards (phone and tablet) from your own rooms and devices. [How it works](docs/tutorials/12-ready-dashboards.md).
+## Videos
+
+All videos are recordings of the real cards on a real Home Assistant. Playlists: [YouTube channel](https://www.youtube.com/@HRadhi4/playlists).
+
+### Full tutorials
+
+| Video | What it shows |
+|---|---|
+| [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is. |
+| [Build a phone dashboard, step by step](https://youtu.be/839N983eysw) | From an empty dashboard: every card added and every setting shown, in light and dark. |
+| [Build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo) | A tablet dashboard from scratch: tiles, flows, the side rail, gauges, energy and full screen. |
+| [A glass phone dashboard](https://youtu.be/AwW9T3BcAUY) | Frosted glass cards over your own picture. |
+| [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
+| [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
+
+### Shorts: phone
+
+[Greeting card](https://youtube.com/shorts/vVDnKyn89Ms) · [Light, dark and scenes](https://youtube.com/shorts/zHsXRJw6Z3k) · [Tiles](https://youtube.com/shorts/DPbJ_7JiKJs) · [Bottom bar](https://youtube.com/shorts/vvTw3guFBrg) · [Room switcher](https://youtube.com/shorts/8CDNlp1i5Bw) · [Thermostat, curtain and fan](https://youtube.com/shorts/Y_KnXTe8Sgo) · [Alarm and door lock](https://youtube.com/shorts/Ip8dBjOA0ak) · [The finished phone dashboard](https://youtube.com/shorts/31fBbCbKQHI) · [A card for every device](https://youtube.com/shorts/boNyRa2micg) · [Make every card your own](https://youtube.com/shorts/mHt9a7KqIPQ) · [Full screen in one tap](https://youtube.com/shorts/BHBvu-ohFgY)
+
+### Shorts: wall tablet
+
+[Greeting](https://youtube.com/shorts/9YJNqkKQhzk) · [White tiles](https://youtube.com/shorts/8-0Jl1zQLV4) · [Flows](https://youtube.com/shorts/E2rD7cJe3Yc) · [Lamp, curtain and speaker](https://youtube.com/shorts/IDWebzTGvpM) · [Thermostat, graph and sensors](https://youtube.com/shorts/HVgKHS14g-o) · [Side rail](https://youtube.com/shorts/v9GxbW2daJI) · [Gauges and energy](https://youtube.com/shorts/60ZL8-TF-u8) · [Alarm, lock and people](https://youtube.com/shorts/cBMNQKNHGzQ) · [Fan, hot water and weather](https://youtube.com/shorts/eeX5JZe3zf8) · [The finished tablet](https://youtube.com/shorts/nbgJSvkqcx0) · [Full screen](https://youtube.com/shorts/fQY8ADcVf_M)
+
+### The rest of the Roost family
+
+[Roost Builder in one minute](https://youtu.be/DS0TAddc4oQ) · [Roost Atelier in one minute](https://youtu.be/Vumk_qYZFKk) · [Athom Hub in one minute](https://youtu.be/WX140uwRLXI)
 
 ## Tutorials
 
-### Videos
+Written, with pictures. Each one links its video where there is one.
 
-Recorded on a real Home Assistant (its built-in demo devices), so everything you see is the real editor and the real cards.
-
-| Build a dashboard in the visual editor (7 min) | Every card in action (5 min) |
-|:-:|:-:|
-| [![Build a dashboard in the visual editor](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/video/roost-build-dashboard.jpg)](https://github.com/HRadhi4/Roost-card/blob/main/docs/video/roost-build-dashboard.mp4) | [![Every Roost card in action](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/video/roost-every-card.jpg)](https://github.com/HRadhi4/Roost-card/blob/main/docs/video/roost-every-card.mp4) |
-| Make a dashboard, add each card from the card list, pick your devices, open its options, save. Then use it on a phone. | Every card on one page, each one tapped, dragged or switched so you can see what it does. |
-
-### On YouTube
-
-| | |
-|---|---|
-| [Roost Cards in one minute](https://youtu.be/gOsK1MPJfuo) | What Roost Cards is, in under a minute. |
-| [Build a phone dashboard, step by step](https://youtu.be/pF_C7YSTqmU) | The full phone tutorial, starting from an empty dashboard: every card added and every setting shown, in light and dark. |
-
-Short clips from it: [the greeting card](https://youtube.com/shorts/7O2JcCNlyMo) · [the room switcher](https://youtube.com/shorts/ljZ0lszTXRo) · [the finished dashboard](https://youtube.com/shorts/wHA4B2oV5uI)
-
-### Written, with pictures
-
-0. [Videos: build a dashboard, and every card in action](docs/tutorials/00-video.md)
-1. [Install Roost Cards](docs/tutorials/01-install.md) · 2 min
-2. [Add your first card](docs/tutorials/02-first-card.md) · 1 min
-3. [Build a phone home screen](docs/tutorials/03-phone-home-screen.md) · 10 min
-4. [Rooms that switch with a tap](docs/tutorials/04-rooms.md)
-5. [Air conditioners, curtains and lights](docs/tutorials/05-climate-and-curtains.md)
-6. [Security: alarm, lock, alerts and people](docs/tutorials/06-security.md)
-7. [Use it with Athom Hub (remote and presence map)](docs/tutorials/07-with-athom-hub.md)
-8. [Full screen, like an app](docs/tutorials/09-full-screen.md)
-9. [Looks: frosted glass, light and dark, tablets](docs/tutorials/08-looks.md)
-10. [Clock and prayer times](docs/tutorials/10-clock-and-prayer.md)
-11. [Try cards before you own the device](docs/tutorials/11-try-without-devices.md)
-12. [Ready dashboards made from your home](docs/tutorials/12-ready-dashboards.md) · no work
-13. [Batteries, Timeline, your own values, group tiles](docs/tutorials/13-batteries-timeline-values.md)
-14. [Real-looking curtains, blinds, garage, plant, pet and pool](docs/tutorials/14-real-looks.md)
-15. [Guest Wi-Fi, Announce, Kitchen, Kids' internet, notes, deliveries, power backup](docs/tutorials/15-new-cards.md)
-16. [Your car: realistic, and more than one](docs/tutorials/16-your-car.md)
-17. [3D models you tap and swipe, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md)
-18. [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md)
-19. [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md)
-20. [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md)
-21. [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md)
+| # | Tutorial | Video |
+|:-:|---|---|
+| 0 | [The videos, explained](docs/tutorials/00-video.md) | |
+| 1 | [Install Roost Cards](docs/tutorials/01-install.md) · 2 min | |
+| 2 | [Add your first card](docs/tutorials/02-first-card.md) · 1 min | [Make every card your own](https://youtube.com/shorts/mHt9a7KqIPQ) |
+| 3 | [Build a phone home screen](docs/tutorials/03-phone-home-screen.md) · 10 min | [Phone tutorial](https://youtu.be/839N983eysw) |
+| 4 | [Rooms that switch with a tap](docs/tutorials/04-rooms.md) | [Room switcher](https://youtube.com/shorts/8CDNlp1i5Bw) |
+| 5 | [Air conditioners, curtains and lights](docs/tutorials/05-climate-and-curtains.md) | [Thermostat, curtain and fan](https://youtube.com/shorts/Y_KnXTe8Sgo) |
+| 6 | [Security: alarm, lock, alerts and people](docs/tutorials/06-security.md) | [Alarm and door lock](https://youtube.com/shorts/Ip8dBjOA0ak) |
+| 7 | [Use it with Athom Hub (remote and presence map)](docs/tutorials/07-with-athom-hub.md) | [Athom Hub](https://youtu.be/WX140uwRLXI) |
+| 8 | [Looks: light and dark, frosted glass, tablets](docs/tutorials/08-looks.md) | [Tablet tutorial](https://youtu.be/ApTW3wpdmUo) |
+| 9 | [Full screen, like an app](docs/tutorials/09-full-screen.md) | [Full screen in one tap](https://youtube.com/shorts/BHBvu-ohFgY) |
+| 10 | [Clock and prayer times](docs/tutorials/10-clock-and-prayer.md) | |
+| 11 | [Try cards before you own the device](docs/tutorials/11-try-without-devices.md) | |
+| 12 | [Ready dashboards made from your home](docs/tutorials/12-ready-dashboards.md) | [A card for every device](https://youtube.com/shorts/boNyRa2micg) |
+| 13 | [Batteries, timeline, your own values, group tiles](docs/tutorials/13-batteries-timeline-values.md) | |
+| 14 | [Real-looking curtains, blinds, garage, plant, pet and pool](docs/tutorials/14-real-looks.md) | |
+| 15 | [Guest Wi-Fi, Announce, Kitchen, Kids' internet, notes, deliveries, power backup](docs/tutorials/15-new-cards.md) | |
+| 16 | [Your car: realistic, and more than one](docs/tutorials/16-your-car.md) | |
+| 17 | [3D models, and Sun, Fridge, Activity](docs/tutorials/17-3d-models.md) | [Roost Atelier](https://youtu.be/Vumk_qYZFKk) |
+| 18 | [Room list, Swipe and sensor chips](docs/tutorials/18-room-list-swipe-chips.md) | |
+| 19 | [Styling: glass, backgrounds, moods and movement](docs/tutorials/19-glass-backgrounds-movement.md) | [Glass phone dashboard](https://youtu.be/AwW9T3BcAUY) |
+| 20 | [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md) | |
+| 21 | [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md) | [Bottom bar](https://youtube.com/shorts/vvTw3guFBrg) |
 
 ## All 84 cards
 

@@ -1,5 +1,7 @@
 # 21 · The navigation bar: movements, glass looks and the task bar
 
+▶ **Watch:** [The bottom bar (short)](https://youtube.com/shorts/vvTw3guFBrg) · [The side rail on a tablet (short)](https://youtube.com/shorts/v9GxbW2daJI)
+
 Everything here is chosen in the visual editor of **Roost Nav**. No code.
 
 ## Movements of the chosen page

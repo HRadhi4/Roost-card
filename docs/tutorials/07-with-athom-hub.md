@@ -1,5 +1,7 @@
 # 7 · Use it with Athom Hub
 
+▶ **Watch:** [Athom Hub in one minute](https://youtu.be/WX140uwRLXI)
+
 [Athom Hub](https://github.com/HRadhi4/Athom-Hub) turns Athom IR/RF remotes and presence sensors into real Home Assistant devices. Two Roost cards are made for it.
 
 ## A remote on your phone

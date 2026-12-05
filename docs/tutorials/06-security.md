@@ -1,5 +1,7 @@
 # 6 · Security: alarm, lock, alerts and people
 
+▶ **Watch:** [Alarm and door lock (short)](https://youtube.com/shorts/Ip8dBjOA0ak) · [Alarm, lock and people on a tablet (short)](https://youtube.com/shorts/cBMNQKNHGzQ)
+
 ![Alerts, alarm, lock and people](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/security.png)
 
 ## Alarm

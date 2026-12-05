@@ -1,5 +1,7 @@
 # 17 · 3D models you tap and swipe, and three new cards
 
+▶ **Watch:** [Roost Atelier in one minute](https://youtu.be/Vumk_qYZFKk)
+
 Many Roost cards can show a realistic 3D model of the machine itself, made in Blender. The model moves with what the device is doing, so one look tells you what is going on.
 
 | Card | What the 3D model does |

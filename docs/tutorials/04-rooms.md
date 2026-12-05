@@ -1,5 +1,7 @@
 # 4 · Rooms that switch with a tap
 
+▶ **Watch:** [The room switcher (short)](https://youtube.com/shorts/8CDNlp1i5Bw)
+
 **Roost Rooms Selector** shows one room at a time. Tap a room (or swipe left and right) and its devices appear instantly.
 
 ![Switching rooms](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/rooms-switch.gif)

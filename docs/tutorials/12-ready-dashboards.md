@@ -1,5 +1,7 @@
 # 12 · Ready dashboards made from your home
 
+▶ **Watch:** [A card for every device (short)](https://youtube.com/shorts/boNyRa2micg)
+
 Roost can build two whole dashboards for you from your own rooms and devices: one for phones and one for a wall tablet. You don't add any cards yourself.
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/auto-dashboard.gif" width="300" alt="Roost asks once, then builds a dashboard from your own devices">

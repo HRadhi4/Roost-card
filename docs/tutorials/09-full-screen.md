@@ -1,4 +1,6 @@
-# Full screen, like an app
+# 9 · Full screen, like an app
+
+▶ **Watch:** [Full screen in one tap (short)](https://youtube.com/shorts/BHBvu-ohFgY) · [Full screen on a tablet (short)](https://youtube.com/shorts/fQY8ADcVf_M)
 
 **Roost Full Screen** hides Home Assistant's top bar and sidebar, so a dashboard looks and feels like an app. Use it one of three ways.
 

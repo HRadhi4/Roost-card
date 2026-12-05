@@ -1,5 +1,7 @@
 # 8 · Looks, light and dark, tablets
 
+▶ **Watch:** [Build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo) · [Light, dark and scenes (short)](https://youtube.com/shorts/zHsXRJw6Z3k)
+
 ## Light and dark
 
 Every card follows Home Assistant's light or dark mode by itself. To switch the mode on this screen with one tap, open **Roost Chips** and turn on **A light and dark mode chip**: a sun in light, a moon in dark, and it turns as it changes. It can show its word, and offer *Automatic* (follow the phone). To keep a card always dark or always light, set **Theme** in its editor.

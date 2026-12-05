@@ -1,5 +1,7 @@
 # 5 · Air conditioners and curtains
 
+▶ **Watch:** [Thermostat, curtain and fan (short)](https://youtube.com/shorts/Y_KnXTe8Sgo) · [Lamp, curtain and speaker on a tablet (short)](https://youtube.com/shorts/IDWebzTGvpM)
+
 ## Drag the temperature
 
 **Roost Thermostat** has a dial you drag with your finger. Let go to send the new temperature. **−** and **+** change it by one step; the power button and the mode buttons work as you'd expect.
