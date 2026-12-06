@@ -14,6 +14,28 @@ photos: true      # the realistic photos
 Without Roost Atelier the card says how to install it.
 
 
+## Roost Room Box
+
+Every room as a little model, from pictures [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier) makes (open **Section** there and press **Make room pictures**). The lamps that are on glow the way they really light the room, the AC blows, the fan turns, the TV flickers. Tap anything to switch it, hold for its controls. [Step by step](tutorials/22-room-box.md)
+
+![Roost Room Box](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-box.gif)
+
+```yaml
+type: custom:roost-room-box
+plan: ""               # empty = your first home
+floor: 0               # 0 = ground level
+room: Living room      # start here (empty = the first room)
+daylight: auto         # auto (the sun and the lamps), day or evening
+follow: sensor.my_phone_area   # a sensor that says which room you are in
+follow_motion: false   # go to the room where someone last moved
+tap: toggle            # toggle or details (holding always shows the controls)
+show_status: true      # what is on, in words
+show_chips: true       # room buttons under the picture
+show_buttons: true     # a round button on every device
+show_motion: true      # air, fan, TV and door movement
+```
+
+
 ## Roost Now
 
 What matters right now, most urgent first: the alarm, a leak or smoke, someone at the door, the next prayer or iftar, a door open in the heat or when nobody is home, lights left on, low batteries. One calm line when all is well.

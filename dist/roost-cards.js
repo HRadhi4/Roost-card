@@ -14574,6 +14574,9 @@ class RoostCamera extends RoostBase {
 // Words are looked up in one list per language; your own device names stay as you wrote them.
 const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty morning": "صباح ضبابي","The living room": "غرفة الجلوس","In the garden": "في الحديقة","The coffee corner": "ركن القهوة","The guest room": "غرفة الضيوف","Photos": "الصور","Previous photo": "الصورة السابقة","Next photo": "الصورة التالية","Paused": "متوقف مؤقتاً","Loading the photos": "جارٍ تحميل الصور","No photos in that folder yet": "لا توجد صور في هذا المجلد بعد","Pick a photo in the card's settings: every photo in its folder is shown": "اختر صورة من إعدادات البطاقة: تُعرض كل الصور في مجلدها","Choose picture or camera devices in the card's settings": "اختر أجهزة الصور أو الكاميرات من إعدادات البطاقة","That folder could not be opened. Pick a photo in it again in the card's settings.": "تعذّر فتح هذا المجلد. اختر صورة فيه مرة أخرى من إعدادات البطاقة.", "Automatic": "تلقائي", "Day": "النهار", "Evening": "المساء", "Morning": "الصباح", "Door": "الباب", "Lights": "الأضواء", "Water": "الماء", "House": "البيت", "Back": "رجوع", "smart": "ذكي", "Sun": "الشمس", "Sleep": "النوم", "Bins": "الحاويات", "Internet": "الإنترنت", "Fridge": "الثلاجة", "Freezer": "المجمّد", "House mode": "وضع البيت", "Batteries": "البطاريات", "Medicine": "الدواء", "Timeline": "سجل الأحداث", "Family": "العائلة", "Activity": "النشاط", "Pool": "المسبح", "Printer": "الطابعة", "Water tank": "خزان الماء", "Energy now": "الطاقة الآن", "Above": "فوق", "Forward": "للأمام", "Day length": "طول النهار", "Daylight left": "المتبقي من النهار", "Than yesterday": "عن الأمس", "of sleep until the alarm": "من النوم حتى المنبّه", "No rain expected": "لا مطر متوقّع", "Needs water": "يحتاج ماء", "Thirsty": "عطشان", "Tap: details": "اضغط: التفاصيل", "Tap: off": "اضغط: إطفاء", "Tap: on": "اضغط: تشغيل", "Hold: more": "اضغط مطولاً: المزيد", "Tap twice: unlock": "اضغط مرتين: فتح القفل", "Tap twice: open": "اضغط مرتين: فتح", "Tap twice: clean": "اضغط مرتين: تنظيف", "Swipe: send home": "اسحب: العودة للقاعدة", "No one rang": "لم يرنّ أحد", "Unlock the door": "افتح قفل الباب", "No location yet": "لا موقع بعد", "No batteries found": "لم يُعثر على بطاريات", "Batteries show up here by themselves once a device reports one.": "تظهر البطاريات هنا تلقائياً عندما يبلّغ جهاز عن بطاريته.", "Turn the dial or tap the fan": "أدر القرص أو اضغط المروحة", "Turn on the Grocy sensors in Settings, Devices, Grocy": "فعّل حسّاسات Grocy من الإعدادات، الأجهزة، Grocy", "Right now": "الآن", "Movement now": "حركة الآن", "Selling": "يبيع", "Solar": "الطاقة الشمسية", "Mode": "الوضع", "Sound": "الصوت", "Warmth": "الدفء", "Side": "الجانب", "Front": "الأمام", "Food": "الطعام", "Guests": "الضيوف", "Focus": "تركيز", "Relax": "استرخاء", "VOL": "الصوت", "CH": "القناة", "Fri": "الجمعة", "Sat": "السبت", "Thu": "الخميس", "Wed": "الأربعاء", "Mon": "الاثنين", "Tue": "الثلاثاء", "Black": "أسود", "Cyan": "سماوي", "Magenta": "أرجواني", "Yellow": "أصفر", "Quick freeze": "تجميد سريع", "Eco mode": "وضع التوفير", "Holiday mode": "وضع العطلة", "Night light": "ضوء ليلي", "Lullaby": "تهويدة", "Recycling": "إعادة التدوير", "General": "عامة", "Trees": "الأشجار", "Carbon dioxide": "ثاني أكسيد الكربون", "Carbon monoxide": "أول أكسيد الكربون", "Devices online": "الأجهزة المتصلة", "Ping": "زمن الاستجابة", "Restart the router": "أعد تشغيل الراوتر", "Phone": "الهاتف", "Tablet": "الجهاز اللوحي", "Laptop": "الحاسوب المحمول", "No mode on": "لا وضع مفعّل", "Check the water": "افحص الماء", "pump on": "المضخة تعمل", "missed": "فائتة", "No one at home": "لا أحد في البيت", "today": "اليوم", "tomorrow": "غداً", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد", "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "Backup": "النسخ الاحتياطي", "Backing up": "جارٍ النسخ الاحتياطي", "Backed up just now": "تم النسخ الآن", "Last backup": "آخر نسخة", "No backup yet": "لا توجد نسخة بعد", "Next one in": "النسخة التالية بعد", "Back up now": "انسخ الآن", "Photos": "الصور", "Add your photos in the card's settings": "أضف صورك من إعدادات البطاقة", "Not used yet": "لم يُستخدم بعد", "Mood": "جو", 
   "Armed": "مفعّل", "Alarm!": "إنذار!", "Alarm going off": "الإنذار يرن", "Alarm off, nobody home": "الإنذار مطفأ ولا أحد في المنزل", "Safe": "الأمان", "Comfort": "الراحة", "Who": "من في المنزل",
+  "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك",
+  "The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures.": "صور الغرف لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».", "This room's picture isn't made yet. In Roost Atelier, open Section and press Make room pictures.": "صورة هذه الغرفة لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».",
+  "Show every room as a little model": "اعرض كل غرفة كمجسّم صغير", "Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.": "ثبّت Roost Atelier (كمستودع مخصص في المتجر)، ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف». هذه البطاقة تعرضها.", "Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.": "افتح Atelier من الشريط الجانبي واختر منزلاً جاهزاً أو ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف».",
   "Whole home": "المنزل كاملاً", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Devices in this room": "أجهزة هذه الغرفة", "Go inside in 360°": "الدخول بزاوية 360°", "See it from above": "مشاهدتها من الأعلى",
   "This screen can't show 360° pictures": "هذه الشاشة لا تستطيع عرض صور 360°",
   "This room's pictures aren't made yet. In Roost Atelier, open the home settings and press Make dashboard pictures.": "لم تُصنع صور هذه الغرفة بعد. في Roost Atelier افتح إعدادات المنزل واضغط اصنع صور لوحة التحكم.",
@@ -17745,6 +17748,439 @@ class RoostTour extends RoostBase {
   }
 }
 
+// ------------------------------------------------------------------ Roost Room Box
+// Every room as a small model box, from pictures Roost Atelier makes (Section, Make room pictures): the room by day
+// and in the evening, plus one glow picture per lamp. The card lays the glows of the lamps that are on over the room,
+// so the lights look real without drawing any 3D, and shows a little motion for everything else that is on.
+const BOX_ID = (s) => String(s ?? "").replace(/[^A-Za-z0-9-]/g, "");
+const BOX_KIND = { light: "light", switch: "light", climate: "ac", cover: "curtain", media_player: "tv", fan: "fan", lock: "lock", vacuum: "vacuum", binary_sensor: "sensor", sensor: "sensor", camera: "camera" };
+const BOX_TOGGLE = ["light", "switch", "fan", "input_boolean", "cover", "media_player", "climate", "humidifier"];
+class RoostRoomBox extends RoostBase {
+  static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, theme: "auto" }; }
+
+  static getConfigForm() {
+    return {
+      schema: [
+        { name: "plan", label: "Home id (empty = the first home)", selector: { text: {} } },
+        { type: "grid", name: "", schema: [
+          { name: "floor", label: "Level (0 = ground)", selector: { number: { min: 0, max: 9, mode: "box" } } },
+          { name: "room", label: "Start in this room (its name, empty = the first room)", selector: { text: {} } },
+        ] },
+        { name: "daylight", label: "Day or evening", selector: pick([["auto", "Follows the sun and the lamps"], ["day", "Always day"], ["evening", "Always evening"]]) },
+        { type: "expandable", name: "", title: "Follow me", icon: "mdi:walk", schema: [
+          { name: "follow", label: "A sensor that says which room you are in (empty = off)", selector: { entity: {} } },
+          { name: "follow_motion", label: "Show the room where someone last moved", selector: { boolean: {} } },
+        ] },
+        { type: "grid", name: "", schema: [
+          { name: "show_status", label: "What is on, in words", selector: { boolean: {} } },
+          { name: "show_chips", label: "Room buttons under the picture", selector: { boolean: {} } },
+          { name: "show_buttons", label: "A button on every device", selector: { boolean: {} } },
+          { name: "show_motion", label: "Things move (air from the AC, a turning fan)", selector: { boolean: {} } },
+        ] },
+        { type: "expandable", name: "", title: "Tap and hold", schema: [
+          { name: "tap", label: "Tapping a device (holding always shows its controls)", selector: pick([["toggle", "Turns it on or off"], ["details", "Shows its controls"]]) },
+        ] },
+        THEME_FIELD,
+      ],
+      computeLabel,
+    };
+  }
+
+  static getStubConfig() { return {}; }
+
+  getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  setConfig(config) {
+    const before = this._config ? JSON.stringify(this._config) : null;
+    super.setConfig(config);
+    if (before !== null && before !== JSON.stringify(this._config)) { this.teardown(); this._tour = null; this._shown = undefined; if (this._hass) { this.render(); this.load(); } }
+  }
+
+  set hass(h) {
+    h = rawHass(h);
+    if (h && RoostPop.hass !== h) RoostPop.setHass(h);
+    h = safeHass(h);
+    const first = !this._hass; this._hass = h;
+    if (!h || !this._config) return;
+    const dark = this.dark;
+    if (first || dark !== this._wasDark || !this.shadowRoot?.querySelector(".card")) { this._wasDark = dark; this.render(); if (first || !this._tour) this.load(); return; }
+    this.sync();
+  }
+
+  get hass() { return this._hass; }
+
+  connectedCallback() { if (this._hass && this._config && this._tour && !this._ro) this.render(); }
+  disconnectedCallback() { this.teardown(); }
+  teardown() {
+    this._token = (this._token || 0) + 1;
+    const raf = window.cancelAnimationFrame || clearTimeout; if (this._raf) raf(this._raf); this._raf = 0; clearTimeout(this._wait); clearTimeout(this._hold);
+    this._ro?.disconnect(); this._ro = null; this._io?.disconnect(); this._io = null;
+    for (const v of (this._pics || new Map()).values()) v.then((x) => x && URL.revokeObjectURL(x.url));
+    this._pics = new Map(); this.cur = null; this._old = null; this._g = null;
+  }
+
+  ws(msg) { return this._hass.connection.sendMessagePromise(msg); }
+
+  async load() {
+    const c = this._config;
+    try {
+      let tour;
+      try { tour = await this.ws({ type: "roost_atelier/tour", ...(c.plan ? { plan_id: c.plan } : {}) }); }
+      catch (e) { if (e?.code === "not_found") { this._state = "empty"; return this.render(); } throw e; }
+      this._tour = tour; this._state = "ok";
+    } catch (e) { this._state = "missing"; return this.render(); }
+    this.render();
+    // new pictures made in the Atelier show up by themselves
+    if (!this._unsub) this._hass.connection.subscribeMessage((m) => { if (m.plan_id === this._tour?.id) { clearTimeout(this._re); this._re = setTimeout(() => { if (!this.isConnected) return; this.teardown(); this.load(); }, 1500); } }, { type: "roost_atelier/subscribe" }).then((u) => (this._unsub = u)).catch(() => {});
+  }
+
+  floorData() { const f = this._tour?.floors || []; return f[Number(this._config.floor) || 0] || f[0]; }
+  // the rooms that have their pictures
+  rooms() { const fl = this.floorData(), made = fl?.pictures || {}; return (fl?.rooms || []).filter((r) => r && `box-${BOX_ID(r.id)}` in made); }
+  inRoom(room) { const fl = this.floorData(); return (fl?.devices || []).filter((d) => d.entity && Array.isArray(room.pts) && Tour.inside([d.x, d.y], room.pts)); }
+  kind(d) { return d.kind || BOX_KIND[String(d.entity || "").split(".")[0]] || "sensor"; }
+  on(st) { return !!st && !UNAVAILABLE.includes(st.state) && !OFF_STATES.includes(st.state); }
+
+  // one picture (and what the Atelier wrote into it); null when it isn't made
+  picture(key) {
+    this._pics ||= new Map();
+    if (!this._pics.has(key)) {
+      const fl = this.floorData(), fi = fl?.index ?? (Number(this._config.floor) || 0), made = fl?.pictures || {};
+      this._pics.set(key, !(key in made) ? Promise.resolve(null) : this._hass.fetchWithAuth(`/api/roost_atelier/photo/${String(this._tour.id).replace(/[^A-Za-z0-9_-]/g, "")}_${Number(fi) || 0}_${BOX_ID(key)}?v=${encodeURIComponent(made[key])}`).then(async (r) => {
+        if (!r.ok) return null; const buf = await r.arrayBuffer();
+        const url = URL.createObjectURL(new Blob([buf], { type: "image/jpeg" })), img = new Image();
+        await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+        return { url, img, meta: Tour.camera(buf) };
+      }).catch(() => null));
+    }
+    return this._pics.get(key);
+  }
+
+  render() {
+    if (!this._hass || !this._config || !this.shadowRoot) return;
+    const p = this.p, st = this._state, dark = this.dark;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .card{${panelCss(p, 22)};overflow:hidden;position:relative;display:flex;flex-direction:column}
+      .pic{position:relative;width:100%;aspect-ratio:4/3;background:#8F8B83;overflow:hidden;user-select:none;-webkit-user-select:none}
+      .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+      .hot{position:absolute;inset:0;pointer-events:none}
+      .dv{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .dv .ib{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;--mdc-icon-size:16px;background:rgba(20,24,49,.62);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.28);transition:transform .12s}
+      .dv:active .ib{transform:scale(.9)}
+      .dv.on .ib{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#FFFFFF));border-color:transparent;box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+      .dv.bare .ib{opacity:0}
+      .top{position:absolute;inset-inline-start:12px;top:12px;max-width:calc(100% - 24px);display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:14px;background:rgba(11,13,23,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFFFFF;pointer-events:none}
+      .top b{font-size:14px;font-weight:600}.top span{font-size:12px;line-height:1.35;color:rgba(255,255,255,.86)}
+      .top span:empty,.top[hidden]{display:none}
+      .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFFFFF;font-size:14px;line-height:1.5;background:rgba(11,13,23,.45)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+      .chips:empty{display:none}
+      .chips button{all:unset;cursor:pointer;min-height:40px;padding:0 14px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:${p.text};background:${p.inset};--mdc-icon-size:18px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .chips button:active{transform:scale(.95)}
+      .chips button.cur{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});color:#FFFFFF}
+      .chips button i{width:8px;height:8px;border-radius:50%;background:${TOUR_COLOURS.light};flex:none}
+      .chips button i[hidden]{display:none}
+      .chips button.fl{padding:0 12px}.chips button.fl.cur{background:${dark ? "rgba(95,191,119,.28)" : "rgba(95,191,119,.22)"};color:${p.text}}
+      .note{display:flex;flex-direction:column;gap:8px;padding:20px;font-size:13px;line-height:1.4;color:${p.muted}}
+      .note b{font-size:15px;color:${p.text}}.note a{color:${ACTIVE[1]};font-weight:600}
+    </style>
+    <div class="card">${st === "missing" ? `<div class="note"><b>Show every room as a little model</b>Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.<a href="https://github.com/HRadhi4/Roost-Atelier" target="_blank" rel="noopener">How to install</a></div>`
+      : st === "empty" ? `<div class="note"><b>Draw your home first</b>Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.</div>`
+      : `<div class="pic" data-noswipe><canvas></canvas><div class="hot"></div><div class="top"><b></b><span></span></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div><div class="chips"></div>`}</div>`;
+    const pic = this.shadowRoot.querySelector(".pic");
+    this._ro?.disconnect(); this._ro = null; this._io?.disconnect(); this._io = null; this._g = null;
+    if (!pic) { this.el = null; RoostLang.apply(this); return; }
+    this.el = { pic, cv: pic.querySelector("canvas"), hot: pic.querySelector(".hot"), top: pic.querySelector(".top"), chips: this.shadowRoot.querySelector(".chips") };
+    this.el.top.hidden = true;
+    this._seen = true;
+    if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => { this.size(); this.kick(); }); this._ro.observe(pic); }
+    if (typeof IntersectionObserver === "function") { this._io = new IntersectionObserver((en) => { this._seen = en.some((x) => x.isIntersecting); if (this._seen) this.kick(); }); this._io.observe(pic); }
+    RoostLang.apply(this);
+    if (st !== "ok") return;
+    const rooms = this.rooms(), c = this._config, want = String(c.room || "").trim().toLowerCase();
+    const start = rooms.find((r) => r.id === this._shown) || rooms.find((r) => want && (r.id === c.room || String(r.name || "").trim().toLowerCase() === want)) || rooms[0];
+    this.cur = null;
+    if (!start) { this.el.chips.innerHTML = ""; return this.message("The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures."); }
+    this.show(start.id);
+  }
+
+  message(text) {
+    if (!this.el) return;
+    this.el.pic.querySelector(".msg")?.remove();
+    const m = document.createElement("div"); m.className = "msg"; m.textContent = text; this.el.pic.appendChild(m); RoostLang.apply(this);
+  }
+
+  // go to a room: the last one fades out under it
+  async show(id) {
+    const rooms = this.rooms(), room = rooms.find((r) => r.id === id); if (!room || !this.el) return;
+    const token = (this._token = (this._token || 0) + 1), k = BOX_ID(room.id), cv = this.el.cv;
+    if (this.cur && cv.width) {
+      try { const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; o.getContext("2d").drawImage(cv, 0, 0); this._old = o; this._fade = 1; } catch (e) { this._old = null; }
+    }
+    this._shown = room.id; this.drawChips();
+    const [day, eve] = await Promise.all([this.picture(`box-${k}`), this.picture(`boxe-${k}`)]);
+    if (token !== this._token || !this.el) return;
+    if (!day) { this.cur = null; this.el.hot.innerHTML = ""; this.el.top.hidden = true; return this.message("This room's picture isn't made yet. In Roost Atelier, open Section and press Make room pictures."); }
+    const devices = (Array.isArray(day.meta?.devices) ? day.meta.devices : []).filter((d) => d && typeof d === "object" && Number(d.x) > 0.02 && Number(d.x) < 0.98 && Number(d.y) > 0.03 && Number(d.y) < 0.97);
+    const glows = new Map();
+    await Promise.all(devices.filter((d) => d.glow != null).map(async (d) => { const g = await this.picture(`boxl-${k}-${Number(d.glow) || 0}`); if (g) glows.set(d.id, g.img); }));
+    if (token !== this._token || !this.el) return;
+    // pictures of rooms left behind are let go, so a big home never fills the tablet's memory
+    for (const [key, v] of this._pics) if (!key.endsWith(k) && !key.includes(`-${k}-`)) { this._pics.delete(key); v.then((x) => x && URL.revokeObjectURL(x.url)); }
+    this.cur = { room, day: day.img, eve: eve?.img || null, devices, glows, lv: new Map(), tint: new Map(), eve_: { cur: 0, to: 0 }, fresh: true };
+    this.el.pic.querySelector(".msg")?.remove();
+    this.buildHot(); this.size(); this.sync();
+  }
+
+  size() {
+    if (!this.el) return;
+    const w = this.el.pic.clientWidth; if (!w) return;
+    const W = Math.max(320, Math.min(1200, Math.round(w * Math.min(2, window.devicePixelRatio || 1)))), H = Math.round(W * 0.75);
+    if (this.el.cv.width !== W) { this.el.cv.width = W; this.el.cv.height = H; }
+  }
+
+  buildHot() {
+    const hot = this.el.hot, cur = this.cur; hot.innerHTML = ""; this.hs = new Map();
+    // two things in the same spot (a lamp under a fan) get their buttons side by side, so each can be tapped
+    const taken = [], free = (x, y) => taken.every(([a, b]) => Math.hypot(a - x, (b - y) * 0.75) > 0.062);
+    for (const d of cur.devices) {
+      if (!d.entity) continue;
+      let bx = Number(d.x), by = Number(d.y);
+      for (const [ox, oy] of [[0, 0], [0.07, 0], [-0.07, 0], [0, 0.09], [0, -0.09], [0.07, 0.09], [-0.07, 0.09], [0.07, -0.09], [-0.07, -0.09], [0.14, 0], [-0.14, 0]]) {
+        const x = Number(d.x) + ox, y = Number(d.y) + oy; if (x < 0.04 || x > 0.96 || y < 0.06 || y > 0.94 || !free(x, y)) continue; bx = x; by = y; break;
+      }
+      taken.push([bx, by]);
+      const b = document.createElement("button"); b.className = "dv"; b.type = "button";
+      b.innerHTML = `<span class="ib"><ha-icon></ha-icon></span>`;
+      b.style.left = `${(bx * 100).toFixed(2)}%`; b.style.top = `${(by * 100).toFixed(2)}%`;
+      // small things sit on top, so a lamp in front of a curtain can still be tapped
+      b.style.zIndex = String(Math.max(1, 1000 - Math.round(fin(d.r) * 1000)));
+      let held = false;
+      b.addEventListener("pointerdown", () => { held = false; clearTimeout(this._hold); this._hold = setTimeout(() => { held = true; this.vibrate(20); this.moreInfo(d.entity); }, 500); });
+      for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, () => clearTimeout(this._hold));
+      b.addEventListener("contextmenu", (e) => e.preventDefault());
+      b.addEventListener("click", (e) => { e.stopPropagation(); if (held) { held = false; return; } this.tap(d); });
+      hot.appendChild(b); this.hs.set(d.id, b);
+    }
+  }
+
+  tap(d) {
+    this.vibrate();
+    const dom = String(d.entity).split(".")[0];
+    if (this._config.tap === "details" || !BOX_TOGGLE.includes(dom)) return this.moreInfo(d.entity);
+    return this.call("homeassistant", "toggle", { entity_id: d.entity });
+  }
+
+  // which room to show by itself: the one a sensor names, or the one where someone last moved
+  followRoom() {
+    const c = this._config; if (this._followOff || (!c.follow && !c.follow_motion)) return;
+    if (this._picked && Date.now() < this._picked) return; // a room picked by hand stays two minutes
+    const rooms = this.rooms(), S = this._hass.states, flat = (v) => String(v ?? "").replace(/_/g, " ").trim().toLowerCase();
+    let want = null;
+    if (c.follow) {
+      const st = S[c.follow], v = flat(st?.state);
+      if (v && !UNAVAILABLE.includes(v) && v !== "not home") want = rooms.find((r) => flat(r.name) === v) || rooms.find((r) => flat(r.name) && (flat(r.name).includes(v) || v.includes(flat(r.name))));
+    }
+    if (!want && c.follow_motion) {
+      let last = 0;
+      for (const r of rooms) for (const d of this.inRoom(r)) {
+        const st = S[d.entity]; if (!st || st.state !== "on" || !/^(motion|occupancy|presence|moving)$/.test(st.attributes?.device_class || "")) continue;
+        const t = Date.parse(st.last_changed) || 1; if (t > last) { last = t; want = r; }
+      }
+    }
+    if (want && want.id !== this._shown) this.show(want.id);
+  }
+
+  // what is on in a room, in a few words
+  status(room) {
+    const S = this._hass.states, parts = []; let lights = 0, temp = "";
+    for (const d of this.inRoom(room)) {
+      const st = S[d.entity], k = this.kind(d), on = this.on(st), dc = st?.attributes?.device_class || "", dom = d.entity.split(".")[0];
+      if (k === "light") { if (on) lights++; }
+      else if (dom === "sensor") { if (dc === "temperature" && st && !UNAVAILABLE.includes(st.state) && Number.isFinite(Number(st.state))) temp = `${Number(st.state).toFixed(1).replace(/\.0$/, "")}${st.attributes.unit_of_measurement || "°"}`; }
+      else if (!on) continue;
+      else if (k === "ac") parts.push("AC on");
+      else if (k === "curtain") parts.push("Curtain open");
+      else if (k === "tv") parts.push("TV on");
+      else if (k === "fan") parts.push("Fan on");
+      else if (k === "speaker") parts.push("Music playing");
+      else if (k === "vacuum") { if (["cleaning", "returning"].includes(st.state)) parts.push("Vacuum cleaning"); }
+      else if (k === "lock" || dom === "lock" || dc === "lock") parts.push("Unlocked");
+      else if (k === "door" || /^(door|garage_door|opening)$/.test(dc)) parts.push("Door open");
+      else if (dc === "window") parts.push("Window open");
+      else if (/^(motion|occupancy|presence|moving)$/.test(dc)) parts.push("Movement");
+    }
+    if (lights) parts.unshift(`${lights} ${lights === 1 ? "light" : "lights"} on`);
+    if (!parts.length) parts.push("Everything is off");
+    if (temp) parts.push(temp);
+    return [...new Set(parts)].join(" · ");
+  }
+
+  drawChips() {
+    if (!this.el) return;
+    const c = this._config, rooms = this.rooms(), S = this._hass.states, can = c.follow || c.follow_motion;
+    const sig = JSON.stringify([this._shown, !!this._followOff, c.show_chips, rooms.map((r) => [r.id, r.name, this.inRoom(r).some((d) => this.kind(d) === "light" && this.on(S[d.entity]))])]);
+    if (sig === this._chipSig && this.el.chips.childElementCount) return; this._chipSig = sig;
+    if (c.show_chips === false || (rooms.length < 2 && !can)) { this.el.chips.innerHTML = ""; return; }
+    this.el.chips.innerHTML = (can ? `<button class="fl${this._followOff ? "" : " cur"}" data-f aria-label="${this._followOff ? "Follow me" : "Following you"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon>${this._followOff ? "Follow me" : "Following you"}</button>` : "")
+      + rooms.map((r) => `<button data-r="${esc(r.id)}" class="${r.id === this._shown ? "cur" : ""}"><i${this.inRoom(r).some((d) => this.kind(d) === "light" && this.on(S[d.entity])) ? "" : " hidden"}></i>${esc(r.name || "Room")}</button>`).join("");
+    this.el.chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation(); this.vibrate();
+      if ("f" in b.dataset) { this._followOff = !this._followOff; this._picked = 0; this.drawChips(); this.sync(); return; }
+      this._picked = Date.now() + 120000; if (b.dataset.r !== this._shown) this.show(b.dataset.r);
+    }));
+    RoostLang.apply(this);
+  }
+
+  // Home Assistant changed: where every lamp and the daylight should be heading, and what the buttons and words say
+  sync() {
+    if (!this.el || !this._tour || this._state !== "ok") return;
+    this.followRoom();
+    this.drawChips();
+    const cur = this.cur; if (!cur) return;
+    const S = this._hass.states, c = this._config; let lamps = 0;
+    for (const d of cur.devices) {
+      const st = S[d.entity], on = this.on(st), k = this.kind(d), a = st?.attributes || {};
+      if (k === "light") {
+        const to = on ? (a.brightness != null ? 0.25 + 0.75 * Math.max(0, Math.min(1, fin(a.brightness) / 255)) : 1) : 0; lamps = Math.max(lamps, to);
+        let o = cur.lv.get(d.id); if (!o) cur.lv.set(d.id, (o = { cur: cur.fresh ? to : 0, to })); o.to = to;
+        // a coloured lamp colours its own glow
+        const rgb = on && a.color_mode !== "color_temp" ? rgbNums(a.rgb_color) : null, src = cur.glows.get(d.id);
+        if (src && o.rgb !== rgb) { o.rgb = rgb; cur.tint.delete(d.id); if (rgb) this.tint(cur, d.id, src, rgb); }
+      }
+      const b = this.hs?.get(d.id); if (!b) continue;
+      b.classList.toggle("on", on); b.classList.toggle("bare", c.show_buttons === false); b.style.setProperty("--c", TOUR_COLOURS[k] || ACTIVE[1]);
+      const name = d.name || a.friendly_name || ""; if (b.getAttribute("aria-label") !== name) b.setAttribute("aria-label", name);
+      const icon = k === "light" ? (on ? "mdi:lightbulb-on" : "mdi:lightbulb-outline") : k === "curtain" ? (on ? "mdi:curtains" : "mdi:curtains-closed") : TOUR_ICONS[k] || "mdi:circle-medium";
+      const ic = b.querySelector("ha-icon"); if (ic.getAttribute("icon") !== icon) ic.setAttribute("icon", icon);
+    }
+    // evening when the sun is down, and the room dims toward evening as its lamps come on
+    const sun = S["sun.sun"], el = Number(sun?.attributes?.elevation);
+    const night = Number.isFinite(el) ? Math.max(0, Math.min(1, (6 - el) / 10)) : sun?.state === "below_horizon" ? 1 : 0;
+    cur.eve_.to = !cur.eve ? 0 : c.daylight === "day" ? 0 : c.daylight === "evening" ? 1 : Math.max(night, 0.8 * lamps);
+    if (cur.fresh) { cur.eve_.cur = cur.eve_.to; cur.fresh = false; }
+    const title = this.say(cur.room.name || "Room"), line = c.show_status === false ? "" : this.status(cur.room);
+    this.el.top.hidden = false;
+    const tb = this.el.top.firstElementChild, ts = this.el.top.lastElementChild, said = this.say(line);
+    if (tb.textContent !== title) tb.textContent = title;
+    if (ts.textContent !== said) ts.textContent = said;
+    this.kick();
+  }
+
+  tint(cur, id, src, rgb) {
+    try {
+      const o = document.createElement("canvas"); o.width = 600; o.height = 450; const g = o.getContext("2d");
+      g.drawImage(src, 0, 0, 600, 450); g.globalCompositeOperation = "multiply"; g.fillStyle = `rgb(${rgb})`; g.fillRect(0, 0, 600, 450);
+      cur.tint.set(id, o);
+    } catch (e) { /* the plain glow is used */ }
+  }
+
+  kick() {
+    if (this._raf || !this.el || !this.cur || !this.isConnected) return;
+    const raf = window.requestAnimationFrame || ((f) => setTimeout(() => f(Date.now()), 16));
+    this._raf = raf((t) => this.frame(t));
+  }
+
+  frame(now) {
+    this._raf = 0; const cur = this.cur; if (!this.el || !cur) return;
+    const dt = this._t ? Math.max(0, Math.min(0.1, (now - this._t) / 1000)) : 0.016; this._t = now;
+    let busy = false;
+    const step = (o, secs) => { const d = o.to - o.cur; if (Math.abs(d) < 0.004) { o.cur = o.to; return; } o.cur += Math.sign(d) * Math.min(Math.abs(d), dt / secs); busy = true; };
+    for (const o of cur.lv.values()) step(o, 0.45);
+    step(cur.eve_, 0.7);
+    if (this._old) { this._fade -= dt / 0.28; if (this._fade <= 0) this._old = null; else busy = true; }
+    const moving = this.paint(now / 1000);
+    if (!this._seen) { this._t = 0; return; }
+    if (busy) return this.kick();
+    this._t = 0;
+    // only small motion left: thirty pictures a second is plenty
+    if (moving) { clearTimeout(this._wait); this._wait = setTimeout(() => this.kick(), 33); }
+  }
+
+  paint(t) {
+    const cur = this.cur, cv = this.el.cv; let g = this._g;
+    if (!g) { try { g = this._g = cv.getContext("2d"); } catch (e) { g = null; } }
+    const W = cv.width, H = cv.height; if (!g || !W || !cur.day) return false;
+    g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.drawImage(cur.day, 0, 0, W, H);
+    const e = cur.eve_.cur; if (cur.eve && e > 0.004) { g.globalAlpha = Math.min(1, e); g.drawImage(cur.eve, 0, 0, W, H); }
+    g.globalCompositeOperation = "lighter";
+    for (const [id, o] of cur.lv) {
+      if (o.cur <= 0.004) continue;
+      const img = cur.tint.get(id) || cur.glows.get(id);
+      if (img) { g.globalAlpha = Math.min(1, o.cur); g.drawImage(img, 0, 0, W, H); continue; }
+      // a lamp too faint to have its own glow picture still shows a soft pool of light
+      const d = cur.devices.find((x) => x.id === id); if (!d) continue;
+      const x = Number(d.x) * W, y = Number(d.y) * H, R = Math.max(0.09, fin(d.r) * 3) * H, gr = g.createRadialGradient(x, y, 0, x, y, R);
+      gr.addColorStop(0, `rgba(${o.rgb || "255,214,150"},.5)`); gr.addColorStop(1, `rgba(${o.rgb || "255,214,150"},0)`);
+      g.globalAlpha = Math.min(1, o.cur) * (0.35 + 0.65 * e); g.fillStyle = gr; g.fillRect(x - R, y - R, 2 * R, 2 * R);
+    }
+    let moving = false;
+    const still = this._config.show_motion === false || roostStill(this);
+    for (const d of cur.devices) moving = this.motion(g, d, still ? 0 : t, W, H, e) || moving;
+    g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+    if (this._old && this._fade > 0) { g.globalAlpha = Math.max(0, Math.min(1, this._fade)); g.drawImage(this._old, 0, 0, W, H); g.globalAlpha = 1; }
+    return moving && !still;
+  }
+
+  // the small motion of one device that is on; true while it keeps moving
+  motion(g, d, t, W, H, eve) {
+    const st = this._hass.states[d.entity]; if (!this.on(st)) return false;
+    const k = this.kind(d), dc = st.attributes?.device_class || "", x = Number(d.x) * W, y = Number(d.y) * H, R = Math.max(0.035, Math.min(0.14, fin(d.r))) * H, u = H / 900;
+    const ring = (r, a, col, w = 3) => { g.globalAlpha = Math.max(0, Math.min(1, a)); g.strokeStyle = col; g.lineWidth = w * u; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.stroke(); };
+    g.lineCap = "round";
+    if (k === "light") return false;
+    if (k === "ac") {
+      const mode = st.attributes?.hvac_action || st.state, col = /heat/.test(mode) ? "255,176,112" : /cool/.test(mode) ? "140,214,255" : "214,238,255";
+      g.globalCompositeOperation = "lighter"; g.lineWidth = 3.5 * u;
+      for (let i = 0; i < 6; i++) {
+        const ph = (t * 0.55 + i / 6) % 1, sx = x + (i - 2.5) * R * 0.42 + Math.sin(ph * 6 + i * 1.7) * R * 0.14, sy = y + R * 0.3 + ph * R * 2.6;
+        g.globalAlpha = Math.sin(ph * Math.PI) * 0.6; g.strokeStyle = `rgb(${col})`; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + R * 0.08, sy + R * 0.22, sx, sy + R * 0.45); g.stroke();
+      }
+      return true;
+    }
+    if (k === "fan") {
+      g.globalCompositeOperation = "lighter"; g.lineWidth = 4 * u; g.strokeStyle = "#FFFFFF";
+      for (let i = 0; i < 3; i++) { const a = t * 5 + (i * 6.2832) / 3; g.globalAlpha = 0.5; g.beginPath(); g.ellipse(x, y, R * 1.1, R * 0.55, 0, a, a + 1.1); g.stroke(); }
+      return true;
+    }
+    if (k === "tv") {
+      if (["off", "standby", "idle"].includes(st.state)) return false;
+      g.globalCompositeOperation = "lighter";
+      const hue = (t * 37) % 360, a = 0.2 + 0.07 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13.1), RR = R * 2.6, gr = g.createRadialGradient(x, y, 0, x, y, RR);
+      gr.addColorStop(0, `hsla(${hue.toFixed(0)},70%,70%,.9)`); gr.addColorStop(1, `hsla(${hue.toFixed(0)},70%,60%,0)`);
+      g.globalAlpha = Math.max(0, a) * (0.5 + 0.5 * eve); g.fillStyle = gr; g.fillRect(x - RR, y - RR, 2 * RR, 2 * RR);
+      return true;
+    }
+    if (k === "speaker") {
+      if (st.state !== "playing") return false;
+      g.globalCompositeOperation = "source-over";
+      for (let i = 0; i < 3; i++) { const ph = (t * 0.7 + i / 3) % 1; ring(R * (0.5 + ph * 1.5), (1 - ph) * 0.6, TOUR_COLOURS.speaker); }
+      return true;
+    }
+    if (k === "curtain") {
+      // open curtains let the daylight in; it shimmers while they move
+      const pos = Number.isFinite(Number(st.attributes?.current_position)) ? Number(st.attributes.current_position) / 100 : 1, going = /ing$/.test(st.state);
+      g.globalCompositeOperation = "lighter";
+      const RR = R * 2.4, gr = g.createRadialGradient(x, y, 0, x, y, RR); gr.addColorStop(0, "rgba(255,244,214,.55)"); gr.addColorStop(1, "rgba(255,244,214,0)");
+      g.globalAlpha = Math.max(0, Math.min(1, pos)) * (1 - eve) * (going ? 0.6 + 0.4 * Math.sin(t * 6) : 1) * 0.6; g.fillStyle = gr; g.fillRect(x - RR, y - RR, 2 * RR, 2 * RR);
+      return going;
+    }
+    if (k === "vacuum") {
+      if (!["cleaning", "returning"].includes(st.state)) return false;
+      g.globalCompositeOperation = "source-over";
+      for (let i = 0; i < 10; i++) { const a = t * 1.6 - i * 0.16; g.globalAlpha = 0.75 * (1 - i / 10); g.fillStyle = TOUR_COLOURS.vacuum; g.beginPath(); g.arc(x + Math.cos(a) * R * 1.5, y + Math.sin(a) * R * 0.75, (5 - i * 0.35) * u, 0, 6.2832); g.fill(); }
+      return true;
+    }
+    g.globalCompositeOperation = "source-over";
+    if (/^(motion|occupancy|presence|moving)$/.test(dc)) {
+      for (let i = 0; i < 2; i++) { const ph = (t * 0.6 + i / 2) % 1; ring(R * (0.6 + ph * 1.6), (1 - ph) * 0.65, TOUR_COLOURS.vacuum); }
+      return true;
+    }
+    if (k === "door" || k === "lock" || /^(door|window|garage_door|opening|lock)$/.test(dc)) { ring(R * (1.15 + 0.18 * Math.sin(t * 3.2)), 0.55 + 0.3 * Math.sin(t * 3.2), TOUR_COLOURS.door, 3.5); return true; }
+    return false;
+  }
+}
+
 // ------------------------------------------------------------------ Roost Guest Wi-Fi
 // A QR code guests point their phone camera at to join the Wi-Fi, without saying the password out loud.
 // the code is drawn by Roost's QR maker (see QR above), with the full quiet border QR readers like
@@ -19068,6 +19504,7 @@ const CARDS = [
   ["roost-panel", RoostPanel, "Roost Panel", "A rounded panel with a title that holds other cards, such as a list of rooms."],
   ["roost-now", RoostNow, "Roost Now", "What matters right now, most urgent first: the alarm, a leak, the doorbell, the next prayer or iftar, a door open in the heat, lights left on. One calm line when all is well."],
   ["roost-tour", RoostTour, "Roost Home Tour", "Your home as realistic pictures from Roost Atelier: the whole floor and every room in 360°. Tap a room to step in; tap a light, AC, curtain or TV to see it in 3D beside the picture with all its controls."],
+  ["roost-room-box", RoostRoomBox, "Roost Room Box", "Every room as a little model from Roost Atelier: the real lamps glow when they are on, the AC blows, the fan turns. Tap anything to switch it, and let the card follow you from room to room."],
   ["roost-3d-home", RoostHome3d, "Roost 3D Home", "Your home from Roost Atelier: what is going on, the live 3D view and realistic photos of every room."],
   ["roost-fullscreen", RoostFullscreen, "Roost Full Screen", "Full screen without Home Assistant's top bar and sidebar: by itself, or as a button that maximizes and minimizes."],
 ];

@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **New card: Roost Room Box.** Each room as a little model, from pictures Roost Atelier makes. The lamps that are on glow the way they really light the room (and in their own colour), the room turns to evening after sunset, the AC blows, the fan turns, the TV flickers and an open door pulses. Tap anything to switch it, hold for its controls. Room buttons sit under the picture, a line says what is on, and **Follow me** changes the room by itself from a room sensor or from movement. It needs Roost Atelier's **Make room pictures**.
 - **Roost Photos: your own photos without typing addresses.** Choose **A folder in My media**, pick any photo in it, and every photo in that folder is shown (and the folders inside it, if you like). Photos can also come from image and camera devices. Typing web addresses still works.
 - **Roost Photos: real sample pictures** instead of drawn ones.
 - **Roost Photos: go back, swipe and pause.** Tap the right side or swipe for the next photo, the left side to go back (the other way round in Arabic), and hold to pause. Arrows show when you point at it on a computer, and the arrow keys and space bar work.
