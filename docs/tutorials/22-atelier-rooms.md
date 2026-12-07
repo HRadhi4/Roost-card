@@ -53,3 +53,10 @@ A **Following you** button appears next to the room buttons. Tap it to stop or s
 - The card only shows pictures, so it is light on phones and old tablets. It stops drawing when it is off the screen.
 - Rooms without pictures yet do not get a button. Press **Make room pictures** in Atelier again.
 - In Arabic the words and the room buttons run right to left; the picture itself stays as it is.
+
+## Room buttons and sizes
+
+- **How the room buttons are laid out:** all of them on as many lines as needed, one line that slides sideways, groups (living, bedrooms, baths, outside), or one button that opens a list of rooms.
+- **Size:** the height of the picture, how big the room is drawn, the size of the device buttons and of the room buttons, and the widest the card gets.
+
+Want more around the picture? See [Roost Atelier Rooms+](23-atelier-rooms-plus.md).

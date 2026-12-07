@@ -33,6 +33,30 @@ show_status: true      # what is on, in words
 show_chips: true       # room buttons under the picture
 show_buttons: true     # a round button on every device
 show_motion: true      # air, fan, TV and door movement
+tab_style: wrap        # room buttons: wrap, row (one sliding line), groups or list
+picture_height: 0      # px, 0 = follows the card's width
+zoom: 100              # how big the room is drawn, 60 to 200 %
+button_size: 100       # device buttons, 60 to 180 %
+tab_size: medium       # room buttons: small, medium or large
+max_width: 0           # px, 0 = fills its place
+```
+
+## Roost Atelier Rooms+
+
+Roost Atelier Rooms with more around the picture: the room on a clean card, its temperature and humidity, a value on every button that is on, quick buttons, a list of the room's devices, small pictures of the other rooms, and the whole home behind the grid button. It takes every setting of Roost Atelier Rooms, plus these.
+
+![Roost Atelier Rooms+](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms-plus.gif)
+
+```yaml
+type: custom:roost-atelier-rooms-plus
+room: Living room
+tab_style: pictures    # pictures, wrap, row, groups or list
+show_env: true         # temperature and humidity of the room
+show_values: true      # 60%, 23° on buttons that are on
+show_quick: true       # All off, Evening, Follow me
+show_list: true        # the room's devices under the picture
+show_home: true        # the grid button for the whole home
+evening: scene.living_evening   # what Evening runs (empty = lights on, curtains closed)
 ```
 
 

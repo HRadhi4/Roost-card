@@ -96,12 +96,14 @@ With [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier):
 
 - **Roost Home Tour** shows the whole floor and every room in 360°. Tap a room to step in (or zoom in on it from above), follow the arrows on the doors, and tap any light, AC, curtain or TV on the picture to control it.
 - **Roost 3D Home** puts the live 3D view and Atelier's photos of every room on the dashboard.
+- **Roost Atelier Rooms+** is Roost Atelier Rooms with more around the picture: the room stands on a clean card with its temperature, quick buttons (All off, Evening, Follow me), a list of its devices, small pictures of the other rooms, and the whole home at a glance.
 - **Roost Atelier Rooms** shows each room as a little model. The real lamps glow when they are on, the AC blows, the fan turns and the TV flickers. Tap anything to switch it, and let the card follow you from room to room.
 
-All three are quick on phones and tablets. [3D models](docs/tutorials/17-3d-models.md)
+All four are quick on phones and tablets. [3D models](docs/tutorials/17-3d-models.md)
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/3d-home.gif" width="360" alt="Roost 3D Home: the live 3D home and photos of every room">
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms.gif" width="360" alt="Roost Atelier Rooms: a room as a little model, with its lamps glowing">
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms-plus.gif" width="360" alt="Roost Atelier Rooms+: a room on a clean card with quick buttons, its devices and the other rooms">
 
 ### Glass and movement
 Any card can be glass (smoked, milky, liquid, crystal or tinted) over your picture or one of twelve soft backgrounds. Cards arrive one after another, buttons dip under your finger and pop-ups spring into place. [How to style it](docs/tutorials/19-glass-backgrounds-movement.md)
@@ -187,6 +189,7 @@ Written, with pictures. Each one links its video where there is one.
 | 20 | [Roost Backup and Roost Photos](docs/tutorials/20-backup-and-photos.md) | |
 | 21 | [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md) | [Navigation bar tutorial](https://youtu.be/j8BLiAif1G4) |
 | 22 | [Roost Atelier Rooms: every room as a little model](docs/tutorials/22-atelier-rooms.md) | |
+| 23 | [Roost Atelier Rooms+: the room, its devices and the whole home](docs/tutorials/23-atelier-rooms-plus.md) | |
 
 ## All 84 cards
 
@@ -275,6 +278,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Page** | A whole phone page laid out like the original: even spacing, the night-sky background and room for the bottom bar. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/page.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/page.gif" width="180" alt="Roost Page"></picture> |
 | **Roost Panel** | A rounded box with a title that holds other cards, such as a list of rooms. It can fold open and closed. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/panel.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/panel.gif" width="180" alt="Roost Panel"></picture> |
 | **Roost Home Tour** | Your home as pictures from Roost Atelier: the whole floor and every room in 360°, with every device on the picture. | |
+| **Roost Atelier Rooms+** | Roost Atelier Rooms with more: temperature, quick buttons, a list of the room's devices, small pictures of the other rooms and the whole home. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/atelier-rooms-plus.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms-plus.gif" width="200" alt="Roost Atelier Rooms+"></picture> |
 | **Roost Atelier Rooms** | Every room as a little model from Roost Atelier: real lamp glow, moving air, fan and TV, tap to switch, follows you. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms.gif" width="180" alt="Roost Atelier Rooms"> |
 | **Roost 3D Home** | Your home from Roost Atelier: what is going on, the live 3D view and realistic photos of every room. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/3d-home.gif" width="180" alt="Roost 3D Home"> |
 | **Roost Now** | What matters right now, most urgent first; one calm line when all is well. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/now.png" width="180" alt="Roost Now"> |

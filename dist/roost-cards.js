@@ -14574,7 +14574,7 @@ class RoostCamera extends RoostBase {
 // Words are looked up in one list per language; your own device names stay as you wrote them.
 const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty morning": "صباح ضبابي","The living room": "غرفة الجلوس","In the garden": "في الحديقة","The coffee corner": "ركن القهوة","The guest room": "غرفة الضيوف","Photos": "الصور","Previous photo": "الصورة السابقة","Next photo": "الصورة التالية","Paused": "متوقف مؤقتاً","Loading the photos": "جارٍ تحميل الصور","No photos in that folder yet": "لا توجد صور في هذا المجلد بعد","Pick a photo in the card's settings: every photo in its folder is shown": "اختر صورة من إعدادات البطاقة: تُعرض كل الصور في مجلدها","Choose picture or camera devices in the card's settings": "اختر أجهزة الصور أو الكاميرات من إعدادات البطاقة","That folder could not be opened. Pick a photo in it again in the card's settings.": "تعذّر فتح هذا المجلد. اختر صورة فيه مرة أخرى من إعدادات البطاقة.", "Automatic": "تلقائي", "Day": "النهار", "Evening": "المساء", "Morning": "الصباح", "Door": "الباب", "Lights": "الأضواء", "Water": "الماء", "House": "البيت", "Back": "رجوع", "smart": "ذكي", "Sun": "الشمس", "Sleep": "النوم", "Bins": "الحاويات", "Internet": "الإنترنت", "Fridge": "الثلاجة", "Freezer": "المجمّد", "House mode": "وضع البيت", "Batteries": "البطاريات", "Medicine": "الدواء", "Timeline": "سجل الأحداث", "Family": "العائلة", "Activity": "النشاط", "Pool": "المسبح", "Printer": "الطابعة", "Water tank": "خزان الماء", "Energy now": "الطاقة الآن", "Above": "فوق", "Forward": "للأمام", "Day length": "طول النهار", "Daylight left": "المتبقي من النهار", "Than yesterday": "عن الأمس", "of sleep until the alarm": "من النوم حتى المنبّه", "No rain expected": "لا مطر متوقّع", "Needs water": "يحتاج ماء", "Thirsty": "عطشان", "Tap: details": "اضغط: التفاصيل", "Tap: off": "اضغط: إطفاء", "Tap: on": "اضغط: تشغيل", "Hold: more": "اضغط مطولاً: المزيد", "Tap twice: unlock": "اضغط مرتين: فتح القفل", "Tap twice: open": "اضغط مرتين: فتح", "Tap twice: clean": "اضغط مرتين: تنظيف", "Swipe: send home": "اسحب: العودة للقاعدة", "No one rang": "لم يرنّ أحد", "Unlock the door": "افتح قفل الباب", "No location yet": "لا موقع بعد", "No batteries found": "لم يُعثر على بطاريات", "Batteries show up here by themselves once a device reports one.": "تظهر البطاريات هنا تلقائياً عندما يبلّغ جهاز عن بطاريته.", "Turn the dial or tap the fan": "أدر القرص أو اضغط المروحة", "Turn on the Grocy sensors in Settings, Devices, Grocy": "فعّل حسّاسات Grocy من الإعدادات، الأجهزة، Grocy", "Right now": "الآن", "Movement now": "حركة الآن", "Selling": "يبيع", "Solar": "الطاقة الشمسية", "Mode": "الوضع", "Sound": "الصوت", "Warmth": "الدفء", "Side": "الجانب", "Front": "الأمام", "Food": "الطعام", "Guests": "الضيوف", "Focus": "تركيز", "Relax": "استرخاء", "VOL": "الصوت", "CH": "القناة", "Fri": "الجمعة", "Sat": "السبت", "Thu": "الخميس", "Wed": "الأربعاء", "Mon": "الاثنين", "Tue": "الثلاثاء", "Black": "أسود", "Cyan": "سماوي", "Magenta": "أرجواني", "Yellow": "أصفر", "Quick freeze": "تجميد سريع", "Eco mode": "وضع التوفير", "Holiday mode": "وضع العطلة", "Night light": "ضوء ليلي", "Lullaby": "تهويدة", "Recycling": "إعادة التدوير", "General": "عامة", "Trees": "الأشجار", "Carbon dioxide": "ثاني أكسيد الكربون", "Carbon monoxide": "أول أكسيد الكربون", "Devices online": "الأجهزة المتصلة", "Ping": "زمن الاستجابة", "Restart the router": "أعد تشغيل الراوتر", "Phone": "الهاتف", "Tablet": "الجهاز اللوحي", "Laptop": "الحاسوب المحمول", "No mode on": "لا وضع مفعّل", "Check the water": "افحص الماء", "pump on": "المضخة تعمل", "missed": "فائتة", "No one at home": "لا أحد في البيت", "today": "اليوم", "tomorrow": "غداً", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد", "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "Backup": "النسخ الاحتياطي", "Backing up": "جارٍ النسخ الاحتياطي", "Backed up just now": "تم النسخ الآن", "Last backup": "آخر نسخة", "No backup yet": "لا توجد نسخة بعد", "Next one in": "النسخة التالية بعد", "Back up now": "انسخ الآن", "Photos": "الصور", "Add your photos in the card's settings": "أضف صورك من إعدادات البطاقة", "Not used yet": "لم يُستخدم بعد", "Mood": "جو", 
   "Armed": "مفعّل", "Alarm!": "إنذار!", "Alarm going off": "الإنذار يرن", "Alarm off, nobody home": "الإنذار مطفأ ولا أحد في المنزل", "Safe": "الأمان", "Comfort": "الراحة", "Who": "من في المنزل",
-  "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك",
+  "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك", "Not available": "غير متاح", "Living": "المعيشة", "Bedrooms": "غرف النوم", "Baths": "الحمّامات", "Outside": "الخارج", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Lights on": "تشغيل الأضواء", "Back to the room": "العودة إلى الغرفة",
   "The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures.": "صور الغرف لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».", "This room's picture isn't made yet. In Roost Atelier, open Section and press Make room pictures.": "صورة هذه الغرفة لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».",
   "Show every room as a little model": "اعرض كل غرفة كمجسّم صغير", "Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.": "ثبّت Roost Atelier (كمستودع مخصص في المتجر)، ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف». هذه البطاقة تعرضها.", "Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.": "افتح Atelier من الشريط الجانبي واختر منزلاً جاهزاً أو ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف».",
   "Whole home": "المنزل كاملاً", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Devices in this room": "أجهزة هذه الغرفة", "Go inside in 360°": "الدخول بزاوية 360°", "See it from above": "مشاهدتها من الأعلى",
@@ -14629,6 +14629,7 @@ const AR_DAYS = "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday", AR_M
 Object.assign(AR_WORDS, Object.fromEntries(Object.entries({"All pages": "كل الصفحات", "Navigation": "التنقل", "Show the bar": "إظهار الشريط", "Use this look on every page": "استخدم هذا الشكل في كل الصفحات", "Hail": "بَرَد", "Lightning": "برق", "Lightning rainy": "عواصف رعدية ممطرة", "Lightning-rainy": "عواصف رعدية ممطرة", "Pouring": "أمطار غزيرة", "Snowy": "مثلج", "Snowy rainy": "ثلج ومطر", "Snowy-rainy": "ثلج ومطر", "Windy variant": "عاصف", "Windy-variant": "عاصف", "Exceptional": "طقس استثنائي", "Clear night": "ليل صافٍ", "Clear-night": "ليل صافٍ", "Task bar · shown here while editing, pinned to the bottom of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت أسفل الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the top of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت أعلى الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the left of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت يسار الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the right of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت يمين الشاشة عند الانتهاء"}).filter(([k]) => !AR_WORDS[k])));
 Object.assign(AR_WORDS, Object.fromEntries(Object.entries({"Task bar": "شريط المهام", "shown here while editing, pinned to the bottom of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت أسفل الشاشة عند الانتهاء", "shown here while editing, pinned to the top of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت أعلى الشاشة عند الانتهاء", "shown here while editing, pinned to the left of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت يسار الشاشة عند الانتهاء", "shown here while editing, pinned to the right of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت يمين الشاشة عند الانتهاء"}).filter(([k]) => !AR_WORDS[k])));
 const AR_PATTERNS = [
+  [/^(\d+) rooms?$/, (m, n) => (n === "1" ? "غرفة واحدة" : n === "2" ? "غرفتان" : `${n} غرف`)],
   // added with the 1.42 Arabic pass: phrases with a name or a number inside (the inner part is translated too)
   [/^(.+) is at Unknown$/, "$1 في مكان غير معروف"], [/^Alarm turned (.+)$/, (m, a) => `المنبّه ${arWord(a) || a}`],
   [/^Next: (.+), (.+)$/, (m, a, b) => `التالي: ${arWord(a) || a}، ${arWord(b) || b}`], [/^Next: (.+) at (.+)$/, (m, a, b) => `التالي: ${arWord(a) || a} في ${b}`], [/^Bedtime (.+)$/, "وقت النوم $1"],
@@ -16821,7 +16822,7 @@ class RoostNow extends ticking(RoostBase, 30000) {
 // Roost 3D Home: the home from Roost Atelier (a separate integration) inside a Roost card: a head with what is
 // going on, the live 3D view, and the realistic photos the Atelier made of the whole floor and every room.
 class RoostHome3d extends RoostBase {
-  static get defaults() { return { plan: "", floor: 0, view: "3d", height: 320, live: true, photos: true, theme: "auto" }; }
+  static get defaults() { return { plan: "", floor: 0, view: "3d", height: 320, max_width: 0, live: true, photos: true, theme: "auto" }; }
 
   static getConfigForm() {
     return {
@@ -16832,7 +16833,8 @@ class RoostHome3d extends RoostBase {
           { name: "floor", label: "Level (0 = ground)", selector: { number: { min: 0, max: 9, mode: "box" } } },
           { name: "view", label: "Start in", selector: pick([["3d", "3D"], ["top", "From above"], ["walk", "Walk-through"]]) },
         ] },
-        { name: "height", label: "Height of the 3D view", selector: slider(200, 800, 20, "px") },
+        { name: "height", label: "Height of the 3D view", selector: slider(200, 1200, 20, "px") },
+        { name: "max_width", label: "Widest the card gets (0 = fills its place)", selector: slider(0, 1600, 20, "px") },
         { type: "grid", name: "", schema: [
           { name: "live", label: "Live 3D view", selector: { boolean: {} } },
           { name: "photos", label: "Realistic photos", selector: { boolean: {} } },
@@ -16923,6 +16925,7 @@ class RoostHome3d extends RoostBase {
     const title = c.name || (this._plan ? `${this._plan.name}${(this._plan.floors?.length || 0) > 1 ? ` · ${this.level()?.name || ""}` : ""}` : "Home in 3D");
     const sub = st === "missing" ? "Roost Atelier isn't installed yet" : st === "empty" ? "No home drawn yet" : this._plan ? this.summaryText() : "Loading";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      ${widestCss(this._config)}
       .card{${panelCss(p, 22)};padding:16px;display:flex;flex-direction:column;gap:12px}
       .hd{display:flex;align-items:center;gap:12px}
       .ic{width:42px;height:42px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF;--mdc-icon-size:20px;background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});box-shadow:0 10px 22px -12px ${ACTIVE[2]}}
@@ -17207,7 +17210,7 @@ class TourSphere {
 }
 
 class RoostTour extends RoostBase {
-  static get defaults() { return { plan: "", floor: 0, room: "", height: 420, tap: "panel", room_view: "360", devices: true, nav: true, theme: "auto" }; }
+  static get defaults() { return { plan: "", floor: 0, room: "", height: 420, max_width: 0, button_size: 100, tap: "panel", room_view: "360", devices: true, nav: true, theme: "auto" }; }
 
   static getConfigForm() {
     return {
@@ -17218,6 +17221,10 @@ class RoostTour extends RoostBase {
           { name: "room", label: "Start in this room (its id, empty = the whole home)", selector: { text: {} } },
         ] },
         { name: "height", label: "Height", selector: slider(240, 1200, 20, "px") },
+        { type: "grid", name: "", schema: [
+          { name: "max_width", label: "Widest the card gets (0 = fills its place)", selector: slider(0, 1600, 20, "px") },
+          { name: "button_size", label: "Size of the buttons on the pictures", selector: slider(60, 180, 5, "%") },
+        ] },
         { name: "room_view", label: "Tapping a room", selector: pick([["360", "Goes inside it in 360°"], ["zoom", "Zooms in on it from above"]]) },
         { name: "tap", label: "Tapping a device", selector: pick([["panel", "Shows it in 3D with its controls beside the picture"], ["details", "Shows its controls"], ["toggle", "Turns it on or off"]]) },
         { type: "grid", name: "", schema: [
@@ -17307,6 +17314,7 @@ class RoostTour extends RoostBase {
       .hot{position:absolute;inset:0;pointer-events:none}
       .hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;-webkit-tap-highlight-color:transparent}
       .hs[hidden]{display:none}
+      ${widestCss(c)}.hs:not(.dev) button,.hs.dev .ib{zoom:${(Math.max(60, Math.min(180, Number(c.button_size) || 100)) / 100).toFixed(2)}}
       .hs button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;--mdc-icon-size:18px;background:rgba(20,24,49,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .12s}
       .hs button:active{transform:scale(.92)}
       .hs.on button{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#FFFFFF));border-color:transparent;box-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
@@ -17755,12 +17763,21 @@ class RoostTour extends RoostBase {
 const BOX_ID = (s) => String(s ?? "").replace(/[^A-Za-z0-9-]/g, "");
 const BOX_KIND = { light: "light", switch: "light", climate: "ac", cover: "curtain", media_player: "tv", fan: "fan", lock: "lock", vacuum: "vacuum", binary_sensor: "sensor", sensor: "sensor", camera: "camera" };
 const BOX_TOGGLE = ["light", "switch", "fan", "input_boolean", "cover", "media_player", "climate", "humidifier"];
+// "Widest the card gets": the card stays in the middle of a wide place
+const widestCss = (c) => { const n = Number(c?.max_width); return Number.isFinite(n) && n >= 240 ? `:host{display:block;max-width:${Math.min(2400, Math.round(n))}px;margin-inline:auto}` : ""; };
+const ROOMS_SIZE_FIELDS = { type: "expandable", name: "", title: "Size", icon: "mdi:resize", schema: [
+  { name: "picture_height", label: "Height of the picture (0 = follows the card's width)", selector: slider(0, 1200, 20, "px") },
+  { name: "zoom", label: "How big the room is drawn", selector: slider(60, 200, 5, "%") },
+  { name: "button_size", label: "Size of the device buttons", selector: slider(60, 180, 5, "%") },
+  { name: "tab_size", label: "Size of the room buttons", selector: pick([["small", "Small"], ["medium", "Medium"], ["large", "Large"]]) },
+  { name: "max_width", label: "Widest the card gets (0 = fills its place)", selector: slider(0, 1600, 20, "px") },
+] };
 class RoostAtelierRooms extends RoostBase {
-  static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, theme: "auto" }; }
+  static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, picture_height: 0, zoom: 100, button_size: 100, tab_style: "wrap", tab_size: "medium", max_width: 0, theme: "auto" }; }
 
-  static getConfigForm() {
-    return {
-      schema: [
+  static getConfigForm() { return { schema: this.fields(), computeLabel }; }
+  static fields() {
+    return [
         { name: "plan", label: "Home id (empty = the first home)", selector: { text: {} } },
         { type: "grid", name: "", schema: [
           { name: "floor", label: "Level (0 = ground)", selector: { number: { min: 0, max: 9, mode: "box" } } },
@@ -17780,15 +17797,66 @@ class RoostAtelierRooms extends RoostBase {
         { type: "expandable", name: "", title: "Tap and hold", schema: [
           { name: "tap", label: "Tapping a device (holding always shows its controls)", selector: pick([["toggle", "Turns it on or off"], ["details", "Shows its controls"]]) },
         ] },
+        { name: "tab_style", label: "How the room buttons are laid out", selector: pick(this.tabStyles()) },
+        ROOMS_SIZE_FIELDS,
         THEME_FIELD,
-      ],
-      computeLabel,
-    };
+    ];
   }
 
   static getStubConfig() { return {}; }
 
   getGridOptions() { return { columns: 12, rows: "auto", min_columns: 6 }; }
+
+  // the sizes set on the card, kept inside sensible limits
+  sizes() {
+    const c = this._config || {}, lim = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.max(lo, Math.min(hi, n)) : d; };
+    return { bs: lim(c.button_size, 60, 180, 100) / 100, ph: lim(c.picture_height, 160, 1400, 0), zoom: lim(c.zoom, 60, 200, 100) / 100, mw: lim(c.max_width, 240, 2400, 0), tab: { small: [34, 12, 11], large: [50, 15, 18] }[c.tab_size] || [40, 13, 14] };
+  }
+  tabsCss(p, z, dark) {
+    return `.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+      .chips:empty{display:none}
+      .chips button{all:unset;cursor:pointer;min-height:${z.tab[0]}px;padding:0 ${z.tab[2]}px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:${z.tab[1]}px;font-weight:600;color:${p.text};background:${p.inset};--mdc-icon-size:18px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .chips button:active{transform:scale(.95)}
+      .chips button.cur{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});color:#FFFFFF}
+      .chips button i{width:8px;height:8px;border-radius:50%;background:${TOUR_COLOURS.light};flex:none}
+      .chips button i[hidden]{display:none}
+      .chips button.fl{padding:0 12px}.chips button.fl.cur{background:${dark ? "rgba(95,191,119,.28)" : "rgba(95,191,119,.22)"};color:${p.text}}
+      .chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+      :host([dir="rtl"]) .chips.row{-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
+      .chips.row::-webkit-scrollbar{display:none}
+      .chips.row button{flex:none;white-space:nowrap}.chips.row button:last-child{margin-inline-end:28px}
+      .chips.groups,.chips.list{flex-direction:column;flex-wrap:nowrap;gap:10px}
+      .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:16px;background:${p.inset}}
+      .chips .seg button{justify-content:center;border-radius:12px;background:transparent;padding:0 4px;gap:6px;text-align:center}
+      .chips .seg button.cur{background:${dark ? "rgba(255,255,255,.14)" : "#FFFFFF"};color:${p.text};box-shadow:0 1px 3px rgba(0,0,0,.18)}
+      .grp{display:flex;flex-wrap:wrap;gap:8px}
+      .nav{display:flex;gap:8px}
+      .chips .nav button{border-radius:16px;justify-content:center}
+      .chips .nav .ar{width:${Math.max(44, z.tab[0])}px;min-height:${Math.max(44, z.tab[0])}px;padding:0;flex:none}
+      .chips .nav .mid{flex:1;min-width:0;min-height:${Math.max(44, z.tab[0])}px}
+      .nav .of{font-weight:500;opacity:.85}
+      .rl{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:18px;border:1px solid ${p.border}}
+      .chips .rl button{display:flex;width:100%;min-height:52px;border-radius:14px;background:transparent;padding:6px 12px;gap:10px;border:2px solid transparent}
+      .chips .rl button.cur{background:${p.inset};color:${p.text};border-color:${ACTIVE[1]}}
+      .chips .rl button i[hidden]{display:block;visibility:hidden}
+      .rl b{font-weight:600}.rl .st{margin-inline-start:auto;font-size:12px;font-weight:500;color:${p.muted};text-align:end}
+      .rl .gh{font-size:12px;font-weight:700;color:${p.muted};padding:8px 12px 2px}`;
+  }
+  static tabStyles() { return [["wrap", "All of them, on as many lines as needed"], ["row", "One line that slides sideways"], ["groups", "In groups (living, bedrooms, baths, outside)"], ["list", "One button that opens a list"]]; }
+  // rooms sorted into a few groups by their names
+  groups(rooms) {
+    const kinds = [["Baths", /bath|toilet|\bwc\b|shower|laundry|powder|حمام|غسيل/i], ["Outside", /balcon|garden|terrace|garage|patio|yard|roof|pool|outdoor|شرفة|حديقة|سطح|كراج/i], ["Bedrooms", /bed|master|guest|kids|nursery|sleep|نوم/i]];
+    const out = new Map([["Living", []], ["Bedrooms", []], ["Baths", []], ["Outside", []]]);
+    for (const r of rooms) { const k = kinds.find(([, re]) => re.test(`${r.name || ""} ${r.type || ""}`)); out.get(k ? k[0] : "Living").push(r); }
+    return [...out].filter(([, v]) => v.length).map(([name, list]) => ({ name, rooms: list }));
+  }
+  pick(id) { this._picked = Date.now() + 120000; if (id !== this._shown) return this.show(id); if (this._listOpen) { this._listOpen = false; this.drawChips(); } }
+  sizeCss(z) {
+    return `:host{display:block${z.mw ? `;max-width:${z.mw}px;margin-inline:auto` : ""}}
+      .fit{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(${z.zoom.toFixed(2)})}
+      .dv{width:${Math.max(44, Math.round(44 * z.bs))}px!important;height:${Math.max(44, Math.round(44 * z.bs))}px!important}
+      .dv .ib{width:${Math.round(30 * z.bs)}px!important;height:${Math.round(30 * z.bs)}px!important;--mdc-icon-size:${Math.round(16 * z.bs)}px!important}`;
+  }
 
   setConfig(config) {
     const before = this._config ? JSON.stringify(this._config) : null;
@@ -17858,13 +17926,13 @@ class RoostAtelierRooms extends RoostBase {
 
   render() {
     if (!this._hass || !this._config || !this.shadowRoot) return;
-    const p = this.p, st = this._state, dark = this.dark;
+    const p = this.p, st = this._state, dark = this.dark, z = this.sizes();
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .card{${panelCss(p, 22)};overflow:hidden;position:relative;display:flex;flex-direction:column}
-      .pic{position:relative;width:100%;aspect-ratio:4/3;background:#8F8B83;overflow:hidden;user-select:none;-webkit-user-select:none}
+      .pic{position:relative;width:100%;${z.ph ? `height:${z.ph}px` : "aspect-ratio:4/3"};background:#8F8B83;overflow:hidden;user-select:none;-webkit-user-select:none}
       .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
       .hot{position:absolute;inset:0;pointer-events:none}
-      .dv{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .dv{/*ltr*/all:unset;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       .dv .ib{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;--mdc-icon-size:16px;background:rgba(20,24,49,.62);border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.28);transition:transform .12s}
       .dv:active .ib{transform:scale(.9)}
       .dv.on .ib{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#FFFFFF));border-color:transparent;box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
@@ -17873,20 +17941,14 @@ class RoostAtelierRooms extends RoostBase {
       .top b{font-size:14px;font-weight:600}.top span{font-size:12px;line-height:1.35;color:rgba(255,255,255,.86)}
       .top span:empty,.top[hidden]{display:none}
       .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFFFFF;font-size:14px;line-height:1.5;background:rgba(11,13,23,.45)}
-      .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
-      .chips:empty{display:none}
-      .chips button{all:unset;cursor:pointer;min-height:40px;padding:0 14px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:${p.text};background:${p.inset};--mdc-icon-size:18px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
-      .chips button:active{transform:scale(.95)}
-      .chips button.cur{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});color:#FFFFFF}
-      .chips button i{width:8px;height:8px;border-radius:50%;background:${TOUR_COLOURS.light};flex:none}
-      .chips button i[hidden]{display:none}
-      .chips button.fl{padding:0 12px}.chips button.fl.cur{background:${dark ? "rgba(95,191,119,.28)" : "rgba(95,191,119,.22)"};color:${p.text}}
+      ${this.tabsCss(p, z, dark)}
+      ${this.sizeCss(z)}
       .note{display:flex;flex-direction:column;gap:8px;padding:20px;font-size:13px;line-height:1.4;color:${p.muted}}
       .note b{font-size:15px;color:${p.text}}.note a{color:${ACTIVE[1]};font-weight:600}
     </style>
     <div class="card">${st === "missing" ? `<div class="note"><b>Show every room as a little model</b>Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.<a href="https://github.com/HRadhi4/Roost-Atelier" target="_blank" rel="noopener">How to install</a></div>`
       : st === "empty" ? `<div class="note"><b>Draw your home first</b>Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.</div>`
-      : `<div class="pic" data-noswipe><canvas></canvas><div class="hot"></div><div class="top"><b></b><span></span></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div><div class="chips"></div>`}</div>`;
+      : `<div class="pic" data-noswipe><div class="fit"><canvas></canvas><div class="hot"></div></div><div class="top"><b></b><span></span></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div><div class="chips"></div>`}</div>`;
     const pic = this.shadowRoot.querySelector(".pic");
     this._ro?.disconnect(); this._ro = null; this._io?.disconnect(); this._io = null; this._g = null;
     if (!pic) { this.el = null; RoostLang.apply(this); return; }
@@ -17934,7 +17996,8 @@ class RoostAtelierRooms extends RoostBase {
 
   size() {
     if (!this.el) return;
-    const w = this.el.pic.clientWidth; if (!w) return;
+    const pw = this.el.pic.clientWidth, w = Math.min(pw, (this.el.pic.clientHeight || pw * 0.75) * 4 / 3); if (!w) return;
+    const fit = this.el.cv.parentElement; if (fit?.classList.contains("fit")) { fit.style.width = `${w.toFixed(1)}px`; fit.style.height = `${(w * 0.75).toFixed(1)}px`; }
     const W = Math.max(320, Math.min(1200, Math.round(w * Math.min(2, window.devicePixelRatio || 1)))), H = Math.round(W * 0.75);
     if (this.el.cv.width !== W) { this.el.cv.width = W; this.el.cv.height = H; }
   }
@@ -17952,7 +18015,8 @@ class RoostAtelierRooms extends RoostBase {
       taken.push([bx, by]);
       const b = document.createElement("button"); b.className = "dv"; b.type = "button";
       b.innerHTML = `<span class="ib"><ha-icon></ha-icon></span>`;
-      b.style.left = `${(bx * 100).toFixed(2)}%`; b.style.top = `${(by * 100).toFixed(2)}%`;
+      // its place in the picture is the same in every language, so it is kept out of the right-to-left turning
+      b.style.setProperty("--x", `${(bx * 100).toFixed(2)}%`); b.style.setProperty("--y", `${(by * 100).toFixed(2)}%`);
       // small things sit on top, so a lamp in front of a curtain can still be tapped
       b.style.zIndex = String(Math.max(1, 1000 - Math.round(fin(d.r) * 1000)));
       let held = false;
@@ -17992,7 +18056,7 @@ class RoostAtelierRooms extends RoostBase {
   }
 
   // what is on in a room, in a few words
-  status(room) {
+  status(room, noTemp) {
     const S = this._hass.states, parts = []; let lights = 0, temp = "";
     for (const d of this.inRoom(room)) {
       const st = S[d.entity], k = this.kind(d), on = this.on(st), dc = st?.attributes?.device_class || "", dom = d.entity.split(".")[0];
@@ -18012,22 +18076,39 @@ class RoostAtelierRooms extends RoostBase {
     }
     if (lights) parts.unshift(`${lights} ${lights === 1 ? "light" : "lights"} on`);
     if (!parts.length) parts.push("Everything is off");
-    if (temp) parts.push(temp);
+    if (temp && !noTemp) parts.push(temp);
     return [...new Set(parts)].join(" · ");
   }
 
   drawChips() {
     if (!this.el) return;
-    const c = this._config, rooms = this.rooms(), S = this._hass.states, can = c.follow || c.follow_motion;
-    const sig = JSON.stringify([this._shown, !!this._followOff, c.show_chips, rooms.map((r) => [r.id, r.name, this.inRoom(r).some((d) => this.kind(d) === "light" && this.on(S[d.entity]))])]);
-    if (sig === this._chipSig && this.el.chips.childElementCount) return; this._chipSig = sig;
-    if (c.show_chips === false || (rooms.length < 2 && !can)) { this.el.chips.innerHTML = ""; return; }
-    this.el.chips.innerHTML = (can ? `<button class="fl${this._followOff ? "" : " cur"}" data-f aria-label="${this._followOff ? "Follow me" : "Following you"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon>${this._followOff ? "Follow me" : "Following you"}</button>` : "")
-      + rooms.map((r) => `<button data-r="${esc(r.id)}" class="${r.id === this._shown ? "cur" : ""}"><i${this.inRoom(r).some((d) => this.kind(d) === "light" && this.on(S[d.entity])) ? "" : " hidden"}></i>${esc(r.name || "Room")}</button>`).join("");
-    this.el.chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => {
+    const c = this._config, rooms = this.rooms(), S = this._hass.states, can = (c.follow || c.follow_motion) && !this.noFollowChip, style = ["row", "groups", "list"].includes(c.tab_style) ? c.tab_style : "wrap";
+    const lit = (r) => this.inRoom(r).some((d) => this.kind(d) === "light" && this.on(S[d.entity])), box = this.el.chips;
+    const sig = JSON.stringify([style, this._shown, !!this._followOff, c.show_chips, this._grp, !!this._listOpen, rooms.map((r) => [r.id, r.name, lit(r), style === "list" && this._listOpen ? this.status(r) : 0])]);
+    if (sig === this._chipSig && box.childElementCount) return; this._chipSig = sig;
+    box.className = `chips ${style}`;
+    if (c.show_chips === false || (rooms.length < 2 && !can)) { box.innerHTML = ""; return; }
+    const follow = can ? `<button class="fl${this._followOff ? "" : " cur"}" data-f aria-label="${this._followOff ? "Follow me" : "Following you"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon>${this._followOff ? "Follow me" : "Following you"}</button>` : "";
+    const chip = (r) => `<button data-r="${esc(r.id)}" class="${r.id === this._shown ? "cur" : ""}"><i${lit(r) ? "" : " hidden"}></i>${esc(r.name || "Room")}</button>`;
+    if (style === "row") {
+      // the open room first, then the rooms with a lamp on
+      const order = [...rooms].sort((x, y) => (y.id === this._shown) - (x.id === this._shown) || lit(y) - lit(x));
+      box.innerHTML = follow + order.map(chip).join(""); box.scrollLeft = 0;
+    } else if (style === "groups") {
+      const gs = this.groups(rooms), g = gs.find((x) => x.name === this._grp) || gs.find((x) => x.rooms.some((r) => r.id === this._shown)) || gs[0];
+      box.innerHTML = (gs.length > 1 ? `<div class="seg">${gs.map((x) => `<button data-g="${esc(x.name)}" class="${x === g ? "cur" : ""}" aria-pressed="${x === g ? "true" : "false"}"><i${x.rooms.some(lit) ? "" : " hidden"}></i>${esc(x.name)}</button>`).join("")}</div>` : "") + `<div class="grp">${follow}${(g?.rooms || []).map(chip).join("")}</div>`;
+    } else if (style === "list") {
+      const i = Math.max(0, rooms.findIndex((r) => r.id === this._shown)), r = rooms[i];
+      box.innerHTML = `<div class="nav"><button class="ar" data-s="-1" aria-label="Previous room"><ha-icon icon="mdi:chevron-left"></ha-icon></button><button class="mid cur" data-o aria-expanded="${this._listOpen ? "true" : "false"}"><i${r && lit(r) ? "" : " hidden"}></i><span>${esc(r?.name || "Room")}</span><span class="of">${i + 1} / ${rooms.length}</span><ha-icon icon="mdi:chevron-${this._listOpen ? "up" : "down"}"></ha-icon></button><button class="ar" data-s="1" aria-label="Next room"><ha-icon icon="mdi:chevron-right"></ha-icon></button></div>`
+        + (this._listOpen ? `<div class="rl">${follow}${this.groups(rooms).map((g) => `<span class="gh">${esc(g.name)}</span>${g.rooms.map((x) => `<button data-r="${esc(x.id)}" class="${x.id === this._shown ? "cur" : ""}"><i${lit(x) ? "" : " hidden"}></i><b>${esc(x.name || "Room")}</b><span class="st">${esc(this.say(this.status(x)))}</span></button>`).join("")}`).join("")}</div>` : "");
+    } else box.innerHTML = follow + rooms.map(chip).join("");
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => {
       e.stopPropagation(); this.vibrate();
       if ("f" in b.dataset) { this._followOff = !this._followOff; this._picked = 0; this.drawChips(); this.sync(); return; }
-      this._picked = Date.now() + 120000; if (b.dataset.r !== this._shown) this.show(b.dataset.r);
+      if ("g" in b.dataset) { this._grp = b.dataset.g; this.drawChips(); return; }
+      if ("o" in b.dataset) { this._listOpen = !this._listOpen; this.drawChips(); return; }
+      if ("s" in b.dataset) { const i = rooms.findIndex((r) => r.id === this._shown), n = rooms[(Math.max(0, i) + Number(b.dataset.s) + rooms.length) % rooms.length]; if (n) this.pick(n.id); return; }
+      this._listOpen = false; this._grp = null; this._chipSig = null; this.pick(b.dataset.r); this.drawChips();
     }));
     RoostLang.apply(this);
   }
@@ -18178,6 +18259,353 @@ class RoostAtelierRooms extends RoostBase {
     }
     if (k === "door" || k === "lock" || /^(door|window|garage_door|opening|lock)$/.test(dc)) { ring(R * (1.15 + 0.18 * Math.sin(t * 3.2)), 0.55 + 0.3 * Math.sin(t * 3.2), TOUR_COLOURS.door, 3.5); return true; }
     return false;
+  }
+}
+
+// ------------------------------------------------------------------ Roost Atelier Rooms+
+// Roost Atelier Rooms with more around the picture: the room stands on the card itself (its grey ground is taken out),
+// its temperature, quick buttons, a list of its devices, small pictures of the other rooms and the whole home at a glance.
+const PLUS_OFF = ["light", "switch", "fan", "media_player", "climate", "humidifier", "input_boolean"];
+class RoostAtelierRoomsPlus extends RoostAtelierRooms {
+  static get defaults() { return { ...RoostAtelierRooms.defaults, show_env: true, show_quick: true, show_list: true, show_home: true, show_values: true, evening: "", tab_style: "pictures" }; }
+  static tabStyles() { return [["pictures", "Small pictures of the rooms"], ...RoostAtelierRooms.tabStyles()]; }
+  get noFollowChip() { return this._config.show_quick !== false; }
+  get pics() { return !["wrap", "row", "groups", "list"].includes(this._config.tab_style); }
+  pick(id) { this._picked = Date.now() + 120000; if (id !== this._shown || this._home) return this.show(id); return super.pick(id); }
+
+  static fields() {
+    const f = RoostAtelierRooms.fields(), at = f.indexOf(ROOMS_SIZE_FIELDS);
+    f.splice(at < 0 ? f.length - 1 : at, 0, { type: "expandable", name: "", title: "Around the picture", icon: "mdi:view-dashboard-outline", schema: [
+      { type: "grid", name: "", schema: [
+        { name: "show_env", label: "Temperature and humidity of the room", selector: { boolean: {} } },
+        { name: "show_values", label: "A value on every button that is on (60%, 23°)", selector: { boolean: {} } },
+        { name: "show_quick", label: "Quick buttons (All off, Evening, Follow me)", selector: { boolean: {} } },
+        { name: "show_list", label: "A list of the room's devices", selector: { boolean: {} } },
+        { name: "show_home", label: "A button for the whole home", selector: { boolean: {} } },
+      ] },
+      { name: "evening", label: "The Evening button runs this scene or script (empty = the room's lights on, its curtains closed)", selector: { entity: { domain: ["scene", "script"] } } },
+    ] });
+    return f;
+  }
+
+  teardown() { super.teardown(); this._thumbTok = (this._thumbTok || 0) + 1; this._thumbs = new Map(); this._listSig = this._homeSig = this._quickSig = null; }
+
+  render() {
+    if (!this._hass || !this._config || !this.shadowRoot) return;
+    const p = this.p, st = this._state, dark = this.dark, z = this.sizes(), c = this._config, k = z.tab[0] / 40;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .card{${panelCss(p, 24)};overflow:hidden;position:relative;display:flex;flex-direction:column;gap:12px;padding:16px}
+      .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+      .ttl{display:flex;flex-direction:column;gap:3px;min-width:0}
+      .ttl b{font-size:20px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.ttl span{font-size:13px;line-height:1.35;color:${p.muted}}
+      .ttl span:empty{display:none}
+      .hr{display:flex;align-items:center;gap:8px;flex:none}
+      .env{display:flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;background:${p.inset};font-size:13px;font-weight:600;color:${p.text};--mdc-icon-size:16px;white-space:nowrap}
+      .env span{font-weight:500;color:${p.muted}}.env span:empty{display:none}.env[hidden]{display:none}
+      .all{all:unset;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:${p.inset};color:${p.text};--mdc-icon-size:20px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .all:active{transform:scale(.92)}.all.cur{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});color:#FFFFFF}.all[hidden]{display:none}
+      .pic{position:relative;width:100%;${z.ph ? `height:${z.ph}px` : "aspect-ratio:4/3"};border-radius:18px;background:${p.inset};overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+      .pic.raw{background:#8F8B83}.pic[hidden]{display:none}
+      .fit::before{content:"";position:absolute;left:14%;right:14%;bottom:3%;height:13%;border-radius:50%;background:${dark ? "rgba(0,0,0,.5)" : "rgba(23,26,46,.14)"};filter:blur(14px)}
+      .pic.raw .fit::before{display:none}
+      .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+      .hot{position:absolute;inset:0;pointer-events:none}
+      .dv{/*ltr*/all:unset;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .dv .ib{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:${dark ? "#FFFFFF" : p.text};--mdc-icon-size:16px;background:${dark ? "rgba(38,43,77,.94)" : "rgba(255,255,255,.96)"};border:2px solid ${dark ? "rgba(255,255,255,.14)" : "#FFFFFF"};box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.24);transition:transform .12s}
+      .dv:active .ib{transform:scale(.9)}
+      .dv.on .ib{background:var(--c);color:#171A2E;border-color:${dark ? "rgba(18,21,42,.9)" : "#FFFFFF"};box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 28%,transparent),0 3px 10px rgba(0,0,0,.25)}
+      .dv.bare .ib,.dv.bare .vl{opacity:0}
+      .vl{position:absolute;top:calc(50% + ${Math.round(15 * z.bs) + 4}px);left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#171A2E;color:#FFFFFF;font-size:11px;font-weight:700;line-height:16px;white-space:nowrap;pointer-events:none}
+      .vl:empty{display:none}
+      .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFFFFF;font-size:14px;line-height:1.5;background:rgba(11,13,23,.55)}
+      .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px}
+      .quick:empty,.quick[hidden],.list:empty,.list[hidden],.home[hidden],.chips[hidden]{display:none!important}
+      .quick button{all:unset;cursor:pointer;min-height:46px;padding:0 8px;box-sizing:border-box;border-radius:14px;border:1px solid ${p.border};display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;color:${p.text};text-align:center;--mdc-icon-size:18px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .quick button:active{transform:scale(.96)}
+      .quick button.cur{background:linear-gradient(135deg,${ACTIVE[0]},${ACTIVE[1]});border-color:transparent;color:#FFFFFF}
+      .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+      .row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;box-sizing:border-box;border-radius:14px;background:${p.inset};color:${p.text};transition:transform .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .row:active{transform:scale(.97)}
+      .rb{width:32px;height:32px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;background:${dark ? "rgba(255,255,255,.08)" : "rgba(23,26,46,.07)"};color:${p.text};--mdc-icon-size:17px}
+      .row.on .rb{background:var(--c);color:#171A2E}
+      .rt{display:flex;flex-direction:column;gap:1px;min-width:0}
+      .rt b{font-size:13px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.rt span{font-size:12px;line-height:1.3;color:${p.muted}}
+      ${this.tabsCss(p, z, dark)}
+      .chips{padding:0}
+      .chips.pics{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+      .chips.pics::-webkit-scrollbar{display:none}
+      .chips.pics button{all:unset;cursor:pointer;position:relative;flex:none;width:${Math.round(92 * k)}px;padding:8px 6px 8px;box-sizing:border-box;border-radius:16px;border:2px solid transparent;background:${p.inset};color:${p.text};display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .chips.pics button:active{transform:scale(.95)}
+      .chips.pics button.cur{border-color:${ACTIVE[1]}}
+      .chips.pics button i.n,.home button i.n{width:auto;height:18px;border-radius:999px;background:${TOUR_COLOURS.light}}
+      .th{width:${Math.round(70 * k)}px;height:${Math.round(52 * k)}px;display:flex;align-items:center;justify-content:center;color:${p.muted};--mdc-icon-size:${Math.round(26 * k)}px}
+      .th canvas{width:100%;height:100%;display:block}
+      .nm{font-size:${Math.max(11, z.tab[1] - 2)}px;font-weight:600;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+      .n{position:absolute;top:5px;inset-inline-end:5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 6px;border-radius:999px;background:${TOUR_COLOURS.light};color:#171A2E;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-style:normal}
+      .n[hidden]{display:none}
+      .home{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+      .home button{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 8px 10px;box-sizing:border-box;border-radius:18px;border:2px solid transparent;background:${p.inset};color:${p.text};transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .home button:active{transform:scale(.96)}.home button.on{border-color:${TOUR_COLOURS.light}}
+      .home .th{width:104px;height:78px;--mdc-icon-size:34px}
+      .home .n{top:8px;inset-inline-end:8px;padding:0 8px}
+      .home .n.off{background:${dark ? "rgba(255,255,255,.1)" : "rgba(23,26,46,.08)"};color:${p.muted}}
+      .note{display:flex;flex-direction:column;gap:8px;padding:4px;font-size:13px;line-height:1.4;color:${p.muted}}
+      .note b{font-size:15px;color:${p.text}}.note a{color:${ACTIVE[1]};font-weight:600}
+      ${this.sizeCss(z)}
+    </style>
+    <div class="card">${st === "missing" ? `<div class="note"><b>Show every room as a little model</b>Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.<a href="https://github.com/HRadhi4/Roost-Atelier" target="_blank" rel="noopener">How to install</a></div>`
+      : st === "empty" ? `<div class="note"><b>Draw your home first</b>Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.</div>`
+      : `<div class="hd"><div class="ttl"><b></b><span></span></div><div class="hr"><div class="env" hidden><ha-icon icon="mdi:thermometer"></ha-icon><b></b><span></span></div><button class="all" type="button" aria-label="All rooms"${c.show_home === false ? " hidden" : ""}><ha-icon icon="mdi:view-grid-outline"></ha-icon></button></div></div>
+        <div class="pic" data-noswipe><div class="fit"><canvas></canvas><div class="hot"></div></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div>
+        <div class="home" hidden></div><div class="quick"></div><div class="list"></div><div class="chips"></div>`}</div>`;
+    const root = this.shadowRoot, pic = root.querySelector(".pic");
+    this._ro?.disconnect(); this._ro = null; this._io?.disconnect(); this._io = null; this._g = null;
+    this._chipSig = this._listSig = this._homeSig = this._quickSig = null;
+    if (!pic) { this.el = null; RoostLang.apply(this); return; }
+    this.el = { pic, cv: pic.querySelector("canvas"), hot: pic.querySelector(".hot"), top: root.querySelector(".ttl"), chips: root.querySelector(".chips"),
+      env: root.querySelector(".env"), all: root.querySelector(".all"), home: root.querySelector(".home"), quick: root.querySelector(".quick"), list: root.querySelector(".list") };
+    this._seen = true;
+    if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => { this.size(); this.kick(); }); this._ro.observe(pic); }
+    if (typeof IntersectionObserver === "function") { this._io = new IntersectionObserver((en) => { this._seen = en.some((x) => x.isIntersecting); if (this._seen) this.kick(); }); this._io.observe(pic); }
+    this.el.all.addEventListener("click", (e) => { e.stopPropagation(); this.vibrate(); this._home = !this._home; this.sync(); });
+    // a sideways swipe on the picture goes to the next room
+    let x0 = null, y0 = 0;
+    pic.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
+    pic.addEventListener("pointercancel", () => { x0 = null; });
+    pic.addEventListener("pointerup", (e) => {
+      if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      const rooms = this.rooms(), i = rooms.findIndex((r) => r.id === this._shown), rtl = this.getAttribute("dir") === "rtl", step = (dx < 0) !== rtl ? 1 : -1;
+      if (rooms.length < 2 || i < 0) return;
+      clearTimeout(this._hold); this._swiped = Date.now(); this.vibrate(); this._picked = Date.now() + 120000; this.show(rooms[(i + step + rooms.length) % rooms.length].id);
+    });
+    RoostLang.apply(this);
+    if (st !== "ok") return;
+    const rooms = this.rooms(), want = String(c.room || "").trim().toLowerCase();
+    const start = rooms.find((r) => r.id === this._shown) || rooms.find((r) => want && (r.id === c.room || String(r.name || "").trim().toLowerCase() === want)) || rooms[0];
+    this.cur = null;
+    if (!start) { this.el.chips.innerHTML = ""; this.el.top.firstElementChild.textContent = ""; return this.message("The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures."); }
+    this.show(start.id);
+  }
+
+  status(room) { return super.status(room, this._config.show_env !== false); }
+
+  async show(id) {
+    this._home = false;
+    const room = this.rooms().find((r) => r.id === id); if (room && this.el) this.el.top.firstElementChild.textContent = this.say(room.name || "Room");
+    await super.show(id);
+    if (this.el) { this.drawHome(); this.drawQuick(); this.drawList(); }
+    this.thumbs();
+  }
+
+  // the room without its grey ground: everything joined to the picture's edge in the ground's colour is cut away
+  maskOf(img) {
+    try {
+      const w = 400, h = 300, o = document.createElement("canvas"); o.width = w; o.height = h;
+      const g = o.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+      const im = g.getImageData(0, 0, w, h), d = im.data, r0 = d[0], g0 = d[1], b0 = d[2];
+      const near = (i) => Math.abs(d[i] - r0) < 12 && Math.abs(d[i + 1] - g0) < 12 && Math.abs(d[i + 2] - b0) < 12;
+      const out = new Uint8Array(w * h), stack = [];
+      const put = (x, y) => { const q = y * w + x; if (!out[q] && near(q * 4)) { out[q] = 1; stack.push(q); } };
+      for (let x = 0; x < w; x++) { put(x, 0); put(x, h - 1); }
+      for (let y = 0; y < h; y++) { put(0, y); put(w - 1, y); }
+      while (stack.length) { const q = stack.pop(), x = q % w, y = (q - x) / w; if (x > 0) put(x - 1, y); if (x < w - 1) put(x + 1, y); if (y > 0) put(x, y - 1); if (y < h - 1) put(x, y + 1); }
+      let kept = 0;
+      for (let q = 0; q < w * h; q++) {
+        const x = q % w, y = (q - x) / w;
+        // the ground's colour bleeds one dot into the room's edge: that dot goes too
+        const edge = !out[q] && ((x > 0 && out[q - 1] === 1) || (x < w - 1 && out[q + 1] === 1) || (y > 0 && out[q - w] === 1) || (y < h - 1 && out[q + w] === 1));
+        const a = out[q] || edge ? 0 : 255; if (a) kept++;
+        d[q * 4] = d[q * 4 + 1] = d[q * 4 + 2] = 255; d[q * 4 + 3] = a;
+      }
+      // nothing or nearly everything cut away: this isn't a room on a plain ground, so it is shown as it is
+      if (kept < w * h * 0.04 || kept > w * h * 0.97) return null;
+      g.putImageData(im, 0, 0); return o;
+    } catch (e) { return null; }
+  }
+
+  paint(t) {
+    const cur = this.cur, old = this._old; this._old = null;
+    if (cur && cur.mask === undefined) { cur.mask = cur.day ? this.maskOf(cur.day) : null; this.el.pic.classList.toggle("raw", !cur.mask); }
+    const moving = super.paint(t); this._old = old;
+    const g = this._g, cv = this.el.cv; if (!g || !cv.width) return moving;
+    if (cur?.mask) { g.globalCompositeOperation = "destination-in"; g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.drawImage(cur.mask, 0, 0, cv.width, cv.height); g.globalCompositeOperation = "source-over"; }
+    if (old && this._fade > 0) { g.globalAlpha = Math.max(0, Math.min(1, this._fade)); g.drawImage(old, 0, 0, cv.width, cv.height); g.globalAlpha = 1; }
+    return moving;
+  }
+
+  // a small picture of every room, made one after another; the big pictures of other rooms are let go again
+  async thumbs() {
+    if (this._thumbBusy || !this._tour) return; this._thumbBusy = true;
+    const tok = (this._thumbTok ||= 1); this._thumbs ||= new Map();
+    try {
+      for (const r of this.rooms()) {
+        if (tok !== this._thumbTok) break; if (this._thumbs.has(r.id)) continue;
+        const k = BOX_ID(r.id), key = `box-${k}`, had = this._pics?.has(key), pic = await this.picture(key);
+        if (tok !== this._thumbTok) break;
+        let th = null;
+        if (pic) { try { th = document.createElement("canvas"); th.width = 208; th.height = 156; const g = th.getContext("2d"); g.drawImage(pic.img, 0, 0, 208, 156); const m = this.maskOf(pic.img); if (m) { g.globalCompositeOperation = "destination-in"; g.drawImage(m, 0, 0, 208, 156); } } catch (e) { th = null; } }
+        this._thumbs.set(r.id, th);
+        if (!had && r.id !== this._shown && this._pics?.get(key)) { const v = this._pics.get(key); this._pics.delete(key); v.then((x) => x && URL.revokeObjectURL(x.url)); }
+        this._chipSig = this._homeSig = null; if (this.el) { this.drawChips(); this.drawHome(); }
+      }
+    } finally { this._thumbBusy = false; }
+  }
+  thumbInto(el, id) {
+    const src = this._thumbs?.get(id);
+    if (!src) { el.innerHTML = '<ha-icon icon="mdi:floor-plan"></ha-icon>'; return; }
+    try { const cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); el.appendChild(cv); } catch (e) { el.innerHTML = '<ha-icon icon="mdi:floor-plan"></ha-icon>'; }
+  }
+
+  // how many things are on in a room (sensors that only measure don't count)
+  count(room) {
+    const S = this._hass.states; let n = 0;
+    for (const d of this.inRoom(room)) { const k = this.kind(d), dom = d.entity.split(".")[0]; if (dom === "sensor" || dom === "binary_sensor" || dom === "camera" || k === "curtain" || k === "lock") continue; if (this.on(S[d.entity])) n++; }
+    return n;
+  }
+
+  drawChips() {
+    if (!this.el) return;
+    if (!this.pics) return super.drawChips();
+    const c = this._config, rooms = this.rooms(); this.el.chips.className = "chips pics";
+    const sig = JSON.stringify([this._shown, c.show_chips, rooms.map((r) => [r.id, r.name, this.count(r), this._thumbs?.has(r.id) ? 1 : 0])]);
+    if (sig === this._chipSig) return; this._chipSig = sig;
+    const keep = this.el.chips.scrollLeft; this.el.chips.innerHTML = "";
+    if (c.show_chips === false || rooms.length < 2) return;
+    for (const r of rooms) {
+      const b = document.createElement("button"), n = this.count(r); b.type = "button"; if (r.id === this._shown) b.className = "cur";
+      b.innerHTML = '<span class="th"></span><span class="nm"></span><i class="n"></i>';
+      this.thumbInto(b.firstElementChild, r.id); b.children[1].textContent = this.say(r.name || "Room"); b.children[2].textContent = String(n); b.children[2].hidden = !n;
+      b.addEventListener("click", (e) => { e.stopPropagation(); this.vibrate(); this.pick(r.id); });
+      this.el.chips.appendChild(b);
+    }
+    this.el.chips.scrollLeft = keep;
+    const cur = this.el.chips.querySelector(".cur"); try { if (cur && keep === 0) this.el.chips.scrollLeft = Math.max(0, cur.offsetLeft - 16); } catch (e) { /* not laid out yet */ }
+    RoostLang.apply(this);
+  }
+
+  drawHome() {
+    if (!this.el) return;
+    const rooms = this.rooms(), open = !!this._home && this._config.show_home !== false;
+    this.el.home.hidden = !open; this.el.pic.hidden = open; this.el.chips.hidden = open; this.el.all.classList.toggle("cur", open); this.el.all.setAttribute("aria-pressed", open ? "true" : "false");
+    this.el.all.setAttribute("aria-label", open ? "Back to the room" : "All rooms");
+    if (!open) { this._homeSig = null; return; }
+    const sig = JSON.stringify(rooms.map((r) => [r.id, r.name, this.count(r), this._thumbs?.has(r.id) ? 1 : 0]));
+    if (sig === this._homeSig) return; this._homeSig = sig;
+    this.el.home.innerHTML = "";
+    for (const r of rooms) {
+      const b = document.createElement("button"), n = this.count(r); b.type = "button"; if (n) b.className = "on";
+      b.innerHTML = '<i class="n"></i><span class="th"></span><span class="nm"></span>';
+      b.children[0].textContent = n ? String(n) : this.say("Off"); b.children[0].classList.toggle("off", !n);
+      this.thumbInto(b.children[1], r.id); b.children[2].textContent = this.say(r.name || "Room");
+      b.addEventListener("click", (e) => { e.stopPropagation(); this.vibrate(); this._picked = Date.now() + 120000; this.show(r.id); });
+      this.el.home.appendChild(b);
+    }
+  }
+
+  // the room's own temperature and humidity: a sensor placed in it, or what its AC measures
+  envOf(room) {
+    const S = this._hass.states, num = (v, u) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? `${Number(v).toFixed(1).replace(/\.0$/, "")}${u}` : "");
+    let t = "", h = "";
+    for (const d of this.inRoom(room)) {
+      const st = S[d.entity]; if (!st || UNAVAILABLE.includes(st.state)) continue; const a = st.attributes || {}, dom = d.entity.split(".")[0];
+      if (dom === "sensor" && a.device_class === "temperature" && !t) t = num(st.state, "°");
+      else if (dom === "sensor" && a.device_class === "humidity" && !h) h = num(st.state, "%");
+    }
+    for (const d of this.inRoom(room)) {
+      const st = S[d.entity]; if (!st || d.entity.split(".")[0] !== "climate") continue; const a = st.attributes || {};
+      if (!t) t = num(a.current_temperature, "°"); if (!h) h = num(a.current_humidity, "%");
+    }
+    return [t, h];
+  }
+
+  // a device in a few words, and the short value its button shows
+  words(d, st) {
+    if (!st || UNAVAILABLE.includes(st.state)) return ["Not available", ""];
+    const k = this.kind(d), a = st.attributes || {}, on = this.on(st), dom = d.entity.split(".")[0], dc = a.device_class || "", pct = (v, max) => `${Math.round((Math.max(0, Math.min(max, fin(v))) / max) * 100)}%`;
+    if (dom === "sensor") { const n = Number(st.state); return [Number.isFinite(n) ? `${n.toFixed(1).replace(/\.0$/, "")}${a.unit_of_measurement ? ` ${String(a.unit_of_measurement).slice(0, 8)}` : ""}` : String(st.state).slice(0, 24), ""]; }
+    if (k === "light") { const v = on && a.brightness != null ? pct(a.brightness, 255) : ""; return [on ? (v ? `On · ${v}` : "On") : "Off", v]; }
+    if (k === "ac") { const v = on && Number.isFinite(Number(a.temperature)) && a.temperature !== null ? `${Number(a.temperature).toFixed(1).replace(/\.0$/, "")}°` : ""; return [on ? (v ? `On · ${v}` : "On") : "Off", v]; }
+    if (k === "curtain" || dom === "cover") { const v = on && a.current_position != null ? pct(a.current_position, 100) : ""; return [on ? (v ? `Open · ${v}` : "Open") : "Closed", v]; }
+    if (dom === "media_player") return [st.state === "playing" ? "Playing" : on ? "On" : "Off", ""];
+    if (k === "lock" || dom === "lock") return [st.state === "locked" ? "Locked" : "Unlocked", ""];
+    if (/^(motion|occupancy|presence|moving)$/.test(dc)) return [on ? "Movement" : "Clear", ""];
+    if (dom === "binary_sensor") return [/^(door|window|garage_door|opening)$/.test(dc) ? (on ? "Open" : "Closed") : on ? "On" : "Off", ""];
+    if (k === "vacuum") return [["cleaning", "returning"].includes(st.state) ? "Vacuum cleaning" : "Off", ""];
+    return [on ? "On" : "Off", ""];
+  }
+
+  buildHot() {
+    super.buildHot();
+    // a swipe that began on a button is not a tap
+    this.el.hot.querySelectorAll(".dv").forEach((b) => { b.insertAdjacentHTML("beforeend", '<span class="vl"></span>'); b.addEventListener("click", (e) => { if (Date.now() - (this._swiped || 0) < 400) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); });
+    this._listSig = null;
+  }
+
+  drawList() {
+    const cur = this.cur, list = this.el.list, open = !!cur && !this._home && this._config.show_list !== false;
+    list.hidden = !open; if (!open) return;
+    const sig = JSON.stringify([cur.room.id, cur.devices.map((d) => [d.id, d.entity])]);
+    if (sig !== this._listSig) {
+      this._listSig = sig; list.innerHTML = ""; this.rows = new Map();
+      for (const d of cur.devices) {
+        if (!d.entity) continue;
+        const b = document.createElement("button"); b.type = "button"; b.className = "row";
+        b.innerHTML = '<span class="rb"><ha-icon></ha-icon></span><span class="rt"><b></b><span></span></span>';
+        this.press(b, () => this.tap(d), () => this.moreInfo(d.entity));
+        list.appendChild(b); this.rows.set(d.id, b);
+      }
+    }
+  }
+
+  drawQuick() {
+    const q = this.el.quick, c = this._config, cur = this.cur, can = !!(c.follow || c.follow_motion), open = !!cur && !this._home && c.show_quick !== false;
+    q.hidden = !open; if (!open) return;
+    const sig = JSON.stringify([can, !!this._followOff]);
+    if (sig === this._quickSig && q.childElementCount) return; this._quickSig = sig;
+    q.innerHTML = `<button type="button" data-q="off"><ha-icon icon="mdi:power"></ha-icon><span>All off</span></button><button type="button" data-q="eve"><ha-icon icon="mdi:weather-night"></ha-icon><span>Evening</span></button>${can ? `<button type="button" data-q="fl" class="${this._followOff ? "" : "cur"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon><span>${this._followOff ? "Follow me" : "Following you"}</span></button>` : ""}`;
+    q.querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); this.quick(b.dataset.q); }));
+    RoostLang.apply(this);
+  }
+
+  quick(what) {
+    const cur = this.cur; if (!cur) return; this.vibrate();
+    const S = this._hass.states, ids = (test) => [...new Set(this.inRoom(cur.room).map((d) => d.entity).filter((id) => S[id] && !UNAVAILABLE.includes(S[id].state) && test(id.split(".")[0], id)))];
+    if (what === "fl") { this._followOff = !this._followOff; this._picked = 0; return this.sync(); }
+    if (what === "off") { const on = ids((dom, id) => PLUS_OFF.includes(dom) && this.on(S[id])); if (on.length) this.call("homeassistant", "turn_off", { entity_id: on }); return; }
+    const ev = String(this._config.evening || "");
+    if (/^(scene|script)\.[a-z0-9_]+$/.test(ev)) return this.call(ev.split(".")[0], "turn_on", { entity_id: ev });
+    const lamps = ids((dom) => dom === "light"), covers = ids((dom, id) => dom === "cover" && /^(curtain|blind|shade|shutter|)$/.test(S[id].attributes?.device_class || ""));
+    if (lamps.length) this.call("light", "turn_on", { entity_id: lamps });
+    if (covers.length) this.call("cover", "close_cover", { entity_id: covers });
+  }
+
+  sync() {
+    if (!this.el || !this._tour || this._state !== "ok") return;
+    super.sync();
+    const cur = this.cur, c = this._config, S = this._hass.states, home = !!this._home && c.show_home !== false;
+    this.drawHome(); this.drawQuick(); if (cur) this.drawList(); else this.el.list.hidden = true;
+    const tb = this.el.top.firstElementChild, ts = this.el.top.lastElementChild;
+    if (home) {
+      let n = 0, m = 0; for (const r of this.rooms()) { const k = this.count(r); if (k) { n += k; m++; } }
+      const title = this.say("Whole home"), line = this.say(n ? `${n} on · ${m} ${m === 1 ? "room" : "rooms"}` : "Everything is off");
+      if (tb.textContent !== title) tb.textContent = title; if (ts.textContent !== line) ts.textContent = line;
+    }
+    const [t, h] = cur && !home && c.show_env !== false ? this.envOf(cur.room) : ["", ""];
+    this.el.env.hidden = !t && !h;
+    if (t || h) { const eb = this.el.env.children[1], es = this.el.env.children[2]; if (eb.textContent !== (t || h)) eb.textContent = t || h; if (es.textContent !== (t ? h : "")) es.textContent = t ? h : ""; }
+    if (!cur) return;
+    for (const d of cur.devices) {
+      if (!d.entity) continue;
+      const st = S[d.entity], on = this.on(st), k = this.kind(d), a = st?.attributes || {}, [word, val] = this.words(d, st), col = TOUR_COLOURS[k] || ACTIVE[1];
+      const vl = this.hs?.get(d.id)?.querySelector(".vl"), shown = c.show_values === false ? "" : val; if (vl && vl.textContent !== shown) vl.textContent = shown;
+      const row = this.rows?.get(d.id); if (!row) continue;
+      row.classList.toggle("on", on); row.style.setProperty("--c", col);
+      const icon = k === "light" ? (on ? "mdi:lightbulb-on" : "mdi:lightbulb-outline") : k === "curtain" ? (on ? "mdi:curtains" : "mdi:curtains-closed") : TOUR_ICONS[k] || "mdi:circle-medium";
+      const ic = row.querySelector("ha-icon"); if (ic.getAttribute("icon") !== icon) ic.setAttribute("icon", icon);
+      const nm = row.querySelector(".rt b"), sw = row.querySelector(".rt span"), name = String(d.name || a.friendly_name || d.entity), said = this.say(word);
+      if (nm.textContent !== name) nm.textContent = name; if (sw.textContent !== said) sw.textContent = said;
+    }
   }
 }
 
@@ -19505,6 +19933,7 @@ const CARDS = [
   ["roost-now", RoostNow, "Roost Now", "What matters right now, most urgent first: the alarm, a leak, the doorbell, the next prayer or iftar, a door open in the heat, lights left on. One calm line when all is well."],
   ["roost-tour", RoostTour, "Roost Home Tour", "Your home as realistic pictures from Roost Atelier: the whole floor and every room in 360°. Tap a room to step in; tap a light, AC, curtain or TV to see it in 3D beside the picture with all its controls."],
   ["roost-atelier-rooms", RoostAtelierRooms, "Roost Atelier Rooms", "Every room as a little model from Roost Atelier: the real lamps glow when they are on, the AC blows, the fan turns. Tap anything to switch it, and let the card follow you from room to room."],
+  ["roost-atelier-rooms-plus", RoostAtelierRoomsPlus, "Roost Atelier Rooms+", "Roost Atelier Rooms with more: each room stands on a clean card with its temperature, quick buttons, a list of its devices, small pictures of the other rooms and the whole home at a glance."],
   ["roost-3d-home", RoostHome3d, "Roost 3D Home", "Your home from Roost Atelier: what is going on, the live 3D view and realistic photos of every room."],
   ["roost-fullscreen", RoostFullscreen, "Roost Full Screen", "Full screen without Home Assistant's top bar and sidebar: by itself, or as a button that maximizes and minimizes."],
 ];

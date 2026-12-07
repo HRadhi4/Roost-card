@@ -748,6 +748,52 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   chips[2].click(); await new Promise((r) => setTimeout(r, 20));
   if (!el.shadowRoot.querySelectorAll(".chips button")[2].classList.contains("cur")) { fails++; console.error("FAIL Atelier rooms: tapping a room goes to it"); }
   el.remove();
+  // the other ways to lay out the room buttons
+  const big = () => tour({ "box-r1": 1, "box-r2": 1 });
+  el = await make(big, { tab_style: "row" });
+  if (!el.shadowRoot.querySelector(".chips.row") || el.shadowRoot.querySelectorAll(".chips button").length !== 2) { fails++; console.error("FAIL Atelier rooms: one line of room buttons"); }
+  el.remove();
+  el = await make(big, { tab_style: "list" });
+  if (el.shadowRoot.querySelectorAll(".chips .nav button").length !== 3 || el.shadowRoot.querySelector(".rl")) { fails++; console.error("FAIL Atelier rooms: the room list starts closed, with a back and a next button"); }
+  el.shadowRoot.querySelector(".chips [data-o]").click();
+  if (el.shadowRoot.querySelectorAll(".rl button").length !== 2 || el.shadowRoot.querySelector(".rl img")) { fails++; console.error("FAIL Atelier rooms: the room list opens with every room, names as text"); }
+  el.shadowRoot.querySelector('.chips [data-s="1"]').click(); await new Promise((r) => setTimeout(r, 20));
+  if (!/Kitchen/.test(el.shadowRoot.querySelector(".chips .mid")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: the next button goes to the next room"); }
+  el.remove();
+  const two = () => ({ version: 1, id: "home1", name: "Home", floors: [{ index: 0, name: "", rooms: [{ id: "r1", name: "Living room", pts: [[0, 0], [4, 0], [4, 4], [0, 4]] }, { id: "r2", name: "Master bath", pts: [[4, 0], [8, 0], [8, 4], [4, 4]] }, { id: "r3", name: "Bedroom", pts: [[8, 0], [9, 0], [9, 4], [8, 4]] }], devices: [], pictures: { "box-r1": 1, "box-r2": 1, "box-r3": 1 } }] });
+  el = await make(two, { tab_style: "groups" });
+  const seg = [...el.shadowRoot.querySelectorAll(".seg button")].map((b) => b.textContent);
+  if (seg.join() !== "Living,Bedrooms,Baths" || el.shadowRoot.querySelectorAll(".grp button").length !== 1) { fails++; console.error("FAIL Atelier rooms: rooms sorted into groups", seg.join()); }
+  el.shadowRoot.querySelectorAll(".seg button")[2].click();
+  if (!/Master bath/.test(el.shadowRoot.querySelector(".grp")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: a group shows its own rooms"); }
+  el.remove();
+  // sizes stay inside their limits whatever is typed
+  el = await make(big, { button_size: 9999, picture_height: "<b>", max_width: -5, zoom: "x" });
+  const zs = el.sizes();
+  if (zs.bs !== 1.8 || zs.ph !== 0 || zs.mw !== 0 || zs.zoom !== 1) { fails++; console.error("FAIL Atelier rooms: sizes kept inside limits", JSON.stringify(zs)); }
+  el.remove();
+  // Roost Atelier Rooms+: the room's name on the card, quick buttons, a list of devices and a small button per room
+  const mk = async (answer, cfg = {}, states = {}) => {
+    const h = hass(false); h.states = { ...h.states, ...states }; h.connection = { ...h.connection, sendMessagePromise: answer, subscribeMessage: async () => () => {} }; h.fetchWithAuth = async () => ({ ok: false });
+    const e2 = document.createElement("roost-atelier-rooms-plus"); e2.setConfig(cfg); document.body.appendChild(e2); e2.hass = h;
+    await new Promise((r) => setTimeout(r, 20)); return e2;
+  };
+  el = await mk(async () => { throw new Error("unknown command"); });
+  if (!/Install Roost Atelier/.test(el.shadowRoot.textContent)) { fails++; console.error("FAIL Atelier rooms+: no note without Roost Atelier"); }
+  el.remove();
+  el = await mk(big);
+  if (el.shadowRoot.querySelectorAll(".chips.pics button").length !== 2 || el.shadowRoot.querySelector(".chips img")) { fails++; console.error("FAIL Atelier rooms+: a small button per room"); }
+  if (!/Living <img/.test(el.shadowRoot.querySelector(".chips .nm")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms+: a room name is shown as text"); }
+  el.shadowRoot.querySelector(".all").click();
+  if (el.shadowRoot.querySelector(".home").hidden || el.shadowRoot.querySelectorAll(".home button").length !== 2 || !el.shadowRoot.querySelector(".pic").hidden) { fails++; console.error("FAIL Atelier rooms+: the whole home shows every room"); }
+  el.shadowRoot.querySelectorAll(".home button")[1].click(); await new Promise((r) => setTimeout(r, 20));
+  if (!el.shadowRoot.querySelector(".home").hidden || el._shown !== "r2") { fails++; console.error("FAIL Atelier rooms+: tapping a room in the whole home opens it"); }
+  el.remove();
+  el = await mk(big, { tab_style: "row", show_home: false });
+  if (!el.shadowRoot.querySelector(".chips.row") || !el.shadowRoot.querySelector(".all").hidden) { fails++; console.error("FAIL Atelier rooms+: the other room buttons and no whole-home button"); }
+  if (JSON.stringify(el.words({ entity: "light.x", kind: "light" }, { state: "on", attributes: { brightness: 153 } })) !== '["On · 60%","60%"]') { fails++; console.error("FAIL Atelier rooms+: a lamp's words and value"); }
+  if (el.words({ entity: "sensor.x" }, { state: "<b>", attributes: {} })[0] !== "<b>" || el.words({ entity: "light.x" }, undefined)[0] !== "Not available") { fails++; console.error("FAIL Atelier rooms+: odd states"); }
+  el.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 80} checks passed`);
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 98} checks passed`);
 process.exit(fails ? 1 : 0);

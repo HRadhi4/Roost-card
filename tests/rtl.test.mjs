@@ -43,7 +43,9 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
     /bub\.style\.left = `\$\{Math\.max\(r\.left/, /let pc = fill \? parseFloat/, // the value bubble sits above the finger wherever it is; the value it shows is read from the bar itself (and flipped for right-to-left when it has to be worked out)
     // Roost Photos: where a swipe started, how far it went, and which side was tapped; next and back are turned round in Arabic (flip and rtl())
     /d = \{ x: e\.clientX, y: e\.clientY, id: e\.pointerId/, /const dx = e\.clientX - g\.x, dy/, /left = e\.clientX - b\.left < b\.width \/ 3/, /Math\.abs\(e\.clientX - d\.x\) > 10/,
-    /this\._x0 = e\.clientX; this\._held/, /Math\.abs\(e\.clientX - this\._x0\) > 12/, /const dx = e\.clientX - this\._x0; this\._x0 = null/];
+    /this\._x0 = e\.clientX; this\._held/, /Math\.abs\(e\.clientX - this\._x0\) > 12/, /const dx = e\.clientX - this\._x0; this\._x0 = null/,
+    // Roost Atelier Rooms+: a sideways swipe on the picture goes to the next room; which way is next is turned round in Arabic on the line after
+    /pic\.addEventListener\("pointerdown", \(e\) => \{ x0 = e\.clientX/, /const dx = e\.clientX - x0, dy = e\.clientY - y0; x0 = null/];
   const bad = [];
   lines.forEach((l, i) => { if (/clientX/.test(l) && !/rtlX\(/.test(l) && !allowed.some((r) => r.test(l))) bad.push(i + 1); });
   check(2, !bad.length, `a finger read without rtlX() on line ${bad.join(", ")}: a slider must use rtlX(el, x); anything else (a dial, a swipe, a 360° view) goes in this test's list with its reason`);
@@ -64,7 +66,9 @@ check(5, /rtlX\(box, 0\) === 1 \? dx > 0 : dx < 0/.test(src), "swiping between r
   // which rises clockwise); a media player's previous / play / next (the same everywhere)
   const ok = [/\.bar\{\/\*ltr\*\/\$\{pos\}/, /\.pad \.(k|k:active|up|ok)\{\/\*ltr\*\//, /\.ctl\{\/\*ltr\*\/direction:ltr;display:grid;grid-template-columns:1fr auto 1fr/, /\.ctl\{\/\*ltr\*\/direction:ltr;display:flex;justify-content:center;gap:14px\}/,
     // the task bar: "left side" and "right side" are the sides the person chose, so they stay those sides
-    /^\s*(nav\.(panel|dock|phone|left|right|sl|sr)|\.tray\.(fl|strip)|\.hnd\.(bottom|top|left|right)|\.toast)[^{]*\{\/\*ltr\*\//];
+    /^\s*(nav\.(panel|dock|phone|left|right|sl|sr)|\.tray\.(fl|strip)|\.hnd\.(bottom|top|left|right)|\.toast)[^{]*\{\/\*ltr\*\//,
+    // Roost Atelier Rooms: a device's button stands on its device in the picture, the same place in every language
+    /^\s*\.dv\{\/\*ltr\*\/all:unset;position:absolute;left:var\(--x\)/];
   const bad = [];
   lines.forEach((l, i) => { if (/\/\*ltr\*\//.test(l) && !ok.some((r) => r.test(l))) bad.push(i + 1); });
   check(6, !bad.length, `kept left-to-right without a listed reason on line ${bad.join(", ")}`);
