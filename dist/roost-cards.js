@@ -18468,10 +18468,17 @@ class RoostAtelierRoomsPlus extends RoostAtelierRooms {
     if (!this.el) return;
     if (!this.pics) return super.drawChips();
     const c = this._config, rooms = this.rooms(); this.el.chips.className = "chips pics";
-    const sig = JSON.stringify([this._shown, c.show_chips, rooms.map((r) => [r.id, r.name, this.count(r), this._thumbs?.has(r.id) ? 1 : 0])]);
+    const sig = JSON.stringify([this._shown, c.show_chips, !!this._followOff, c.show_quick, rooms.map((r) => [r.id, r.name, this.count(r), this._thumbs?.has(r.id) ? 1 : 0])]);
     if (sig === this._chipSig) return; this._chipSig = sig;
     const keep = this.el.chips.scrollLeft; this.el.chips.innerHTML = "";
     if (c.show_chips === false || rooms.length < 2) return;
+    // with the quick buttons hidden, Follow me keeps a place at the start of the row
+    if ((c.follow || c.follow_motion) && c.show_quick === false) {
+      const b = document.createElement("button"); b.type = "button"; b.className = this._followOff ? "" : "cur"; b.setAttribute("aria-pressed", this._followOff ? "false" : "true");
+      b.innerHTML = '<span class="th"><ha-icon icon="mdi:walk"></ha-icon></span><span class="nm"></span>'; b.lastElementChild.textContent = this._followOff ? "Follow me" : "Following you";
+      b.addEventListener("click", (e) => { e.stopPropagation(); this.vibrate(); this._followOff = !this._followOff; this._picked = 0; this._chipSig = null; this.sync(); });
+      this.el.chips.appendChild(b);
+    }
     for (const r of rooms) {
       const b = document.createElement("button"), n = this.count(r); b.type = "button"; if (r.id === this._shown) b.className = "cur";
       b.innerHTML = '<span class="th"></span><span class="nm"></span><i class="n"></i>';
