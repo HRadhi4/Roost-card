@@ -33,6 +33,7 @@ show_status: true      # what is on, in words
 show_chips: true       # room buttons under the picture
 show_buttons: true     # a round button on every device
 show_motion: true      # air, fan, TV and door movement
+show_clean: true       # a Clean this room button when there is a robot vacuum
 tab_style: wrap        # room buttons: wrap, row (one sliding line), groups or list
 picture_height: 0      # px, 0 = follows the card's width
 zoom: 100              # how big the room is drawn, 60 to 200 %

@@ -60,3 +60,10 @@ A **Following you** button appears next to the room buttons. Tap it to stop or s
 - **Size:** the height of the picture, how big the room is drawn, the size of the device buttons and of the room buttons, and the widest the card gets.
 
 Want more around the picture? See [Roost Atelier Rooms+](23-atelier-rooms-plus.md).
+
+## The robot vacuum
+
+Place your robot vacuum in Roost Atelier (Devices, Robot vacuum) where its dock stands, and make the room pictures again. The card then shows **Clean this room**. Tap it and the robot is sent to the Home Assistant area that has the same name as the room, and you watch it drive across the room in the picture. Tap again to send it back to its dock.
+
+For this, Home Assistant must know which of the robot's rooms is which area: open the robot's entity, press the cogwheel, and choose **Map vacuum segments to areas**. This needs Home Assistant 2026.3 or newer and a robot that supports cleaning by room. Without it, the button opens the robot's own controls instead.
+

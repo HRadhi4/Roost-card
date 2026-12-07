@@ -793,7 +793,22 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (!el.shadowRoot.querySelector(".chips.row") || !el.shadowRoot.querySelector(".all").hidden) { fails++; console.error("FAIL Atelier rooms+: the other room buttons and no whole-home button"); }
   if (JSON.stringify(el.words({ entity: "light.x", kind: "light" }, { state: "on", attributes: { brightness: 153 } })) !== '["On · 60%","60%"]') { fails++; console.error("FAIL Atelier rooms+: a lamp's words and value"); }
   if (el.words({ entity: "sensor.x" }, { state: "<b>", attributes: {} })[0] !== "<b>" || el.words({ entity: "light.x" }, undefined)[0] !== "Not available") { fails++; console.error("FAIL Atelier rooms+: odd states"); }
+  // what the Atelier writes about shapes and the floor is checked before it is drawn with
+  if (el.spot([0.5, "x"], 100, 100) || el.spot([9, 9], 100, 100) || el.quad([0, 0, 1, 0, 1, 1], 100, 100) || JSON.stringify(el.spot([0.5, 0.25], 200, 100)) !== "[100,25]") { fails++; console.error("FAIL Atelier rooms: odd shapes are refused"); }
+  const okFloor = { o: [0.2, 0.5], u: [0.6, 0.7], v: [0.4, 0.3], w: 4, d: 3, gw: 3, gh: 2, grid: "111101" };
+  if (el.floorOf({ ...okFloor, grid: "11<1" }) || el.floorOf({ ...okFloor, gw: 999 }) || el.floorOf(null) || el.floorOf(okFloor)?.path.length !== 5) { fails++; console.error("FAIL Atelier rooms: the floor for the robot vacuum"); }
+  if (el.cleanState() !== null || el.shadowRoot.querySelector(".vac")) { fails++; console.error("FAIL Atelier rooms+: no Clean button without a robot vacuum"); }
+  el.remove();
+  // with a robot vacuum in the home there is a Clean this room button; without a matching area it says so and opens the robot's controls
+  const vacHome = () => { const tt = tour({ "box-r1": 1, "box-r2": 1 }); tt.floors[0].devices.push({ id: "v1", kind: "vacuum", entity: "vacuum.robo", x: 1, y: 1 }); return tt; };
+  el = await make(vacHome);
+  el._hass.states["vacuum.robo"] = { entity_id: "vacuum.robo", state: "docked", attributes: {} };
+  el.cur = { room: el.rooms()[0], devices: [], glows: new Map(), lv: new Map(), tint: new Map(), eve_: { cur: 0, to: 0 } }; el.sync();
+  const vb = el.shadowRoot.querySelector(".vac");
+  if (!vb || vb.hidden || !/Clean this room/.test(vb.textContent)) { fails++; console.error("FAIL Atelier rooms: a Clean this room button with a robot vacuum"); }
+  let opened = null; el.moreInfo = (id) => { opened = id; }; await el.cleanRoom(el.rooms()[0]);
+  if (opened !== "vacuum.robo" || !/No area/.test(el.shadowRoot.querySelector(".say")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: no matching area is said plainly"); }
   el.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 98} checks passed`);
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 104} checks passed`);
 process.exit(fails ? 1 : 0);

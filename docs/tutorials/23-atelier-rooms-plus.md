@@ -48,3 +48,10 @@ Under **Around the picture**, turn off what you do not want: the temperature, th
 ## Full screen
 
 The full screen chip from Roost Cards hides Home Assistant's top bar and sidebar. Tap it again and they come back.
+
+## The robot vacuum
+
+Place your robot vacuum in Roost Atelier (Devices, Robot vacuum) where its dock stands, and make the room pictures again. The card then shows **Clean this room**. Tap it and the robot is sent to the Home Assistant area that has the same name as the room, and you watch it drive across the room in the picture. Tap again to send it back to its dock.
+
+For this, Home Assistant must know which of the robot's rooms is which area: open the robot's entity, press the cogwheel, and choose **Map vacuum segments to areas**. This needs Home Assistant 2026.3 or newer and a robot that supports cleaning by room. Without it, the button opens the robot's own controls instead.
+

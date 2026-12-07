@@ -14574,7 +14574,7 @@ class RoostCamera extends RoostBase {
 // Words are looked up in one list per language; your own device names stay as you wrote them.
 const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty morning": "صباح ضبابي","The living room": "غرفة الجلوس","In the garden": "في الحديقة","The coffee corner": "ركن القهوة","The guest room": "غرفة الضيوف","Photos": "الصور","Previous photo": "الصورة السابقة","Next photo": "الصورة التالية","Paused": "متوقف مؤقتاً","Loading the photos": "جارٍ تحميل الصور","No photos in that folder yet": "لا توجد صور في هذا المجلد بعد","Pick a photo in the card's settings: every photo in its folder is shown": "اختر صورة من إعدادات البطاقة: تُعرض كل الصور في مجلدها","Choose picture or camera devices in the card's settings": "اختر أجهزة الصور أو الكاميرات من إعدادات البطاقة","That folder could not be opened. Pick a photo in it again in the card's settings.": "تعذّر فتح هذا المجلد. اختر صورة فيه مرة أخرى من إعدادات البطاقة.", "Automatic": "تلقائي", "Day": "النهار", "Evening": "المساء", "Morning": "الصباح", "Door": "الباب", "Lights": "الأضواء", "Water": "الماء", "House": "البيت", "Back": "رجوع", "smart": "ذكي", "Sun": "الشمس", "Sleep": "النوم", "Bins": "الحاويات", "Internet": "الإنترنت", "Fridge": "الثلاجة", "Freezer": "المجمّد", "House mode": "وضع البيت", "Batteries": "البطاريات", "Medicine": "الدواء", "Timeline": "سجل الأحداث", "Family": "العائلة", "Activity": "النشاط", "Pool": "المسبح", "Printer": "الطابعة", "Water tank": "خزان الماء", "Energy now": "الطاقة الآن", "Above": "فوق", "Forward": "للأمام", "Day length": "طول النهار", "Daylight left": "المتبقي من النهار", "Than yesterday": "عن الأمس", "of sleep until the alarm": "من النوم حتى المنبّه", "No rain expected": "لا مطر متوقّع", "Needs water": "يحتاج ماء", "Thirsty": "عطشان", "Tap: details": "اضغط: التفاصيل", "Tap: off": "اضغط: إطفاء", "Tap: on": "اضغط: تشغيل", "Hold: more": "اضغط مطولاً: المزيد", "Tap twice: unlock": "اضغط مرتين: فتح القفل", "Tap twice: open": "اضغط مرتين: فتح", "Tap twice: clean": "اضغط مرتين: تنظيف", "Swipe: send home": "اسحب: العودة للقاعدة", "No one rang": "لم يرنّ أحد", "Unlock the door": "افتح قفل الباب", "No location yet": "لا موقع بعد", "No batteries found": "لم يُعثر على بطاريات", "Batteries show up here by themselves once a device reports one.": "تظهر البطاريات هنا تلقائياً عندما يبلّغ جهاز عن بطاريته.", "Turn the dial or tap the fan": "أدر القرص أو اضغط المروحة", "Turn on the Grocy sensors in Settings, Devices, Grocy": "فعّل حسّاسات Grocy من الإعدادات، الأجهزة، Grocy", "Right now": "الآن", "Movement now": "حركة الآن", "Selling": "يبيع", "Solar": "الطاقة الشمسية", "Mode": "الوضع", "Sound": "الصوت", "Warmth": "الدفء", "Side": "الجانب", "Front": "الأمام", "Food": "الطعام", "Guests": "الضيوف", "Focus": "تركيز", "Relax": "استرخاء", "VOL": "الصوت", "CH": "القناة", "Fri": "الجمعة", "Sat": "السبت", "Thu": "الخميس", "Wed": "الأربعاء", "Mon": "الاثنين", "Tue": "الثلاثاء", "Black": "أسود", "Cyan": "سماوي", "Magenta": "أرجواني", "Yellow": "أصفر", "Quick freeze": "تجميد سريع", "Eco mode": "وضع التوفير", "Holiday mode": "وضع العطلة", "Night light": "ضوء ليلي", "Lullaby": "تهويدة", "Recycling": "إعادة التدوير", "General": "عامة", "Trees": "الأشجار", "Carbon dioxide": "ثاني أكسيد الكربون", "Carbon monoxide": "أول أكسيد الكربون", "Devices online": "الأجهزة المتصلة", "Ping": "زمن الاستجابة", "Restart the router": "أعد تشغيل الراوتر", "Phone": "الهاتف", "Tablet": "الجهاز اللوحي", "Laptop": "الحاسوب المحمول", "No mode on": "لا وضع مفعّل", "Check the water": "افحص الماء", "pump on": "المضخة تعمل", "missed": "فائتة", "No one at home": "لا أحد في البيت", "today": "اليوم", "tomorrow": "غداً", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد", "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "Backup": "النسخ الاحتياطي", "Backing up": "جارٍ النسخ الاحتياطي", "Backed up just now": "تم النسخ الآن", "Last backup": "آخر نسخة", "No backup yet": "لا توجد نسخة بعد", "Next one in": "النسخة التالية بعد", "Back up now": "انسخ الآن", "Photos": "الصور", "Add your photos in the card's settings": "أضف صورك من إعدادات البطاقة", "Not used yet": "لم يُستخدم بعد", "Mood": "جو", 
   "Armed": "مفعّل", "Alarm!": "إنذار!", "Alarm going off": "الإنذار يرن", "Alarm off, nobody home": "الإنذار مطفأ ولا أحد في المنزل", "Safe": "الأمان", "Comfort": "الراحة", "Who": "من في المنزل",
-  "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك", "Not available": "غير متاح", "Living": "المعيشة", "Bedrooms": "غرف النوم", "Baths": "الحمّامات", "Outside": "الخارج", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Lights on": "تشغيل الأضواء", "Back to the room": "العودة إلى الغرفة",
+  "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك", "Not available": "غير متاح", "Clean this room": "نظّف هذه الغرفة", "Stop cleaning": "أوقف التنظيف", "Going back": "عائد إلى القاعدة", "Cleaning this room": "جارٍ تنظيف هذه الغرفة", "The robot didn't answer": "لم يستجب الروبوت", "This robot can't be sent to one room from here": "لا يمكن إرسال هذا الروبوت إلى غرفة واحدة من هنا", "No area in Home Assistant has this room's name": "لا توجد منطقة في Home Assistant باسم هذه الغرفة", "First match the robot's rooms to your areas in the robot's settings in Home Assistant": "طابق أولاً غرف الروبوت مع مناطقك من إعدادات الروبوت في Home Assistant", "Living": "المعيشة", "Bedrooms": "غرف النوم", "Baths": "الحمّامات", "Outside": "الخارج", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Lights on": "تشغيل الأضواء", "Back to the room": "العودة إلى الغرفة",
   "The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures.": "صور الغرف لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».", "This room's picture isn't made yet. In Roost Atelier, open Section and press Make room pictures.": "صورة هذه الغرفة لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».",
   "Show every room as a little model": "اعرض كل غرفة كمجسّم صغير", "Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.": "ثبّت Roost Atelier (كمستودع مخصص في المتجر)، ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف». هذه البطاقة تعرضها.", "Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.": "افتح Atelier من الشريط الجانبي واختر منزلاً جاهزاً أو ارسم منزلك، ثم افتح «المقطع» واضغط «اصنع صور الغرف».",
   "Whole home": "المنزل كاملاً", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Devices in this room": "أجهزة هذه الغرفة", "Go inside in 360°": "الدخول بزاوية 360°", "See it from above": "مشاهدتها من الأعلى",
@@ -17773,7 +17773,7 @@ const ROOMS_SIZE_FIELDS = { type: "expandable", name: "", title: "Size", icon: "
   { name: "max_width", label: "Widest the card gets (0 = fills its place)", selector: slider(0, 1600, 20, "px") },
 ] };
 class RoostAtelierRooms extends RoostBase {
-  static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, picture_height: 0, zoom: 100, button_size: 100, tab_style: "wrap", tab_size: "medium", max_width: 0, theme: "auto" }; }
+  static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, show_clean: true, picture_height: 0, zoom: 100, button_size: 100, tab_style: "wrap", tab_size: "medium", max_width: 0, theme: "auto" }; }
 
   static getConfigForm() { return { schema: this.fields(), computeLabel }; }
   static fields() {
@@ -17793,6 +17793,7 @@ class RoostAtelierRooms extends RoostBase {
           { name: "show_chips", label: "Room buttons under the picture", selector: { boolean: {} } },
           { name: "show_buttons", label: "A button on every device", selector: { boolean: {} } },
           { name: "show_motion", label: "Things move (air from the AC, a turning fan)", selector: { boolean: {} } },
+          { name: "show_clean", label: "A Clean this room button (with a robot vacuum)", selector: { boolean: {} } },
         ] },
         { type: "expandable", name: "", title: "Tap and hold", schema: [
           { name: "tap", label: "Tapping a device (holding always shows its controls)", selector: pick([["toggle", "Turns it on or off"], ["details", "Shows its controls"]]) },
@@ -17851,6 +17852,18 @@ class RoostAtelierRooms extends RoostBase {
     return [...out].filter(([, v]) => v.length).map(([name, list]) => ({ name, rooms: list }));
   }
   pick(id) { this._picked = Date.now() + 120000; if (id !== this._shown) return this.show(id); if (this._listOpen) { this._listOpen = false; this.drawChips(); } }
+  cleanCss(p, dark) {
+    return `.say{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 14px;border-radius:14px;background:rgba(11,13,23,.82);color:#FFFFFF;font-size:13px;line-height:1.35;text-align:center;pointer-events:none}
+      .vac{all:unset;cursor:pointer;position:absolute;bottom:12px;inset-inline-end:12px;min-height:44px;padding:0 14px;box-sizing:border-box;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#FFFFFF;background:rgba(11,13,23,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);--mdc-icon-size:18px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .vac:active{transform:scale(.95)}.vac.cur{background:${TOUR_COLOURS.vacuum};color:#171A2E}.vac[hidden]{display:none}`;
+  }
+  // the "Clean this room" button: its words and whether the robot is at work in this room
+  cleanState() {
+    const v = this.vacuums()[0], cur = this.cur; if (!v || !cur || this._config.show_clean === false) return null;
+    const st = this._hass.states[v.entity]; if (!st || UNAVAILABLE.includes(st.state)) return null;
+    const busy = ["cleaning", "returning"].includes(st.state) && this.vacuumRoom(v) === cur.room.id;
+    return { busy, text: busy ? (st.state === "returning" ? "Going back" : "Stop cleaning") : "Clean this room" };
+  }
   sizeCss(z) {
     return `:host{display:block${z.mw ? `;max-width:${z.mw}px;margin-inline:auto` : ""}}
       .fit{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(${z.zoom.toFixed(2)})}
@@ -17943,16 +17956,18 @@ class RoostAtelierRooms extends RoostBase {
       .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFFFFF;font-size:14px;line-height:1.5;background:rgba(11,13,23,.45)}
       ${this.tabsCss(p, z, dark)}
       ${this.sizeCss(z)}
+      ${this.cleanCss(p, dark)}
       .note{display:flex;flex-direction:column;gap:8px;padding:20px;font-size:13px;line-height:1.4;color:${p.muted}}
       .note b{font-size:15px;color:${p.text}}.note a{color:${ACTIVE[1]};font-weight:600}
     </style>
     <div class="card">${st === "missing" ? `<div class="note"><b>Show every room as a little model</b>Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.<a href="https://github.com/HRadhi4/Roost-Atelier" target="_blank" rel="noopener">How to install</a></div>`
       : st === "empty" ? `<div class="note"><b>Draw your home first</b>Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.</div>`
-      : `<div class="pic" data-noswipe><div class="fit"><canvas></canvas><div class="hot"></div></div><div class="top"><b></b><span></span></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div><div class="chips"></div>`}</div>`;
+      : `<div class="pic" data-noswipe><div class="fit"><canvas></canvas><div class="hot"></div></div><button class="vac" type="button" hidden><ha-icon icon="mdi:robot-vacuum"></ha-icon><span></span></button><div class="top"><b></b><span></span></div>${st === "ok" ? "" : '<div class="msg">Loading</div>'}</div><div class="chips"></div>`}</div>`;
     const pic = this.shadowRoot.querySelector(".pic");
     this._ro?.disconnect(); this._ro = null; this._io?.disconnect(); this._io = null; this._g = null;
     if (!pic) { this.el = null; RoostLang.apply(this); return; }
-    this.el = { pic, cv: pic.querySelector("canvas"), hot: pic.querySelector(".hot"), top: pic.querySelector(".top"), chips: this.shadowRoot.querySelector(".chips") };
+    this.el = { pic, cv: pic.querySelector("canvas"), hot: pic.querySelector(".hot"), top: pic.querySelector(".top"), chips: this.shadowRoot.querySelector(".chips"), vac: pic.querySelector(".vac") };
+    this.el.vac?.addEventListener("click", (e) => { e.stopPropagation(); if (this.cur) this.cleanRoom(this.cur.room); });
     this.el.top.hidden = true;
     this._seen = true;
     if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => { this.size(); this.kick(); }); this._ro.observe(pic); }
@@ -17989,7 +18004,7 @@ class RoostAtelierRooms extends RoostBase {
     if (token !== this._token || !this.el) return;
     // pictures of rooms left behind are let go, so a big home never fills the tablet's memory
     for (const [key, v] of this._pics) if (!key.endsWith(k) && !key.includes(`-${k}-`)) { this._pics.delete(key); v.then((x) => x && URL.revokeObjectURL(x.url)); }
-    this.cur = { room, day: day.img, eve: eve?.img || null, devices, glows, lv: new Map(), tint: new Map(), eve_: { cur: 0, to: 0 }, fresh: true };
+    this.cur = { room, day: day.img, eve: eve?.img || null, devices, glows, floor: this.floorOf(day.meta?.floor), lv: new Map(), tint: new Map(), eve_: { cur: 0, to: 0 }, fresh: true };
     this.el.pic.querySelector(".msg")?.remove();
     this.buildHot(); this.size(); this.sync();
   }
@@ -18119,6 +18134,7 @@ class RoostAtelierRooms extends RoostBase {
     this.followRoom();
     this.drawChips();
     const cur = this.cur; if (!cur) return;
+    if (this.el.vac) { const cs = this.cleanState(); this.el.vac.hidden = !cs; if (cs) { this.el.vac.classList.toggle("cur", cs.busy); const sp = this.el.vac.lastElementChild, said = this.say(cs.text); if (sp.textContent !== said) sp.textContent = said; } }
     const S = this._hass.states, c = this._config; let lamps = 0;
     for (const d of cur.devices) {
       const st = S[d.entity], on = this.on(st), k = this.kind(d), a = st?.attributes || {};
@@ -18198,9 +18214,97 @@ class RoostAtelierRooms extends RoostBase {
     let moving = false;
     const still = this._config.show_motion === false || roostStill(this);
     for (const d of cur.devices) moving = this.motion(g, d, still ? 0 : t, W, H, e) || moving;
+    moving = this.drive(g, still ? 0 : t, W, H) || moving;
     g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
     if (this._old && this._fade > 0) { g.globalAlpha = Math.max(0, Math.min(1, this._fade)); g.drawImage(this._old, 0, 0, W, H); g.globalAlpha = 1; }
     return moving && !still;
+  }
+
+  // what the Atelier wrote about a device's shape and the room's floor, checked before it is used
+  spot(p, W, H) { return Array.isArray(p) && p.length === 2 && p.every((v) => Number.isFinite(Number(v)) && v > -0.5 && v < 1.5) ? [Number(p[0]) * W, Number(p[1]) * H] : null; }
+  quad(q, W, H) { if (!Array.isArray(q) || q.length !== 8) return null; const out = []; for (let i = 0; i < 8; i += 2) { const p = this.spot([q[i], q[i + 1]], W, H); if (!p) return null; out.push(p); } return out; }
+  floorOf(f) {
+    if (!f || typeof f !== "object") return null;
+    const o = this.spot(f.o, 1, 1), u = this.spot(f.u, 1, 1), v = this.spot(f.v, 1, 1), gw = Math.round(Number(f.gw)), gh = Math.round(Number(f.gh)), w = Number(f.w), d = Number(f.d), grid = String(f.grid || "");
+    if (!o || !u || !v || !(gw >= 2 && gw <= 40) || !(gh >= 2 && gh <= 40) || !(w > 0.3) || !(d > 0.3) || grid.length !== gw * gh || /[^01]/.test(grid)) return null;
+    // the way round the room: row by row, there and back, over the free squares
+    const path = [];
+    for (let j = 0; j < gh; j++) for (let n = 0; n < gw; n++) { const i = j % 2 ? gw - 1 - n : n; if (grid[j * gw + i] === "1") path.push([(i + 0.5) / gw, (j + 0.5) / gh]); }
+    return path.length >= 4 ? { o, u, v, w, d, path } : null;
+  }
+
+  // every robot vacuum of this level, and which room each is cleaning: the one this card sent it to, the one its
+  // own entity names, otherwise the room its dock stands in
+  vacuums() { return (this.floorData()?.devices || []).filter((d) => d && d.entity && String(d.entity).startsWith("vacuum.")); }
+  vacuumRoom(v) {
+    const st = this._hass.states[v.entity], rooms = this.rooms(), job = this._vacJob?.get(v.entity);
+    if (job && rooms.some((r) => r.id === job)) return job;
+    const a = st?.attributes || {}, said = [a.current_room, a.room, a.current_segment, a.cleaning_room, a.segment].find((x) => typeof x === "string" && x.trim());
+    if (said) { const r = rooms.find((x) => String(x.name || "").trim().toLowerCase() === said.trim().toLowerCase()); if (r) return r.id; }
+    return rooms.find((r) => Array.isArray(r.pts) && Tour.inside([v.x, v.y], r.pts))?.id || null;
+  }
+  // "Clean this room": Home Assistant sends the robot to the area with this room's name
+  async cleanRoom(room) {
+    const v = this.vacuums()[0]; if (!v || !room) return;
+    this.vibrate();
+    const st = this._hass.states[v.entity], name = String(room.name || "").trim().toLowerCase();
+    if (st && ["cleaning", "returning"].includes(st.state) && this.vacuumRoom(v) === room.id) { this._vacJob?.delete(v.entity); try { await this._hass.callService("vacuum", "return_to_base", {}, { entity_id: v.entity }); } catch (e) { this.note("The robot didn't answer"); } return; }
+    const area = Object.values(this._hass.areas || {}).find((x) => String(x?.name || "").trim().toLowerCase() === name);
+    if (!area || !this._hass.services?.vacuum?.clean_area) { this.note(area ? "This robot can't be sent to one room from here" : "No area in Home Assistant has this room's name"); return this.moreInfo(v.entity); }
+    try {
+      await this._hass.callService("vacuum", "clean_area", { cleaning_area_id: [area.area_id] }, { entity_id: v.entity });
+      (this._vacJob ||= new Map()).set(v.entity, room.id); this.note("Cleaning this room"); this.kick();
+    } catch (e) { this.note("First match the robot's rooms to your areas in the robot's settings in Home Assistant"); }
+  }
+  // a few words over the picture for a moment
+  note(text) {
+    if (!this.el) return;
+    this.el.pic.querySelector(".say")?.remove();
+    const m = document.createElement("div"); m.className = "say"; m.setAttribute("role", "status"); m.textContent = this.say(text); this.el.pic.appendChild(m);
+    clearTimeout(this._noteT); this._noteT = setTimeout(() => m.remove(), 4200);
+  }
+  // the robot vacuum at work in the room on show: it drives the room row by row over the free floor, leaving a
+  // soft trail, and goes back to its dock when it is done. True while it moves.
+  drive(g, t, W, H) {
+    const cur = this.cur, fl = cur?.floor; if (!fl) return false;
+    let moving = false;
+    for (const v of this.vacuums()) {
+      const st = this._hass.states[v.entity]; if (!st) continue;
+      const work = st.state === "cleaning", back = st.state === "returning", mem = (this._vacAt ||= new Map());
+      if (!work && !back) { mem.delete(v.entity); if (st.state === "docked" || st.state === "idle") this._vacJob?.delete(v.entity); continue; }
+      if (this.vacuumRoom(v) !== cur.room.id) continue;
+      const P = fl.path, n = P.length, to = (s, q) => [(fl.o[0] + (fl.u[0] - fl.o[0]) * s + (fl.v[0] - fl.o[0]) * q) * W, (fl.o[1] + (fl.u[1] - fl.o[1]) * s + (fl.v[1] - fl.o[1]) * q) * H];
+      const on = (f) => { const i = Math.floor(f) % n, k = f - Math.floor(f), a = P[i], b = P[(i + 1) % n]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+      const dock = cur.devices.find((d) => d.entity === v.entity), home = dock ? this.spot(dock.f || [dock.x, dock.y], W, H) : null;
+      let m = mem.get(v.entity) || { f: 0, t };
+      let pos;
+      if (work) { m = { f: m.f + Math.max(0, Math.min(0.5, t - m.t)) * 2.4, t, at: null }; const c = on(m.f); pos = to(c[0], c[1]); m.at = pos; }
+      else { const from = m.at || to(0.5, 0.5), goal = home || to(0.5, 0.5); m = { ...m, t, r: Math.min(1, (m.r || 0) + Math.max(0, Math.min(0.5, t - m.t)) / 4.5) }; pos = [from[0] + (goal[0] - from[0]) * m.r, from[1] + (goal[1] - from[1]) * m.r]; if (m.r >= 1 && !home) { mem.set(v.entity, m); continue; } }
+      mem.set(v.entity, m);
+      // the floor as the picture sees it: one metre along each side of the room
+      const ux = ((fl.u[0] - fl.o[0]) * W) / fl.w, uy = ((fl.u[1] - fl.o[1]) * H) / fl.w, vx = ((fl.v[0] - fl.o[0]) * W) / fl.d, vy = ((fl.v[1] - fl.o[1]) * H) / fl.d;
+      const disc = (p, r, fill, alpha) => { g.save(); g.translate(p[0], p[1]); g.transform(ux, uy, vx, vy, 0, 0); g.globalAlpha = alpha; g.fillStyle = fill; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill(); g.restore(); };
+      if (work) {
+        // where it has just been: a clean, slightly brighter strip that fades
+        g.globalCompositeOperation = "lighter";
+        for (let i = 1; i <= 40; i++) { const c = on(Math.max(0, m.f - i * 0.2)), q = to(c[0], c[1]); disc(q, 0.18, "#BFF5CF", 0.16 * (1 - i / 41)); }
+        // and a ring that spreads from it, so it is easy to find in the room
+        const ph = (t * 0.8) % 1; g.save(); g.translate(pos[0], pos[1]); g.transform(ux, uy, vx, vy, 0, 0); g.globalAlpha = (1 - ph) * 0.7; g.strokeStyle = TOUR_COLOURS.vacuum; g.lineWidth = 0.03; g.beginPath(); g.arc(0, 0, 0.22 + ph * 0.35, 0, 6.2832); g.stroke(); g.restore();
+      }
+      g.globalCompositeOperation = "source-over";
+      const lift = [pos[0], pos[1] - 0.05 * Math.hypot(ux + vx, uy + vy)];
+      disc(pos, 0.2, "#000000", 0.28);
+      disc(lift, 0.175, "#1E2026", 1); disc(lift, 0.15, "#2E313B", 1);
+      disc([lift[0] - ux * 0.06 - vx * 0.06, lift[1] - uy * 0.06 - vy * 0.06], 0.055, "#4A4E5A", 1);
+      disc([lift[0] + ux * 0.09 + vx * 0.09, lift[1] + uy * 0.09 + vy * 0.09], 0.022, TOUR_COLOURS.vacuum, 0.6 + 0.4 * Math.sin(t * 5));
+      // its side brush
+      g.save(); g.translate(lift[0], lift[1]); g.transform(ux, uy, vx, vy, 0, 0); g.strokeStyle = "#C9CEDA"; g.lineWidth = 0.012; g.globalAlpha = 0.9;
+      for (let i = 0; i < 3; i++) { const a = t * 9 + (i * 6.2832) / 3; g.beginPath(); g.moveTo(0.13, 0.11); g.lineTo(0.13 + Math.cos(a) * 0.07, 0.11 + Math.sin(a) * 0.07); g.stroke(); }
+      g.restore();
+      moving = true;
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+    return moving;
   }
 
   // the small motion of one device that is on; true while it keeps moving
@@ -18210,9 +18314,36 @@ class RoostAtelierRooms extends RoostBase {
     const ring = (r, a, col, w = 3) => { g.globalAlpha = Math.max(0, Math.min(1, a)); g.strokeStyle = col; g.lineWidth = w * u; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.stroke(); };
     g.lineCap = "round";
     if (k === "light") return false;
+    const Q = this.quad(d.q, W, H), F = this.spot(d.f, W, H), N = this.spot(d.n, W, H);
     if (k === "ac") {
-      const mode = st.attributes?.hvac_action || st.state, col = /heat/.test(mode) ? "255,176,112" : /cool/.test(mode) ? "140,214,255" : "214,238,255";
-      g.globalCompositeOperation = "lighter"; g.lineWidth = 3.5 * u;
+      const mode = st.attributes?.hvac_action || st.state, col = /heat/.test(mode) ? "255,176,112" : /cool/.test(mode) ? "140,214,255" : /dry/.test(mode) ? "190,225,255" : "214,238,255";
+      const fm = String(st.attributes?.fan_mode || "").toLowerCase(), sp = /high|turbo|strong|max|^[45]$/.test(fm) ? 1.6 : /low|quiet|silent|sleep|^1$/.test(fm) ? 0.65 : 1;
+      g.globalCompositeOperation = "lighter";
+      if (Q && F && N) {
+        // air leaves along the bottom of the unit, goes out into the room and falls to the floor a step away; the
+        // flap swings slowly from side to side
+        const b0 = Q[3], b1 = Q[2], wx = b1[0] - b0[0], wy = b1[1] - b0[1], ox = N[0] - F[0], oy = N[1] - F[1], swing = Math.sin(t * 0.6) * 0.22, n = 9;
+        for (let i = 0; i < n; i++) {
+          const a = (i + 0.5) / n, sx = b0[0] + wx * a, sy = b0[1] + wy * a;
+          const ex = N[0] + wx * (a - 0.5) * 1.5 + ox * swing, ey = N[1] + wy * (a - 0.5) * 1.5 + oy * swing, cx = sx + ox * 0.6, cy = sy + oy * 0.6;
+          const at = (v) => [(1 - v) * (1 - v) * sx + 2 * (1 - v) * v * cx + v * v * ex, (1 - v) * (1 - v) * sy + 2 * (1 - v) * v * cy + v * v * ey];
+          for (let j = 0; j < 2; j++) {
+            const ph = (t * 0.42 * sp + i * 0.137 + j * 0.5) % 1, len = 0.2;
+            // each wisp is drawn twice: a wide faint one and a thin brighter core, so it reads as air and not as a line
+            g.strokeStyle = `rgb(${col})`;
+            g.beginPath(); for (let m = 0; m <= 6; m++) { const pt = at(Math.min(1, ph + (len * m) / 6)); if (m) g.lineTo(pt[0], pt[1]); else g.moveTo(pt[0], pt[1]); }
+            g.globalAlpha = Math.sin(ph * Math.PI) * 0.13; g.lineWidth = (9 + 14 * ph) * u; g.stroke();
+            g.globalAlpha = Math.sin(ph * Math.PI) * 0.3; g.lineWidth = (1.5 + 2.5 * ph) * u; g.stroke();
+          }
+        }
+        // where it lands, the floor takes a little of its colour
+        const pr = Math.max(R * 1.4, Math.hypot(wx, wy) * 0.9);
+        g.save(); g.translate(N[0] + ox * swing, N[1] + oy * swing); g.scale(1, 0.5);
+        const pool = g.createRadialGradient(0, 0, 0, 0, 0, pr); pool.addColorStop(0, `rgba(${col},.5)`); pool.addColorStop(1, `rgba(${col},0)`);
+        g.globalAlpha = 0.3 + 0.08 * Math.sin(t * 1.3); g.fillStyle = pool; g.beginPath(); g.arc(0, 0, pr, 0, 6.2832); g.fill(); g.restore();
+        return true;
+      }
+      g.lineWidth = 3.5 * u;
       for (let i = 0; i < 6; i++) {
         const ph = (t * 0.55 + i / 6) % 1, sx = x + (i - 2.5) * R * 0.42 + Math.sin(ph * 6 + i * 1.7) * R * 0.14, sy = y + R * 0.3 + ph * R * 2.6;
         g.globalAlpha = Math.sin(ph * Math.PI) * 0.6; g.strokeStyle = `rgb(${col})`; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + R * 0.08, sy + R * 0.22, sx, sy + R * 0.45); g.stroke();
@@ -18220,12 +18351,45 @@ class RoostAtelierRooms extends RoostBase {
       return true;
     }
     if (k === "fan") {
-      g.globalCompositeOperation = "lighter"; g.lineWidth = 4 * u; g.strokeStyle = "#FFFFFF";
-      for (let i = 0; i < 3; i++) { const a = t * 5 + (i * 6.2832) / 3; g.globalAlpha = 0.5; g.beginPath(); g.ellipse(x, y, R * 1.1, R * 0.55, 0, a, a + 1.1); g.stroke(); }
+      const pct = Number(st.attributes?.percentage), sp = Number.isFinite(pct) && pct > 0 ? 0.4 + pct / 80 : 1;
+      g.globalCompositeOperation = "lighter"; g.strokeStyle = "#FFFFFF";
+      if (Q) {
+        // the blades blur into a disc the shape of the fan as the picture sees it, with three brighter sweeps going round
+        const cx = (Q[0][0] + Q[2][0]) / 2, cy = (Q[0][1] + Q[2][1]) / 2, ux = (Q[1][0] - Q[0][0]) / 2, uy = (Q[1][1] - Q[0][1]) / 2, vx = (Q[3][0] - Q[0][0]) / 2, vy = (Q[3][1] - Q[0][1]) / 2;
+        g.save(); g.translate(cx, cy); g.transform(ux, uy, vx, vy, 0, 0);
+        g.globalAlpha = 0.1; g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(0, 0, 1, 0, 6.2832); g.fill();
+        g.lineWidth = 0.16;
+        for (let i = 0; i < 3; i++) { const a = t * 6 * sp + (i * 6.2832) / 3; g.globalAlpha = 0.4; g.beginPath(); g.arc(0, 0, 0.78, a, a + 0.9); g.stroke(); }
+        g.restore(); return true;
+      }
+      g.lineWidth = 4 * u;
+      for (let i = 0; i < 3; i++) { const a = t * 5 * sp + (i * 6.2832) / 3; g.globalAlpha = 0.5; g.beginPath(); g.ellipse(x, y, R * 1.1, R * 0.55, 0, a, a + 1.1); g.stroke(); }
       return true;
     }
     if (k === "tv") {
-      if (["off", "standby", "idle"].includes(st.state)) return false;
+      if (["off", "standby"].includes(st.state)) return false;
+      const paused = st.state === "paused" || st.state === "idle";
+      if (Q) {
+        // a picture on the screen itself: slow fields of colour that drift and flicker like a film, and its light in the room
+        const xs = Q.map((c) => c[0]), ys = Q.map((c) => c[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), bw = Math.max(...xs) - x0, bh = Math.max(...ys) - y0, big = Math.max(bw, bh), hue = (t * 23) % 360;
+        g.save(); g.beginPath(); g.moveTo(Q[0][0], Q[0][1]); for (let i = 1; i < 4; i++) g.lineTo(Q[i][0], Q[i][1]); g.closePath(); g.clip();
+        g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.94; g.fillStyle = paused ? "#0C1020" : "#070A14"; g.fillRect(x0, y0, bw, bh);
+        g.globalCompositeOperation = "lighter";
+        for (let i = 0; i < 4; i++) {
+          const tt = paused ? 3.1 : t, bx = x0 + bw * (0.5 + 0.42 * Math.sin(tt * (0.31 + i * 0.07) + i * 2.1)), by = y0 + bh * (0.5 + 0.36 * Math.cos(tt * (0.27 + i * 0.05) + i * 1.3)), gr = g.createRadialGradient(bx, by, 0, bx, by, big * 0.62), h = (hue + i * 95) % 360;
+          gr.addColorStop(0, `hsla(${h.toFixed(0)},85%,62%,.9)`); gr.addColorStop(1, `hsla(${h.toFixed(0)},85%,50%,0)`);
+          g.globalAlpha = paused ? 0.28 : 0.62 + 0.14 * Math.sin(t * (5 + i * 1.7) + i); g.fillStyle = gr; g.fillRect(x0, y0, bw, bh);
+        }
+        const sh = g.createLinearGradient(x0, y0, x0 + bw, y0 + bh); sh.addColorStop(0, "rgba(255,255,255,.16)"); sh.addColorStop(0.45, "rgba(255,255,255,0)");
+        g.globalAlpha = 1; g.fillStyle = sh; g.fillRect(x0, y0, bw, bh);
+        g.restore();
+        g.globalCompositeOperation = "lighter";
+        const cx = x0 + bw / 2, cy = y0 + bh / 2, RR = big * 1.7, gl = g.createRadialGradient(cx, cy, 0, cx, cy, RR);
+        gl.addColorStop(0, `hsla(${hue.toFixed(0)},70%,68%,.8)`); gl.addColorStop(1, `hsla(${hue.toFixed(0)},70%,60%,0)`);
+        g.globalAlpha = (paused ? 0.08 : 0.16 + 0.05 * Math.sin(t * 7.3)) * (0.45 + 0.55 * eve); g.fillStyle = gl; g.fillRect(cx - RR, cy - RR, 2 * RR, 2 * RR);
+        return !paused;
+      }
+      if (paused) return false;
       g.globalCompositeOperation = "lighter";
       const hue = (t * 37) % 360, a = 0.2 + 0.07 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 13.1), RR = R * 2.6, gr = g.createRadialGradient(x, y, 0, x, y, RR);
       gr.addColorStop(0, `hsla(${hue.toFixed(0)},70%,70%,.9)`); gr.addColorStop(1, `hsla(${hue.toFixed(0)},70%,60%,0)`);
@@ -18246,7 +18410,20 @@ class RoostAtelierRooms extends RoostBase {
       g.globalAlpha = Math.max(0, Math.min(1, pos)) * (1 - eve) * (going ? 0.6 + 0.4 * Math.sin(t * 6) : 1) * 0.6; g.fillStyle = gr; g.fillRect(x - RR, y - RR, 2 * RR, 2 * RR);
       return going;
     }
+    if (String(d.entity).startsWith("humidifier.")) {
+      // a soft mist rising from it
+      g.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 7; i++) { const ph = (t * 0.32 + i / 7) % 1, px = x + Math.sin(ph * 5 + i * 2.2) * R * 0.35, py = y - R * 0.3 - ph * R * 2.2, pr = R * (0.18 + ph * 0.5), m = g.createRadialGradient(px, py, 0, px, py, pr); m.addColorStop(0, "rgba(225,240,255,.7)"); m.addColorStop(1, "rgba(225,240,255,0)"); g.globalAlpha = Math.sin(ph * Math.PI) * 0.5; g.fillStyle = m; g.fillRect(px - pr, py - pr, 2 * pr, 2 * pr); }
+      return true;
+    }
+    if (k === "camera") {
+      if (!["recording", "streaming"].includes(st.state)) return false;
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.5 + 0.5 * Math.sin(t * 4); g.fillStyle = "#FF5A5F"; g.beginPath(); g.arc(x + R * 0.9, y - R * 0.9, 5 * u, 0, 6.2832); g.fill();
+      return true;
+    }
     if (k === "vacuum") {
+      // with a floor to drive on, the robot itself is drawn (see drive)
+      if (this.cur?.floor) return false;
       if (!["cleaning", "returning"].includes(st.state)) return false;
       g.globalCompositeOperation = "source-over";
       for (let i = 0; i < 10; i++) { const a = t * 1.6 - i * 0.16; g.globalAlpha = 0.75 * (1 - i / 10); g.fillStyle = TOUR_COLOURS.vacuum; g.beginPath(); g.arc(x + Math.cos(a) * R * 1.5, y + Math.sin(a) * R * 0.75, (5 - i * 0.35) * u, 0, 6.2832); g.fill(); }
@@ -18352,6 +18529,7 @@ class RoostAtelierRoomsPlus extends RoostAtelierRooms {
       .note{display:flex;flex-direction:column;gap:8px;padding:4px;font-size:13px;line-height:1.4;color:${p.muted}}
       .note b{font-size:15px;color:${p.text}}.note a{color:${ACTIVE[1]};font-weight:600}
       ${this.sizeCss(z)}
+      ${this.cleanCss(p, dark)}
     </style>
     <div class="card">${st === "missing" ? `<div class="note"><b>Show every room as a little model</b>Install Roost Atelier (as a custom repository in the Marketplace), draw your home, then open Section and press Make room pictures. This card shows them.<a href="https://github.com/HRadhi4/Roost-Atelier" target="_blank" rel="noopener">How to install</a></div>`
       : st === "empty" ? `<div class="note"><b>Draw your home first</b>Open Atelier in the sidebar and pick a ready-made home or draw your own, then open Section and press Make room pictures.</div>`
@@ -18568,9 +18746,9 @@ class RoostAtelierRoomsPlus extends RoostAtelierRooms {
   drawQuick() {
     const q = this.el.quick, c = this._config, cur = this.cur, can = !!(c.follow || c.follow_motion), open = !!cur && !this._home && c.show_quick !== false;
     q.hidden = !open; if (!open) return;
-    const sig = JSON.stringify([can, !!this._followOff]);
+    const cs = this.cleanState(), sig = JSON.stringify([can, !!this._followOff, cs]);
     if (sig === this._quickSig && q.childElementCount) return; this._quickSig = sig;
-    q.innerHTML = `<button type="button" data-q="off"><ha-icon icon="mdi:power"></ha-icon><span>All off</span></button><button type="button" data-q="eve"><ha-icon icon="mdi:weather-night"></ha-icon><span>Evening</span></button>${can ? `<button type="button" data-q="fl" class="${this._followOff ? "" : "cur"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon><span>${this._followOff ? "Follow me" : "Following you"}</span></button>` : ""}`;
+    q.innerHTML = `<button type="button" data-q="off"><ha-icon icon="mdi:power"></ha-icon><span>All off</span></button><button type="button" data-q="eve"><ha-icon icon="mdi:weather-night"></ha-icon><span>Evening</span></button>${cs ? `<button type="button" data-q="vac" class="${cs.busy ? "cur" : ""}" aria-pressed="${cs.busy ? "true" : "false"}"><ha-icon icon="mdi:robot-vacuum"></ha-icon><span>${esc(cs.text)}</span></button>` : ""}${can ? `<button type="button" data-q="fl" class="${this._followOff ? "" : "cur"}" aria-pressed="${this._followOff ? "false" : "true"}"><ha-icon icon="mdi:walk"></ha-icon><span>${this._followOff ? "Follow me" : "Following you"}</span></button>` : ""}`;
     q.querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); this.quick(b.dataset.q); }));
     RoostLang.apply(this);
   }
@@ -18579,6 +18757,7 @@ class RoostAtelierRoomsPlus extends RoostAtelierRooms {
     const cur = this.cur; if (!cur) return; this.vibrate();
     const S = this._hass.states, ids = (test) => [...new Set(this.inRoom(cur.room).map((d) => d.entity).filter((id) => S[id] && !UNAVAILABLE.includes(S[id].state) && test(id.split(".")[0], id)))];
     if (what === "fl") { this._followOff = !this._followOff; this._picked = 0; return this.sync(); }
+    if (what === "vac") return this.cleanRoom(cur.room);
     if (what === "off") { const on = ids((dom, id) => PLUS_OFF.includes(dom) && this.on(S[id])); if (on.length) this.call("homeassistant", "turn_off", { entity_id: on }); return; }
     const ev = String(this._config.evening || "");
     if (/^(scene|script)\.[a-z0-9_]+$/.test(ev)) return this.call(ev.split(".")[0], "turn_on", { entity_id: ev });
