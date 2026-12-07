@@ -141,6 +141,7 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 | [Build a wall tablet dashboard](https://youtu.be/ApTW3wpdmUo) | A tablet dashboard from scratch: tiles, flows, the side rail, gauges, energy and full screen. |
 | [A glass phone dashboard](https://youtu.be/AwW9T3BcAUY) | Frosted glass cards over your own picture. |
 | [The navigation bar and the task bar](https://youtu.be/j8BLiAif1G4) | The bottom bar, the side rail, every movement and glass look, and the task bar with clock, weather, music and more. |
+| [Roost Atelier full tutorial](https://youtu.be/VgdAi2MkJcI) | Your home in 3D: draw it, furnish it, place your devices, cut rooms with two walls, and show them with the Roost Atelier Rooms cards. |
 | [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
 | [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
 
