@@ -14,14 +14,14 @@ photos: true      # the realistic photos
 Without Roost Atelier the card says how to install it.
 
 
-## Roost Room Box
+## Roost Atelier Rooms
 
-Every room as a little model, from pictures [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier) makes (open **Section** there and press **Make room pictures**). The lamps that are on glow the way they really light the room, the AC blows, the fan turns, the TV flickers. Tap anything to switch it, hold for its controls. [Step by step](tutorials/22-room-box.md)
+Every room as a little model, from pictures [Roost Atelier](https://github.com/HRadhi4/Roost-Atelier) makes (open **Section** there and press **Make room pictures**). The lamps that are on glow the way they really light the room, the AC blows, the fan turns, the TV flickers. Tap anything to switch it, hold for its controls. [Step by step](tutorials/22-atelier-rooms.md)
 
-![Roost Room Box](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-box.gif)
+![Roost Atelier Rooms](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms.gif)
 
 ```yaml
-type: custom:roost-room-box
+type: custom:roost-atelier-rooms
 plan: ""               # empty = your first home
 floor: 0               # 0 = ground level
 room: Living room      # start here (empty = the first room)

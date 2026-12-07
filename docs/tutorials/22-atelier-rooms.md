@@ -1,8 +1,8 @@
-# 22 · Roost Room Box: every room as a little model
+# 22 · Roost Atelier Rooms: every room as a little model
 
-**Roost Room Box** shows one room at a time as a small model, like a doll's house with the front walls cut low. The lamps that are on glow the way they really light the room. Everything is chosen in the visual editor. No code.
+**Roost Atelier Rooms** shows one room at a time as a small model, like a doll's house with the front walls cut low. The lamps that are on glow the way they really light the room. Everything is chosen in the visual editor. No code.
 
-![Roost Room Box](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-box.gif)
+![Roost Atelier Rooms](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/atelier-rooms.gif)
 
 ## Before you start
 
@@ -17,7 +17,7 @@ Press **Make room pictures** again whenever you move furniture or add a device. 
 ## Add the card
 
 1. Edit your dashboard and press **Add card**.
-2. Search for **Roost Room Box** and pick it.
+2. Search for **Roost Atelier Rooms** and pick it.
 3. Save. The first room shows, with a button for every room under it.
 
 ## What you see

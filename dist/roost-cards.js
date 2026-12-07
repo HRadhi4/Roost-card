@@ -17748,14 +17748,14 @@ class RoostTour extends RoostBase {
   }
 }
 
-// ------------------------------------------------------------------ Roost Room Box
+// ------------------------------------------------------------------ Roost Atelier Rooms
 // Every room as a small model box, from pictures Roost Atelier makes (Section, Make room pictures): the room by day
 // and in the evening, plus one glow picture per lamp. The card lays the glows of the lamps that are on over the room,
 // so the lights look real without drawing any 3D, and shows a little motion for everything else that is on.
 const BOX_ID = (s) => String(s ?? "").replace(/[^A-Za-z0-9-]/g, "");
 const BOX_KIND = { light: "light", switch: "light", climate: "ac", cover: "curtain", media_player: "tv", fan: "fan", lock: "lock", vacuum: "vacuum", binary_sensor: "sensor", sensor: "sensor", camera: "camera" };
 const BOX_TOGGLE = ["light", "switch", "fan", "input_boolean", "cover", "media_player", "climate", "humidifier"];
-class RoostRoomBox extends RoostBase {
+class RoostAtelierRooms extends RoostBase {
   static get defaults() { return { plan: "", floor: 0, room: "", follow: "", follow_motion: false, daylight: "auto", tap: "toggle", show_status: true, show_chips: true, show_buttons: true, show_motion: true, theme: "auto" }; }
 
   static getConfigForm() {
@@ -19504,7 +19504,7 @@ const CARDS = [
   ["roost-panel", RoostPanel, "Roost Panel", "A rounded panel with a title that holds other cards, such as a list of rooms."],
   ["roost-now", RoostNow, "Roost Now", "What matters right now, most urgent first: the alarm, a leak, the doorbell, the next prayer or iftar, a door open in the heat, lights left on. One calm line when all is well."],
   ["roost-tour", RoostTour, "Roost Home Tour", "Your home as realistic pictures from Roost Atelier: the whole floor and every room in 360°. Tap a room to step in; tap a light, AC, curtain or TV to see it in 3D beside the picture with all its controls."],
-  ["roost-room-box", RoostRoomBox, "Roost Room Box", "Every room as a little model from Roost Atelier: the real lamps glow when they are on, the AC blows, the fan turns. Tap anything to switch it, and let the card follow you from room to room."],
+  ["roost-atelier-rooms", RoostAtelierRooms, "Roost Atelier Rooms", "Every room as a little model from Roost Atelier: the real lamps glow when they are on, the AC blows, the fan turns. Tap anything to switch it, and let the card follow you from room to room."],
   ["roost-3d-home", RoostHome3d, "Roost 3D Home", "Your home from Roost Atelier: what is going on, the live 3D view and realistic photos of every room."],
   ["roost-fullscreen", RoostFullscreen, "Roost Full Screen", "Full screen without Home Assistant's top bar and sidebar: by itself, or as a button that maximizes and minimizes."],
 ];

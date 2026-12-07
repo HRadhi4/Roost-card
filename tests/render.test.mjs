@@ -725,28 +725,28 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   const el = document.createElement(tag); el.setConfig(cfg); el.hass = hass(true);
   if (!el._setup || !/finish/.test(el.shadowRoot.textContent)) { fails++; console.error(`FAIL ${tag} shows no setup note for an empty config`); }
 }
-// Roost Room Box: says what to do without Roost Atelier or its pictures; with pictures it shows a button per room
+// Roost Atelier Rooms: says what to do without Roost Atelier or its pictures; with pictures it shows a button per room
 {
   const tour = (pictures) => ({ version: 1, id: "home1", name: "Home", floors: [{ index: 0, name: "", rooms: [{ id: "r1", name: "Living <img src=x>", pts: [[0, 0], [4, 0], [4, 4], [0, 4]] }, { id: "r2", name: "Kitchen", pts: [[4, 0], [8, 0], [8, 4], [4, 4]] }],
     devices: [{ id: "d1", entity: "light.kitchen", kind: "light", x: 1, y: 1 }], pictures }] });
   const make = async (answer, cfg = {}) => {
     const h = hass(false); h.connection = { ...h.connection, sendMessagePromise: answer, subscribeMessage: async () => () => {} }; h.fetchWithAuth = async () => ({ ok: false });
-    const el = document.createElement("roost-room-box"); el.setConfig(cfg); document.body.appendChild(el); el.hass = h;
+    const el = document.createElement("roost-atelier-rooms"); el.setConfig(cfg); document.body.appendChild(el); el.hass = h;
     await new Promise((r) => setTimeout(r, 20)); return el;
   };
   let el = await make(async () => { throw new Error("unknown command"); });
-  if (!/Install Roost Atelier/.test(el.shadowRoot.textContent)) { fails++; console.error("FAIL room box: no note without Roost Atelier"); }
+  if (!/Install Roost Atelier/.test(el.shadowRoot.textContent)) { fails++; console.error("FAIL Atelier rooms: no note without Roost Atelier"); }
   el.remove();
   el = await make(async () => tour({}));
-  if (!/Make room pictures/.test(el.shadowRoot.querySelector(".msg")?.textContent || "")) { fails++; console.error("FAIL room box: no note when the pictures aren't made"); }
+  if (!/Make room pictures/.test(el.shadowRoot.querySelector(".msg")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: no note when the pictures aren't made"); }
   el.remove();
   el = await make(async () => tour({ "box-r1": 1, "boxe-r1": 1, "box-r2": 1 }), { follow_motion: true });
   const chips = [...el.shadowRoot.querySelectorAll(".chips button")];
-  if (chips.length !== 3 || !chips[0].classList.contains("fl") || !chips[1].classList.contains("cur")) { fails++; console.error("FAIL room box: a follow button and one button per room", chips.length); }
-  if (el.shadowRoot.querySelector(".chips img") || !/Living <img/.test(chips[1]?.textContent || "")) { fails++; console.error("FAIL room box: a room name is shown as text"); }
-  if (!chips[1]?.querySelector("i") || chips[1].querySelector("i").hidden !== false || chips[2].querySelector("i").hidden !== true) { fails++; console.error("FAIL room box: the dot shows only on a room with a lamp on"); }
+  if (chips.length !== 3 || !chips[0].classList.contains("fl") || !chips[1].classList.contains("cur")) { fails++; console.error("FAIL Atelier rooms: a follow button and one button per room", chips.length); }
+  if (el.shadowRoot.querySelector(".chips img") || !/Living <img/.test(chips[1]?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: a room name is shown as text"); }
+  if (!chips[1]?.querySelector("i") || chips[1].querySelector("i").hidden !== false || chips[2].querySelector("i").hidden !== true) { fails++; console.error("FAIL Atelier rooms: the dot shows only on a room with a lamp on"); }
   chips[2].click(); await new Promise((r) => setTimeout(r, 20));
-  if (!el.shadowRoot.querySelectorAll(".chips button")[2].classList.contains("cur")) { fails++; console.error("FAIL room box: tapping a room goes to it"); }
+  if (!el.shadowRoot.querySelectorAll(".chips button")[2].classList.contains("cur")) { fails++; console.error("FAIL Atelier rooms: tapping a room goes to it"); }
   el.remove();
 }
 console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 80} checks passed`);
