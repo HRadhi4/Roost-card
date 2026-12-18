@@ -1609,7 +1609,8 @@ class RoostBase extends HTMLElement {
     // a round app button: the mark is a ring that follows its circle, not a rounded box
     box.querySelectorAll("a.app ha-icon").forEach((x) => { x.style.boxShadow = x.dataset.sh || x.style.boxShadow; });
     const ic = on.classList.contains("app") ? on.querySelector("ha-icon") : null;
-    if (ic) { if (ic.dataset.sh == null) ic.dataset.sh = ic.style.boxShadow; ic.style.boxShadow = `inset 0 0 0 3px rgba(255,255,255,.95), 0 0 18px -2px ${ic.style.backgroundColor || "#8B6CFF"}`; ind.style.display = "none"; }
+    if (ic) { if (ic.dataset.sh == null) ic.dataset.sh = ic.style.boxShadow; const rgb = (ic.style.backgroundColor.match(/\d+/g) || [0, 0, 0]).map(Number), pale = rgb[0] + rgb[1] + rgb[2] > 600; // a white button gets a coloured ring
+      ic.style.boxShadow = pale ? "inset 0 0 0 3px #8B6CFF, 0 0 18px -2px #8B6CFF" : `inset 0 0 0 3px rgba(255,255,255,.95), 0 0 18px -2px ${ic.style.backgroundColor || "#8B6CFF"}`; ind.style.display = "none"; }
     Object.assign(ind.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     let old = memo.rect;
     memo.rect = r; memo.at = Date.now();
@@ -6219,7 +6220,7 @@ const FLOAT_SNOOZE = "roost-float-snooze";
 class RoostFloat extends RoostBase {
   static get hasCards() { return true; }
   static get backCards() { return true; }
-  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, buttons: true, shrink: true, snooze: true, dim: false, theme: "auto" }; }
+  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, spread: false, buttons: true, shrink: true, snooze: true, dim: false, theme: "auto" }; }
   static getConfigForm() {
     return { schema: [
       { name: "show_when", label: "When each card shows (cards with no line here always show)", selector: { object: { multiple: true, label_field: "entity", fields: {
@@ -6240,6 +6241,7 @@ class RoostFloat extends RoostBase {
       { name: "width", label: "Widest it gets (for side by side: each card)", selector: slider(200, 720, 20) },
       { type: "grid", name: "", schema: [
         { name: "buttons", label: "Buttons under the cards", selector: { boolean: {} } },
+        { name: "spread", label: "All at once: spread them over the whole side (the first at one end, the last at the other)", selector: { boolean: {} } },
         { name: "shrink", label: "Can shrink to a bubble", selector: { boolean: {} } },
         { name: "snooze", label: "Can hide a card for an hour", selector: { boolean: {} } },
         { name: "dim", label: "Dim the dashboard behind it", selector: { boolean: {} } },
@@ -6266,6 +6268,7 @@ class RoostFloat extends RoostBase {
   set hass(h) { super.hass = h; [...(this._els || []), ...(this._backs || [])].forEach((el) => { if (el) el.hass = rawHass(h); }); }
   get hass() { return this._hass; }
   connectedCallback() { super.connectedCallback?.(); clearInterval(this._tick); this._tick = setInterval(() => { if (this.isConnected && this._els) this.place(true); }, 15000);
+    if (!this._noteSub) { this._noteSub = () => setTimeout(() => { if (this.isConnected && this._els) this.place(true); }, 30); window.addEventListener("roost-taskbar", this._noteSub); }
     // drawn before it was put in place: inside a Roost Builder screen it floats in its own box, so it is drawn again there
     setTimeout(() => { if (this._drawn && this.isConnected && this._box !== (RoostNav.inScreen(this) || this.showAll())) { this._drawn = null; this.render(); } }, 0); }
   disconnectedCallback() { super.disconnectedCallback?.(); clearInterval(this._tick); this._ro?.disconnect(); }
@@ -6273,6 +6276,7 @@ class RoostFloat extends RoostBase {
   key(i) { const c = (this._config.cards || [])[i]; let h = 0; const s = JSON.stringify(c || i); for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) | 0; return `f${h}`; }
   // is card i asked for right now? every line of it must be true
   wanted(i) {
+    const el = this._els?.[i]; if (el && (el.style?.display === "none" || el.hidden)) return false; // the card itself has nothing to show (no notifications left)
     const h = this._hass, rules = (this._config.show_when || []).filter((r) => (Math.round(fin(r.card, 1)) || 1) - 1 === i);
     if ((this.snoozed()[this.key(i)] || 0) > Date.now()) return false;
     for (const r of rules) {
@@ -6305,7 +6309,7 @@ class RoostFloat extends RoostBase {
     this._drawn = this._els;
     const c = this._config, p = this.p, g = this.colour(), d = this.dark, n = this._els.length;
     const box = RoostNav.inScreen(this) || this.showAll(); this._box = box;
-    const W = Math.max(200, fin(c.width, 440)), list = c.deck === "column" || c.deck === "row", row = c.deck === "row", side = c.place === "start" || c.place === "end";
+    const W = Math.max(200, fin(c.width, 440)), list = c.deck === "column" || c.deck === "row", row = c.deck === "row", side = c.place === "start" || c.place === "end", spread = list && !!c.spread;
     const btn = `width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:${d ? "rgba(20,24,49,.86)" : "rgba(255,255,255,.92)"};border:1px solid ${p.border};color:${p.text};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)`;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       :host{display:block;height:auto;container-type:normal}:host(.inbox){height:100%}
@@ -6313,7 +6317,8 @@ class RoostFloat extends RoostBase {
       .fc{z-index:8;box-sizing:border-box}
       .fc.screen{position:fixed;width:min(${W}px,calc(100vw - var(--edge,0px) - 24px))}
       .fc.box{position:relative;width:100%;max-width:${list && row ? W * Math.max(1, n) + 12 * Math.max(0, n - 1) : W}px;margin:0 auto}
-      :host(.inbox) .fc.box{position:absolute;left:0;right:0;${side ? "top:50%" : String(c.place || "").startsWith("top") ? "top:0" : "bottom:0"};max-width:none}
+      :host(.inbox) .fc.box{position:absolute;left:0;right:0;${spread ? "top:0;bottom:0" : side ? "top:50%" : String(c.place || "").startsWith("top") ? "top:0" : "bottom:0"};max-width:none}
+      .fc.spread .deck.list{justify-content:space-between}:host(.inbox) .fc.spread .deck.list{height:100%!important}.fc.spread.screen{display:flex;flex-direction:column}.fc.spread.screen .deck.list{flex:1}
       .deck.list{display:flex;flex-direction:${row ? "row" : "column"};align-items:${row ? "flex-start" : "stretch"};gap:12px;height:auto!important;transition:none}
       .deck.list .cd{position:relative;inset:auto;perspective:none;${row ? "flex:1 1 0;min-width:0" : ""}}
       .deck.list .in{height:auto}.deck.list .face.fr{position:relative}.deck.list .face.bk{display:none}
@@ -6340,7 +6345,7 @@ class RoostFloat extends RoostBase {
       @media (prefers-reduced-motion: reduce){.dim,.deck,.dots i{transition:none!important}}
     </style>
     ${n ? `<div class="dim" aria-hidden="true"></div>
-      <div class="fc ${box ? "box" : "screen"}" role="region" aria-label="Floating cards" aria-roledescription="carousel">
+      <div class="fc ${box ? "box" : "screen"}${spread ? " spread" : ""}" role="region" aria-label="Floating cards" aria-roledescription="carousel">
         ${box && !RoostNav.inScreen(this) ? `<div class="note t">Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.</div>` : ""}
         <div class="deck${list ? " list" : ""}" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
         <div class="bar"${c.buttons === false ? " hidden" : ""}>
@@ -6373,7 +6378,7 @@ class RoostFloat extends RoostBase {
     deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
     deck.addEventListener("click", (e) => { if (on) { e.stopPropagation(); e.preventDefault(); on = false; } }, true);
     deck.addEventListener("keydown", (e) => { if (list) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const rtl = rtlX(deck, 0) === 1 ? -1 : 1; this.go((e.key === "ArrowRight") === (rtl === 1) ? 1 : -1); } });
-    this._ro?.disconnect(); if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => this.place(false)); r.querySelectorAll(".face").forEach((f) => this._ro.observe(f)); }
+    this._ro?.disconnect(); if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => this.place(list)); r.querySelectorAll(".face").forEach((f) => this._ro.observe(f)); }
     this.place(false);
   }
   // moves an element to its new place with a spring: from where it is now (even mid-way), a little past, and back
@@ -6388,18 +6393,27 @@ class RoostFloat extends RoostBase {
   }
   // all at once: every wanted card shows, one under another or side by side; each arrives with a bounce and slides away when it is no longer wanted
   placeList(shown, anim, away) {
-    const r = this.shadowRoot, lively = moveLevel() === "lively";
-    r.querySelectorAll(".cd").forEach((cd) => {
+    const r = this.shadowRoot, lively = moveLevel() === "lively", cds = [...r.querySelectorAll(".cd")];
+    const changed = cds.some((cd) => (shown.indexOf(+cd.dataset.i) >= 0) !== (cd.dataset.on === "1"));
+    if (!changed && cds.every((cd) => cd.dataset.on != null)) return; // nothing came or went
+    // where every card is now, so the ones that stay can glide to their new place (the card under rises when one above leaves)
+    const before = new Map(cds.filter((cd) => cd.dataset.on === "1").map((cd) => [cd, cd.getBoundingClientRect()]));
+    cds.forEach((cd) => {
       const i = +cd.dataset.i, pos = shown.indexOf(i), on = pos >= 0, was = cd.dataset.on === "1";
-      cd.inert = !on; cd.setAttribute("aria-hidden", String(!on)); cd.style.pointerEvents = on ? "" : "none"; cd.style.order = String(on ? pos : 99);
+      cd.inert = !on; cd.setAttribute("aria-hidden", String(!on)); cd.style.pointerEvents = on ? "" : "none";
       cd.style.transform = ""; cd.style.opacity = ""; cd.style.overflow = "visible"; cd.style.zIndex = "";
       const inn = cd.querySelector(".in"); inn.style.transform = ""; cd.querySelector(".fr").inert = false;
-      try { cd.getAnimations().forEach((a) => a.cancel()); } catch (e) { /* old browser */ }
-      if (on) { cd.style.display = ""; if (anim && !was) { try { cd.animate([{ opacity: 0, transform: `${away} scale(.94)` }, { opacity: 1, transform: "none" }], { duration: lively ? 650 : 220, easing: lively ? "cubic-bezier(.34,1.56,.64,1)" : "ease-out" }); } catch (e) { /* shows at once */ } } }
-      else if (was && anim) { try { const a = cd.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `${away} scale(.94)` }], { duration: 220, easing: "ease-in" }); a.onfinish = () => { if (cd.dataset.on !== "1") cd.style.display = "none"; }; } catch (e) { cd.style.display = "none"; } }
-      else cd.style.display = "none";
+      if (on) { cd.style.order = String(pos); cd.style.display = ""; cd.style.position = ""; cd.style.top = ""; cd.style.width = "";
+        if (anim && !was) { try { cd.animate([{ opacity: 0, transform: `${away} scale(.94)` }, { opacity: 1, transform: "none" }], { duration: lively ? 650 : 220, easing: lively ? "cubic-bezier(.34,1.56,.64,1)" : "ease-out" }); } catch (e) { /* shows at once */ } } }
+      else if (was && anim) { // it leaves from where it is, without holding its space, so the others can move at once
+        const b = before.get(cd), deckB = cd.parentNode.getBoundingClientRect();
+        if (b) { cd.style.position = "absolute"; cd.style.top = `${b.top - deckB.top}px`; cd.style.width = `${b.width}px`; cd.style.zIndex = "0"; }
+        try { const a = cd.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `${away} scale(.94)` }], { duration: 240, easing: "ease-in" }); a.onfinish = () => { if (cd.dataset.on !== "1") { cd.style.display = "none"; cd.style.position = ""; cd.style.top = ""; cd.style.width = ""; } }; } catch (e) { cd.style.display = "none"; } }
+      else { cd.style.display = "none"; cd.style.position = ""; }
       cd.dataset.on = on ? "1" : "0";
     });
+    if (anim) before.forEach((b, cd) => { if (cd.dataset.on !== "1") return; const a = cd.getBoundingClientRect(), dx = b.left - a.left, dy = b.top - a.top; if (Math.abs(dx) + Math.abs(dy) < 1) return;
+      try { cd.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: lively ? 700 : 240, easing: lively ? "cubic-bezier(.34,1.4,.64,1)" : "ease-out" }); } catch (e) { /* jumps */ } });
     const fl = r.querySelector('[data-a="flip"]'); fl.hidden = true; fl.style.display = "none"; r.querySelector('[data-a="snooze"]').hidden = true;
     r.querySelector(".dots").innerHTML = "";
     r.querySelector(".fc").setAttribute("aria-label", "Floating cards");
@@ -6418,7 +6432,7 @@ class RoostFloat extends RoostBase {
     const n = shown.length, at = this._at, dx = this._dx || 0, deckType = c.deck || "stack";
     const box = this._box, inbox = this.classList.contains("inbox"), out = !n || (this._bubble && !all);
     // where it floats on the screen: beside Home Assistant's side bar, and above a pinned Roost Nav bar
-    const pl = c.place || "bottom", list = deckType === "column" || deckType === "row", side = pl === "start" || pl === "end";
+    const pl = c.place || "bottom", list = deckType === "column" || deckType === "row", spread = list && !!c.spread, side = (pl === "start" || pl === "end") && !spread;
     const up = pl.startsWith("top"), endS = /end$/.test(pl), startS = /start$/.test(pl), rtl0 = rtlX(fc, 0) === 1 ? -1 : 1;
     // where it goes when it leaves: down, up, or off its own side
     const away = side ? `translateX(${(endS ? 120 : -120) * rtl0}%)` : `translateY(${up ? "-140%" : "140%"}) scale(.9)`;
@@ -6426,7 +6440,7 @@ class RoostFloat extends RoostBase {
     if (!box) { const edge = RoostNav.sideEdge?.() || 0, top = RoostNav.topEdge?.() || 0, lift = (RoostNav.lifts || 0) > 0 ? 84 : 0, mid = !endS && !startS;
       fc.style.setProperty("--edge", `${edge}px`);
       if (list && deckType === "row") { const W = Math.max(200, fin(c.width, 440)); fc.style.width = `min(${W * Math.max(1, n) + 12 * Math.max(0, n - 1)}px, calc(100vw - ${edge}px - 32px))`; }
-      fc.style.top = side ? "50%" : up ? `calc(${top + 16}px + env(safe-area-inset-top,0px))` : ""; fc.style.bottom = side || up ? "" : `calc(${16 + lift}px + env(safe-area-inset-bottom,0px))`;
+      fc.style.top = side ? "50%" : up || spread ? `calc(${top + 16}px + env(safe-area-inset-top,0px))` : ""; fc.style.bottom = side || (up && !spread) ? "" : `calc(${16 + lift}px + env(safe-area-inset-bottom,0px))`;
       fc.style.left = mid ? `calc(${edge}px + (100% - ${edge}px) / 2)` : ""; fc.style.insetInlineEnd = endS ? "16px" : ""; fc.style.insetInlineStart = startS ? `${edge + 16}px` : "";
       const sx = mid ? "translateX(-50%) " : side ? "translateY(-50%) " : "";
       this.tween(fc, { transform: `${sx}${out ? away : "translateY(0)"}`, opacity: out ? 0 : 1 }, anim && !still, 700);

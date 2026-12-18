@@ -1816,6 +1816,7 @@ rooms:                         # which room each person is in (a sensor that say
 deck: column          # or row (side by side); stack, fan and cube switch one at a time
 place: end            # also start, top-start, bottom-start, top-end, bottom-end, top, bottom
 buttons: false        # no buttons under the cards
+spread: true          # the first card at one end of the side, the last at the other
 # Roost Buttons
 look: round           # round buttons on their own (direction: column or row)
 look: list            # a small list with each device's state, under a title (title, title_icon)

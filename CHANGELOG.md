@@ -6,7 +6,7 @@ Every version of Roost Cards, newest first.
 
 - **Car screens.** Everything needed to build a car-style home screen and a map screen from Roost cards (tutorial 25):
   - **New card: Roost Map.** Where everyone is, on a real map (Home Assistant's own), a floor plan of the home where each person moves from room to room, or a picture of your own. Round zoom buttons, an Away group, and an optional trip box (time to get there, distance, arrival time, battery).
-  - **Roost Float** can show every wanted card at once, one under another or side by side, and floats in more places: the middle of either side and every corner. Its buttons can be turned off.
+  - **Roost Float** can show every wanted card at once, one under another or side by side, spread over the whole side if you like, and floats in more places: the middle of either side and every corner. Its buttons can be turned off. A card with nothing to show (no notifications left) leaves, and the cards under it glide up; when it comes back they make room again.
   - **Roost Buttons**: round buttons that each float on their own, and a small list with each device's state under a title.
   - **Roost Media**: an album-cover look and a small player, with a choice of line for the song: straight, wavy (it moves while the song plays), dots or none.
   - **Roost Thermostat**: a simple look with a big number and warmer and cooler buttons.
