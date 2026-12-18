@@ -828,5 +828,31 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (/undefined|NaN|\bnull\b/.test(fl.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/, ""))) { fails++; console.error("FAIL float: no undefined, NaN or null"); }
   localStorage.removeItem("roost-float-snooze"); fl.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 104} checks passed`);
+// the car-screen pieces: new looks of Buttons, Media, Thermostat and Alerts, Roost Map, and Roost Float with every card at once
+{
+  const clean = (el) => el.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/g, "");
+  const tries = [
+    ["roost-buttons", { look: "round", items: [{ icon: "mdi:cog" }, { entity: "light.kitchen" }] }, ".rd .b"],
+    ["roost-buttons", { look: "list", title: "Your home", title_icon: "mdi:home", items: [{ entity: "light.kitchen" }, { entity: "switch.kettle", name: "Kettle" }] }, ".ls .b"],
+    ["roost-media", { entity: "media_player.tv", style: "cover" }, ".ctl .pl"],
+    ["roost-media", { entity: "media_player.off_tv", style: "player" }, ".ctl .pl"],
+    ["roost-thermostat", { entity: "climate.living", style: "simple" }, ".bt .up"],
+    ["roost-alerts", { look: "card", show_all_good: true, batteries: false }, ".card .hd"],
+    ["roost-map", { entities: ["person.sam"], follow: "person.sam" }, ".card"],
+  ];
+  for (const [tag, cfg, sel] of tries) {
+    const el = document.createElement(tag); el.setConfig(cfg); document.body.appendChild(el); el.hass = hass(true);
+    await new Promise((r) => setTimeout(r, 10));
+    if (!el.shadowRoot.querySelector(sel)) { fails++; console.error(`FAIL ${tag} ${cfg.look || cfg.style || ""}: draws ${sel}`); }
+    if (/undefined|NaN|\bnull\b/.test(clean(el))) { fails++; console.error(`FAIL ${tag} ${cfg.look || cfg.style || ""}: no undefined, NaN or null`); }
+    el.remove();
+  }
+  const fc = document.createElement("roost-float");
+  fc.setConfig({ deck: "column", place: "end", cards: [{ type: "custom:roost-tile", entity: "light.kitchen" }, { type: "custom:roost-tile", entity: "light.hall" }], show_when: [{ card: 2, entity: "light.hall", state: "on" }] });
+  document.body.appendChild(fc); fc.hass = hass(true); await new Promise((r) => setTimeout(r, 30));
+  const vis = [...fc.shadowRoot.querySelectorAll(".cd")].filter((cd) => cd.style.display !== "none").length;
+  if (!fc.shadowRoot.querySelector(".deck.list") || vis !== fc._shown.length) { fails++; console.error("FAIL float column: every wanted card shows at once", vis, JSON.stringify(fc._shown)); }
+  fc.remove();
+}
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 120} checks passed`);
 process.exit(fails ? 1 : 0);

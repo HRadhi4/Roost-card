@@ -66,7 +66,7 @@ check(5, /rtlX\(box, 0\) === 1 \? dx > 0 : dx < 0/.test(src), "swiping between r
 {
   // the bottom bar's placement; a TV remote's direction pad; the thermostat's − power + row (it follows the dial,
   // which rises clockwise); a media player's previous / play / next (the same everywhere)
-  const ok = [/\.bar\{\/\*ltr\*\/\$\{pos\}/, /\.pad \.(k|k:active|up|ok)\{\/\*ltr\*\//, /\.ctl\{\/\*ltr\*\/direction:ltr;display:grid;grid-template-columns:1fr auto 1fr/, /\.ctl\{\/\*ltr\*\/direction:ltr;display:flex;justify-content:center;gap:14px\}/,
+  const ok = [/\.bar\{\/\*ltr\*\/\$\{pos\}/, /\.pad \.(k|k:active|up|ok)\{\/\*ltr\*\//, /\.ctl\{\/\*ltr\*\/direction:ltr;display:grid;grid-template-columns:1fr auto 1fr/, /\.ctl\{\/\*ltr\*\/direction:ltr;display:flex;justify-content:center;gap:14px\}/, /\.ctl\{\/\*ltr\*\/direction:ltr;display:flex;align-items:center;gap:\$\{big/, // music buttons keep previous, play, next in order
     // the task bar: "left side" and "right side" are the sides the person chose, so they stay those sides
     /^\s*(nav\.(panel|dock|phone|left|right|sl|sr)|\.tray\.(fl|strip)|\.hnd\.(bottom|top|left|right)|\.toast)[^{]*\{\/\*ltr\*\//,
     // Roost Atelier Rooms: a device's button stands on its device in the picture, the same place in every language

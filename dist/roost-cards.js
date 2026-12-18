@@ -2886,6 +2886,12 @@ class RoostChips extends RoostBase {
       const on = s.state !== "off";
       return { icon: "mdi:snowflake", colour: on ? "#38BDF8" : this.p.muted, text: on && s.attributes.temperature != null ? `${s.attributes.temperature}°` : "", say: on ? (s.attributes.temperature != null ? `${s.attributes.temperature}°` : "On") : "Off", frac: on ? 1 : 0 };
     }
+    if (d === "weather") { // the sky's icon in its own colour and the temperature beside it
+      const w = s.state, t = s.attributes.temperature, sunny = /sunny|clear/.test(w), night = w === "clear-night";
+      const icon = { "clear-night": "mdi:weather-night", cloudy: "mdi:weather-cloudy", fog: "mdi:weather-fog", hail: "mdi:weather-hail", lightning: "mdi:weather-lightning", "lightning-rainy": "mdi:weather-lightning-rainy", partlycloudy: "mdi:weather-partly-cloudy", pouring: "mdi:weather-pouring", rainy: "mdi:weather-rainy", snowy: "mdi:weather-snowy", "snowy-rainy": "mdi:weather-snowy-rainy", sunny: "mdi:weather-sunny", windy: "mdi:weather-windy", "windy-variant": "mdi:weather-windy-variant", exceptional: "mdi:alert-circle-outline" }[w] || "mdi:weather-partly-cloudy";
+      const tx = t != null && num(t) != null ? `${Math.round(num(t))}${s.attributes.temperature_unit || "°"}` : "";
+      return { icon, colour: night ? "#C4B5FD" : sunny ? "#F5B94A" : "#93C5FD", text: tx, say: tx || nice(w), frac: 1 };
+    }
     if (d === "media_player") { const on = !OFF_STATES.includes(s.state); return { icon: "mdi:television", colour: on ? "#B794FF" : this.p.muted, text: "", say: on ? "On" : "Off", frac: on ? 1 : 0 }; }
     if ((d === "sensor" || d === "number" || d === "input_number") && s.attributes.unit_of_measurement) { // a reading: its own icon, coloured by what it means
       const n = parseFloat(s.state), u = s.attributes.unit_of_measurement, nv = isNaN(n) ? null : n;
@@ -3145,7 +3151,7 @@ class RoostThermostat extends RoostBase {
         { name: "entity", required: true, selector: { entity: { domain: "climate" } } },
         { name: "name", selector: { text: {} } },
         { name: "sensor", selector: { entity: { domain: "sensor", device_class: "temperature" } } },
-        { name: "style", label: "Look", selector: pick([["nest", "Nest dial, like the phone dashboard (glows and breathes when on)"], ["classic", "Classic (your own dial colour)"]]) },
+        { name: "style", label: "Look", selector: pick([["nest", "Nest dial, like the phone dashboard (glows and breathes when on)"], ["classic", "Classic (your own dial colour)"], ["simple", "Simple: a big number with a warmer and a cooler button (good for small spaces and car screens)"]]) },
         { name: "show_unit", label: "Show the air conditioner (realistic, its flap opens with the fan speed)", selector: { boolean: {} } },
         { type: "expandable", name: "", title: "Colour and size", icon: "mdi:palette", schema: [
           ...colourFields("color", "Dial colour"),
@@ -3241,8 +3247,38 @@ class RoostThermostat extends RoostBase {
       ${air}${(setTimeout(() => this.acRun(), 0), "")}<span class="acd num" style="left:${(dx * 100).toFixed(1)}%;top:${(dy * 100).toFixed(1)}%">${live && set != null ? esc(fmt(set, set % 1 ? 1 : 0)) + "°" : ""}</span></div>`;
   }
 
+  // a big number and two wide buttons: warmer (orange) and cooler (blue); tap the name for everything else
+  renderSimple() {
+    const c = this._config, p = this.p, { s, a, un, on, set } = this.info, v = this._value ?? set, unit = a.temperature_unit || this._hass.config?.unit_system?.temperature || "°C";
+    const cur = a.current_temperature, word = un ? (s ? "Offline" : "Device not found") : !on ? "Off" : nice(a.hvac_action || s.state);
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{height:100%}
+      .card{${panelCss(p, c.radius)};box-sizing:border-box;height:100%;padding:14px;display:flex;flex-direction:column;gap:10px;color:${p.text};opacity:${un ? 0.6 : 1}}
+      .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;cursor:pointer}
+      .hd ha-icon{--mdc-icon-size:18px;color:${on ? "#5BB8FF" : p.muted}}
+      .big{font:600 44px/1 ${FONT_NUM};letter-spacing:-.02em;margin-top:auto}.big small{font-size:.5em;margin-inline-start:2px;color:${p.muted}}
+      .sub{font-size:12px;color:${p.muted}}
+      .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .bt button{all:unset;box-sizing:border-box;cursor:pointer;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;--mdc-icon-size:24px;color:#fff;transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .bt button:active{transform:scale(.94)}.bt button:focus-visible{outline:3px solid #8B6CFF;outline-offset:2px}
+      .bt .up{background:linear-gradient(135deg,#F59E0B,#C2410C)}.bt .dn{background:linear-gradient(135deg,#6B8FC9,#3D5A99)}
+      .bt button[disabled]{opacity:.4;pointer-events:none}
+    </style>
+    <div class="card"><div class="hd" role="button" tabindex="0"><span class="t">${esc(c.name || this.name(c.entity))}</span><ha-icon icon="${esc(c.icon || "mdi:fan")}"></ha-icon></div>
+      <div class="big num" data-v>${v == null ? "–" : esc(fmt(v, Number.isInteger(Number(v)) ? 0 : 1))}<small>${esc(unit)}</small></div>
+      <div class="sub t">${esc(word)}${cur != null ? ` · ${esc(fmt(cur, 1))}${esc(unit)} now` : ""}</div>
+      <div class="bt"><button class="up" data-d="1" aria-label="Warmer"${un || set == null ? " disabled" : ""}><ha-icon icon="mdi:plus"></ha-icon></button><button class="dn" data-d="-1" aria-label="Cooler"${un || set == null ? " disabled" : ""}><ha-icon icon="mdi:minus"></ha-icon></button></div></div>`;
+    const root = this.shadowRoot;
+    root.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { const { set: s0, mn, mx, step } = this.info;
+      const nv = Math.max(mn, Math.min(mx, (this._value ?? s0 ?? 24) + Number(b.dataset.d) * step)); this.vibrate();
+      const el = root.querySelector("[data-v]"); if (el) el.firstChild.textContent = fmt(nv, Number.isInteger(nv) ? 0 : 1);
+      clearTimeout(this._st); this._value = nv; this._st = setTimeout(() => this.setTemp(nv), 600); }));
+    this.press(root.querySelector(".hd"), () => this.moreInfo(c.entity), () => this.moreInfo(c.entity));
+  }
+
   render() {
     if (!this._hass || !this._config) return;
+    if (this._config.style === "simple") { this.renderSimple(); return; }
     const c = this._config, p = this.p, nest = c.style !== "classic";
     // The Nest look is the phone dashboard's own dial: cyan to purple with a breeze while it runs. It keeps those
     // colours until a dial colour is chosen; then the arc, the power button, the mode in use and the glow all take it.
@@ -4098,6 +4134,9 @@ class RoostHero extends RoostBase {
 // A bottom bar on phones and a side rail on tablets ("auto"), or always one of them.
 const slug = (v) => String(v || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
 
+// the round coloured buttons a page button can have, like the icons of apps
+const APP_DOTS = { red: ["#EF4444", "#fff"], orange: ["#F97316", "#fff"], yellow: ["#FACC15", "#3A2A00"], green: ["#22C55E", "#fff"], teal: ["#14B8A6", "#fff"], blue: ["#3B82F6", "#fff"], purple: ["#8B5CF6", "#fff"], pink: ["#EC4899", "#fff"], white: ["#F8FAFC", "#1E293B"], grey: ["#3F4458", "#fff"] };
+const appDot = (it) => { const d = APP_DOTS[it?.app_color]; return d ? ` style="background:${d[0]};color:${d[1]};border-radius:50%;padding:8px;box-sizing:content-box;box-shadow:0 6px 14px -8px ${d[0]}"` : ""; };
 class RoostNav extends RoostBase {
   static get defaults() { return { items: [], layout: "auto", show_labels: true, fixed: true, color: "active", active_style: "filled", background: "glass", bar_height: 54, icon_size: 21, radius: 26, rail_style: "floating", logo: "", push_content: true, theme: "auto",
     tb_position: "bottom", tb_shape: "panel", tb_clock: true, tb_calendar: true, tb_calendars: [], tb_weather: true, tb_weather_entity: "", tb_notifications: true, tb_alerts: [], tb_start: false,
@@ -4222,6 +4261,7 @@ class RoostNav extends RoostBase {
           match: { label: "Also lights up on these pages", selector: { select: { multiple: true, custom_value: true, options: [] } } },
           users: { label: "Only for these people (empty = everyone)", selector: { entity: { multiple: true, domain: "person" } } },
           bottom: { label: "At the far end of the side rail (for example Settings)", selector: { boolean: {} } },
+          app_color: { label: "App colour: the icon in a round coloured button, like an app", selector: { select: { mode: "dropdown", options: [{ value: "", label: "None" }, ...Object.keys(APP_DOTS).map((k) => ({ value: k, label: nice(k) }))] } } },
         } } } },
         { type: "grid", name: "", schema: [
           { name: "layout", when: (d) => d.look !== "taskbar", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: "Bar on phones, rail on tablets" }, { value: "bar", label: "Always a bottom bar" }, { value: "rail", label: "Always a side rail" }] } } },
@@ -4503,7 +4543,7 @@ class RoostNav extends RoostBase {
       .logo img{width:100%;height:100%;object-fit:cover}
     </style>
     ${editing && c.fixed && !scr ? '<div class="edit t">Bottom bar · shown here while editing, pinned to the bottom of the screen when you are done</div>' : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}<nav aria-label="Navigation">${rail ? this.logoHtml() : ""}${shown.map(({ it, i }, k) => `${rail && it.bottom && !shown.slice(0, k).some((x) => x.it.bottom) ? '<span class="grow"></span>' : ""}<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">
-      <ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"></ha-icon>${c.show_labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("")}</nav>`;
+      <ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"${appDot(it)}></ha-icon>${c.show_labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("")}</nav>`;
     this.drawMark(c, g, rail);
     if (rail && fixed && c.push_content !== false) {
       (window.requestAnimationFrame || setTimeout)(() => {
@@ -4712,7 +4752,7 @@ class RoostNav extends RoostBase {
     const tN = RoostNav._toast && RoostNav._toast.until > Date.now() && notes && !editing ? notes.find((n) => n.id === RoostNav._toast.id) : null;
     const tAct = tN && tN.alert && c.tb_actions !== false ? this.tbAction(live(tN.id)) : null;
     const toast = tN ? `<div class="toast" role="status"><span class="tic" style="background:${tN.col}26;color:${tN.col}"><ha-icon icon="${esc(tN.icon)}"></ha-icon></span><span class="tx"><b class="t">${esc(tN.title)}</b>${tN.sub ? `<span class="t">${esc(tN.sub)}</span>` : ""}</span>${tAct ? `<button class="ta t" data-act="1">${esc(tAct.label)}</button>` : ""}</div>` : "";
-    const pages = shown.map(({ it, i }) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}"><ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"></ha-icon>${labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("");
+    const pages = shown.map(({ it, i }) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}"><ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"${appDot(it)}></ha-icon>${labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("");
     const pagerB = pager ? shown.map(({ it, i }, k) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="pp ${pager}${this.active(it.path, it) ? " on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">${pager === "numbers" ? `<span class="num">${k + 1}</span>` : "<i></i>"}</a>`).join("") : "";
     // too little room (a narrow window, a long list of pages): the pages stay, and the tray gives up its extras one by one
     const tight = !side && !phone ? est - (room - (float ? 60 : 0)) : 0, t2 = tight - stats.length * 30, t3 = t2 - (np ? 60 : 0);
@@ -5988,6 +6028,109 @@ class RoostSwipe extends RoostBase {
   getCardSize() { return 4; }
 }
 
+// ------------------------------------------------------------------ Roost Map
+// A real map that fills the card, made by Home Assistant's own map (Roost loads nothing from outside). It follows a
+// person or the car, with round buttons to zoom and come back, and a small trip box: how long it takes to get there
+// (a travel time sensor), how far, when you arrive and the car's battery or fuel. Good behind floating cards.
+class RoostMap extends RoostBase {
+  static get defaults() { return { entities: [], follow: "", zoom: 15, map_theme: "auto", buttons: true, buttons_side: "end", inset_start: 0, trip: "", trip_name: "", battery: "", radius: 22, min_height: 300, theme: "auto" }; }
+  validate(c) { if (!(c.entities || []).length && !c.follow) throw new Error("Choose who or what the map shows"); }
+  watched() { const c = this._config; return [...(c.entities || []), c.follow, c.trip, c.battery].filter(Boolean); }
+  static getConfigForm() {
+    return { schema: [
+      { name: "entities", label: "Who or what it shows (people, phones, the car)", selector: { entity: { multiple: true, domain: ["person", "device_tracker", "zone"] } } },
+      { name: "follow", label: "Keep this one in the middle (empty: everyone fits)", selector: { entity: { domain: ["person", "device_tracker"] } } },
+      { type: "grid", name: "", schema: [{ name: "zoom", label: "How close", selector: slider(8, 19, 1) }, { name: "map_theme", label: "Map colours", selector: pick([["auto", "Like the card"], ["dark", "Dark"], ["light", "Light"]]) }] },
+      { type: "grid", name: "", schema: [{ name: "buttons", label: "Buttons to zoom and to come back to the middle", selector: { boolean: {} } }, { name: "buttons_side", label: "Buttons on", selector: pick([["end", "The end side"], ["start", "The start side"]]) }] },
+      { name: "inset_start", label: "Room kept free on the start side (for a side bar floating over the map)", selector: slider(0, 200, 4) },
+      { type: "expandable", name: "", title: "Trip box", icon: "mdi:car-clock", schema: [
+        { name: "trip", label: "Travel time (for example a Waze or Google travel time sensor)", selector: { entity: { domain: "sensor" } } },
+        { name: "trip_name", label: "Where to (empty: the sensor's name)", selector: { text: {} } },
+        { name: "battery", label: "Battery or fuel of the car (optional)", selector: { entity: { domain: "sensor" } } },
+      ] },
+      { type: "expandable", name: "", title: "Look", icon: "mdi:palette", schema: [{ type: "grid", name: "", schema: [{ name: "radius", selector: slider(0, 40, 2) }, { name: "min_height", label: "Lowest height", selector: slider(160, 800, 20) }] }, THEME_FIELD] },
+    ], computeLabel };
+  }
+  static getStubConfig(hass) { const id = Object.keys(hass.states).find((x) => x.startsWith("person.")) || Object.keys(hass.states).find((x) => x.startsWith("device_tracker.")) || ""; return { entities: id ? [id] : [], follow: id }; }
+  getGridOptions() { return { columns: 12, rows: "auto" }; }
+  getCardSize() { return 6; }
+  connectedCallback() { super.connectedCallback?.(); if (this._map && this._hass) this._map.hass = rawHass(this._hass); }
+  // Home Assistant's own map is loaded the way its map card loads it
+  async needMap() {
+    if (customElements.get("ha-map")) return true;
+    if (this._loading) return false; this._loading = true;
+    try { const h = window.loadCardHelpers ? await window.loadCardHelpers() : null; const el = h?.createCardElement({ type: "map", entities: (this._config.entities || []).slice(0, 1) }); if (el && this._hass) el.hass = rawHass(this._hass); } catch (e) { /* no map card here */ }
+    try { await Promise.race([customElements.whenDefined("ha-map"), new Promise((r) => setTimeout(r, 4000))]); } catch (e) { /* none */ }
+    this._loading = false; const ok = !!customElements.get("ha-map"); if (ok) { this._drawn = null; this.render(); } return ok;
+  }
+  ids() { const c = this._config; return [...new Set([...(c.entities || []), c.follow].filter(Boolean))]; }
+  tripHtml() {
+    const c = this._config, h = this._hass, t = c.trip ? h.states[c.trip] : null, b = c.battery ? h.states[c.battery] : null; if (!t) return "";
+    const a = t.attributes || {}, mins = num(t.state), unit = String(a.unit_of_measurement || "min");
+    const m = mins == null ? null : /h/i.test(unit) && !/min/i.test(unit) ? mins * 60 : mins;
+    const arrive = m == null ? "" : new Date(Date.now() + m * 60000).toLocaleTimeString(RoostLang.pick(h, c) === "ar" ? "ar" : undefined, { hour: "numeric", minute: "2-digit" });
+    const dist = a.distance != null ? `${fmt(a.distance, Number(a.distance) >= 10 ? 0 : 1)} ${esc(h.config?.unit_system?.length || "km")}` : "";
+    const bat = b && num(b.state) != null ? `${Math.round(num(b.state))}%` : "";
+    const where = c.trip_name || String(a.friendly_name || "").replace(/\s*(travel time|waze|google)\s*/gi, " ").trim();
+    return `<div class="trip" data-trip>${where || a.route ? `<div class="to"><ha-icon icon="mdi:navigation-variant"></ha-icon><span><b class="t">${esc(where)}</b>${a.route ? `<small class="t">via ${esc(a.route)}</small>` : ""}</span></div>` : ""}
+      <div class="eta"><span class="mn num">${m == null ? "–" : esc(m >= 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)}` : Math.round(m))}<small>${m != null && m < 60 ? " min" : ""}</small></span>
+      <span class="ln t">${[dist, arrive, bat].filter(Boolean).map(esc).join(" · ")}</span></div></div>`;
+  }
+  render() {
+    if (!this._hass || !this._config) return;
+    const c = this._config, p = this.p, d = this.dark, ids = this.ids(), has = !!customElements.get("ha-map");
+    const theme = c.map_theme === "dark" || c.map_theme === "light" ? c.map_theme : d ? "dark" : "light";
+    const sig = JSON.stringify([ids, c.zoom, theme, has, c.buttons, c.buttons_side, c.inset_start, c.radius, c.min_height]);
+    if (this._drawn === sig) { if (this._map) { this._map.hass = rawHass(this._hass); if (c.follow) this.recentre(false); } const tb = this.shadowRoot.querySelector(".tw"); if (tb) tb.innerHTML = this.tripHtml(); return; }
+    this._drawn = sig;
+    const btn = `${d ? "background:rgba(14,17,34,.86)" : "background:rgba(255,255,255,.92)"};color:${p.text};border:1px solid ${p.border};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)`;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{height:100%}
+      .card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${d ? "#1B2438" : "#E7ECF3"};border:1px solid ${p.border}}
+      .mp,.fb{position:absolute;inset:0}ha-map{display:block;height:100%;--map-filter:${theme === "dark" ? "none" : "none"}}
+      .fb svg{width:100%;height:100%}.fb .nt{position:absolute;left:12px;right:12px;top:12px;font-size:12px;color:${p.muted}}
+      .zm{position:absolute;${c.buttons_side === "start" ? `inset-inline-start:${12 + fin(c.inset_start, 0)}px` : "inset-inline-end:12px"};top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:500}
+      .zm .pr{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;${btn}}
+      .zm button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;--mdc-icon-size:22px;-webkit-tap-highlight-color:transparent}
+      .zm .pr button+button{border-top:1px solid ${p.border}}.zm .one{border-radius:50%;${btn}}
+      .zm button:active{transform:scale(.92)}.zm button:focus-visible{outline:3px solid #8B6CFF;outline-offset:-3px}
+      .tw{position:absolute;inset-inline-start:${12 + fin(c.inset_start, 0)}px;bottom:12px;z-index:500;max-width:min(360px,calc(100% - 80px))}
+      .trip{border-radius:20px;overflow:hidden;${btn};cursor:pointer}
+      .to{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1E7A4F;color:#fff}.to ha-icon{--mdc-icon-size:22px;flex:none}
+      .to span{display:flex;flex-direction:column;min-width:0}.to b{font-size:16px;overflow-wrap:anywhere}.to small{font-size:12px;opacity:.85;overflow-wrap:anywhere}
+      .eta{display:flex;flex-direction:column;gap:2px;padding:10px 14px}.mn{font:600 28px/1.1 ${FONT_NUM};color:#3DD68C}.mn small{font-size:.55em}.ln{font-size:14px;color:${p.text}}
+    </style>
+    <div class="card">${has ? '<div class="mp"></div>' : `<div class="fb" aria-hidden="true">${this.drawn(d)}</div>`}
+      ${c.buttons !== false ? `<div class="zm"><span class="pr"><button data-z="1" aria-label="Closer"><ha-icon icon="mdi:plus"></ha-icon></button><button data-z="-1" aria-label="Further"><ha-icon icon="mdi:minus"></ha-icon></button></span><button class="one" data-c aria-label="Back to the middle"><ha-icon icon="mdi:crosshairs-gps"></ha-icon></button></div>` : ""}
+      <div class="tw">${this.tripHtml()}</div></div>`;
+    const r = this.shadowRoot;
+    if (has) {
+      const m = document.createElement("ha-map"); this._map = m;
+      m.hass = rawHass(this._hass); m.entities = ids.map((id) => ({ entity_id: id, focus: !c.follow || id === c.follow })); m.zoom = Math.max(3, Math.min(20, fin(c.zoom, 15))); m.autoFit = true; m.fitZones = false; m.themeMode = theme;
+      r.querySelector(".mp").appendChild(m); setTimeout(() => this.recentre(false), 400);
+    } else { this._map = null; this.needMap(); }
+    r.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); const lm = this._map?.leafletMap; if (lm) lm.setZoom(lm.getZoom() + Number(b.dataset.z)); }));
+    r.querySelector("[data-c]")?.addEventListener("click", () => { this.vibrate(); this.recentre(true); });
+    r.querySelector(".tw").addEventListener("click", () => { if (c.trip) this.moreInfo(c.trip); });
+  }
+  recentre(force) {
+    const c = this._config, m = this._map, lm = m?.leafletMap; if (!m) return;
+    const s = c.follow ? this._hass.states[c.follow] : null, la = num(s?.attributes?.latitude), lo = num(s?.attributes?.longitude);
+    try { if (lm && la != null && lo != null) { const z = force ? Math.max(lm.getZoom(), fin(c.zoom, 15)) : lm.getZoom(); lm.setView([la, lo], z, { animate: true }); } else if (force) m.fitMap?.(); } catch (e) { /* the map is not ready yet */ }
+  }
+  // before Home Assistant's map has loaded (or where there is none): a drawn street map with everyone on it
+  drawn(d) {
+    const road = d ? "#2C3A55" : "#FFFFFF", block = d ? "#212C43" : "#D9E0EA", park = d ? "#1E3A35" : "#CFE6D6", hi = d ? "#38D3E8" : "#1683C9";
+    const people = this.ids().filter((id) => !id.startsWith("zone.")).slice(0, 4);
+    return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><rect width="800" height="500" fill="${block}"/>
+      <rect x="40" y="300" width="180" height="140" rx="18" fill="${park}"/><rect x="560" y="40" width="200" height="120" rx="18" fill="${park}"/>
+      ${[90, 210, 330, 450].map((y) => `<path d="M-20 ${y} L820 ${y - 40}" stroke="${road}" stroke-width="18"/>`).join("")}
+      ${[140, 300, 470, 640].map((x) => `<path d="M${x} -20 L${x + 60} 520" stroke="${road}" stroke-width="14"/>`).join("")}
+      <path d="M120 470 C 260 420, 300 300, 420 280 S 600 180, 700 120" fill="none" stroke="${hi}" stroke-width="12" stroke-linecap="round"/>
+      ${people.map((id, k) => { const x = 420 + k * 46, y = 280 - k * 30; return `<circle cx="${x}" cy="${y}" r="17" fill="#fff"/><circle cx="${x}" cy="${y}" r="12" fill="${["#8B5CF6", "#F97316", "#22C55E", "#EC4899"][k]}"/>`; }).join("")}</svg>`;
+  }
+}
+
 // ------------------------------------------------------------------ Roost Float
 // Cards that float over the dashboard. Each card shows only when its own condition is true (the doorbell rings,
 // the washing is done) and leaves when it is not. Swipe sideways between them, flip one over to its back card,
@@ -5996,7 +6139,7 @@ const FLOAT_SNOOZE = "roost-float-snooze";
 class RoostFloat extends RoostBase {
   static get hasCards() { return true; }
   static get backCards() { return true; }
-  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, shrink: true, snooze: true, dim: false, theme: "auto" }; }
+  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, buttons: true, shrink: true, snooze: true, dim: false, theme: "auto" }; }
   static getConfigForm() {
     return { schema: [
       { name: "show_when", label: "When each card shows (cards with no line here always show)", selector: { object: { multiple: true, label_field: "entity", fields: {
@@ -6009,13 +6152,14 @@ class RoostFloat extends RoostBase {
         hide_after: { label: "Hide it after (minutes, 0 = stays while it is true)", selector: { number: { min: 0, max: 240, mode: "box" } } },
       } } } },
       { type: "grid", name: "", schema: [
-        { name: "place", label: "Where it floats", selector: pick([["bottom", "Bottom"], ["top", "Top"], ["bottom-end", "Bottom corner"], ["top-end", "Top corner"]]) },
-        { name: "deck", label: "How cards switch", selector: pick([["stack", "Stack (the next ones peek behind)"], ["fan", "Fan"], ["cube", "Cube"]]) },
+        { name: "place", label: "Where it floats", selector: pick([["bottom", "Bottom"], ["top", "Top"], ["bottom-end", "Bottom corner, end side"], ["top-end", "Top corner, end side"], ["bottom-start", "Bottom corner, start side"], ["top-start", "Top corner, start side"], ["end", "Middle of the end side"], ["start", "Middle of the start side"]]) },
+        { name: "deck", label: "How cards show", selector: pick([["stack", "Stack (the next ones peek behind)"], ["fan", "Fan"], ["cube", "Cube"], ["column", "All at once, one under another"], ["row", "All at once, side by side"]]) },
         { name: "turn", label: "How a card turns over to its back", selector: pick([["flip", "Flip sideways"], ["fold", "Flip upwards"]]) },
         { name: "surface", label: "Look of the cards", selector: pick([["own", "Each card's own look"], ["frosted", "Frosted glass"], ["glass", "Window glass"], ["solid", "Solid"]]) },
       ] },
-      { name: "width", label: "Widest it gets", selector: slider(280, 720, 20) },
+      { name: "width", label: "Widest it gets (for side by side: each card)", selector: slider(200, 720, 20) },
       { type: "grid", name: "", schema: [
+        { name: "buttons", label: "Buttons under the cards", selector: { boolean: {} } },
         { name: "shrink", label: "Can shrink to a bubble", selector: { boolean: {} } },
         { name: "snooze", label: "Can hide a card for an hour", selector: { boolean: {} } },
         { name: "dim", label: "Dim the dashboard behind it", selector: { boolean: {} } },
@@ -6081,15 +6225,18 @@ class RoostFloat extends RoostBase {
     this._drawn = this._els;
     const c = this._config, p = this.p, g = this.colour(), d = this.dark, n = this._els.length;
     const box = RoostNav.inScreen(this) || this.showAll(); this._box = box;
-    const W = Math.max(240, fin(c.width, 440));
+    const W = Math.max(200, fin(c.width, 440)), list = c.deck === "column" || c.deck === "row", row = c.deck === "row", side = c.place === "start" || c.place === "end";
     const btn = `width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:${d ? "rgba(20,24,49,.86)" : "rgba(255,255,255,.92)"};border:1px solid ${p.border};color:${p.text};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)`;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       :host{display:block;height:auto;container-type:normal}:host(.inbox){height:100%}
       .dim{position:fixed;inset:0;z-index:7;background:rgba(5,6,14,.42);opacity:0;pointer-events:none;transition:opacity .12s ease}
       .fc{z-index:8;box-sizing:border-box}
       .fc.screen{position:fixed;width:min(${W}px,calc(100vw - var(--edge,0px) - 24px))}
-      .fc.box{position:relative;width:100%;max-width:${W}px;margin:0 auto}
-      :host(.inbox) .fc.box{position:absolute;left:0;right:0;${String(c.place || "").startsWith("top") ? "top" : "bottom"}:0;max-width:none}
+      .fc.box{position:relative;width:100%;max-width:${list && row ? W * Math.max(1, n) + 12 * Math.max(0, n - 1) : W}px;margin:0 auto}
+      :host(.inbox) .fc.box{position:absolute;left:0;right:0;${side ? "top:50%" : String(c.place || "").startsWith("top") ? "top:0" : "bottom:0"};max-width:none}
+      .deck.list{display:flex;flex-direction:${row ? "row" : "column"};align-items:${row ? "flex-start" : "stretch"};gap:12px;height:auto!important;transition:none}
+      .deck.list .cd{position:relative;inset:auto;perspective:none;${row ? "flex:1 1 0;min-width:0" : ""}}
+      .deck.list .in{height:auto}.deck.list .face.fr{position:relative}.deck.list .face.bk{display:none}
       .fc.out{pointer-events:none}
       .deck{position:relative;touch-action:pan-y;transition:height .12s ease-out}
       .cd{position:absolute;left:0;right:0;top:0;bottom:0;perspective:1400px;border-radius:24px}
@@ -6099,7 +6246,7 @@ class RoostFloat extends RoostBase {
       .bk{transform:rotateY(180deg)}.fold .bk{transform:rotateX(180deg)}
       .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
       .bar button,.bub{all:unset;cursor:pointer;box-sizing:border-box}
-      .bar button{${btn}}.bar button[hidden]{visibility:hidden}
+      .bar[hidden]{display:none}.bar button{${btn}}.bar button[hidden]{visibility:hidden}
       .bar button:focus-visible,.bub:focus-visible{outline:3px solid ${g[0]};outline-offset:2px}
       .mid{display:flex;align-items:center;gap:6px}
       .dots{display:flex;gap:6px}.dots i{height:8px;width:8px;border-radius:4px;background:${p.muted};opacity:.45;transition:width .12s ease-out,opacity .12s ease-out}
@@ -6115,8 +6262,8 @@ class RoostFloat extends RoostBase {
     ${n ? `<div class="dim" aria-hidden="true"></div>
       <div class="fc ${box ? "box" : "screen"}" role="region" aria-label="Floating cards" aria-roledescription="carousel">
         ${box && !RoostNav.inScreen(this) ? `<div class="note t">Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.</div>` : ""}
-        <div class="deck" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
-        <div class="bar">
+        <div class="deck${list ? " list" : ""}" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
+        <div class="bar"${c.buttons === false ? " hidden" : ""}>
           <button data-a="shrink" aria-label="Shrink to a bubble" title="Shrink to a bubble"${c.shrink === false ? " hidden" : ""}><ha-icon icon="mdi:chevron-down"></ha-icon></button>
           <div class="mid"><div class="dots" aria-hidden="true"></div><button data-a="flip" aria-label="Turn the card over" title="Turn the card over"><ha-icon icon="mdi:rotate-3d-variant"></ha-icon></button></div>
           <button data-a="snooze" aria-label="Hide this card for an hour" title="Hide this card for an hour"${c.snooze === false ? " hidden" : ""}><ha-icon icon="mdi:close"></ha-icon></button>
@@ -6137,7 +6284,7 @@ class RoostFloat extends RoostBase {
       try { localStorage.setItem(FLOAT_SNOOZE, JSON.stringify(all)); } catch (e) { /* this browser keeps nothing */ } this.place(true); });
     // swipe: a finger on something you drag inside a card (a slider, a dial, a curtain) never changes the card
     const deck = r.querySelector(".deck"); let x0 = null, y0 = 0, on = false;
-    deck.addEventListener("pointerdown", (e) => { if (e.button > 0 || e.composedPath().some((q) => q.dataset?.noswipe != null || q.getAttribute?.("role") === "slider")) return; x0 = e.clientX; y0 = e.clientY; on = false; this._dx = 0; });
+    deck.addEventListener("pointerdown", (e) => { if (list || e.button > 0 || e.composedPath().some((q) => q.dataset?.noswipe != null || q.getAttribute?.("role") === "slider")) return; x0 = e.clientX; y0 = e.clientY; on = false; this._dx = 0; });
     deck.addEventListener("pointermove", (e) => { if (x0 == null) return; const dx = e.clientX - x0;
       if (!on && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { on = true; try { deck.setPointerCapture(e.pointerId); } catch (err) { /* fine */ } }
       if (on) { this._dx = dx; this.place(false); } });
@@ -6145,7 +6292,7 @@ class RoostFloat extends RoostBase {
       if (on && Math.abs(dx) > 70) this.go(dx * rtl < 0 ? 1 : -1); else this.place(true); };
     deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
     deck.addEventListener("click", (e) => { if (on) { e.stopPropagation(); e.preventDefault(); on = false; } }, true);
-    deck.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const rtl = rtlX(deck, 0) === 1 ? -1 : 1; this.go((e.key === "ArrowRight") === (rtl === 1) ? 1 : -1); } });
+    deck.addEventListener("keydown", (e) => { if (list) return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const rtl = rtlX(deck, 0) === 1 ? -1 : 1; this.go((e.key === "ArrowRight") === (rtl === 1) ? 1 : -1); } });
     this._ro?.disconnect(); if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => this.place(false)); r.querySelectorAll(".face").forEach((f) => this._ro.observe(f)); }
     this.place(false);
   }
@@ -6158,6 +6305,24 @@ class RoostFloat extends RoostBase {
     let end = null; try { const cs = getComputedStyle(el); end = { transform: cs.transform === "none" ? "none" : cs.transform, opacity: cs.opacity }; } catch (e) { return; }
     if (end.transform === from.transform && end.opacity === from.opacity) return;
     try { el.animate([from, end], { duration: moveLevel() === "lively" ? ms : Math.min(ms, 260), easing: moveLevel() === "lively" ? "cubic-bezier(.34,1.56,.64,1)" : "ease-out" }); } catch (e) { /* stays where it is */ }
+  }
+  // all at once: every wanted card shows, one under another or side by side; each arrives with a bounce and slides away when it is no longer wanted
+  placeList(shown, anim, away) {
+    const r = this.shadowRoot, lively = moveLevel() === "lively";
+    r.querySelectorAll(".cd").forEach((cd) => {
+      const i = +cd.dataset.i, pos = shown.indexOf(i), on = pos >= 0, was = cd.dataset.on === "1";
+      cd.inert = !on; cd.setAttribute("aria-hidden", String(!on)); cd.style.pointerEvents = on ? "" : "none"; cd.style.order = String(on ? pos : 99);
+      cd.style.transform = ""; cd.style.opacity = ""; cd.style.overflow = "visible"; cd.style.zIndex = "";
+      const inn = cd.querySelector(".in"); inn.style.transform = ""; cd.querySelector(".fr").inert = false;
+      try { cd.getAnimations().forEach((a) => a.cancel()); } catch (e) { /* old browser */ }
+      if (on) { cd.style.display = ""; if (anim && !was) { try { cd.animate([{ opacity: 0, transform: `${away} scale(.94)` }, { opacity: 1, transform: "none" }], { duration: lively ? 650 : 220, easing: lively ? "cubic-bezier(.34,1.56,.64,1)" : "ease-out" }); } catch (e) { /* shows at once */ } } }
+      else if (was && anim) { try { const a = cd.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `${away} scale(.94)` }], { duration: 220, easing: "ease-in" }); a.onfinish = () => { if (cd.dataset.on !== "1") cd.style.display = "none"; }; } catch (e) { cd.style.display = "none"; } }
+      else cd.style.display = "none";
+      cd.dataset.on = on ? "1" : "0";
+    });
+    const fl = r.querySelector('[data-a="flip"]'); fl.hidden = true; fl.style.display = "none"; r.querySelector('[data-a="snooze"]').hidden = true;
+    r.querySelector(".dots").innerHTML = "";
+    r.querySelector(".fc").setAttribute("aria-label", "Floating cards");
   }
   go(step) { const n = (this._shown || []).length; if (n < 2) { this.place(true); return; } this._at = (this._at + step + n) % n; this.vibrate(); this.place(true); }
   // puts every card where it belongs: the one in front, the next ones peeking behind (stack), beside (fan) or round a cube
@@ -6173,19 +6338,26 @@ class RoostFloat extends RoostBase {
     const n = shown.length, at = this._at, dx = this._dx || 0, deckType = c.deck || "stack";
     const box = this._box, inbox = this.classList.contains("inbox"), out = !n || (this._bubble && !all);
     // where it floats on the screen: beside Home Assistant's side bar, and above a pinned Roost Nav bar
-    if (!box) { const edge = RoostNav.sideEdge?.() || 0, top = RoostNav.topEdge?.() || 0, lift = (RoostNav.lifts || 0) > 0 ? 84 : 0, pl = c.place || "bottom", end = /end$/.test(pl), up = pl.startsWith("top");
+    const pl = c.place || "bottom", list = deckType === "column" || deckType === "row", side = pl === "start" || pl === "end";
+    const up = pl.startsWith("top"), endS = /end$/.test(pl), startS = /start$/.test(pl), rtl0 = rtlX(fc, 0) === 1 ? -1 : 1;
+    // where it goes when it leaves: down, up, or off its own side
+    const away = side ? `translateX(${(endS ? 120 : -120) * rtl0}%)` : `translateY(${up ? "-140%" : "140%"}) scale(.9)`;
+    // where it floats on the screen: beside Home Assistant's side bar, and above a pinned Roost Nav bar
+    if (!box) { const edge = RoostNav.sideEdge?.() || 0, top = RoostNav.topEdge?.() || 0, lift = (RoostNav.lifts || 0) > 0 ? 84 : 0, mid = !endS && !startS;
       fc.style.setProperty("--edge", `${edge}px`);
-      fc.style.top = up ? `calc(${top + 16}px + env(safe-area-inset-top,0px))` : ""; fc.style.bottom = up ? "" : `calc(${16 + lift}px + env(safe-area-inset-bottom,0px))`;
-      fc.style.left = end ? "" : `calc(${edge}px + (100% - ${edge}px) / 2)`; fc.style.insetInlineEnd = end ? "16px" : "";
-      const sx = end ? "" : "translateX(-50%) ";
-      this.tween(fc, { transform: `${sx}${out ? `translateY(${up ? "-140%" : "140%"}) scale(.9)` : "translateY(0)"}`, opacity: out ? 0 : 1 }, anim && !still, 700);
-      const bub = r.querySelector(".bub"); bub.style.bottom = up ? "" : `calc(${20 + lift}px + env(safe-area-inset-bottom,0px))`; bub.style.top = up ? `calc(${top + 20}px + env(safe-area-inset-top,0px))` : ""; bub.style.insetInlineEnd = "20px"; }
-    else if (inbox) { this.tween(fc, { transform: out ? "translateY(30%) scale(.9)" : "translateY(0)", opacity: out ? 0 : 1 }, anim && !still, 700); const bub = r.querySelector(".bub"); bub.style.bottom = "8px"; bub.style.insetInlineEnd = "8px"; }
+      if (list && deckType === "row") { const W = Math.max(200, fin(c.width, 440)); fc.style.width = `min(${W * Math.max(1, n) + 12 * Math.max(0, n - 1)}px, calc(100vw - ${edge}px - 32px))`; }
+      fc.style.top = side ? "50%" : up ? `calc(${top + 16}px + env(safe-area-inset-top,0px))` : ""; fc.style.bottom = side || up ? "" : `calc(${16 + lift}px + env(safe-area-inset-bottom,0px))`;
+      fc.style.left = mid ? `calc(${edge}px + (100% - ${edge}px) / 2)` : ""; fc.style.insetInlineEnd = endS ? "16px" : ""; fc.style.insetInlineStart = startS ? `${edge + 16}px` : "";
+      const sx = mid ? "translateX(-50%) " : side ? "translateY(-50%) " : "";
+      this.tween(fc, { transform: `${sx}${out ? away : "translateY(0)"}`, opacity: out ? 0 : 1 }, anim && !still, 700);
+      const bub = r.querySelector(".bub"); bub.style.bottom = up ? "" : `calc(${20 + lift}px + env(safe-area-inset-bottom,0px))`; bub.style.top = up ? `calc(${top + 20}px + env(safe-area-inset-top,0px))` : ""; bub.style.insetInlineEnd = startS ? "" : "20px"; bub.style.insetInlineStart = startS ? `${edge + 20}px` : ""; }
+    else if (inbox) { this.tween(fc, { transform: `${side ? "translateY(-50%) " : ""}${out ? (side ? away : "translateY(30%) scale(.9)") : "translateY(0)"}`, opacity: out ? 0 : 1 }, anim && !still, 700); const bub = r.querySelector(".bub"); bub.style.bottom = "8px"; bub.style.insetInlineEnd = "8px"; }
     fc.classList.toggle("out", out); fc.inert = out;
     const dim = r.querySelector(".dim"); if (dim) { dim.style.opacity = c.dim && !box && !out ? "1" : "0"; }
     const bub = r.querySelector(".bub"), bon = !!(n && this._bubble && !all); bub.classList.toggle("out", !bon); bub.inert = !bon; this.tween(bub, { transform: bon ? "scale(1)" : "scale(0)", opacity: bon ? 1 : 0 }, anim && !still, 600); bub.querySelector("b").textContent = String(n);
     // the deck is as tall as its tallest card (front or back), unless it fills a box in a screen
     const deck = r.querySelector(".deck");
+    if (list) { this.placeList(shown, anim && !still, side ? away : `translateY(${up ? -30 : 30}px)`); return; }
     // the deck is as tall as the side of the front card that shows; the cards behind it are cut to the same height
     { const ci = shown[at], cd0 = ci != null ? r.querySelector(`.cd[data-i="${ci}"]`) : null, face = cd0?.querySelector(this._flip.has(ci) && this._backs[ci] ? ".bk" : ".fr");
       let hh = Math.max(80, face ? face.offsetHeight || face.scrollHeight : 0); if (inbox && this.offsetHeight) hh = Math.min(hh, this.offsetHeight - 54);
@@ -7720,7 +7892,7 @@ class RoostMedia extends RoostBase {
   static getConfigForm() {
     return {
       schema: [
-        { name: "style", selector: pick([["full", "Full player"], ["compact", "Small (name, state and volume buttons)"]]) },
+        { name: "style", selector: pick([["full", "Full player"], ["compact", "Small (name, state and volume buttons)"], ["cover", "Album cover: the cover fills the card, with a wavy line for the song"], ["player", "Small player: a little cover, the song and the buttons"]]) },
         { name: "entity", required: true, selector: { entity: { domain: "media_player" } } },
         { name: "cover_colours", label: "Colour the card from the album cover (big cover picture)", selector: { boolean: {} } },
         { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }] },
@@ -7784,6 +7956,54 @@ class RoostMedia extends RoostBase {
     }, () => this.moreInfo(c.entity));
   }
 
+  // Two music-player looks: the album cover filling the card with a wavy line for the song (it waves while it plays),
+  // or a small player with a little cover, the song, a line and the buttons under it.
+  renderCover(on, playing, un, g, p, art) {
+    const c = this._config, s = this.st(), a = s?.attributes || {}, big = c.style === "cover", d = this.dark || big;
+    const title = on ? a.media_title || a.app_name || (a.source ? a.source : "") || this.name(c.entity) : this.name(c.entity);
+    const who = on ? a.media_artist || a.media_album_name || a.media_series_title || (playing ? "Playing" : s?.state === "paused" ? "Paused" : "On") : !s ? "Device not found" : un ? "Offline" : "Off";
+    const dur = Number(a.media_duration) || 0; let pos = Number(a.media_position) || 0; const at0 = Date.parse(a.media_position_updated_at || ""); if (playing && at0) pos += (Date.now() - at0) / 1000; pos = Math.max(0, Math.min(dur, pos));
+    const pc = dur > 0 && a.media_position != null ? (pos / dur) * 100 : 0, left = playing && dur > 0 ? (dur - pos).toFixed(1) : 0;
+    const wave = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5 Q6 0.5 12 5 T24 5' stroke='%23000' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`;
+    const ink = big ? "#fff" : p.text, soft = big ? "rgba(255,255,255,.72)" : p.muted;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{height:100%}
+      .card{${big ? `position:relative;overflow:hidden;border-radius:${c.radius}px;min-height:220px;height:100%;box-sizing:border-box;background:${art ? "#111" : `linear-gradient(150deg,${g[0]},${g[1]})`};color:#fff;border:0` : `${panelCss(p, c.radius)};color:${p.text}`};
+        padding:16px;display:flex;flex-direction:column;gap:12px;opacity:${un ? 0.6 : 1}}
+      ${big ? `.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72) 100%);pointer-events:none}.card>*{position:relative}.card>.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card::before{z-index:1}.card>*:not(.bgi){z-index:2}` : ""}
+      .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+      .hd .ap{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${big ? "rgba(0,0,0,.35)" : p.inset};color:${big ? "#fff" : g[this.dark ? 1 : 0]};--mdc-icon-size:18px}
+      .mid{display:flex;align-items:center;gap:12px;${big ? "margin-top:auto" : ""}}
+      .art{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:${p.inset};display:flex;align-items:center;justify-content:center;color:${p.muted};cursor:pointer}
+      .art img{width:100%;height:100%;object-fit:cover}
+      .tx{min-width:0;flex:1}.ti{font-size:${big ? 22 : 15}px;font-weight:700;line-height:1.2;color:${ink};overflow-wrap:anywhere}.wh{font-size:${big ? 15 : 13}px;color:${soft};margin-top:2px;overflow-wrap:anywhere}
+      .mpos{position:relative;height:10px}
+      .mpos::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;border-radius:1px;background:${big ? "rgba(255,255,255,.35)" : d ? "rgba(255,255,255,.18)" : "rgba(26,31,61,.14)"}}
+      .mpos i{position:absolute;left:0;top:0;bottom:0;display:block;max-width:100%;background:${big ? g[1] : g[this.dark ? 1 : 0]};-webkit-mask:${wave} 0 0/24px 10px repeat-x;mask:${wave} 0 0/24px 10px repeat-x;${playing ? "animation:roost-wave 1.2s linear infinite" : ""}}
+      @keyframes roost-wave{to{-webkit-mask-position:24px 0;mask-position:24px 0}}
+      .ctl{/*ltr*/direction:ltr;display:flex;align-items:center;gap:${big ? 18 : 10}px;${big ? "justify-content:space-between" : "justify-content:center"}}
+      .ctl button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;color:${ink};-webkit-tap-highlight-color:transparent;transition:transform .12s}
+      .ctl button:active{transform:scale(.9)}.ctl button:focus-visible{outline:3px solid ${g[0]};outline-offset:2px;border-radius:14px}
+      .ctl .sk{width:44px;height:44px;border-radius:50%;--mdc-icon-size:${big ? 30 : 22}px;${big ? "" : `background:${p.inset}`}}
+      .ctl .pl{min-width:${big ? 92 : 56}px;height:${big ? 52 : 40}px;padding:0 18px;border-radius:${big ? 16 : 20}px;background:${big ? g[1] : p.inset};color:${big ? "#06212A" : p.text};--mdc-icon-size:${big ? 30 : 22}px}
+      .ends{display:flex;gap:${big ? 28 : 10}px}
+      @media (prefers-reduced-motion: reduce){.mpos i{animation:none}}
+    </style>
+    <div class="card">${big && art ? `<img class="bgi" src="${esc(art)}" alt="">` : ""}
+      <div class="hd"><span class="t">${big ? "" : esc(this.name(c.entity))}</span><span class="ap" data-more><ha-icon icon="${esc(c.icon || (a.app_name && /spotify/i.test(a.app_name) ? "mdi:spotify" : "mdi:music"))}"></ha-icon></span></div>
+      <div class="mid">${big ? "" : `<span class="art" data-more>${art ? `<img src="${esc(art)}" alt="" data-fallback="${esc(c.icon || "mdi:music")}">` : `<ha-icon icon="${esc(c.icon || "mdi:music")}"></ha-icon>`}</span>`}
+        <span class="tx"><div class="ti t">${esc(title)}</div><div class="wh t">${esc(who)}</div>${big ? "" : `<div class="mpos" style="margin-top:8px"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>`}</span></div>
+      ${big ? `<div class="mpos"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>` : ""}
+      <div class="ctl">${big ? `<button class="pl" data-a="play" aria-label="Play or pause"><ha-icon icon="${esc(playing ? "mdi:pause" : "mdi:play")}"></ha-icon></button><span class="ends"><button class="sk" data-a="prev" aria-label="Previous"><ha-icon icon="mdi:skip-previous"></ha-icon></button><button class="sk" data-a="next" aria-label="Next"><ha-icon icon="mdi:skip-next"></ha-icon></button></span>`
+        : `<button class="sk" data-a="prev" aria-label="Previous"><ha-icon icon="mdi:skip-previous"></ha-icon></button><button class="pl" data-a="play" aria-label="Play or pause"><ha-icon icon="${esc(playing ? "mdi:pause" : "mdi:play")}"></ha-icon></button><button class="sk" data-a="next" aria-label="Next"><ha-icon icon="mdi:skip-next"></ha-icon></button>`}</div>
+    </div>`;
+    const root = this.shadowRoot;
+    root.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => this.moreInfo(c.entity)));
+    root.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); const act = b.dataset.a;
+      if (act === "play") return on ? this.call("media_player", "media_play_pause", { entity_id: c.entity }) : this.call("media_player", "turn_on", { entity_id: c.entity });
+      return this.call("media_player", act === "prev" ? "media_previous_track" : "media_next_track", { entity_id: c.entity }); }));
+  }
+
   // The card's colour from the album cover: the cover is read small, its strongest colours are kept and darkened so white
   // text always reads well. A cover from another website that may not be read leaves the card as it is.
   artTint(url) {
@@ -7820,6 +8040,7 @@ class RoostMedia extends RoostBase {
     const srcs = (a.source_list || []).slice(0, c.max_sources);
     const art = on && (a.entity_picture_local || a.entity_picture);
     if (c.style === "compact") { this.renderCompact(on, playing, un, g, p, vs); return; }
+    if (c.style === "cover" || c.style === "player") { this.renderCover(on, playing, un, g, p, art); return; }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .card{${panelCss(p, c.radius)};padding:16px;display:flex;flex-direction:column;gap:14px;opacity:${un ? 0.6 : 1}}
       .top{display:flex;align-items:center;gap:12px}
@@ -9002,7 +9223,7 @@ class RoostPeople extends ticking(RoostBase, 60000) {
 // ------------------------------------------------------------------ Roost Alerts
 // Only shows when something needs you: a low battery, a device that went offline, a door left open, or your own rules.
 class RoostAlerts extends ticking(RoostBase, 60000) {
-  static get defaults() { return { battery_below: 20, batteries: true, offline: [], doors: [], door_minutes: 10, rules: [], show_all_good: false, max: 5, theme: "auto" }; }
+  static get defaults() { return { battery_below: 20, batteries: true, offline: [], doors: [], door_minutes: 10, rules: [], ha_notes: false, look: "list", title: "Notifications", show_all_good: false, max: 5, theme: "auto" }; }
 
   watched() {
     const c = this._config, h = this._hass;
@@ -9025,6 +9246,8 @@ class RoostAlerts extends ticking(RoostBase, 60000) {
           message: { label: "Message", required: true, selector: { text: {} } },
           icon: { label: "Icon", selector: { icon: {} } },
         } } } },
+        { name: "ha_notes", label: "Home Assistant's own notifications too (each can be cleared from the card)", selector: { boolean: {} } },
+        { type: "grid", name: "", schema: [{ name: "look", label: "Look", selector: pick([["list", "Separate coloured strips"], ["card", "One card with a title, like a phone's notifications"]]) }, { name: "title", label: "Title (one card look)", selector: { text: {} } }] },
         { type: "grid", name: "", schema: [{ name: "show_all_good", label: "Say “All good” when there is nothing", selector: { boolean: {} } }, { name: "max", label: "Show at most", selector: { number: { min: 1, max: 20, mode: "box" } } }] },
         THEME_FIELD,
       ],
@@ -9049,6 +9272,8 @@ class RoostAlerts extends ticking(RoostBase, 60000) {
       const s = h.states[id];
       if (s?.state === "on" && (Date.now() - new Date(s.last_changed)) / 60000 >= c.door_minutes) out.push({ id, icon: "mdi:door-open", text: `${nm(id)} open ${since(s.last_changed).replace(/^for /, "for ")}`, tone: "#FF9F6B" });
     }
+    if (c.ha_notes) Object.values(RoostNav.tbNotes(h)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).forEach((n) => {
+      const first = String(n.message || "").split("\n")[0]; out.push({ id: "", note: n.notification_id, icon: "mdi:bell-outline", text: n.title || first, sub: n.title ? first : "", at: n.created_at, tone: "#5B8CFF" }); });
     for (const id of c.offline || []) if (UNAVAILABLE.includes(h.states[id]?.state)) out.push({ id, icon: "mdi:lan-disconnect", text: `${nm(id)} is offline`, tone: "#F43F6B" });
     if (c.batteries) {
       Object.keys(h.states).filter((id) => id.startsWith("sensor.") && h.states[id].attributes.device_class === "battery").forEach((id) => {
@@ -9062,9 +9287,12 @@ class RoostAlerts extends ticking(RoostBase, 60000) {
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, list = this.alerts();
+    if (c.ha_notes && !this._noteSub) { this._noteSub = () => { this._sig = null; if (this.isConnected) this.render(); }; window.addEventListener("roost-taskbar", this._noteSub); }
     if (!list.length && !c.show_all_good) { this.shadowRoot.innerHTML = "<style>:host{display:none}</style>"; this.style.display = "none"; return; }
     this.style.display = "";
     const shown = list.slice(0, c.max);
+    if (c.ha_notes && !this._noteSub) { this._noteSub = () => { this._sig = null; if (this.isConnected) this.render(); }; window.addEventListener("roost-taskbar", this._noteSub); }
+    if (c.look === "card") { this.renderCard(list, shown); return; }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .wrap{display:flex;flex-direction:column;gap:8px}
       .a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:${p.panel};${p.fx || ""};border:1px solid ${p.border};color:${p.text};cursor:pointer;border-left-width:4px}
@@ -9084,6 +9312,31 @@ class RoostAlerts extends ticking(RoostBase, 60000) {
     let still = false;
     try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ }
     if (before && !still) this.shadowRoot.querySelectorAll("[data-k]").forEach((el) => { if (!before.includes(el.dataset.k)) { try { el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(5px)" }, { transform: "translateX(-3px)" }, { transform: "translateX(0)" }], { duration: 520, easing: "ease-out" }); } catch (e) { /* still */ } } });
+  }
+
+  // one card with a title, like a phone's notifications: a round coloured icon, the title and a line under it
+  renderCard(list, shown) {
+    const c = this._config, p = this.p, d = this.dark, h = this._hass;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{height:100%}
+      .card{${panelCss(p, 22)};box-sizing:border-box;height:100%;padding:12px;display:flex;flex-direction:column;gap:8px;color:${p.text}}
+      .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px;font-size:13px;font-weight:600}.hd ha-icon{--mdc-icon-size:18px;color:${p.muted}}
+      .r{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 10px;border-radius:16px;background:${d ? "rgba(255,255,255,.07)" : "rgba(26,31,61,.05)"};cursor:pointer}
+      .r .i{width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;--mdc-icon-size:18px}
+      .r .tx{flex:1;min-width:0;display:flex;flex-direction:column}.r b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.r small{font-size:11px;color:${p.muted};overflow-wrap:anywhere}
+      .r button{all:unset;box-sizing:border-box;width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:${p.muted};cursor:pointer;--mdc-icon-size:18px}
+      .r button:focus-visible{outline:3px solid #8B6CFF;outline-offset:1px}
+      .ok{display:flex;align-items:center;gap:10px;padding:10px;color:${p.muted};font-size:13px}.ok ha-icon{color:#3DD68C;--mdc-icon-size:20px}
+      .more{font-size:12px;color:${p.muted};text-align:center}
+    </style>
+    <div class="card"><div class="hd"><span class="t">${esc(c.title || "")}</span><ha-icon icon="mdi:bell-outline"></ha-icon></div>
+      ${shown.length ? shown.map((a, k) => `<div class="r" data-k="${k}"><span class="i" style="background:${a.tone}"><ha-icon icon="${esc(a.icon)}"></ha-icon></span><span class="tx"><b class="t">${esc(a.text)}</b>${a.sub || a.at ? `<small class="t">${esc([a.sub, a.at ? agoText(a.at) : ""].filter(Boolean).join(" · "))}</small>` : ""}</span>${a.note ? `<button data-x="${k}" aria-label="Clear"><ha-icon icon="mdi:close"></ha-icon></button>` : ""}</div>`).join("")
+        : '<div class="ok"><ha-icon icon="mdi:check-circle-outline"></ha-icon><span class="t">All good</span></div>'}
+      ${list.length > shown.length ? `<div class="more t">and ${list.length - shown.length} more</div>` : ""}</div>`;
+    const root = this.shadowRoot;
+    root.querySelectorAll(".r").forEach((el) => el.addEventListener("click", () => { const a = shown[+el.dataset.k]; if (a?.id) this.moreInfo(a.id); }));
+    root.querySelectorAll("[data-x]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const a = shown[+b.dataset.x]; if (!a?.note) return; this.vibrate();
+      if (RoostNav._notes) delete RoostNav._notes[a.note]; h.callService("persistent_notification", "dismiss", { notification_id: a.note }); window.dispatchEvent(new (window.Event || Event)("roost-taskbar")); }));
   }
 
   getCardSize() { return this.style.display === "none" ? 0 : 2; }
@@ -14877,7 +15130,7 @@ const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty mor
   "Language": "اللغة", "English": "English", "Arabic": "العربية", "Ready": "جاهز", "Done": "تم", "Upload": "رفع", "Download": "تنزيل", "Live": "مباشر", "Camera offline": "الكاميرا غير متصلة",
   "Guest Wi-Fi": "واي فاي الضيوف", "Point the phone camera here to join": "وجّه كاميرا الهاتف هنا للاتصال", "Show password": "إظهار كلمة المرور", "Hide password": "إخفاء كلمة المرور", "Share": "مشاركة", "Copied": "تم النسخ", "Turn on guest Wi-Fi": "تشغيل واي فاي الضيوف", "Announce": "إعلان", "Speak through the speakers": "تحدّث عبر السماعات", "Announced": "تم الإعلان", "Message": "الرسالة", "Sending": "جارٍ الإرسال", "Speak the message": "قل الرسالة بصوتك", "Speakers": "السماعات", "Ready to serve": "جاهز للتقديم", "now": "الآن", "All off": "الكل مطفأ", "Kids' internet": "إنترنت الأطفال", "All online": "الكل متصل", "Online": "متصل", "Resume": "استئناف", "Tap again": "اضغط مرة أخرى", "Bedtime": "وقت النوم", "Family notes": "ملاحظات العائلة", "No notes": "لا توجد ملاحظات", "Add a note": "إضافة ملاحظة", "Write a note": "اكتب ملاحظة", "Add": "إضافة", "Tap + to write a note": "اضغط + لكتابة ملاحظة", "Tap again to remove": "اضغط مرة أخرى للحذف", "Deliveries": "الطلبات", "All delivered": "وصلت جميعها", "No parcels": "لا توجد طرود", "Delivered": "تم التوصيل", "Problem with this parcel": "مشكلة في هذا الطرد", "Out for delivery": "خرج للتوصيل", "On its way": "في الطريق", "Ordered": "تم الطلب", "Nothing on the way": "لا شيء في الطريق", "Power backup": "الطاقة الاحتياطية", "Power cut: running on battery": "انقطاع الكهرباء: يعمل على البطارية", "On mains power · full": "على كهرباء المنزل · ممتلئة", "On mains power": "على كهرباء المنزل", "battery": "البطارية", "Runs for": "يعمل لمدة", "If the power goes out": "إذا انقطعت الكهرباء", "Car": "السيارة", "Fuel": "الوقود", "Cool it": "برّدها", "Find": "أين هي", "Parked at home": "متوقفة في المنزل", "Dinner is ready": "العشاء جاهز",
   "Family car": "سيارة العائلة", "Oven": "الفرن", "Air fryer": "القلاية الهوائية", "Dishwasher": "غسالة الصحون", "Coffee machine": "آلة القهوة", "Baking": "يخبز", "Rinsing": "يشطف", "Living room": "غرفة الجلوس", "Majlis": "المجلس", "Bedrooms": "غرف النوم", "The majlis is open": "المجلس مفتوح", "Time to leave for school": "حان وقت المدرسة", "Router": "الراوتر", "Cameras": "الكاميرات", "Running shoes": "حذاء رياضي", "Phone case": "غطاء الهاتف", "Groceries": "البقالة"
-, "Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.": "Roost Float: تطفو هذه البطاقات فوق اللوحة، كلٌّ منها حين تحتاجها فقط. هنا تظهر كلها لتجرّبها."};
+, "Notifications": "الإشعارات", "Messages": "الرسائل", "Your home": "بيتك", "Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.": "Roost Float: تطفو هذه البطاقات فوق اللوحة، كلٌّ منها حين تحتاجها فقط. هنا تظهر كلها لتجرّبها."};
 // the car
 Object.assign(AR_WORDS, { "A door is open": "باب مفتوح", "The boot is open": "الصندوق الخلفي مفتوح", "Flashing the lights": "الأضواء تومض", "Flashing": "تومض", "Cars": "السيارات", "Layla's car": "سيارة ليلى", "Car": "السيارة", "Fuel": "الوقود", "Fuel low": "الوقود منخفض", "Engine running": "المحرك يعمل", "Parked": "متوقفة", "Driven": "المسافة المقطوعة",
   "range": "المدى", "Charged": "مشحونة", "Plugged in": "موصول", "Not plugged in": "غير موصول", "Charging at": "قوة الشحن", "Full in": "تكتمل بعد", "Start charging": "ابدأ الشحن", "Stop charging": "أوقف الشحن" });
@@ -16433,7 +16686,7 @@ class RoostSensors extends RoostBase {
 // ------------------------------------------------------------------ Roost Buttons
 // Several small actions in one rounded bar. A button lights up when its device is on.
 class RoostButtons extends RoostBase {
-  static get defaults() { return { items: [], show_names: true, color: "active", active_style: "filled", background: "glass", radius: 22, theme: "auto" }; }
+  static get defaults() { return { items: [], look: "bar", direction: "column", title: "", title_icon: "", show_names: true, color: "active", active_style: "filled", background: "glass", radius: 22, theme: "auto" }; }
 
   validate(c) { if (!Array.isArray(c.items) || !c.items.length) throw new Error("Add some buttons"); }
 
@@ -16450,6 +16703,9 @@ class RoostButtons extends RoostBase {
           does: { label: "Or does", selector: { select: { mode: "dropdown", options: SPECIAL_DOES } } },
           users: { label: "Only for these people (empty = everyone)", selector: { entity: { multiple: true, domain: "person" } } },
         } } } },
+        { name: "look", label: "Look", selector: pick([["bar", "One bar with all the buttons"], ["round", "Round buttons, each on its own (good floating over a map or a picture)"], ["list", "A small list: each device with its state, under a title"]]) },
+        { name: "direction", label: "Round buttons go", when: (d) => d.look === "round", selector: pick([["column", "Down, one under another"], ["row", "Across, side by side"]]) },
+        { type: "grid", name: "", when: (d) => d.look === "list", schema: [{ name: "title", label: "Title (for example Your home)", selector: { text: {} } }, { name: "title_icon", label: "Icon beside the title", selector: { icon: {} } }] },
         { type: "grid", name: "", schema: [{ name: "show_names", label: "Names under the icons", selector: { boolean: {} } }, { name: "radius", selector: slider(0, 40, 2) }] },
         ...colourFields("color", "Colour when on"),
         { type: "grid", name: "", schema: [
@@ -16466,9 +16722,56 @@ class RoostButtons extends RoostBase {
 
   getGridOptions() { return { columns: 12, rows: "auto" }; }
 
+  // round buttons, each its own little floating circle, or a small list of devices with their state under a title
+  renderOther() {
+    const c = this._config, p = this.p, g = this.colour(), d = this.dark, h = this._hass, round = c.look === "round";
+    const glassy = c.background === "window" || c.surface === "glass";
+    const face = c.background === "none" ? "background:transparent;border:0" : glassy ? `background:${d ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.5)"};border:1px solid ${d ? "rgba(255,255,255,.3)" : "rgba(255,255,255,.85)"};backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)`
+      : c.background === "solid" ? `background:${p.panel};border:1px solid ${p.border}` : `background:${d ? "rgba(16,19,38,.82)" : "rgba(255,255,255,.86)"};border:1px solid ${p.border};backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)`;
+    const items = c.items.map((it, i) => ({ it, i })).filter((x) => forPeople(h, x.it.users));
+    const info = (it) => { const s = this.sx(it.entity), on = !!s && !UNAVAILABLE.includes(s.state) && !OFF_STATES.includes(s.state), sp = it.does === "fullscreen" ? RoostFull.isOn() : false;
+      return { s, on: on || sp, icon: specialIcon(it.does) || it.icon || (s ? s.attributes.icon || ({ light: "mdi:lightbulb", switch: "mdi:power-socket-uk", fan: "mdi:fan", climate: "mdi:snowflake", cover: "mdi:garage", media_player: "mdi:speaker", lock: "mdi:lock" }[s.entity_id.split(".")[0]] || "mdi:circle-outline") : "mdi:gesture-tap"), name: it.name || specialLabel(it.does) || (s ? this.name(it.entity) : ""), state: s ? nice((h.formatEntityState && h.formatEntityState(s)) || s.state) : "" }; };
+    const litCss = `background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]};border-color:transparent;box-shadow:0 10px 24px -10px ${g[2]}`;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      .rd{display:flex;flex-direction:${c.direction === "row" ? "row" : "column"};flex-wrap:wrap;gap:12px;align-items:center}
+      .rd .b{all:unset;box-sizing:border-box;cursor:pointer;width:${c.show_names ? 60 : 56}px;display:flex;flex-direction:column;align-items:center;gap:4px;color:${p.text};-webkit-tap-highlight-color:transparent}
+      .rd .c{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;${face};color:${p.text};box-shadow:0 10px 26px -12px rgba(0,0,0,.55);transition:transform .12s}
+      .rd .b:active .c{transform:scale(.9)}.rd .b.on .c{${litCss}}
+      .rd .c ha-icon{--mdc-icon-size:26px}.rd .n{font-size:11px;font-weight:600;text-align:center;max-width:72px;overflow-wrap:anywhere}
+      .rd .b:focus-visible .c{outline:3px solid ${g[0]};outline-offset:2px}
+      :host{height:100%}.ls{box-sizing:border-box;height:100%;border-radius:${c.radius}px;padding:12px;${face};color:${p.text};display:flex;flex-direction:column;gap:8px}
+      .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px;font-size:13px;font-weight:600}
+      .hd ha-icon{--mdc-icon-size:18px;color:${p.muted}}
+      .ls .b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:${Math.max(12, c.radius - 6)}px;background:${d ? "rgba(255,255,255,.07)" : "rgba(26,31,61,.05)"};transition:transform .12s;-webkit-tap-highlight-color:transparent}
+      .ls .b:active{transform:scale(.97)}.ls .b:focus-visible{outline:3px solid ${g[0]};outline-offset:2px}
+      .ls .i{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:${p.muted}}
+      .ls .i ha-icon{--mdc-icon-size:20px}.ls .b.on .i{${litCss}}
+      .ls .tx{display:flex;flex-direction:column;min-width:0}.ls .st{font-size:11px;color:${p.muted}}.ls .n{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+      .b.done ha-icon{animation:roost-pulse .5s ease-out 1}
+    </style>
+    ${round ? `<div class="rd">${items.map(({ it, i }) => { const f = info(it); return `<button class="b ${f.on ? "on" : ""}" data-i="${i}" data-pop="${f.on ? 1 : 0}" data-popkey="${i}" aria-label="${esc(f.name || f.icon)}"><span class="c"><ha-icon icon="${esc(f.icon)}"></ha-icon></span>${c.show_names && f.name ? `<span class="n t">${esc(f.name)}</span>` : ""}</button>`; }).join("")}</div>`
+    : `<div class="ls">${c.title || c.title_icon ? `<div class="hd"><span class="t">${esc(c.title || "")}</span>${c.title_icon ? `<ha-icon icon="${esc(c.title_icon)}"></ha-icon>` : ""}</div>` : ""}
+      ${items.map(({ it, i }) => { const f = info(it); return `<button class="b ${f.on ? "on" : ""}" data-i="${i}" data-pop="${f.on ? 1 : 0}" data-popkey="${i}"><span class="i"><ha-icon icon="${esc(f.icon)}"></ha-icon></span><span class="tx">${f.state ? `<span class="st t">${esc(f.state)}</span>` : ""}<span class="n t">${esc(f.name)}</span></span></button>`; }).join("")}</div>`}`;
+    this.wire();
+  }
+
+  wire() {
+    const c = this._config;
+    this.shadowRoot.querySelectorAll(".b").forEach((b) => {
+      const it = c.items[+b.dataset.i];
+      this.press(b, () => {
+        b.classList.remove("done"); void b.offsetWidth; b.classList.add("done");
+        if (it.does) { this.vibrate(); specialRun(it.does); setTimeout(() => { this._sig = null; this.hass = this._hass; }, 120); }
+        else if (it.tap_action && it.tap_action.action && it.tap_action.action !== "none") this.run(it.tap_action, it.entity);
+        else if (it.entity) this.run({ action: "toggle" }, it.entity);
+      }, () => it.entity && this.moreInfo(it.entity));
+    });
+  }
+
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, g = this.colour();
+    if (c.look === "round" || c.look === "list") { this.renderOther(); return; }
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .bar{border-radius:${c.radius}px;color:${p.text};padding:6px;display:grid;grid-template-columns:repeat(${Math.max(1, c.items.filter((it) => forPeople(this._hass, it.users)).length)},minmax(0,1fr));gap:4px;
         ${(c.background === "window" || (c.surface === "glass" && c.background !== "solid" && c.background !== "none")) ? `background:${this.dark ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.5)"};border:1px solid ${this.dark ? "rgba(255,255,255,.34)" : "rgba(255,255,255,.85)"};backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -12px rgba(0,0,0,.5);` : c.background === "none" ? "background:transparent;border:0;" : c.background === "solid" ? `background:${this.dark ? "#141831" : "#FFFFFF"};border:1px solid ${p.border};`
@@ -16495,15 +16798,7 @@ class RoostButtons extends RoostBase {
       const sp = specialIcon(it.does), spOn = it.does === "fullscreen" ? RoostFull.isOn() : false;
       return `<button class="b ${on || spOn ? "on" : ""}" data-i="${i}" data-pop="${on ? 1 : 0}" data-popkey="${i}" aria-label="${esc(specialLabel(it.does) || it.name || it.icon)}"><ha-icon icon="${esc(sp || it.icon)}"></ha-icon>${c.show_names && (it.name || it.does) ? `<span class="t">${esc(it.name || specialLabel(it.does))}</span>` : ""}</button>`;
     }).join("")}</div>`;
-    this.shadowRoot.querySelectorAll(".b").forEach((b) => {
-      const it = c.items[+b.dataset.i];
-      this.press(b, () => {
-        b.classList.remove("done"); void b.offsetWidth; b.classList.add("done");
-        if (it.does) { this.vibrate(); specialRun(it.does); setTimeout(() => { this._sig = null; this.hass = this._hass; }, 120); }
-        else if (it.tap_action && it.tap_action.action && it.tap_action.action !== "none") this.run(it.tap_action, it.entity);
-        else if (it.entity) this.run({ action: "toggle" }, it.entity);
-      }, () => it.entity && this.moreInfo(it.entity));
-    });
+    this.wire();
   }
 }
 
@@ -20304,6 +20599,7 @@ const CARDS = [
   ["roost-row", RoostRow, "Roost Row", "A long row with a ring (an AC's temperature or any number), a name, a state line and an arrow."],
   ["roost-room-list", RoostRoomList, "Roost Room List", "Your rooms as a list: tap one to show its devices beside the list, or to open its own page."],
   ["roost-float", RoostFloat, "Roost Float", "Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour."],
+  ["roost-map", RoostMap, "Roost Map", "A real map that fills the card and follows a person or the car, with round buttons to zoom and a trip box: how long to get there, how far, when you arrive and the battery."],
   ["roost-swipe", RoostSwipe, "Roost Swipe", "Put any cards in it and swipe between them, with dots under them. It can move on by itself."],
   ["roost-rooms", RoostRooms, "Roost Rooms Selector", "A room switcher: tap a room pill to show that room's cards. Switching is instant."],
   ["roost-curtain", RoostCurtain, "Roost Curtain", "A window with curtains that really slide open and closed, with a sky behind them."],

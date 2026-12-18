@@ -1,0 +1,43 @@
+# 25 · Car screens: a home screen and a map, made of Roost cards
+
+Two ready-made screens for a screen in the car (or any wide screen): a **home screen** with the time, the weather and a row of small cards over a picture, and a **map** with floating cards over it. Both are built from ordinary Roost cards, so every part can be changed in the visual editor. No code.
+
+## The quick way: Roost Builder
+
+1. Open **Roost Builder** and press **New screen**.
+2. Under **Screen**, pick **Car screen** (1280 × 720) or **Wide car screen** (1920 × 720).
+3. Under **Start from**, pick **Car: home screen** or **Car: map**.
+4. Press **Make it**. The builder fills in your own devices: your air conditioner, your music player, a few switches, the first person and, for the map, a travel time sensor and the car's battery if you have them.
+
+Change anything by tapping it: each card opens its own settings on the right.
+
+## What the home screen is made of
+
+| Part | Card | Setting that gives this look |
+|---|---|---|
+| Time and date over the picture | Roost Clock | Face **Digital**, **Card background** off, **Line up** left |
+| The weather in the corner | Roost Chips | A weather device: its sky and temperature |
+| Climate control with **+** and **−** | Roost Thermostat | Look **Simple** |
+| The music | Roost Media | Look **Small player** |
+| Your home | Roost Buttons | Look **A small list**, with a title |
+| Notifications | Roost Alerts | Look **One card with a title**, and **Home Assistant's own notifications** on |
+| The dock with round app buttons | Roost Nav | The task bar look, with an **App colour** for each button |
+| The pink evening sky | Roost Builder | Background **Evening drive** |
+
+## What the map is made of
+
+| Part | Card | Setting |
+|---|---|---|
+| The map that fills the screen | **Roost Map** (new) | Who it shows, who stays in the middle, how close |
+| How long to get home | Roost Map's **Trip box** | A travel time sensor (for example Waze), and the car's battery |
+| Zoom and come-back buttons | Roost Map | **Buttons on** the start side, with room kept for the side bar |
+| The side bar with round app buttons | Roost Nav | Always a side rail, full height, an **App colour** per button |
+| Messages and the music, floating on the right | **Roost Float** | **How cards show**: all at once, one under another; **Where it floats**: middle of the end side; the music shows only while it plays |
+
+## Roost Map
+
+The map is Home Assistant's own map, so Roost loads nothing from outside. It follows the person or car you choose and keeps them in the middle; the round button brings it back after you move the map. The trip box shows the time to get there, how far it is, when you arrive and the battery or fuel left. Tap it for the sensor's details.
+
+## Making your own
+
+Any Roost card can float. Put cards in a **Roost Float**, choose **All at once** (one under another, or side by side) and a spot, and add a line under **When each card shows** for cards that should only come when they are needed. Turn **Buttons under the cards** off for a clean look.

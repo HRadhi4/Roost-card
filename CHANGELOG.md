@@ -4,6 +4,15 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Car screens.** Everything needed to build a car-style home screen and a map screen from Roost cards (tutorial 25):
+  - **New card: Roost Map.** Home Assistant's own map filling the card, following a person or the car, with round zoom buttons and a trip box (time to get there, distance, arrival time, battery).
+  - **Roost Float** can show every wanted card at once, one under another or side by side, and floats in more places: the middle of either side and every corner. Its buttons can be turned off.
+  - **Roost Buttons**: round buttons that each float on their own, and a small list with each device's state under a title.
+  - **Roost Media**: an album-cover look with a wavy line that moves while the song plays, and a small player.
+  - **Roost Thermostat**: a simple look with a big number and warmer and cooler buttons.
+  - **Roost Alerts**: one card with a title, like a phone's notifications, and Home Assistant's own notifications (each can be cleared).
+  - **Roost Nav**: an app colour for each button, a round coloured button like an app icon.
+  - **Roost Chips**: a weather device shows its sky and the temperature.
 - **New card: Roost Float.** Cards that float over the dashboard, each one only when it is wanted: someone rings the doorbell, the washing is done, a window is open while the AC cools. It leaves by itself when it is no longer true, or after the minutes you choose. Swipe sideways between the cards (as a stack, a fan or a cube), turn one over to its back card, shrink them all to a bubble, or hide one for an hour. They float at the bottom, the top or a corner, above a pinned Roost Nav bar, and arrive with a little bounce. While the dashboard is being edited, all of them show in the card so you can try them. In Roost Builder it floats over a screen at the spot you pick.
 - **Roost Atelier Rooms and Rooms+: the robot vacuum cleans the room on show.** With a robot vacuum in your home there is a **Clean this room** button. It sends the robot to the Home Assistant area with that room's name (Home Assistant 2026.3 or newer, with the robot's rooms matched to your areas). While it cleans, the robot drives across the room in the picture, row by row round the furniture, and goes back to its dock when it is done. Tap the button again to send it home.
 - **Better motion in the room pictures.** The TV shows a moving picture on its own screen and lights the room. Air leaves along the bottom of the AC, flows into the room and falls to the floor, in the colour of cooling or heating and at the fan's speed. A ceiling fan blurs into a disc in its own shape. A humidifier gives off mist, and a camera blinks while it records. These need room pictures made with Roost Atelier 0.27 or newer; older pictures keep the simpler motion.

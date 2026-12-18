@@ -1777,6 +1777,47 @@ show_when:
     state: Done
 ```
 
+### Roost Map
+A real map (Home Assistant's own) that fills the card. Tutorial: [25 · Car screens](tutorials/25-car-screens.md).
+
+```yaml
+type: custom:roost-map
+entities: [person.layla, device_tracker.car]
+follow: device_tracker.car     # stays in the middle
+zoom: 16
+map_theme: auto                # auto, dark or light
+buttons: true                  # zoom in, zoom out, back to the middle
+buttons_side: end              # end or start
+inset_start: 0                 # room kept free on the start side, for a side bar
+trip: sensor.home_travel_time  # a travel time sensor (Waze, Google)
+trip_name: Home
+battery: sensor.car_battery
+```
+
+### Looks for car screens and wall panels
+```yaml
+# Roost Float: every wanted card at once
+deck: column          # or row (side by side); stack, fan and cube switch one at a time
+place: end            # also start, top-start, bottom-start, top-end, bottom-end, top, bottom
+buttons: false        # no buttons under the cards
+# Roost Buttons
+look: round           # round buttons on their own (direction: column or row)
+look: list            # a small list with each device's state, under a title (title, title_icon)
+# Roost Media
+style: cover          # the album cover fills the card, with a wavy line for the song
+style: player         # a small player
+# Roost Thermostat
+style: simple         # a big number with a warmer and a cooler button
+# Roost Alerts
+look: card            # one card with a title, like a phone's notifications
+ha_notes: true        # Home Assistant's own notifications too
+# Roost Nav: each button
+items:
+  - icon: mdi:music
+    path: /dashboard-car/music
+    app_color: green  # a round coloured button, like an app
+```
+
 ### Roost Swipe
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="320" alt="Roost swipe card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif" width="320" alt="Roost swipe card in action, dark">
 
