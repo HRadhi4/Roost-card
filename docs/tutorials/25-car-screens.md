@@ -45,6 +45,12 @@ While you edit, tap the picture to see where a spot is, to type it into a place.
 
 An optional **Trip box** shows the time to get somewhere from a travel time sensor (for example Waze), the distance, when you would arrive and the car's battery.
 
+## The app drawer
+
+The grid button at the bottom of the side bar opens the **app drawer**: a panel beside the bar with any cards you like (the air conditioner, a few switches, the weather). The button at its top makes it fill the screen, and the same button makes it small again. Tap outside it or the ✕ to close it.
+
+To set it up, edit the side bar: give a button **Or does: App drawer**, then add cards under **Cards in the app drawer**. Under **App drawer** you choose whether it opens as a panel or filling the screen.
+
 ## Making your own
 
 Any Roost card can float. Put cards in a **Roost Float**, choose **All at once** (one under another, or side by side) and a spot, and add a line under **When each card shows** for cards that should only come when they are needed. Turn **Buttons under the cards** off for a clean look.

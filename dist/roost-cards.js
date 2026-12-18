@@ -2302,6 +2302,7 @@ class RoostEditor extends HTMLElement {
     this.drawPresets(); this.drawLook(); this.drawOutlines();
     if (cls.hasCards || cls.roomCards) this.drawCards();
     if (cls.backCards) this.drawBacks();
+    if (cls.drawerCards) this.drawExtra("drawer_cards", "Cards in the app drawer", "A button that opens the app drawer (Or does: App drawer) shows these cards in a panel beside the bar. It can be made bigger to fill the screen and smaller again.");
     // the editor's own words (the look pictures, presets, notes) in Arabic too, right to left
     if (ar) { this.dir = "rtl"; this.lang = "ar"; arWalk(this); } else if (this.dir === "rtl") { this.dir = ""; this.removeAttribute("lang"); }
   }
@@ -2601,7 +2602,36 @@ class RoostEditor extends HTMLElement {
   }
 }
 // The back of each card (Roost Float): a second list of cards, in the same order as "Cards on it"
-RoostEditor.prototype.drawBacks = async function drawBacks() {
+// a second list of cards in the editor (the backs of Roost Float's cards, the cards in Roost Nav's app drawer)
+RoostEditor.prototype.drawBacks = function drawBacks() { return this.drawExtra("backs", "Back of each card", "In the same order: the first card here is the back of the first card above. A card with no back does not turn over."); };
+RoostEditor.prototype.drawExtra = async function drawExtra(key, title, hint) {
+  const S = (this._xstacks = this._xstacks || {}), x = (S[key] = S[key] || {});
+  if (!x.el && !x.loading) {
+    x.loading = true;
+    try {
+      await customElements.whenDefined("hui-vertical-stack-card");
+      const el = await customElements.get("hui-vertical-stack-card").getConfigElement();
+      const head = document.createElement("div"); head.textContent = title; head.className = "t";
+      head.style.cssText = "font-weight:600;margin:20px 0 6px;font-size:15px";
+      const hn = document.createElement("div"); hn.textContent = hint; hn.className = "t";
+      hn.style.cssText = "font-size:13px;opacity:.75;margin-bottom:8px";
+      el.addEventListener("config-changed", (ev) => {
+        ev.stopPropagation(); const list = ev.detail?.config?.cards; if (!Array.isArray(list)) return;
+        this._config = { ...this._config, [key]: list }; x.cards = list; x.json = JSON.stringify(list);
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._config }, bubbles: true, composed: true }));
+      });
+      this.append(head, hn, el); x.el = el;
+    } catch (e) { x.el = document.createElement("span"); }
+    x.loading = false;
+  }
+  if (x.el?.setConfig) {
+    x.el.hass = rawHass(this._hass); const ll = this.lovelace; if (ll && x.el.lovelace !== ll) x.el.lovelace = ll;
+    const list = this._config[key] || [];
+    if (x.cards !== list && JSON.stringify(list) !== x.json) { x.cards = list; x.json = JSON.stringify(list); try { x.el.setConfig({ type: "vertical-stack", cards: list }); } catch (e) { /* shown as code */ } }
+    Promise.resolve(x.el.updateComplete).then(() => { const sr = x.el.shadowRoot; if (sr && !sr.getElementById("roost-hide")) { const st = document.createElement("style"); st.id = "roost-hide"; st.textContent = ":host > ha-form, .card-config > ha-form{display:none!important}"; sr.appendChild(st); } });
+  }
+};
+RoostEditor.prototype.drawBacksOld = async function drawBacksOld() {
   if (!this._bstack && !this._bstackLoading) {
     this._bstackLoading = true;
     try {
@@ -4143,11 +4173,80 @@ class RoostHero extends RoostBase {
 // A bottom bar on phones and a side rail on tablets ("auto"), or always one of them.
 const slug = (v) => String(v || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
 
+// ------------------------------------------------------------------ the app drawer of Roost Nav
+// A panel that slides out beside the bar with the cards chosen for it. It can be made to fill the screen and smaller
+// again. A tap outside it, the ✕ or the Escape key closes it.
+const RoostDrawer = {
+  el: null, nav: null, big: false, cards: [],
+  async toggle(nav, btn) { if (this.el && this.nav === nav) { this.close(); return; } this.close(true); this.nav = nav; this.btn = btn; this.big = nav._config.drawer_open === "full"; await this.open(); },
+  async open() {
+    const nav = this.nav, c = nav._config, d = nav.dark, p = nav.p, g = nav.colour();
+    const host = document.createElement("div"); host.className = "roost-drawer"; const sh = host.attachShadow({ mode: "open" }); this.el = host;
+    const glass = d ? "rgba(16,19,38,.9)" : "rgba(255,255,255,.92)";
+    sh.innerHTML = `<style>
+      :host{all:initial;position:fixed;inset:0;z-index:1000;font-family:${FONT_TEXT};color:${p.text}}
+      .bk{position:absolute;inset:0;background:rgba(5,6,14,.28)}
+      .pn{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:${glass};border:1px solid ${p.border};backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 60px -24px rgba(0,0,0,.6);overflow:hidden}
+      .hd{display:flex;align-items:center;gap:8px}.hd b{flex:1;font-size:17px;font-weight:600}
+      .hd button{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${d ? "rgba(255,255,255,.08)" : "rgba(26,31,61,.06)"};color:${p.text};--mdc-icon-size:20px}
+      .hd button:focus-visible{outline:3px solid ${g[0]};outline-offset:2px}
+      .gr{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;align-content:start;align-items:start;padding:2px}
+      .em{padding:24px;text-align:center;color:${p.muted};font-size:14px}
+      @media (prefers-reduced-motion: reduce){.pn{transition:none}}
+    </style>
+    <div class="bk"></div><div class="pn" role="dialog" aria-label="${esc(c.drawer_title || "Apps")}">
+      <div class="hd"><b class="t">${esc(c.drawer_title || "")}</b>${c.drawer_resize !== false ? `<button data-a="size" aria-label="Fill the screen"><ha-icon icon="mdi:arrow-expand"></ha-icon></button>` : ""}<button data-a="x" aria-label="Close"><ha-icon icon="mdi:close"></ha-icon></button></div>
+      <div class="gr"></div></div>`;
+    document.body.appendChild(host);
+    sh.querySelector(".bk").addEventListener("click", () => this.close());
+    sh.querySelector('[data-a="x"]').addEventListener("click", () => this.close());
+    sh.querySelector('[data-a="size"]')?.addEventListener("click", () => { this.big = !this.big; nav.vibrate(); this.place(true); });
+    this._key = (e) => { if (e.key === "Escape") this.close(); }; window.addEventListener("keydown", this._key);
+    const list = Array.isArray(c.drawer_cards) ? c.drawer_cards : [], gr = sh.querySelector(".gr");
+    if (!list.length) gr.innerHTML = '<div class="em t">No cards yet. Edit the bar and add cards under “Cards in the app drawer”.</div>';
+    const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null;
+    this.cards = list.map((cfg) => { let el; try { el = helpers ? helpers.createCardElement(withTheme(cfg, c.theme)) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); } catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; } el.hass = rawHass(nav._hass); gr.appendChild(el); return el; });
+    this.place(false, true);
+  },
+  hass(h) { this.cards.forEach((el) => { el.hass = rawHass(h); }); },
+  // beside the bar (a side rail: next to it; a bottom bar: above it), or filling the screen beside the bar
+  where() {
+    const r = this.nav.shadowRoot.querySelector("nav")?.getBoundingClientRect() || this.nav.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 12;
+    const side = r.height > r.width, atEnd = side && r.left > W / 2, top = r.top < H / 3 && !side;
+    if (this.big) return side ? (atEnd ? { l: m, t: r.top, w: r.left - 2 * m, h: r.height } : { l: r.right + m, t: r.top, w: W - r.right - 2 * m, h: r.height }) : (top ? { l: r.left, t: r.bottom + m, w: r.width, h: H - r.bottom - 2 * m } : { l: r.left, t: m, w: r.width, h: r.top - 2 * m });
+    const w = Math.min(460, W - 2 * m);
+    if (side) return { l: atEnd ? r.left - m - w : r.right + m, t: r.top, w, h: r.height };
+    const h = Math.min(Math.round(H * 0.6), (top ? H - r.bottom : r.top) - 2 * m), w2 = Math.min(720, r.width);
+    return { l: r.left + (r.width - w2) / 2, t: top ? r.bottom + m : r.top - m - h, w: w2, h };
+  },
+  place(anim, first) {
+    const pn = this.el?.shadowRoot.querySelector(".pn"); if (!pn) return; const b = this.where(), from = pn.getBoundingClientRect(), lively = moveLevel() === "lively";
+    Object.assign(pn.style, { left: `${b.l}px`, top: `${b.t}px`, width: `${Math.max(200, b.w)}px`, height: `${Math.max(160, b.h)}px` });
+    const sz = this.el.shadowRoot.querySelector('[data-a="size"]'); if (sz) { sz.setAttribute("aria-label", this.big ? "Make it smaller" : "Fill the screen"); sz.innerHTML = `<ha-icon icon="${this.big ? "mdi:arrow-collapse" : "mdi:arrow-expand"}"></ha-icon>`; }
+    if (roostStill(this.nav) || moveLevel() === "off") return;
+    try {
+      if (first) { const r = this.nav.shadowRoot.querySelector("nav")?.getBoundingClientRect(), side = r && r.height > r.width, dx = side ? (r.left > innerWidth / 2 ? 40 : -40) : 0, dy = side ? 0 : 40;
+        pn.animate([{ opacity: 0, transform: `translate(${dx}px,${dy}px) scale(.94)` }, { opacity: 1, transform: "none" }], { duration: lively ? 560 : 200, easing: lively ? "cubic-bezier(.34,1.4,.64,1)" : "ease-out" });
+        this.el.shadowRoot.querySelector(".bk").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); }
+      else if (anim) { const to = pn.getBoundingClientRect();
+        pn.animate([{ transformOrigin: "0 0", transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})` }, { transformOrigin: "0 0", transform: "none" }], { duration: lively ? 520 : 220, easing: lively ? "cubic-bezier(.34,1.25,.64,1)" : "ease-out" }); }
+    } catch (e) { /* shows at once */ }
+  },
+  close(now) {
+    const el = this.el; if (!el) return; this.el = null; this.cards = []; window.removeEventListener("keydown", this._key);
+    const pn = el.shadowRoot.querySelector(".pn"); if (now || !pn?.animate || roostStill(this.nav) || moveLevel() === "off") { el.remove(); return; }
+    try { const a = pn.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.94)" }], { duration: 160, easing: "ease-in" }); el.shadowRoot.querySelector(".bk").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); a.onfinish = () => el.remove(); } catch (e) { el.remove(); }
+  },
+};
+
 // the round coloured buttons a page button can have, like the icons of apps
 const APP_DOTS = { red: ["#EF4444", "#fff"], orange: ["#F97316", "#fff"], yellow: ["#FACC15", "#3A2A00"], green: ["#22C55E", "#fff"], teal: ["#14B8A6", "#fff"], blue: ["#3B82F6", "#fff"], purple: ["#8B5CF6", "#fff"], pink: ["#EC4899", "#fff"], white: ["#F8FAFC", "#1E293B"], grey: ["#3F4458", "#fff"] };
 const appDot = (it) => { const d = APP_DOTS[it?.app_color]; return d ? ` style="background:${d[0]};color:${d[1]};border-radius:50%;padding:8px;box-sizing:content-box;box-shadow:0 6px 14px -8px ${d[0]}"` : ""; };
 class RoostNav extends RoostBase {
-  static get defaults() { return { items: [], layout: "auto", show_labels: true, fixed: true, color: "active", active_style: "filled", background: "glass", bar_height: 54, icon_size: 21, radius: 26, rail_style: "floating", logo: "", push_content: true, theme: "auto",
+  static get drawerCards() { return true; }
+  set hass(h) { super.hass = h; if (RoostDrawer.el && RoostDrawer.nav === this) RoostDrawer.hass(h); }
+  get hass() { return this._hass; }
+  static get defaults() { return { drawer_cards: [], drawer_title: "Apps", drawer_open: "side", drawer_resize: true, items: [], layout: "auto", show_labels: true, fixed: true, color: "active", active_style: "filled", background: "glass", bar_height: 54, icon_size: 21, radius: 26, rail_style: "floating", logo: "", push_content: true, theme: "auto",
     tb_position: "bottom", tb_shape: "panel", tb_clock: true, tb_calendar: true, tb_calendars: [], tb_weather: true, tb_weather_entity: "", tb_notifications: true, tb_alerts: [], tb_start: false,
     tb_clock_format: "auto", tb_date: true, tb_tray_style: "plain", tb_start_icon: "", tb_search: false, tb_quick: [], tb_quick_volume: "", tb_quick_theme: true, tb_status: [], tb_player: false, tb_players: [],
     tb_autohide: 0, tb_group: true, tb_actions: true, tb_toast: true, tb_cal_add: true, tb_pins: [], tb_phone_strip: "top", tb_layout: "start", tb_tray_order: [], tb_pager: "icons", tb_ready: "", tb_roost_icons: true, tb_day_line: true, tb_weather_word: true, tb_player_title: true, tb_player_buttons: "full", tb_player_paused: true, tb_clock_lines: "two" }; }
@@ -4266,7 +4365,7 @@ class RoostNav extends RoostBase {
           name: { label: "Name", selector: { text: {} } },
           icon: { label: "Icon", required: true, selector: { icon: {} } },
           path: { label: "Opens (for example /dashboard-home/0 or #rooms)", selector: { text: {} } },
-          action: { label: "Or does", selector: { select: { mode: "dropdown", options: [{ value: "navigate", label: "Open the page above" }, ...SPECIAL_DOES] } } },
+          action: { label: "Or does", selector: { select: { mode: "dropdown", options: [{ value: "navigate", label: "Open the page above" }, { value: "drawer", label: "App drawer: opens the cards in “Cards in the app drawer”" }, ...SPECIAL_DOES] } } },
           match: { label: "Also lights up on these pages", selector: { select: { multiple: true, custom_value: true, options: [] } } },
           users: { label: "Only for these people (empty = everyone)", selector: { entity: { multiple: true, domain: "person" } } },
           bottom: { label: "At the far end of the side rail (for example Settings)", selector: { boolean: {} } },
@@ -4277,6 +4376,11 @@ class RoostNav extends RoostBase {
           { name: "show_labels", selector: { boolean: {} } },
         ] },
         { name: "fixed", label: "Pinned to the edge of the screen", selector: { boolean: {} } },
+        { type: "expandable", name: "", title: "App drawer", icon: "mdi:dots-grid", schema: [
+          { name: "drawer_title", label: "Title of the drawer", selector: { text: {} } },
+          { name: "drawer_open", label: "It opens", selector: pick([["side", "As a panel beside the bar"], ["full", "Filling the screen"]]) },
+          { name: "drawer_resize", label: "A button to make it fill the screen and smaller again", selector: { boolean: {} } },
+        ] },
         { type: "expandable", name: "", title: "Task bar: where it sits", icon: "mdi:dock-bottom", when: (d) => d.look === "taskbar", expanded: true, schema: [
           { type: "grid", name: "", schema: [
             { name: "tb_position", label: "Where it sits", selector: pick([["bottom", "Bottom of the screen"], ["top", "Top of the screen"], ["left", "Left side"], ["right", "Right side"]]) },
@@ -4610,6 +4714,7 @@ class RoostNav extends RoostBase {
       const mk = (c.items || []).map((x) => x.path).join("|"); ((RoostNav.memo = RoostNav.memo || {})[mk] = RoostNav.memo[mk] || {}).go = Date.now();
       this.vibrate();
       if (["fullscreen", "theme", "language", "numerals"].includes(it.action)) { specialRun(it.action); setTimeout(() => { this._sig = null; this.hass = this._hass; }, 120); return; }
+      if (it.action === "drawer") { RoostDrawer.toggle(this, a); return; }
       if (!it.path) return;
       if (it.path.startsWith("#")) { if (location.hash === it.path) RoostNav.jump(it.path, it.path === c.items[0]?.path); else location.hash = it.path; }
       else { history.pushState(null, "", it.path); this.fire("location-changed", { replace: false }); }
@@ -6220,7 +6325,7 @@ const FLOAT_SNOOZE = "roost-float-snooze";
 class RoostFloat extends RoostBase {
   static get hasCards() { return true; }
   static get backCards() { return true; }
-  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, spread: false, buttons: true, shrink: true, snooze: true, dim: false, theme: "auto" }; }
+  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, spread: false, same_size: false, buttons: true, shrink: true, snooze: true, dim: false, theme: "auto" }; }
   static getConfigForm() {
     return { schema: [
       { name: "show_when", label: "When each card shows (cards with no line here always show)", selector: { object: { multiple: true, label_field: "entity", fields: {
@@ -6242,6 +6347,7 @@ class RoostFloat extends RoostBase {
       { type: "grid", name: "", schema: [
         { name: "buttons", label: "Buttons under the cards", selector: { boolean: {} } },
         { name: "spread", label: "All at once: spread them over the whole side (the first at one end, the last at the other)", selector: { boolean: {} } },
+        { name: "same_size", label: "All at once: every card the same size as the biggest", selector: { boolean: {} } },
         { name: "shrink", label: "Can shrink to a bubble", selector: { boolean: {} } },
         { name: "snooze", label: "Can hide a card for an hour", selector: { boolean: {} } },
         { name: "dim", label: "Dim the dashboard behind it", selector: { boolean: {} } },
@@ -6265,7 +6371,7 @@ class RoostFloat extends RoostBase {
     if (JSON.stringify([this._config.cards || [], this._config.backs || [], this._config.theme, this._config.surface]) !== was) { this._els = null; this._drawn = null; }
     this._sig = null; if (this._hass) this.render();
   }
-  set hass(h) { super.hass = h; [...(this._els || []), ...(this._backs || [])].forEach((el) => { if (el) el.hass = rawHass(h); }); }
+  set hass(h) { super.hass = h; [...(this._els || []), ...(this._backs || [])].forEach((el) => { if (el) el.hass = rawHass(h); }); }  // Roost Float
   get hass() { return this._hass; }
   connectedCallback() { super.connectedCallback?.(); clearInterval(this._tick); this._tick = setInterval(() => { if (this.isConnected && this._els) this.place(true); }, 15000);
     if (!this._noteSub) { this._noteSub = () => setTimeout(() => { if (this.isConnected && this._els) this.place(true); }, 30); window.addEventListener("roost-taskbar", this._noteSub); }
@@ -6321,7 +6427,8 @@ class RoostFloat extends RoostBase {
       .fc.spread .deck.list{justify-content:space-between}:host(.inbox) .fc.spread .deck.list{height:100%!important}.fc.spread.screen{display:flex;flex-direction:column}.fc.spread.screen .deck.list{flex:1}
       .deck.list{display:flex;flex-direction:${row ? "row" : "column"};align-items:${row ? "flex-start" : "stretch"};gap:12px;height:auto!important;transition:none}
       .deck.list .cd{position:relative;inset:auto;perspective:none;${row ? "flex:1 1 0;min-width:0" : ""}}
-      .deck.list .in{height:auto}.deck.list .face.fr{position:relative}.deck.list .face.bk{display:none}
+      .deck.list .in{height:auto}.deck.list .face.fr{position:relative}
+      .deck.list.same .in,.deck.list.same .face.fr{height:100%}.deck.list.same .face.fr>*{height:100%}.deck.list .face.bk{display:none}
       .fc.out{pointer-events:none}
       .deck{position:relative;touch-action:pan-y;transition:height .12s ease-out}
       .cd{position:absolute;left:0;right:0;top:0;bottom:0;perspective:1400px;border-radius:24px}
@@ -6347,7 +6454,7 @@ class RoostFloat extends RoostBase {
     ${n ? `<div class="dim" aria-hidden="true"></div>
       <div class="fc ${box ? "box" : "screen"}${spread ? " spread" : ""}" role="region" aria-label="Floating cards" aria-roledescription="carousel">
         ${box && !RoostNav.inScreen(this) ? `<div class="note t">Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.</div>` : ""}
-        <div class="deck${list ? " list" : ""}" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
+        <div class="deck${list ? " list" : ""}${list && c.same_size ? " same" : ""}" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
         <div class="bar"${c.buttons === false ? " hidden" : ""}>
           <button data-a="shrink" aria-label="Shrink to a bubble" title="Shrink to a bubble"${c.shrink === false ? " hidden" : ""}><ha-icon icon="mdi:chevron-down"></ha-icon></button>
           <div class="mid"><div class="dots" aria-hidden="true"></div><button data-a="flip" aria-label="Turn the card over" title="Turn the card over"><ha-icon icon="mdi:rotate-3d-variant"></ha-icon></button></div>
@@ -6395,7 +6502,7 @@ class RoostFloat extends RoostBase {
   placeList(shown, anim, away) {
     const r = this.shadowRoot, lively = moveLevel() === "lively", cds = [...r.querySelectorAll(".cd")];
     const changed = cds.some((cd) => (shown.indexOf(+cd.dataset.i) >= 0) !== (cd.dataset.on === "1"));
-    if (!changed && cds.every((cd) => cd.dataset.on != null)) return; // nothing came or went
+    if (!changed && cds.every((cd) => cd.dataset.on != null)) { this.equalize(); return; } // nothing came or went
     // where every card is now, so the ones that stay can glide to their new place (the card under rises when one above leaves)
     const before = new Map(cds.filter((cd) => cd.dataset.on === "1").map((cd) => [cd, cd.getBoundingClientRect()]));
     cds.forEach((cd) => {
@@ -6412,11 +6519,20 @@ class RoostFloat extends RoostBase {
       else { cd.style.display = "none"; cd.style.position = ""; }
       cd.dataset.on = on ? "1" : "0";
     });
+    this.equalize();
     if (anim) before.forEach((b, cd) => { if (cd.dataset.on !== "1") return; const a = cd.getBoundingClientRect(), dx = b.left - a.left, dy = b.top - a.top; if (Math.abs(dx) + Math.abs(dy) < 1) return;
       try { cd.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: lively ? 700 : 240, easing: lively ? "cubic-bezier(.34,1.4,.64,1)" : "ease-out" }); } catch (e) { /* jumps */ } });
     const fl = r.querySelector('[data-a="flip"]'); fl.hidden = true; fl.style.display = "none"; r.querySelector('[data-a="snooze"]').hidden = true;
     r.querySelector(".dots").innerHTML = "";
     r.querySelector(".fc").setAttribute("aria-label", "Floating cards");
+  }
+  // every card shown at once as big as the biggest of them (the messages as big as the music)
+  equalize() {
+    if (!this._config.same_size) return;
+    const on = [...this.shadowRoot.querySelectorAll(".cd")].filter((cd) => cd.dataset.on === "1" && cd.style.position !== "absolute");
+    on.forEach((cd) => { cd.style.height = ""; });
+    const H = Math.max(0, ...on.map((cd) => cd.querySelector(".fr").scrollHeight));
+    on.forEach((cd) => { cd.style.height = H ? `${H}px` : ""; });
   }
   go(step) { const n = (this._shown || []).length; if (n < 2) { this.place(true); return; } this._at = (this._at + step + n) % n; this.vibrate(); this.place(true); }
   // puts every card where it belongs: the one in front, the next ones peeking behind (stack), beside (fan) or round a cube

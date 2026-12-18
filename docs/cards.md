@@ -1817,6 +1817,7 @@ deck: column          # or row (side by side); stack, fan and cube switch one at
 place: end            # also start, top-start, bottom-start, top-end, bottom-end, top, bottom
 buttons: false        # no buttons under the cards
 spread: true          # the first card at one end of the side, the last at the other
+same_size: true       # every card as big as the biggest
 # Roost Buttons
 look: round           # round buttons on their own (direction: column or row)
 look: list            # a small list with each device's state, under a title (title, title_icon)
@@ -1834,6 +1835,15 @@ items:
   - icon: mdi:music
     path: /dashboard-car/music
     app_color: green  # a round coloured button, like an app
+  - icon: mdi:dots-grid
+    action: drawer    # opens the app drawer
+drawer_title: Apps
+drawer_open: side     # side (a panel beside the bar) or full (filling the screen)
+drawer_resize: true   # a button to switch between the two
+drawer_cards:         # any cards
+  - type: custom:roost-thermostat
+    entity: climate.car
+    style: simple
 ```
 
 ### Roost Swipe

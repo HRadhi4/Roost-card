@@ -12,6 +12,8 @@ Every version of Roost Cards, newest first.
   - **Roost Thermostat**: a simple look with a big number and warmer and cooler buttons.
   - **Roost Alerts**: one card with a title, like a phone's notifications, and Home Assistant's own notifications (each can be cleared).
   - **Roost Nav**: an app colour for each button, a round coloured button like an app icon.
+  - **Roost Nav: an app drawer.** A button can open a panel beside the bar with the cards you choose (Cards in the app drawer). It opens as a side panel or filling the screen, and a button switches between the two with a smooth move.
+  - **Roost Float**: every card shown at once can be as big as the biggest one, so the messages match the music.
   - **Roost Chips**: a weather device shows a round coloured sky (a glowing sun, a moon, rain) and the temperature; chips can line up at the far end, like a corner badge.
   - **Roost Nav**: a round app button that is chosen gets a ring that follows its circle.
 - **New card: Roost Float.** Cards that float over the dashboard, each one only when it is wanted: someone rings the doorbell, the washing is done, a window is open while the AC cools. It leaves by itself when it is no longer true, or after the minutes you choose. Swipe sideways between the cards (as a stack, a fan or a cube), turn one over to its back card, shrink them all to a bubble, or hide one for an hour. They float at the bottom, the top or a corner, above a pinned Roost Nav bar, and arrive with a little bounce. While the dashboard is being edited, all of them show in the card so you can try them. In Roost Builder it floats over a screen at the spot you pick.
