@@ -4,7 +4,7 @@
 
 ![Roost River](../gifs/cards/river.gif)
 
-Video: [the demo](../video/roost-river-demo.mp4).
+Videos: [the demo](../video/roost-river-demo.mp4) and [the full tutorial](../video/roost-river-tutorial.mp4).
 
 ## The quick way: the ready-made screen
 

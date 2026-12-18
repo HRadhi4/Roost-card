@@ -11,6 +11,7 @@ Every version of Roost Cards, newest first.
   - **Roost River** (tutorial 27): your day as one line, each card at its hour, with a marker for now.
   - **Roost Deck** (tutorial 28): your rooms as sheets stacked like folders.
 - **Colour schemes.** One scheme colours every card on a screen: graphite, paper, sand, ink, deep sea and shore.
+- **Roost Activity** and **Roost Medicine** no longer break a word on a narrow card: the time, or the pill picture, moves to its own line.
 - **Roost Fan**: the speed words sit outside the ring, each beside its own mark and evenly spaced.
 - **Roost To-do** and **Roost Tour** gained the usual header with a badge. **Roost Sensors** tiles are laid out the same way at every width. **Roost Now** drops its button under the words on a narrow card. **Roost Prayer** no longer breaks a name on a narrow card.
 - **Car-style kiosk.** Everything needed to build a one-screen tablet or wall-screen kiosk inspired by car dashboards from Roost cards (tutorial 25):

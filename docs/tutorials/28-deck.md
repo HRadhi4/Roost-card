@@ -4,7 +4,7 @@
 
 ![Roost Deck](../gifs/cards/deck.gif)
 
-Video: [the demo](../video/roost-deck-demo.mp4).
+Videos: [the demo](../video/roost-deck-demo.mp4) and [the full tutorial](../video/roost-deck-tutorial.mp4).
 
 ## The quick way: the ready-made screen
 

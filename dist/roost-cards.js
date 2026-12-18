@@ -15092,6 +15092,7 @@ class RoostMedicine extends ticking(RoostBase, 60000) {
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, !missed.length)}
       .ds{display:flex;flex-direction:column;gap:8px}
       .d{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:${p.inset};border:0;color:${p.text};font:inherit;text-align:left;cursor:pointer}
+      @container (max-width: 259px){:host .d{grid-template-columns:minmax(0,1fr) auto;gap:8px}:host .d>:first-child{grid-column:1/-1;justify-self:start}}
       .d:not(.ok) .pill{outline:2px dashed rgba(148,163,184,.7);outline-offset:3px}.d.miss{box-shadow:inset 0 0 0 1.5px #F43F6B}
       .pill{position:relative;width:54px;height:24px;border-radius:12px;overflow:hidden;border:2px solid var(--c);transform:rotate(-20deg)}
       .pill i{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--c)}
@@ -21338,6 +21339,7 @@ class RoostActivity extends ticking(RoostBase, 30000) {
     const line = now ? `${now === 1 ? rows[0].r.name : `${now} rooms`} active now` : rows[0]?.last ? `Last: ${rows[0].r.name}, ${agoText(rows[0].last.last_changed).toLowerCase()}` : "No activity yet";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}${headCss(p, g, now > 0)}
       .ac{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:${p.inset}}
+      @container (max-width: 259px){:host .ac{flex-wrap:wrap;gap:6px 10px}:host .ac>:last-child{flex:1 1 100%;text-align:start}}
       .ac .ri{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:${p.track};color:${p.muted};flex:none;--mdc-icon-size:20px}
       .ac.live .ri{background:linear-gradient(135deg,${g[0]},${g[1]});color:${g[3]}}
       .ac.live .ri::after{content:"";position:absolute;inset:-4px;border-radius:15px;border:2px solid ${g[1]};opacity:0;animation:roost-ping 2s ease-out infinite}
