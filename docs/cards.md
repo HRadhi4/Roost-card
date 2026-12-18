@@ -1836,8 +1836,8 @@ items:
     path: /dashboard-car/music
     app_color: green  # a round coloured button, like an app
   - icon: mdi:dots-grid
-    action: drawer    # opens the app drawer
-drawer_title: Apps
+    action: drawer    # opens the cards panel
+drawer_title: Cards     # any name you like
 drawer_open: side     # side (a panel beside the bar) or full (filling the screen)
 drawer_resize: true   # a button to switch between the two
 drawer_cards:         # any cards

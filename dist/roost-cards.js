@@ -2302,7 +2302,7 @@ class RoostEditor extends HTMLElement {
     this.drawPresets(); this.drawLook(); this.drawOutlines();
     if (cls.hasCards || cls.roomCards) this.drawCards();
     if (cls.backCards) this.drawBacks();
-    if (cls.drawerCards) this.drawExtra("drawer_cards", "Cards in the app drawer", "A button that opens the app drawer (Or does: App drawer) shows these cards in a panel beside the bar. It can be made bigger to fill the screen and smaller again.");
+    if (cls.drawerCards) this.drawExtra("drawer_cards", "Cards in the panel", "A button set to “Or does: Cards panel” opens these cards in a panel beside the bar. It can be made bigger to fill the screen and smaller again.");
     // the editor's own words (the look pictures, presets, notes) in Arabic too, right to left
     if (ar) { this.dir = "rtl"; this.lang = "ar"; arWalk(this); } else if (this.dir === "rtl") { this.dir = ""; this.removeAttribute("lang"); }
   }
@@ -2602,7 +2602,7 @@ class RoostEditor extends HTMLElement {
   }
 }
 // The back of each card (Roost Float): a second list of cards, in the same order as "Cards on it"
-// a second list of cards in the editor (the backs of Roost Float's cards, the cards in Roost Nav's app drawer)
+// a second list of cards in the editor (the backs of Roost Float's cards, the cards in Roost Nav's cards panel)
 RoostEditor.prototype.drawBacks = function drawBacks() { return this.drawExtra("backs", "Back of each card", "In the same order: the first card here is the back of the first card above. A card with no back does not turn over."); };
 RoostEditor.prototype.drawExtra = async function drawExtra(key, title, hint) {
   const S = (this._xstacks = this._xstacks || {}), x = (S[key] = S[key] || {});
@@ -4173,7 +4173,7 @@ class RoostHero extends RoostBase {
 // A bottom bar on phones and a side rail on tablets ("auto"), or always one of them.
 const slug = (v) => String(v || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
 
-// ------------------------------------------------------------------ the app drawer of Roost Nav
+// ------------------------------------------------------------------ the cards panel of Roost Nav
 // A panel that slides out beside the bar with the cards chosen for it. It can be made to fill the screen and smaller
 // again. A tap outside it, the ✕ or the Escape key closes it.
 const RoostDrawer = {
@@ -4194,7 +4194,7 @@ const RoostDrawer = {
       .em{padding:24px;text-align:center;color:${p.muted};font-size:14px}
       @media (prefers-reduced-motion: reduce){.pn{transition:none}}
     </style>
-    <div class="bk"></div><div class="pn" role="dialog" aria-label="${esc(c.drawer_title || "Apps")}">
+    <div class="bk"></div><div class="pn" role="dialog" aria-label="${esc(c.drawer_title || "Cards")}">
       <div class="hd"><b class="t">${esc(c.drawer_title || "")}</b>${c.drawer_resize !== false ? `<button data-a="size" aria-label="Fill the screen"><ha-icon icon="mdi:arrow-expand"></ha-icon></button>` : ""}<button data-a="x" aria-label="Close"><ha-icon icon="mdi:close"></ha-icon></button></div>
       <div class="gr"></div></div>`;
     document.body.appendChild(host);
@@ -4203,7 +4203,7 @@ const RoostDrawer = {
     sh.querySelector('[data-a="size"]')?.addEventListener("click", () => { this.big = !this.big; nav.vibrate(); this.place(true); });
     this._key = (e) => { if (e.key === "Escape") this.close(); }; window.addEventListener("keydown", this._key);
     const list = Array.isArray(c.drawer_cards) ? c.drawer_cards : [], gr = sh.querySelector(".gr");
-    if (!list.length) gr.innerHTML = '<div class="em t">No cards yet. Edit the bar and add cards under “Cards in the app drawer”.</div>';
+    if (!list.length) gr.innerHTML = '<div class="em t">No cards yet. Edit the bar and add cards under “Cards in the panel”.</div>';
     const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null;
     this.cards = list.map((cfg) => { let el; try { el = helpers ? helpers.createCardElement(withTheme(cfg, c.theme)) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); } catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; } el.hass = rawHass(nav._hass); gr.appendChild(el); return el; });
     this.place(false, true);
@@ -4246,7 +4246,7 @@ class RoostNav extends RoostBase {
   static get drawerCards() { return true; }
   set hass(h) { super.hass = h; if (RoostDrawer.el && RoostDrawer.nav === this) RoostDrawer.hass(h); }
   get hass() { return this._hass; }
-  static get defaults() { return { drawer_cards: [], drawer_title: "Apps", drawer_open: "side", drawer_resize: true, items: [], layout: "auto", show_labels: true, fixed: true, color: "active", active_style: "filled", background: "glass", bar_height: 54, icon_size: 21, radius: 26, rail_style: "floating", logo: "", push_content: true, theme: "auto",
+  static get defaults() { return { drawer_cards: [], drawer_title: "Cards", drawer_open: "side", drawer_resize: true, items: [], layout: "auto", show_labels: true, fixed: true, color: "active", active_style: "filled", background: "glass", bar_height: 54, icon_size: 21, radius: 26, rail_style: "floating", logo: "", push_content: true, theme: "auto",
     tb_position: "bottom", tb_shape: "panel", tb_clock: true, tb_calendar: true, tb_calendars: [], tb_weather: true, tb_weather_entity: "", tb_notifications: true, tb_alerts: [], tb_start: false,
     tb_clock_format: "auto", tb_date: true, tb_tray_style: "plain", tb_start_icon: "", tb_search: false, tb_quick: [], tb_quick_volume: "", tb_quick_theme: true, tb_status: [], tb_player: false, tb_players: [],
     tb_autohide: 0, tb_group: true, tb_actions: true, tb_toast: true, tb_cal_add: true, tb_pins: [], tb_phone_strip: "top", tb_layout: "start", tb_tray_order: [], tb_pager: "icons", tb_ready: "", tb_roost_icons: true, tb_day_line: true, tb_weather_word: true, tb_player_title: true, tb_player_buttons: "full", tb_player_paused: true, tb_clock_lines: "two" }; }
@@ -4365,7 +4365,7 @@ class RoostNav extends RoostBase {
           name: { label: "Name", selector: { text: {} } },
           icon: { label: "Icon", required: true, selector: { icon: {} } },
           path: { label: "Opens (for example /dashboard-home/0 or #rooms)", selector: { text: {} } },
-          action: { label: "Or does", selector: { select: { mode: "dropdown", options: [{ value: "navigate", label: "Open the page above" }, { value: "drawer", label: "App drawer: opens the cards in “Cards in the app drawer”" }, ...SPECIAL_DOES] } } },
+          action: { label: "Or does", selector: { select: { mode: "dropdown", options: [{ value: "navigate", label: "Open the page above" }, { value: "drawer", label: "Cards panel: opens the cards in “Cards in the panel”" }, ...SPECIAL_DOES] } } },
           match: { label: "Also lights up on these pages", selector: { select: { multiple: true, custom_value: true, options: [] } } },
           users: { label: "Only for these people (empty = everyone)", selector: { entity: { multiple: true, domain: "person" } } },
           bottom: { label: "At the far end of the side rail (for example Settings)", selector: { boolean: {} } },
@@ -4376,8 +4376,8 @@ class RoostNav extends RoostBase {
           { name: "show_labels", selector: { boolean: {} } },
         ] },
         { name: "fixed", label: "Pinned to the edge of the screen", selector: { boolean: {} } },
-        { type: "expandable", name: "", title: "App drawer", icon: "mdi:dots-grid", schema: [
-          { name: "drawer_title", label: "Title of the drawer", selector: { text: {} } },
+        { type: "expandable", name: "", title: "Cards panel", icon: "mdi:dots-grid", schema: [
+          { name: "drawer_title", label: "Its title (any name you like)", selector: { text: {} } },
           { name: "drawer_open", label: "It opens", selector: pick([["side", "As a panel beside the bar"], ["full", "Filling the screen"]]) },
           { name: "drawer_resize", label: "A button to make it fill the screen and smaller again", selector: { boolean: {} } },
         ] },
