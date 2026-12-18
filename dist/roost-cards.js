@@ -1606,6 +1606,10 @@ class RoostBase extends HTMLElement {
     if (!ind) { ind = document.createElement("span"); ind.className = "ind"; ind.setAttribute("aria-hidden", "true"); box.prepend(ind); }
     ind.style.cssText = `position:absolute;z-index:0;pointer-events:none;${css}`;
     const r = { left: on.offsetLeft, top: on.offsetTop, width: on.offsetWidth, height: on.offsetHeight };
+    // a round app button: the mark is a ring that follows its circle, not a rounded box
+    box.querySelectorAll("a.app ha-icon").forEach((x) => { x.style.boxShadow = x.dataset.sh || x.style.boxShadow; });
+    const ic = on.classList.contains("app") ? on.querySelector("ha-icon") : null;
+    if (ic) { if (ic.dataset.sh == null) ic.dataset.sh = ic.style.boxShadow; ic.style.boxShadow = `inset 0 0 0 3px rgba(255,255,255,.95), 0 0 18px -2px ${ic.style.backgroundColor || "#8B6CFF"}`; ind.style.display = "none"; }
     Object.assign(ind.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     let old = memo.rect;
     memo.rect = r; memo.at = Date.now();
@@ -2835,7 +2839,7 @@ class RoostChips extends RoostBase {
           { name: "show_words", label: "Words next to door icons (“Closed”)", selector: { boolean: {} } },
           { name: "chip_shape", selector: pick([["pill", "Pill"], ["rounded", "Rounded square"], ["square", "Square"]]) },
           { name: "background", selector: pick([["solid", "Solid"], ["glass", "See-through glass"], ["none", "None"]]) },
-          { name: "align", label: "Line up", selector: { select: { mode: "dropdown", options: [{ value: "stretch", label: "One row, equal sizes" }, { value: "center", label: "Centre (may use two rows)" }, { value: "start", label: "Left (may use two rows)" }] } } },
+          { name: "align", label: "Line up", selector: { select: { mode: "dropdown", options: [{ value: "stretch", label: "One row, equal sizes" }, { value: "center", label: "Centre (may use two rows)" }, { value: "start", label: "Left (may use two rows)" }, { value: "end", label: "To the far end, like a corner badge" }] } } },
         ] },
         THEME_FIELD,
       ],
@@ -2890,7 +2894,9 @@ class RoostChips extends RoostBase {
       const w = s.state, t = s.attributes.temperature, sunny = /sunny|clear/.test(w), night = w === "clear-night";
       const icon = { "clear-night": "mdi:weather-night", cloudy: "mdi:weather-cloudy", fog: "mdi:weather-fog", hail: "mdi:weather-hail", lightning: "mdi:weather-lightning", "lightning-rainy": "mdi:weather-lightning-rainy", partlycloudy: "mdi:weather-partly-cloudy", pouring: "mdi:weather-pouring", rainy: "mdi:weather-rainy", snowy: "mdi:weather-snowy", "snowy-rainy": "mdi:weather-snowy-rainy", sunny: "mdi:weather-sunny", windy: "mdi:weather-windy", "windy-variant": "mdi:weather-windy-variant", exceptional: "mdi:alert-circle-outline" }[w] || "mdi:weather-partly-cloudy";
       const tx = t != null && num(t) != null ? `${Math.round(num(t))}${s.attributes.temperature_unit || "°"}` : "";
-      return { icon, colour: night ? "#C4B5FD" : sunny ? "#F5B94A" : "#93C5FD", text: tx, say: tx || nice(w), frac: 1 };
+      // a round coloured sky: a glowing sun, a moon, or the weather's own icon on a soft disc
+      const disc = night ? ["#6D5BD0", "#2E2A6B"] : sunny ? ["#FFB547", "#F07A1A"] : /rain|pour|lightning|hail/.test(w) ? ["#5B8DEF", "#2F5BB7"] : ["#9DB4D3", "#5F7A9E"];
+      return { icon, colour: disc[0], disc, sun: sunny && !night, text: tx, plain: true, say: tx || nice(w), frac: 1 };
     }
     if (d === "media_player") { const on = !OFF_STATES.includes(s.state); return { icon: "mdi:television", colour: on ? "#B794FF" : this.p.muted, text: "", say: on ? "On" : "Off", frac: on ? 1 : 0 }; }
     if ((d === "sensor" || d === "number" || d === "input_number") && s.attributes.unit_of_measurement) { // a reading: its own icon, coloured by what it means
@@ -2969,7 +2975,8 @@ class RoostChips extends RoostBase {
     };
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .row{${c.align === "stretch" ? "display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:8px"
-    : `display:flex;flex-wrap:wrap;gap:8px;justify-content:${c.align === "start" ? "flex-start" : "center"}`}}
+    : `display:flex;flex-wrap:wrap;gap:8px;justify-content:${c.align === "start" ? "flex-start" : c.align === "end" ? "flex-end" : "center"}`}}
+      .dsc{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;color:#fff}
       .chip{min-width:max-content;white-space:nowrap;height:${h}px;padding:0 ${c.align === "stretch" ? 6 : 14}px;border-radius:${c.chip_shape === "square" ? 10 : c.chip_shape === "rounded" ? 16 : 999}px;
         border:1px solid ${c.background === "none" ? "transparent" : p.border};background:${c.background === "none" ? "transparent" : c.background === "glass" ? "color-mix(in srgb, " + p.panel + " 60%, transparent);backdrop-filter:blur(14px)" : p.off};
         color:${p.text};display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font:inherit;font-size:${h > 44 ? 14 : 12}px;font-weight:600;-webkit-tap-highlight-color:transparent}
@@ -3022,6 +3029,7 @@ class RoostChips extends RoostBase {
   }
 
   chipIcon(ch, size) {
+    if (ch.disc) { const z = (size || 20) + 6; return `<span class="dsc" style="width:${z}px;height:${z}px;background:radial-gradient(circle at 35% 30%,${ch.disc[0]},${ch.disc[1]});box-shadow:0 0 ${ch.sun ? 12 : 6}px ${ch.disc[0]}${ch.sun ? "" : "66"}">${ch.sun ? "" : `<ha-icon icon="${esc(ch.icon)}" style="--mdc-icon-size:${Math.round(z * 0.62)}px"></ha-icon>`}</span>`; }
     return ch.icon ? `<ha-icon icon="${esc(ch.icon)}" style="color:${ch.colour}${size ? `;--mdc-icon-size:${size}px` : ""}"></ha-icon>` : `<span class="ent" data-icon="${esc(ch.entity)}" style="color:${ch.colour};display:flex"></span>`;
   }
 
@@ -3047,7 +3055,7 @@ class RoostChips extends RoostBase {
     const peopleInner = (size) => `<span class="ppl">${people.map(avatar).join("")}</span>`;
     const classic = (ch) => ch.people
       ? `<button ${this.chipAttrs(ch, open)}>${peopleInner()}</button>`
-      : `<button ${this.chipAttrs(ch, open)}>${this.chipIcon(ch)}${ch.text ? `<span class="${ch.word ? "word" : "cnt"}"${ch.word ? "" : ` style="color:${ch.colour}"`}>${esc(ch.text)}</span>` : ""}</button>`;
+      : `<button ${this.chipAttrs(ch, open)}>${this.chipIcon(ch)}${ch.text ? `<span class="${ch.word ? "word" : "cnt"}"${ch.word || ch.plain ? "" : ` style="color:${ch.colour}"`}>${esc(ch.text)}</span>` : ""}</button>`;
     if (st === "bar") {
       return `<div class="sbar">${chips.map((ch) => `<button ${this.chipAttrs(ch, open, "seg")}><span class="top">${ch.people ? peopleInner() : `${this.chipIcon(ch, h > 44 ? 22 : 20)}${ch.text && !ch.word && !ch.reading ? `<span class="n" style="color:${ch.colour}">${esc(ch.text)}</span>` : ""}`}</span>${ch.say ? `<span class="say t">${esc(ch.say)}</span>` : ""}</button>`).join("")}</div>`;
     }
@@ -4542,7 +4550,7 @@ class RoostNav extends RoostBase {
         background:linear-gradient(135deg,${g[0]},#38BDF8);color:#fff;font-weight:700;font-size:20px;box-shadow:0 8px 24px -6px ${g[2]}}
       .logo img{width:100%;height:100%;object-fit:cover}
     </style>
-    ${editing && c.fixed && !scr ? '<div class="edit t">Bottom bar · shown here while editing, pinned to the bottom of the screen when you are done</div>' : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}<nav aria-label="Navigation">${rail ? this.logoHtml() : ""}${shown.map(({ it, i }, k) => `${rail && it.bottom && !shown.slice(0, k).some((x) => x.it.bottom) ? '<span class="grow"></span>' : ""}<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">
+    ${editing && c.fixed && !scr ? '<div class="edit t">Bottom bar · shown here while editing, pinned to the bottom of the screen when you are done</div>' : ""}${editing ? '<button class="share"><ha-icon icon="mdi:content-copy"></ha-icon><span class="t">Use this look on every page</span></button>' : ""}<nav aria-label="Navigation">${rail ? this.logoHtml() : ""}${shown.map(({ it, i }, k) => `${rail && it.bottom && !shown.slice(0, k).some((x) => x.it.bottom) ? '<span class="grow"></span>' : ""}<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}${APP_DOTS[it.app_color] ? " app" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">
       <ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"${appDot(it)}></ha-icon>${c.show_labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("")}</nav>`;
     this.drawMark(c, g, rail);
     if (rail && fixed && c.push_content !== false) {
@@ -4752,7 +4760,7 @@ class RoostNav extends RoostBase {
     const tN = RoostNav._toast && RoostNav._toast.until > Date.now() && notes && !editing ? notes.find((n) => n.id === RoostNav._toast.id) : null;
     const tAct = tN && tN.alert && c.tb_actions !== false ? this.tbAction(live(tN.id)) : null;
     const toast = tN ? `<div class="toast" role="status"><span class="tic" style="background:${tN.col}26;color:${tN.col}"><ha-icon icon="${esc(tN.icon)}"></ha-icon></span><span class="tx"><b class="t">${esc(tN.title)}</b>${tN.sub ? `<span class="t">${esc(tN.sub)}</span>` : ""}</span>${tAct ? `<button class="ta t" data-act="1">${esc(tAct.label)}</button>` : ""}</div>` : "";
-    const pages = shown.map(({ it, i }) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}"><ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"${appDot(it)}></ha-icon>${labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("");
+    const pages = shown.map(({ it, i }) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="${this.active(it.path, it) ? "on" : ""}${APP_DOTS[it.app_color] ? " app" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}"><ha-icon icon="${esc(specialIcon(it.action) || it.icon || "mdi:circle")}"${appDot(it)}></ha-icon>${labels && it.name ? `<span class="t">${esc(it.name)}</span>` : ""}</a>`).join("");
     const pagerB = pager ? shown.map(({ it, i }, k) => `<a href="${esc(it.path || "#")}" data-i="${i}" class="pp ${pager}${this.active(it.path, it) ? " on" : ""}" aria-label="${esc(specialLabel(it.action) || it.name || it.path)}">${pager === "numbers" ? `<span class="num">${k + 1}</span>` : "<i></i>"}</a>`).join("") : "";
     // too little room (a narrow window, a long list of pages): the pages stay, and the tray gives up its extras one by one
     const tight = !side && !phone ? est - (room - (float ? 60 : 0)) : 0, t2 = tight - stats.length * 30, t3 = t2 - (np ? 60 : 0);
@@ -6029,16 +6037,59 @@ class RoostSwipe extends RoostBase {
 }
 
 // ------------------------------------------------------------------ Roost Map
-// A real map that fills the card, made by Home Assistant's own map (Roost loads nothing from outside). It follows a
+// Where everyone is, on one of three backgrounds: a real map (Home Assistant's own; Roost loads nothing from outside),
+// a picture, or a floor plan of the home where each person moves from room to room. On the real map it follows a
 // person or the car, with round buttons to zoom and come back, and a small trip box: how long it takes to get there
 // (a travel time sensor), how far, when you arrive and the car's battery or fuel. Good behind floating cards.
 class RoostMap extends RoostBase {
-  static get defaults() { return { entities: [], follow: "", zoom: 15, map_theme: "auto", buttons: true, buttons_side: "end", inset_start: 0, trip: "", trip_name: "", battery: "", radius: 22, min_height: 300, theme: "auto" }; }
+  static get defaults() { return { background: "map", image: "", places: [], rooms: [], show_places: true, entities: [], follow: "", zoom: 15, map_theme: "auto", buttons: true, buttons_side: "end", inset_start: 0, trip: "", trip_name: "", battery: "", radius: 22, min_height: 300, theme: "auto" }; }
   validate(c) { if (!(c.entities || []).length && !c.follow) throw new Error("Choose who or what the map shows"); }
-  watched() { const c = this._config; return [...(c.entities || []), c.follow, c.trip, c.battery].filter(Boolean); }
+  watched() { const c = this._config; return [...(c.entities || []), c.follow, c.trip, c.battery, ...(c.places || []).map((x) => x.sensor), ...(c.rooms || []).map((x) => x.sensor)].filter(Boolean); }
+  // on a picture or floor plan: the place each person is at (their room sensor, their zone, or a presence sensor that is on)
+  placeOf(id) {
+    const c = this._config, h = this._hass, places = Array.isArray(c.places) ? c.places : [], low = (v) => String(v ?? "").trim().toLowerCase();
+    const room = (c.rooms || []).find((r) => r.person === id), rs = room ? h.states[room.sensor] : null;
+    if (rs && !UNAVAILABLE.includes(rs.state)) { const k = places.findIndex((pl) => low(pl.name) === low(rs.state)); if (k >= 0) return k; }
+    const s = h.states[id]; if (!s) return -1;
+    const zoneName = s.state === "home" ? "home" : low(s.state), k = places.findIndex((pl) => low(pl.name) === zoneName || (s.state === "home" && low(pl.name) === low(h.states["zone.home"]?.attributes?.friendly_name)));
+    if (k >= 0) return k;
+    if (s.state === "home") { const k2 = places.findIndex((pl) => pl.sensor && h.states[pl.sensor]?.state === "on"); if (k2 >= 0) return k2; }
+    return -1;
+  }
+  peopleHtml() {
+    const c = this._config, h = this._hass, places = Array.isArray(c.places) ? c.places : [], ids = this.ids().filter((id) => !id.startsWith("zone."));
+    const at = {}, away = [], cols = ["#8B5CF6", "#F97316", "#22C55E", "#EC4899", "#38BDF8", "#FACC15"];
+    ids.forEach((id) => { const k = this.placeOf(id); if (k < 0) away.push(id); else (at[k] = at[k] || []).push(id); });
+    const face = (id, i) => { const s = h.states[id], pic = s?.attributes?.entity_picture, nm = s?.attributes?.friendly_name || id.split(".")[1];
+      return pic ? `<img src="${esc(pic)}" alt="">` : `<span style="background:${cols[i % cols.length]}">${esc(String(nm).trim().charAt(0).toUpperCase())}</span>`; };
+    const dots = Object.entries(at).flatMap(([k, list]) => list.map((id, j) => { const pl = places[+k], x = Math.max(0, Math.min(100, fin(pl.x, 50))), y = Math.max(0, Math.min(100, fin(pl.y, 50))), off = (j - (list.length - 1) / 2) * 34;
+      return `<button class="pp" data-id="${esc(id)}" style="left:${x}%;top:${y}%;margin-inline-start:${off}px" aria-label="${esc(this.name(id))}: ${esc(pl.name)}">${face(id, ids.indexOf(id))}</button>`; })).join("");
+    const labels = c.show_places !== false ? places.map((pl) => `<span class="pn t" style="left:${Math.max(0, Math.min(100, fin(pl.x, 50)))}%;top:${Math.max(0, Math.min(100, fin(pl.y, 50)))}%">${esc(pl.name)}</span>`).join("") : "";
+    const out = away.length ? `<div class="aw"><span class="t">Away</span>${away.map((id) => `<button class="pp sm" data-id="${esc(id)}" aria-label="${esc(this.name(id))}">${face(id, ids.indexOf(id))}</button>`).join("")}</div>` : "";
+    return labels + dots + out;
+  }
+  // everyone slides to their new place with a little bounce
+  movePeople(before) {
+    const r = this.shadowRoot, lively = moveLevel() === "lively"; if (roostStill(this) || moveLevel() === "off") return;
+    r.querySelectorAll(".pic .pp[data-id]").forEach((el) => { const was = before[el.dataset.id]; if (!was) return; const now = el.getBoundingClientRect(), dx = was.left - now.left, dy = was.top - now.top; if (Math.abs(dx) + Math.abs(dy) < 2) return;
+      try { el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: lively ? 900 : 300, easing: lively ? "cubic-bezier(.34,1.4,.64,1)" : "ease-out" }); } catch (e) { /* jumps */ } });
+  }
   static getConfigForm() {
     return { schema: [
+      { name: "background", label: "What is behind everyone", selector: pick([["map", "A real map (streets)"], ["plan", "A floor plan of the home: everyone moves from room to room"], ["picture", "A picture of your own (a photo of the house, the town, the garden)"]]) },
       { name: "entities", label: "Who or what it shows (people, phones, the car)", selector: { entity: { multiple: true, domain: ["person", "device_tracker", "zone"] } } },
+      { name: "image", label: "The picture or floor plan (for example /local/plan.png, or a picture made in Roost Atelier)", when: (d) => d.background === "plan" || d.background === "picture", selector: { text: {} } },
+      { name: "places", label: "Places on the picture (where someone shows when they are there)", when: (d) => d.background === "plan" || d.background === "picture", selector: { object: { multiple: true, label_field: "name", fields: {
+        name: { label: "Name (a room, or a zone such as Home or Work)", required: true, selector: { text: {} } },
+        x: { label: "Across, in % from the start side (tap the picture while editing to see it)", required: true, selector: { number: { min: 0, max: 100, mode: "box" } } },
+        y: { label: "Down, in % from the top", required: true, selector: { number: { min: 0, max: 100, mode: "box" } } },
+        sensor: { label: "Or: someone is here while this is on (a motion or presence sensor)", selector: { entity: { domain: "binary_sensor" } } },
+      } } } },
+      { name: "rooms", label: "Which room each person is in (a sensor that says the room, for example from Bermuda or ESPresense)", when: (d) => d.background === "plan" || d.background === "picture", selector: { object: { multiple: true, label_field: "person", fields: {
+        person: { label: "Person", required: true, selector: { entity: { domain: ["person", "device_tracker"] } } },
+        sensor: { label: "Their room sensor", required: true, selector: { entity: { domain: "sensor" } } },
+      } } } },
+      { name: "show_places", label: "Names of the places on the picture", when: (d) => d.background === "plan" || d.background === "picture", selector: { boolean: {} } },
       { name: "follow", label: "Keep this one in the middle (empty: everyone fits)", selector: { entity: { domain: ["person", "device_tracker"] } } },
       { type: "grid", name: "", schema: [{ name: "zoom", label: "How close", selector: slider(8, 19, 1) }, { name: "map_theme", label: "Map colours", selector: pick([["auto", "Like the card"], ["dark", "Dark"], ["light", "Light"]]) }] },
       { type: "grid", name: "", schema: [{ name: "buttons", label: "Buttons to zoom and to come back to the middle", selector: { boolean: {} } }, { name: "buttons_side", label: "Buttons on", selector: pick([["end", "The end side"], ["start", "The start side"]]) }] },
@@ -6078,7 +6129,8 @@ class RoostMap extends RoostBase {
   }
   render() {
     if (!this._hass || !this._config) return;
-    const c = this._config, p = this.p, d = this.dark, ids = this.ids(), has = !!customElements.get("ha-map");
+    const c = this._config, p = this.p, d = this.dark, ids = this.ids(), pic = c.background === "plan" || c.background === "picture", has = !pic && !!customElements.get("ha-map");
+    if (pic) { this.renderPicture(); return; }
     const theme = c.map_theme === "dark" || c.map_theme === "light" ? c.map_theme : d ? "dark" : "light";
     const sig = JSON.stringify([ids, c.zoom, theme, has, c.buttons, c.buttons_side, c.inset_start, c.radius, c.min_height]);
     if (this._drawn === sig) { if (this._map) { this._map.hass = rawHass(this._hass); if (c.follow) this.recentre(false); } const tb = this.shadowRoot.querySelector(".tw"); if (tb) tb.innerHTML = this.tripHtml(); return; }
@@ -6113,6 +6165,34 @@ class RoostMap extends RoostBase {
     r.querySelector("[data-c]")?.addEventListener("click", () => { this.vibrate(); this.recentre(true); });
     r.querySelector(".tw").addEventListener("click", () => { if (c.trip) this.moreInfo(c.trip); });
   }
+  renderPicture() {
+    const c = this._config, p = this.p, d = this.dark, plan = c.background === "plan", r = this.shadowRoot;
+    const sig = JSON.stringify([c.image, c.places, c.show_places, c.radius, c.min_height, d, c.background]);
+    if (this._drawn === sig) { const before = {}; r.querySelectorAll(".pic .pp[data-id]").forEach((el) => { before[el.dataset.id] = el.getBoundingClientRect(); });
+      r.querySelector(".ppl").innerHTML = this.peopleHtml(); this.wirePeople(); this.movePeople(before); return; }
+    this._drawn = sig; this._map = null;
+    r.innerHTML = `<style>${this.baseCss()}
+      :host{height:100%}
+      .card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${plan ? (d ? "#151A30" : "#EEF1F8") : "#111"};border:1px solid ${p.border}}
+      .pic{position:absolute;inset:0}.pic img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:${plan ? "contain" : "cover"}}
+      .ppl{position:absolute;inset:0}
+      .pp{all:unset;box-sizing:border-box;position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.6);overflow:hidden;cursor:pointer;z-index:3}
+      .pp img,.pp span{width:100%;height:100%;display:flex;align-items:center;justify-content:center;object-fit:cover;color:#fff;font:700 16px ${FONT_TEXT}}
+      .pp:focus-visible{outline:3px solid #8B6CFF;outline-offset:2px}
+      .pn{position:absolute;transform:translate(-50%,28px);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;background:${d ? "rgba(14,17,34,.78)" : "rgba(255,255,255,.88)"};color:${p.text};z-index:2;pointer-events:none}
+      .aw{position:absolute;inset-inline-end:12px;top:12px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:24px;background:${d ? "rgba(14,17,34,.82)" : "rgba(255,255,255,.9)"};color:${p.muted};font-size:12px;z-index:4}
+      .aw .pp{position:relative;width:30px;height:30px;margin:0;border-width:2px;left:auto;top:auto}.aw .pp span{font-size:12px}
+      .tip{position:absolute;z-index:6;padding:4px 10px;border-radius:10px;background:#1A1F3D;color:#fff;font-size:12px;pointer-events:none;transform:translate(-50%,-140%)}
+      .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:${p.muted};font-size:13px}
+    </style>
+    <div class="card"><div class="pic">${c.image ? `<img class="bg" src="${esc(c.image)}" alt="">` : `<div class="empty t">Add the picture or floor plan in the card's settings, then the places on it.</div>`}<div class="ppl">${this.peopleHtml()}</div></div></div>`;
+    this.wirePeople();
+    // while editing: tap the picture to see where that spot is, to type it into a place
+    if (this.editing?.() || this.editMode || this.preview) r.querySelector(".pic").addEventListener("click", (e) => { if (e.target.closest?.(".pp")) return; const b = e.currentTarget.getBoundingClientRect();
+      const x = rtlX(e.currentTarget, (e.clientX - b.left) / b.width) * 100, y = ((e.clientY - b.top) / b.height) * 100;
+      r.querySelector(".tip")?.remove(); const t = document.createElement("div"); t.className = "tip"; t.style.left = `${e.clientX - b.left}px`; t.style.top = `${e.clientY - b.top}px`; t.textContent = `Across ${Math.round(x)} · Down ${Math.round(y)}`; e.currentTarget.appendChild(t); });
+  }
+  wirePeople() { this.shadowRoot.querySelectorAll(".pp[data-id]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); this.moreInfo(b.dataset.id); })); }
   recentre(force) {
     const c = this._config, m = this._map, lm = m?.leafletMap; if (!m) return;
     const s = c.follow ? this._hass.states[c.follow] : null, la = num(s?.attributes?.latitude), lo = num(s?.attributes?.longitude);
@@ -7734,7 +7814,7 @@ class RoostClockFace extends RoostClockClassic {
     const left = c.align === "left";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       .card{${c.frame ? `${panelCss(p, c.radius)};padding:18px` : "padding:4px"};display:flex;flex-direction:column;align-items:${left ? "flex-start" : "center"};gap:10px;color:${p.text};text-align:${left ? "left" : "center"}}
-      .sub{font-size:${(14 * S).toFixed(1)}px;color:${p.muted};font-weight:500}
+      .sub{font-size:${((c.frame ? 14 : 18) * S).toFixed(1)}px;color:${c.frame ? p.muted : p.text};font-weight:500;${c.frame ? "" : "opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.18)"}}
       .dg,.neon,.lcd{position:relative;display:flex;align-items:baseline;gap:6px;line-height:1}
       .big{font-family:${FONT_NUM};font-weight:700;font-size:min(${Math.round(72 * S)}px,${Math.round(22 * S)}cqw);letter-spacing:-2px}
       .sec{font-size:.42em;letter-spacing:0;color:${p.muted};margin-left:2px}
@@ -7894,6 +7974,7 @@ class RoostMedia extends RoostBase {
       schema: [
         { name: "style", selector: pick([["full", "Full player"], ["compact", "Small (name, state and volume buttons)"], ["cover", "Album cover: the cover fills the card, with a wavy line for the song"], ["player", "Small player: a little cover, the song and the buttons"]]) },
         { name: "entity", required: true, selector: { entity: { domain: "media_player" } } },
+        { name: "song_line", label: "The line for the song (album cover and small player looks)", when: (d) => d.style === "cover" || d.style === "player", selector: pick([["line", "A straight line"], ["wave", "A wavy line that moves while it plays"], ["dots", "Dots"], ["none", "No line"]]) },
         { name: "cover_colours", label: "Colour the card from the album cover (big cover picture)", selector: { boolean: {} } },
         { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }] },
         { type: "expandable", name: "", title: "Extra devices", icon: "mdi:speaker", schema: [
@@ -7977,7 +8058,10 @@ class RoostMedia extends RoostBase {
       .art{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:${p.inset};display:flex;align-items:center;justify-content:center;color:${p.muted};cursor:pointer}
       .art img{width:100%;height:100%;object-fit:cover}
       .tx{min-width:0;flex:1}.ti{font-size:${big ? 22 : 15}px;font-weight:700;line-height:1.2;color:${ink};overflow-wrap:anywhere}.wh{font-size:${big ? 15 : 13}px;color:${soft};margin-top:2px;overflow-wrap:anywhere}
-      .mpos{position:relative;height:10px}
+      .mpos{position:relative;height:10px}.mpos.none{display:none}
+      .mpos.line i{-webkit-mask:none;mask:none;top:3px;bottom:3px;border-radius:2px;animation:none}
+      .mpos.dots::before{background:radial-gradient(circle,${big ? "rgba(255,255,255,.4)" : d ? "rgba(255,255,255,.22)" : "rgba(26,31,61,.18)"} 2px,transparent 2.5px) 0 0/10px 10px repeat-x;height:10px;top:0}
+      .mpos.dots i{-webkit-mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 0/10px 10px repeat-x;mask:radial-gradient(circle,#000 2.6px,transparent 3px) 0 0/10px 10px repeat-x;animation:none}
       .mpos::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;border-radius:1px;background:${big ? "rgba(255,255,255,.35)" : d ? "rgba(255,255,255,.18)" : "rgba(26,31,61,.14)"}}
       .mpos i{position:absolute;left:0;top:0;bottom:0;display:block;max-width:100%;background:${big ? g[1] : g[this.dark ? 1 : 0]};-webkit-mask:${wave} 0 0/24px 10px repeat-x;mask:${wave} 0 0/24px 10px repeat-x;${playing ? "animation:roost-wave 1.2s linear infinite" : ""}}
       @keyframes roost-wave{to{-webkit-mask-position:24px 0;mask-position:24px 0}}
@@ -7992,8 +8076,8 @@ class RoostMedia extends RoostBase {
     <div class="card">${big && art ? `<img class="bgi" src="${esc(art)}" alt="">` : ""}
       <div class="hd"><span class="t">${big ? "" : esc(this.name(c.entity))}</span><span class="ap" data-more><ha-icon icon="${esc(c.icon || (a.app_name && /spotify/i.test(a.app_name) ? "mdi:spotify" : "mdi:music"))}"></ha-icon></span></div>
       <div class="mid">${big ? "" : `<span class="art" data-more>${art ? `<img src="${esc(art)}" alt="" data-fallback="${esc(c.icon || "mdi:music")}">` : `<ha-icon icon="${esc(c.icon || "mdi:music")}"></ha-icon>`}</span>`}
-        <span class="tx"><div class="ti t">${esc(title)}</div><div class="wh t">${esc(who)}</div>${big ? "" : `<div class="mpos" style="margin-top:8px"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>`}</span></div>
-      ${big ? `<div class="mpos"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>` : ""}
+        <span class="tx"><div class="ti t">${esc(title)}</div><div class="wh t">${esc(who)}</div>${big ? "" : `<div class="mpos ${esc(c.song_line || "line")}" style="margin-top:8px"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>`}</span></div>
+      ${big ? `<div class="mpos ${esc(c.song_line || "line")}"><i data-left="${left}" style="width:${pc.toFixed(2)}%"></i></div>` : ""}
       <div class="ctl">${big ? `<button class="pl" data-a="play" aria-label="Play or pause"><ha-icon icon="${esc(playing ? "mdi:pause" : "mdi:play")}"></ha-icon></button><span class="ends"><button class="sk" data-a="prev" aria-label="Previous"><ha-icon icon="mdi:skip-previous"></ha-icon></button><button class="sk" data-a="next" aria-label="Next"><ha-icon icon="mdi:skip-next"></ha-icon></button></span>`
         : `<button class="sk" data-a="prev" aria-label="Previous"><ha-icon icon="mdi:skip-previous"></ha-icon></button><button class="pl" data-a="play" aria-label="Play or pause"><ha-icon icon="${esc(playing ? "mdi:pause" : "mdi:play")}"></ha-icon></button><button class="sk" data-a="next" aria-label="Next"><ha-icon icon="mdi:skip-next"></ha-icon></button>`}</div>
     </div>`;

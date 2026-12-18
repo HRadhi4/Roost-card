@@ -37,7 +37,7 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
     // Roost Swipe: the start of a swipe; which way is next is turned round in Arabic where the finger is read (rtlX on that line)
     /x0 = e\.clientX; y0 = e\.clientY; dx = 0/, /if \(x0 == null\) return; dx = e\.clientX - x0;/,
     // Roost Float: the start of a swipe between the floating cards; which way is next is turned round in Arabic where it ends (rtlX on that line)
-    /x0 = e\.clientX; y0 = e\.clientY; on = false/, /if \(x0 == null\) return; const dx = e\.clientX - x0;/,
+    /x0 = e\.clientX; y0 = e\.clientY; on = false/, /t\.style\.left = `\$\{e\.clientX - b\.left\}px`/, /if \(x0 == null\) return; const dx = e\.clientX - x0;/,
     // the hold ring: drawn where the finger is, the same place in every language
     /e\.clientX == null/, /left:\$\{e\.clientX\}px/,
     // where the card was touched, so its colour can spread from there (the same place in every language)

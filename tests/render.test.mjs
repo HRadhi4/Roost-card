@@ -839,6 +839,8 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
     ["roost-thermostat", { entity: "climate.living", style: "simple" }, ".bt .up"],
     ["roost-alerts", { look: "card", show_all_good: true, batteries: false }, ".card .hd"],
     ["roost-map", { entities: ["person.sam"], follow: "person.sam" }, ".card"],
+    ["roost-map", { background: "plan", image: "/local/plan.png", entities: ["person.sam", "person.ali"], places: [{ name: "Home", x: 40, y: 60 }] }, ".pic .pp"],
+    ["roost-media", { entity: "media_player.tv", style: "cover", song_line: "dots" }, ".mpos.dots"],
   ];
   for (const [tag, cfg, sel] of tries) {
     const el = document.createElement(tag); el.setConfig(cfg); document.body.appendChild(el); el.hass = hass(true);
@@ -854,5 +856,5 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (!fc.shadowRoot.querySelector(".deck.list") || vis !== fc._shown.length) { fails++; console.error("FAIL float column: every wanted card shows at once", vis, JSON.stringify(fc._shown)); }
   fc.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 120} checks passed`);
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 124} checks passed`);
 process.exit(fails ? 1 : 0);

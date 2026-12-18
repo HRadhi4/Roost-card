@@ -28,15 +28,22 @@ Change anything by tapping it: each card opens its own settings on the right.
 
 | Part | Card | Setting |
 |---|---|---|
-| The map that fills the screen | **Roost Map** (new) | Who it shows, who stays in the middle, how close |
-| How long to get home | Roost Map's **Trip box** | A travel time sensor (for example Waze), and the car's battery |
+| The map that fills the screen, with everyone on it | **Roost Map** (new) | Who it shows, who stays in the middle, how close |
 | Zoom and come-back buttons | Roost Map | **Buttons on** the start side, with room kept for the side bar |
 | The side bar with round app buttons | Roost Nav | Always a side rail, full height, an **App colour** per button |
 | Messages and the music, floating on the right | **Roost Float** | **How cards show**: all at once, one under another; **Where it floats**: middle of the end side; the music shows only while it plays |
 
 ## Roost Map
 
-The map is Home Assistant's own map, so Roost loads nothing from outside. It follows the person or car you choose and keeps them in the middle; the round button brings it back after you move the map. The trip box shows the time to get there, how far it is, when you arrive and the battery or fuel left. Tap it for the sensor's details.
+Roost Map shows where everyone is, on one of three backgrounds:
+
+- **A real map**: Home Assistant's own map, so Roost loads nothing from outside. It can keep one person or the car in the middle; the round button brings it back after you move the map.
+- **A floor plan of the home**: a picture of your plan (for example one made in Roost Atelier). Add the rooms under **Places**, and for each person a sensor that says which room they are in (for example from Bermuda or ESPresense). Everyone slides from room to room. A place can also use a motion sensor.
+- **A picture of your own**: a photo of the house, the street or the town, with places such as Home, Work or School, which follow Home Assistant's zones.
+
+While you edit, tap the picture to see where a spot is, to type it into a place. Anyone not at a place shows in a small **Away** group in the corner.
+
+An optional **Trip box** shows the time to get somewhere from a travel time sensor (for example Waze), the distance, when you would arrive and the car's battery.
 
 ## Making your own
 

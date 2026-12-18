@@ -1782,6 +1782,7 @@ A real map (Home Assistant's own) that fills the card. Tutorial: [25 · Car scre
 
 ```yaml
 type: custom:roost-map
+background: map                # map (streets), plan (a floor plan of the home) or picture
 entities: [person.layla, device_tracker.car]
 follow: device_tracker.car     # stays in the middle
 zoom: 16
@@ -1794,6 +1795,21 @@ trip_name: Home
 battery: sensor.car_battery
 ```
 
+On a floor plan or a picture, everyone moves from place to place:
+
+```yaml
+type: custom:roost-map
+background: plan
+image: /local/plan.png         # any picture, or one made in Roost Atelier
+entities: [person.layla, person.saeed]
+places:                        # where on the picture, in % across and down (tap the picture while editing to see)
+  - { name: Living room, x: 24, y: 48 }
+  - { name: Kitchen, x: 57, y: 47, sensor: binary_sensor.kitchen_motion }
+  - { name: Work, x: 90, y: 10 }   # a zone: shows whoever is there
+rooms:                         # which room each person is in (a sensor that says the room's name)
+  - { person: person.layla, sensor: sensor.layla_room }
+```
+
 ### Looks for car screens and wall panels
 ```yaml
 # Roost Float: every wanted card at once
@@ -1804,7 +1820,8 @@ buttons: false        # no buttons under the cards
 look: round           # round buttons on their own (direction: column or row)
 look: list            # a small list with each device's state, under a title (title, title_icon)
 # Roost Media
-style: cover          # the album cover fills the card, with a wavy line for the song
+style: cover          # the album cover fills the card
+song_line: line       # line, wave (moves while it plays), dots or none
 style: player         # a small player
 # Roost Thermostat
 style: simple         # a big number with a warmer and a cooler button
