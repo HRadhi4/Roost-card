@@ -1746,6 +1746,37 @@ rooms:
     path: /dashboard-home/garden   # opens this page instead
 ```
 
+### Roost Float
+Cards that float over the dashboard, each only when it is wanted. Tutorial: [24 · Roost Float](tutorials/24-float.md).
+
+```yaml
+type: custom:roost-float
+place: bottom          # bottom, top, bottom-end or top-end (a corner)
+deck: stack            # stack, fan or cube: how the cards switch
+turn: flip             # flip (sideways) or fold (upwards): how a card turns to its back
+surface: own           # own, frosted, glass or solid
+width: 440             # the widest it gets
+shrink: true           # can shrink to a bubble
+snooze: true           # can hide a card for an hour
+dim: false             # dims the dashboard behind it
+cards:
+  - type: custom:roost-doorbell
+    camera: camera.front_door
+    ring: binary_sensor.doorbell
+  - type: custom:roost-laundry
+    entity: sensor.washer_state
+backs:                 # the back of each card, in the same order (optional)
+  - type: custom:roost-timeline
+show_when:
+  - card: 1
+    entity: binary_sensor.doorbell
+    state: "on"
+    hide_after: 2      # minutes
+  - card: 2
+    entity: sensor.washer_state
+    state: Done
+```
+
 ### Roost Swipe
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="320" alt="Roost swipe card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif" width="320" alt="Roost swipe card in action, dark">
 

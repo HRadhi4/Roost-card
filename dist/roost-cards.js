@@ -699,7 +699,7 @@ const boxLookCSS = (c) => {
 // How much the dashboard moves: "lively" (springs and bounces), "calm" (short and plain) or "off". One setting for everything,
 // set on a Roost Page or in Roost Builder; people who asked their device for less motion always get "off".
 const moveLevel = () => { let still = false; try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ } const m = window.RoostMotion; return still ? "off" : m === "off" || m === "calm" ? m : "lively"; };
-const MOVE_NO = ["roost-page", "roost-fullscreen", "roost-popup", "roost-popup-layer", "roost-swipe", "roost-nav", "roost-top-bar", "roost-panel", "roost-title"];
+const MOVE_NO = ["roost-float", "roost-page", "roost-fullscreen", "roost-popup", "roost-popup-layer", "roost-swipe", "roost-nav", "roost-top-bar", "roost-panel", "roost-title"];
 // One colour giving way to another from a point: the old look stays as a sheet with a growing hole in it.
 // Used when a card turns on or off: from the finger (a ripple) or from the card's icon (warming up).
 let washReady = null;
@@ -2296,6 +2296,7 @@ class RoostEditor extends HTMLElement {
     this._form2.schema = ar ? arSchema(fitSchema(rest, this._data)) : fitSchema(rest, this._data);
     this.drawPresets(); this.drawLook(); this.drawOutlines();
     if (cls.hasCards || cls.roomCards) this.drawCards();
+    if (cls.backCards) this.drawBacks();
     // the editor's own words (the look pictures, presets, notes) in Arabic too, right to left
     if (ar) { this.dir = "rtl"; this.lang = "ar"; arWalk(this); } else if (this.dir === "rtl") { this.dir = ""; this.removeAttribute("lang"); }
   }
@@ -2594,6 +2595,33 @@ class RoostEditor extends HTMLElement {
     }
   }
 }
+// The back of each card (Roost Float): a second list of cards, in the same order as "Cards on it"
+RoostEditor.prototype.drawBacks = async function drawBacks() {
+  if (!this._bstack && !this._bstackLoading) {
+    this._bstackLoading = true;
+    try {
+      await customElements.whenDefined("hui-vertical-stack-card");
+      const el = await customElements.get("hui-vertical-stack-card").getConfigElement();
+      const head = document.createElement("div"); head.textContent = "Back of each card";
+      head.style.cssText = "font-weight:600;margin:20px 0 6px;font-size:15px";
+      const hint = document.createElement("div"); hint.textContent = "In the same order: the first card here is the back of the first card above. A card with no back does not turn over.";
+      hint.style.cssText = "font-size:13px;opacity:.75;margin-bottom:8px";
+      el.addEventListener("config-changed", (ev) => {
+        ev.stopPropagation(); const backs = ev.detail?.config?.cards; if (!Array.isArray(backs)) return;
+        this._config = { ...this._config, backs }; this._bstackCards = backs; this._bstackJson = JSON.stringify(backs);
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._config }, bubbles: true, composed: true }));
+      });
+      this.append(head, hint, el); this._bstack = el;
+    } catch (e) { this._bstack = document.createElement("span"); }
+    this._bstackLoading = false;
+  }
+  if (this._bstack?.setConfig) {
+    this._bstack.hass = rawHass(this._hass); const ll = this.lovelace; if (ll && this._bstack.lovelace !== ll) this._bstack.lovelace = ll;
+    const backs = this._config.backs || [];
+    if (this._bstackCards !== backs && JSON.stringify(backs) !== this._bstackJson) { this._bstackCards = backs; this._bstackJson = JSON.stringify(backs); try { this._bstack.setConfig({ type: "vertical-stack", cards: backs }); } catch (e) { /* shown as code */ } }
+    Promise.resolve(this._bstack.updateComplete).then(() => { const sr = this._bstack.shadowRoot; if (sr && !sr.getElementById("roost-hide")) { const st = document.createElement("style"); st.id = "roost-hide"; st.textContent = ":host > ha-form, .card-config > ha-form, ha-form:first-child{display:none}"; sr.appendChild(st); } });
+  }
+};
 if (!customElements.get("roost-editor")) customElements.define("roost-editor", RoostEditor);
 
 // ------------------------------------------------------------------ Roost Tile
@@ -5958,6 +5986,234 @@ class RoostSwipe extends RoostBase {
     this.place(false); this.timer();
   }
   getCardSize() { return 4; }
+}
+
+// ------------------------------------------------------------------ Roost Float
+// Cards that float over the dashboard. Each card shows only when its own condition is true (the doorbell rings,
+// the washing is done) and leaves when it is not. Swipe sideways between them, flip one over to its back card,
+// shrink them all to a bubble, or hide one for an hour. Inside a Roost Builder screen it floats in its own box.
+const FLOAT_SNOOZE = "roost-float-snooze";
+class RoostFloat extends RoostBase {
+  static get hasCards() { return true; }
+  static get backCards() { return true; }
+  static get defaults() { return { cards: [], backs: [], show_when: [], place: "bottom", deck: "stack", turn: "flip", surface: "own", width: 440, shrink: true, snooze: true, dim: false, theme: "auto" }; }
+  static getConfigForm() {
+    return { schema: [
+      { name: "show_when", label: "When each card shows (cards with no line here always show)", selector: { object: { multiple: true, label_field: "entity", fields: {
+        card: { label: "Card number (1 = the first card under “Cards on it”)", required: true, selector: { number: { min: 1, max: 20, mode: "box" } } },
+        entity: { label: "Device", required: true, selector: { entity: {} } },
+        state: { label: "Is (for example on, open, ringing; several with commas; empty = on)", selector: { text: {} } },
+        not: { label: "Or: is anything but this", selector: { text: {} } },
+        above: { label: "Or: goes above", selector: { number: { mode: "box", step: "any" } } },
+        below: { label: "Or: goes below", selector: { number: { mode: "box", step: "any" } } },
+        hide_after: { label: "Hide it after (minutes, 0 = stays while it is true)", selector: { number: { min: 0, max: 240, mode: "box" } } },
+      } } } },
+      { type: "grid", name: "", schema: [
+        { name: "place", label: "Where it floats", selector: pick([["bottom", "Bottom"], ["top", "Top"], ["bottom-end", "Bottom corner"], ["top-end", "Top corner"]]) },
+        { name: "deck", label: "How cards switch", selector: pick([["stack", "Stack (the next ones peek behind)"], ["fan", "Fan"], ["cube", "Cube"]]) },
+        { name: "turn", label: "How a card turns over to its back", selector: pick([["flip", "Flip sideways"], ["fold", "Flip upwards"]]) },
+        { name: "surface", label: "Look of the cards", selector: pick([["own", "Each card's own look"], ["frosted", "Frosted glass"], ["glass", "Window glass"], ["solid", "Solid"]]) },
+      ] },
+      { name: "width", label: "Widest it gets", selector: slider(280, 720, 20) },
+      { type: "grid", name: "", schema: [
+        { name: "shrink", label: "Can shrink to a bubble", selector: { boolean: {} } },
+        { name: "snooze", label: "Can hide a card for an hour", selector: { boolean: {} } },
+        { name: "dim", label: "Dim the dashboard behind it", selector: { boolean: {} } },
+      ] },
+      THEME_FIELD,
+    ], computeLabel };
+  }
+  static getStubConfig() { return { cards: [{ type: "custom:roost-doorbell", sample: true }, { type: "custom:roost-laundry", sample: true }], backs: [], show_when: [] }; }
+  getGridOptions() { return { columns: 12, rows: "auto" }; }
+  getCardSize() { return this.showAll() ? 4 : 0; }
+  // while the dashboard or a Roost Builder screen is being edited, every card shows, so it can be seen and tried
+  showAll() {
+    if (this.editMode || this.preview || /[?&]edit=1/.test(location.search) || this.closest?.("hui-card-preview, hui-dialog-edit-card, hui-card-options")) return true;
+    for (let n = this; n; n = n.parentNode || n.host) if (n.localName === "roost-builder-studio") return true;
+    return false;
+  }
+  watched() { return (this._config.show_when || []).map((o) => o.entity).filter(Boolean); }
+  setConfig(config) {
+    const was = JSON.stringify([this._config?.cards || null, this._config?.backs || null, this._config?.theme, this._config?.surface]);
+    super.setConfig(config);
+    if (JSON.stringify([this._config.cards || [], this._config.backs || [], this._config.theme, this._config.surface]) !== was) { this._els = null; this._drawn = null; }
+    this._sig = null; if (this._hass) this.render();
+  }
+  set hass(h) { super.hass = h; [...(this._els || []), ...(this._backs || [])].forEach((el) => { if (el) el.hass = rawHass(h); }); }
+  get hass() { return this._hass; }
+  connectedCallback() { super.connectedCallback?.(); clearInterval(this._tick); this._tick = setInterval(() => { if (this.isConnected && this._els) this.place(true); }, 15000);
+    // drawn before it was put in place: inside a Roost Builder screen it floats in its own box, so it is drawn again there
+    setTimeout(() => { if (this._drawn && this.isConnected && this._box !== (RoostNav.inScreen(this) || this.showAll())) { this._drawn = null; this.render(); } }, 0); }
+  disconnectedCallback() { super.disconnectedCallback?.(); clearInterval(this._tick); this._ro?.disconnect(); }
+  snoozed() { try { return JSON.parse(localStorage.getItem(FLOAT_SNOOZE) || "{}") || {}; } catch (e) { return {}; } }
+  key(i) { const c = (this._config.cards || [])[i]; let h = 0; const s = JSON.stringify(c || i); for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) | 0; return `f${h}`; }
+  // is card i asked for right now? every line of it must be true
+  wanted(i) {
+    const h = this._hass, rules = (this._config.show_when || []).filter((r) => (Math.round(fin(r.card, 1)) || 1) - 1 === i);
+    if ((this.snoozed()[this.key(i)] || 0) > Date.now()) return false;
+    for (const r of rules) {
+      const s = h?.states?.[r.entity]; if (!s) return false;
+      const v = num(s.state), list = (x) => String(x).split(",").map((t) => t.trim()).filter(Boolean);
+      let hit;
+      if (r.above != null && r.above !== "") hit = v != null && v > Number(r.above);
+      else if (r.below != null && r.below !== "") hit = v != null && v < Number(r.below);
+      else if (r.not != null && r.not !== "") hit = !list(r.not).includes(s.state) && !["unavailable", "unknown"].includes(s.state);
+      else hit = list(r.state != null && r.state !== "" ? r.state : "on").includes(s.state);
+      if (!hit) return false;
+      const mins = fin(r.hide_after, 0); if (mins > 0 && Date.now() - new Date(s.last_changed).getTime() > mins * 60000) return false;
+    }
+    return true;
+  }
+  async make() {
+    const helpers = window.loadCardHelpers ? await window.loadCardHelpers() : null, c = this._config, look = c.surface && c.surface !== "own" ? { surface: c.surface } : null;
+    const mk = (cfg0) => { if (!cfg0 || typeof cfg0 !== "object") return null; let el; const cfg = withTheme(withLook(cfg0, look), c.theme);
+      try { el = helpers ? helpers.createCardElement(cfg) : document.createElement(String(cfg.type || "").replace(/^custom:/, "")); if (!helpers) el.setConfig?.(cfg); }
+      catch (e) { el = document.createElement("div"); el.textContent = `Card problem: ${e.message}`; }
+      if (this._hass) el.hass = rawHass(this._hass); return el; };
+    this._els = (Array.isArray(c.cards) ? c.cards : []).map(mk);
+    this._backs = (Array.isArray(c.cards) ? c.cards : []).map((_, i) => mk((Array.isArray(c.backs) ? c.backs : [])[i]));
+    this._at = 0; this._flip = new Set(); this._sig = null; this.render();
+  }
+  render() {
+    if (!this._config) return;
+    if (!this._els) { if (!this._making) { this._making = true; this.make().finally(() => { this._making = false; }); } return; }
+    if (this._drawn === this._els) { this.place(true); return; }
+    this._drawn = this._els;
+    const c = this._config, p = this.p, g = this.colour(), d = this.dark, n = this._els.length;
+    const box = RoostNav.inScreen(this) || this.showAll(); this._box = box;
+    const W = Math.max(240, fin(c.width, 440));
+    const btn = `width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:${d ? "rgba(20,24,49,.86)" : "rgba(255,255,255,.92)"};border:1px solid ${p.border};color:${p.text};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)`;
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{display:block;height:auto;container-type:normal}:host(.inbox){height:100%}
+      .dim{position:fixed;inset:0;z-index:7;background:rgba(5,6,14,.42);opacity:0;pointer-events:none;transition:opacity .12s ease}
+      .fc{z-index:8;box-sizing:border-box}
+      .fc.screen{position:fixed;width:min(${W}px,calc(100vw - var(--edge,0px) - 24px))}
+      .fc.box{position:relative;width:100%;max-width:${W}px;margin:0 auto}
+      :host(.inbox) .fc.box{position:absolute;left:0;right:0;${String(c.place || "").startsWith("top") ? "top" : "bottom"}:0;max-width:none}
+      .fc.out{pointer-events:none}
+      .deck{position:relative;touch-action:pan-y;transition:height .12s ease-out}
+      .cd{position:absolute;left:0;right:0;top:0;bottom:0;perspective:1400px;border-radius:24px}
+      .in{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+      .face{position:absolute;left:0;right:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:${d ? "#0F1228" : "#F4F6FC"}}
+      .face:empty{background:none}
+      .bk{transform:rotateY(180deg)}.fold .bk{transform:rotateX(180deg)}
+      .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+      .bar button,.bub{all:unset;cursor:pointer;box-sizing:border-box}
+      .bar button{${btn}}.bar button[hidden]{visibility:hidden}
+      .bar button:focus-visible,.bub:focus-visible{outline:3px solid ${g[0]};outline-offset:2px}
+      .mid{display:flex;align-items:center;gap:6px}
+      .dots{display:flex;gap:6px}.dots i{height:8px;width:8px;border-radius:4px;background:${p.muted};opacity:.45;transition:width .12s ease-out,opacity .12s ease-out}
+      .dots i.on{width:22px;opacity:1;background:linear-gradient(90deg,${g[0]},${g[1]})}
+      .bub{position:fixed;z-index:8;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,${g[0]},${g[1]});box-shadow:0 14px 34px -10px ${g[0]};--mdc-icon-size:26px}
+      :host(.inbox) .bub{position:absolute}
+      .bub.out{pointer-events:none}
+      .bub b{position:absolute;top:-2px;inset-inline-end:-2px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#E5484D;font:700 12px/22px ${FONT_TEXT};text-align:center}
+      .note{font-size:13px;color:${p.muted};padding:0 4px 8px}
+      .empty{padding:22px;border-radius:20px;border:1px dashed ${p.border};color:${p.muted};text-align:center;font-size:14px}
+      @media (prefers-reduced-motion: reduce){.dim,.deck,.dots i{transition:none!important}}
+    </style>
+    ${n ? `<div class="dim" aria-hidden="true"></div>
+      <div class="fc ${box ? "box" : "screen"}" role="region" aria-label="Floating cards" aria-roledescription="carousel">
+        ${box && !RoostNav.inScreen(this) ? `<div class="note t">Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.</div>` : ""}
+        <div class="deck" tabindex="0">${this._els.map((_, i) => `<div class="cd" data-i="${i}"><div class="in${c.turn === "fold" ? " fold" : ""}"><div class="face fr"></div><div class="face bk"></div></div></div>`).join("")}</div>
+        <div class="bar">
+          <button data-a="shrink" aria-label="Shrink to a bubble" title="Shrink to a bubble"${c.shrink === false ? " hidden" : ""}><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+          <div class="mid"><div class="dots" aria-hidden="true"></div><button data-a="flip" aria-label="Turn the card over" title="Turn the card over"><ha-icon icon="mdi:rotate-3d-variant"></ha-icon></button></div>
+          <button data-a="snooze" aria-label="Hide this card for an hour" title="Hide this card for an hour"${c.snooze === false ? " hidden" : ""}><ha-icon icon="mdi:close"></ha-icon></button>
+        </div>
+      </div>
+      <button class="bub out" aria-label="Open the floating cards"><ha-icon icon="mdi:card-multiple-outline"></ha-icon><b></b></button>`
+      : '<div class="empty t">No cards yet. Edit this card and add cards under “Cards on it”.</div>'}`;
+    this.classList.toggle("inbox", RoostNav.inScreen(this));
+    if (!n) return;
+    const r = this.shadowRoot;
+    r.querySelectorAll(".cd").forEach((cd) => { const i = +cd.dataset.i; cd.querySelector(".fr").appendChild(this._els[i]); if (this._backs[i]) cd.querySelector(".bk").appendChild(this._backs[i]); });
+    r.querySelector('[data-a="shrink"]').addEventListener("click", () => { this._bubble = true; this.vibrate(); this.place(true); });
+    r.querySelector(".bub").addEventListener("click", () => { this._bubble = false; this.vibrate(); this.place(true); });
+    r.querySelector('[data-a="flip"]').addEventListener("click", () => { const i = this._shown?.[this._at]; if (i == null || !this._backs[i]) return; if (this._flip.has(i)) this._flip.delete(i); else this._flip.add(i); this.vibrate(); this.place(true); });
+    r.querySelector('[data-a="snooze"]').addEventListener("click", () => { const i = this._shown?.[this._at]; if (i == null) return;
+      if (this.showAll()) { this.go(1); return; }
+      const all = this.snoozed(); all[this.key(i)] = Date.now() + 3600e3; Object.keys(all).forEach((k) => { if (all[k] < Date.now()) delete all[k]; });
+      try { localStorage.setItem(FLOAT_SNOOZE, JSON.stringify(all)); } catch (e) { /* this browser keeps nothing */ } this.place(true); });
+    // swipe: a finger on something you drag inside a card (a slider, a dial, a curtain) never changes the card
+    const deck = r.querySelector(".deck"); let x0 = null, y0 = 0, on = false;
+    deck.addEventListener("pointerdown", (e) => { if (e.button > 0 || e.composedPath().some((q) => q.dataset?.noswipe != null || q.getAttribute?.("role") === "slider")) return; x0 = e.clientX; y0 = e.clientY; on = false; this._dx = 0; });
+    deck.addEventListener("pointermove", (e) => { if (x0 == null) return; const dx = e.clientX - x0;
+      if (!on && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - y0)) { on = true; try { deck.setPointerCapture(e.pointerId); } catch (err) { /* fine */ } }
+      if (on) { this._dx = dx; this.place(false); } });
+    const end = () => { if (x0 == null) return; x0 = null; const dx = this._dx || 0, rtl = rtlX(deck, 0) === 1 ? -1 : 1; this._dx = 0;
+      if (on && Math.abs(dx) > 70) this.go(dx * rtl < 0 ? 1 : -1); else this.place(true); };
+    deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
+    deck.addEventListener("click", (e) => { if (on) { e.stopPropagation(); e.preventDefault(); on = false; } }, true);
+    deck.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const rtl = rtlX(deck, 0) === 1 ? -1 : 1; this.go((e.key === "ArrowRight") === (rtl === 1) ? 1 : -1); } });
+    this._ro?.disconnect(); if (typeof ResizeObserver === "function") { this._ro = new ResizeObserver(() => this.place(false)); r.querySelectorAll(".face").forEach((f) => this._ro.observe(f)); }
+    this.place(false);
+  }
+  // moves an element to its new place with a spring: from where it is now (even mid-way), a little past, and back
+  tween(el, to, anim, ms = 600) {
+    let from = null; if (anim) { try { const cs = getComputedStyle(el); from = { transform: cs.transform === "none" ? "none" : cs.transform, opacity: cs.opacity }; } catch (e) { from = null; } }
+    try { el.getAnimations().forEach((a) => a.cancel()); } catch (e) { /* old browser */ }
+    el.style.transform = to.transform; if (to.opacity != null) el.style.opacity = String(to.opacity);
+    if (!anim || !from) return;
+    let end = null; try { const cs = getComputedStyle(el); end = { transform: cs.transform === "none" ? "none" : cs.transform, opacity: cs.opacity }; } catch (e) { return; }
+    if (end.transform === from.transform && end.opacity === from.opacity) return;
+    try { el.animate([from, end], { duration: moveLevel() === "lively" ? ms : Math.min(ms, 260), easing: moveLevel() === "lively" ? "cubic-bezier(.34,1.56,.64,1)" : "ease-out" }); } catch (e) { /* stays where it is */ }
+  }
+  go(step) { const n = (this._shown || []).length; if (n < 2) { this.place(true); return; } this._at = (this._at + step + n) % n; this.vibrate(); this.place(true); }
+  // puts every card where it belongs: the one in front, the next ones peeking behind (stack), beside (fan) or round a cube
+  place(anim) {
+    const r = this.shadowRoot, c = this._config, fc = r?.querySelector(".fc"); if (!fc || !this._els) return;
+    const all = this.showAll(), still = roostStill(this) || moveLevel() === "off";
+    const shown = this._els.map((_, i) => i).filter((i) => all || this.wanted(i));
+    const prev = this._shown?.[this._at]; this._shown = shown;
+    if (prev != null && shown.includes(prev)) this._at = shown.indexOf(prev);
+    else if (prev == null || !shown.includes(prev)) { const fresh = shown.find((i) => !(this._was || []).includes(i)); this._at = fresh != null ? shown.indexOf(fresh) : Math.min(this._at || 0, Math.max(0, shown.length - 1)); }
+    if (shown.some((i) => !(this._was || []).includes(i)) && !all && this._was) this._bubble = false; // a card that just arrived always comes out
+    this._was = shown;
+    const n = shown.length, at = this._at, dx = this._dx || 0, deckType = c.deck || "stack";
+    const box = this._box, inbox = this.classList.contains("inbox"), out = !n || (this._bubble && !all);
+    // where it floats on the screen: beside Home Assistant's side bar, and above a pinned Roost Nav bar
+    if (!box) { const edge = RoostNav.sideEdge?.() || 0, top = RoostNav.topEdge?.() || 0, lift = (RoostNav.lifts || 0) > 0 ? 84 : 0, pl = c.place || "bottom", end = /end$/.test(pl), up = pl.startsWith("top");
+      fc.style.setProperty("--edge", `${edge}px`);
+      fc.style.top = up ? `calc(${top + 16}px + env(safe-area-inset-top,0px))` : ""; fc.style.bottom = up ? "" : `calc(${16 + lift}px + env(safe-area-inset-bottom,0px))`;
+      fc.style.left = end ? "" : `calc(${edge}px + (100% - ${edge}px) / 2)`; fc.style.insetInlineEnd = end ? "16px" : "";
+      const sx = end ? "" : "translateX(-50%) ";
+      this.tween(fc, { transform: `${sx}${out ? `translateY(${up ? "-140%" : "140%"}) scale(.9)` : "translateY(0)"}`, opacity: out ? 0 : 1 }, anim && !still, 700);
+      const bub = r.querySelector(".bub"); bub.style.bottom = up ? "" : `calc(${20 + lift}px + env(safe-area-inset-bottom,0px))`; bub.style.top = up ? `calc(${top + 20}px + env(safe-area-inset-top,0px))` : ""; bub.style.insetInlineEnd = "20px"; }
+    else if (inbox) { this.tween(fc, { transform: out ? "translateY(30%) scale(.9)" : "translateY(0)", opacity: out ? 0 : 1 }, anim && !still, 700); const bub = r.querySelector(".bub"); bub.style.bottom = "8px"; bub.style.insetInlineEnd = "8px"; }
+    fc.classList.toggle("out", out); fc.inert = out;
+    const dim = r.querySelector(".dim"); if (dim) { dim.style.opacity = c.dim && !box && !out ? "1" : "0"; }
+    const bub = r.querySelector(".bub"), bon = !!(n && this._bubble && !all); bub.classList.toggle("out", !bon); bub.inert = !bon; this.tween(bub, { transform: bon ? "scale(1)" : "scale(0)", opacity: bon ? 1 : 0 }, anim && !still, 600); bub.querySelector("b").textContent = String(n);
+    // the deck is as tall as its tallest card (front or back), unless it fills a box in a screen
+    const deck = r.querySelector(".deck");
+    // the deck is as tall as the side of the front card that shows; the cards behind it are cut to the same height
+    { const ci = shown[at], cd0 = ci != null ? r.querySelector(`.cd[data-i="${ci}"]`) : null, face = cd0?.querySelector(this._flip.has(ci) && this._backs[ci] ? ".bk" : ".fr");
+      let hh = Math.max(80, face ? face.offsetHeight || face.scrollHeight : 0); if (inbox && this.offsetHeight) hh = Math.min(hh, this.offsetHeight - 54);
+      deck.style.height = `${hh}px`; }
+    const rtl = rtlX(deck, 0) === 1 ? -1 : 1;
+    r.querySelectorAll(".cd").forEach((cd) => {
+      const i = +cd.dataset.i, pos = shown.indexOf(i);
+      let k = pos - at; if (pos < 0) k = 99; else if (deckType !== "stack" && n > 2) { if (k > n / 2) k -= n; if (k < -n / 2) k += n; }
+      let tf, op = 1, z = 20 - Math.abs(k);
+      if (pos < 0) { tf = "translateY(30%) scale(.8)"; op = 0; }
+      else if (deckType === "fan") { tf = `translateX(${(k * 64 + dx) * rtl}px) translateY(${Math.abs(k) * 16}px) rotate(${(k * 7 + dx / 20) * rtl}deg) scale(${k ? 0.88 : 1})`; op = Math.abs(k) > 1 ? 0 : k ? 0.7 : 1; }
+      else if (deckType === "cube") { tf = `translateX(${k * 100 * rtl}%) translateX(${dx}px) rotateY(${(k * -70 - dx / 6) * rtl}deg)`; op = Math.abs(k) > 1 ? 0 : 1; }
+      else if (k < 0) { tf = `translateX(${-130 * rtl}%) rotate(${-10 * rtl}deg)`; op = 0; }
+      else if (k === 0) tf = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+      else { tf = `translateY(${-14 * k}px) scale(${1 - 0.06 * k})`; op = k > 2 ? 0 : 1 - 0.22 * k; }
+      cd.style.overflow = k === 0 ? "visible" : "hidden"; cd.style.zIndex = String(z); this.tween(cd, { transform: tf, opacity: op }, anim && !still && !(dx && k === 0), 600);
+      const front = pos >= 0 && k === 0, flipped = this._flip.has(i) && !!this._backs[i];
+      cd.inert = !front; cd.setAttribute("aria-hidden", String(!front)); cd.style.pointerEvents = front ? "" : "none";
+      const inn = cd.querySelector(".in"), want = flipped ? (c.turn === "fold" ? "rotateX(180deg)" : "rotateY(180deg)") : (c.turn === "fold" ? "rotateX(0deg)" : "rotateY(0deg)");
+      if (inn.style.transform !== want) { const from = inn.style.transform || (c.turn === "fold" ? "rotateX(0deg)" : "rotateY(0deg)"); inn.style.transform = want;
+        if (anim && !still && inn.dataset.set) { try { inn.animate([{ transform: from }, { transform: want }], { duration: moveLevel() === "lively" ? 750 : 260, easing: moveLevel() === "lively" ? "cubic-bezier(.34,1.45,.64,1)" : "ease-out" }); } catch (e) { /* turns at once */ } } }
+      inn.dataset.set = "1";
+      cd.querySelector(".fr").inert = flipped; cd.querySelector(".bk").inert = !flipped;
+    });
+    const cur = shown[at], flipB = r.querySelector('[data-a="flip"]'); flipB.hidden = cur == null || !this._backs[cur]; flipB.style.display = flipB.hidden ? "none" : "";
+    r.querySelector(".dots").innerHTML = n > 1 ? shown.map((_, k) => `<i class="${k === at ? "on" : ""}"></i>`).join("") : "";
+    r.querySelector(".fc").setAttribute("aria-label", n > 1 ? `Floating cards, ${at + 1} of ${n}` : "Floating cards");
+  }
 }
 
 // ------------------------------------------------------------------ Roost Curtain
@@ -14621,7 +14877,7 @@ const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty mor
   "Language": "اللغة", "English": "English", "Arabic": "العربية", "Ready": "جاهز", "Done": "تم", "Upload": "رفع", "Download": "تنزيل", "Live": "مباشر", "Camera offline": "الكاميرا غير متصلة",
   "Guest Wi-Fi": "واي فاي الضيوف", "Point the phone camera here to join": "وجّه كاميرا الهاتف هنا للاتصال", "Show password": "إظهار كلمة المرور", "Hide password": "إخفاء كلمة المرور", "Share": "مشاركة", "Copied": "تم النسخ", "Turn on guest Wi-Fi": "تشغيل واي فاي الضيوف", "Announce": "إعلان", "Speak through the speakers": "تحدّث عبر السماعات", "Announced": "تم الإعلان", "Message": "الرسالة", "Sending": "جارٍ الإرسال", "Speak the message": "قل الرسالة بصوتك", "Speakers": "السماعات", "Ready to serve": "جاهز للتقديم", "now": "الآن", "All off": "الكل مطفأ", "Kids' internet": "إنترنت الأطفال", "All online": "الكل متصل", "Online": "متصل", "Resume": "استئناف", "Tap again": "اضغط مرة أخرى", "Bedtime": "وقت النوم", "Family notes": "ملاحظات العائلة", "No notes": "لا توجد ملاحظات", "Add a note": "إضافة ملاحظة", "Write a note": "اكتب ملاحظة", "Add": "إضافة", "Tap + to write a note": "اضغط + لكتابة ملاحظة", "Tap again to remove": "اضغط مرة أخرى للحذف", "Deliveries": "الطلبات", "All delivered": "وصلت جميعها", "No parcels": "لا توجد طرود", "Delivered": "تم التوصيل", "Problem with this parcel": "مشكلة في هذا الطرد", "Out for delivery": "خرج للتوصيل", "On its way": "في الطريق", "Ordered": "تم الطلب", "Nothing on the way": "لا شيء في الطريق", "Power backup": "الطاقة الاحتياطية", "Power cut: running on battery": "انقطاع الكهرباء: يعمل على البطارية", "On mains power · full": "على كهرباء المنزل · ممتلئة", "On mains power": "على كهرباء المنزل", "battery": "البطارية", "Runs for": "يعمل لمدة", "If the power goes out": "إذا انقطعت الكهرباء", "Car": "السيارة", "Fuel": "الوقود", "Cool it": "برّدها", "Find": "أين هي", "Parked at home": "متوقفة في المنزل", "Dinner is ready": "العشاء جاهز",
   "Family car": "سيارة العائلة", "Oven": "الفرن", "Air fryer": "القلاية الهوائية", "Dishwasher": "غسالة الصحون", "Coffee machine": "آلة القهوة", "Baking": "يخبز", "Rinsing": "يشطف", "Living room": "غرفة الجلوس", "Majlis": "المجلس", "Bedrooms": "غرف النوم", "The majlis is open": "المجلس مفتوح", "Time to leave for school": "حان وقت المدرسة", "Router": "الراوتر", "Cameras": "الكاميرات", "Running shoes": "حذاء رياضي", "Phone case": "غطاء الهاتف", "Groceries": "البقالة"
-};
+, "Roost Float: these cards float over the dashboard, each one only when it is wanted. Here all of them show so you can try them.": "Roost Float: تطفو هذه البطاقات فوق اللوحة، كلٌّ منها حين تحتاجها فقط. هنا تظهر كلها لتجرّبها."};
 // the car
 Object.assign(AR_WORDS, { "A door is open": "باب مفتوح", "The boot is open": "الصندوق الخلفي مفتوح", "Flashing the lights": "الأضواء تومض", "Flashing": "تومض", "Cars": "السيارات", "Layla's car": "سيارة ليلى", "Car": "السيارة", "Fuel": "الوقود", "Fuel low": "الوقود منخفض", "Engine running": "المحرك يعمل", "Parked": "متوقفة", "Driven": "المسافة المقطوعة",
   "range": "المدى", "Charged": "مشحونة", "Plugged in": "موصول", "Not plugged in": "غير موصول", "Charging at": "قوة الشحن", "Full in": "تكتمل بعد", "Start charging": "ابدأ الشحن", "Stop charging": "أوقف الشحن" });
@@ -20047,6 +20303,7 @@ const CARDS = [
   ["roost-nav", RoostNav, "Roost Nav", "Icon navigation: a bar on phones and a side rail on tablets."],
   ["roost-row", RoostRow, "Roost Row", "A long row with a ring (an AC's temperature or any number), a name, a state line and an arrow."],
   ["roost-room-list", RoostRoomList, "Roost Room List", "Your rooms as a list: tap one to show its devices beside the list, or to open its own page."],
+  ["roost-float", RoostFloat, "Roost Float", "Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour."],
   ["roost-swipe", RoostSwipe, "Roost Swipe", "Put any cards in it and swipe between them, with dots under them. It can move on by itself."],
   ["roost-rooms", RoostRooms, "Roost Rooms Selector", "A room switcher: tap a room pill to show that room's cards. Switching is instant."],
   ["roost-curtain", RoostCurtain, "Roost Curtain", "A window with curtains that really slide open and closed, with a sky behind them."],

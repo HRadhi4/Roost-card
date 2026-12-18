@@ -810,5 +810,23 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (opened !== "vacuum.robo" || !/No area/.test(el.shadowRoot.querySelector(".say")?.textContent || "")) { fails++; console.error("FAIL Atelier rooms: no matching area is said plainly"); }
   el.remove();
 }
+// Roost Float: a card shows only while its condition is true, a card with no condition always shows, hidden for an hour stays hidden
+{
+  if (!window.ResizeObserver) window.ResizeObserver = class { observe() {} disconnect() {} };
+  const fl = document.createElement("roost-float");
+  fl.setConfig({ cards: [{ type: "custom:roost-tile", entity: "light.kitchen" }, { type: "custom:roost-tile", entity: "light.hall" }, { type: "custom:roost-tile", entity: "switch.kettle" }],
+    backs: [{ type: "custom:roost-tile", entity: "switch.kettle" }], show_when: [{ card: 1, entity: "light.kitchen", state: "on" }, { card: 2, entity: "light.hall" }] });
+  document.body.appendChild(fl); fl.hass = hass(true);
+  await new Promise((r) => setTimeout(r, 30));
+  if (JSON.stringify(fl._shown) !== "[0,2]") { fails++; console.error("FAIL float: shows the cards whose condition is true", JSON.stringify(fl._shown)); }
+  const flipB = fl.shadowRoot.querySelector('[data-a="flip"]');
+  if (!flipB || flipB.hidden) { fails++; console.error("FAIL float: the first card has a back, so it can turn over"); }
+  fl._at = 1; fl.place(false);
+  if (!fl.shadowRoot.querySelector('[data-a="flip"]').hidden) { fails++; console.error("FAIL float: a card with no back does not turn over"); }
+  fl.shadowRoot.querySelector('[data-a="snooze"]').click();
+  if (JSON.stringify(fl._shown) !== "[0]") { fails++; console.error("FAIL float: a card hidden for an hour goes away", JSON.stringify(fl._shown)); }
+  if (/undefined|NaN|\bnull\b/.test(fl.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/, ""))) { fails++; console.error("FAIL float: no undefined, NaN or null"); }
+  localStorage.removeItem("roost-float-snooze"); fl.remove();
+}
 console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 104} checks passed`);
 process.exit(fails ? 1 : 0);

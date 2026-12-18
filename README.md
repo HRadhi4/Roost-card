@@ -191,6 +191,7 @@ Written, with pictures. Each one links its video where there is one.
 | 21 | [The navigation bar: movements, glass looks and the task bar](docs/tutorials/21-task-bar.md) | [Navigation bar tutorial](https://youtu.be/j8BLiAif1G4) |
 | 22 | [Roost Atelier Rooms: every room as a little model](docs/tutorials/22-atelier-rooms.md) | |
 | 23 | [Roost Atelier Rooms+: the room, its devices and the whole home](docs/tutorials/23-atelier-rooms-plus.md) | |
+| 24 | [Roost Float: cards that float over the dashboard](docs/tutorials/24-float.md) | |
 
 ## All 84 cards
 
@@ -260,6 +261,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Activity** | Which rooms had something happen, and how long ago. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/activity.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/activity.gif" width="180" alt="Roost Activity"></picture> |
 | **Roost Room List** | Your rooms as a list: tap one to show its devices beside it, or to open its own page. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/room-list.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-list.gif" width="180" alt="Roost Room List"></picture> |
 | **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
+| **Roost Float** | Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour. | |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |
 | **Roost Device** | One device with everything it can do, found by itself. A small look shows its main value with up and down arrows. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/device.gif" width="180" alt="Roost Device"> |
