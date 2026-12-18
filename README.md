@@ -23,7 +23,7 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 ## At a glance
 
-| **85 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+| **88 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
 |:-:|:-:|:-:|:-:|
 | one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
 
@@ -48,6 +48,12 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/839N98
 ![Roost phone dashboard: home, rooms and a room page](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)
 
 **A wall tablet**: full screen with no top bar or sidebar, the bottom bar becomes a side rail, and cards fit narrow columns. [Full screen](docs/tutorials/09-full-screen.md)
+
+**Three whole-screen layouts, each in its own colours**: [Orbit](docs/tutorials/26-orbit.md) (a dial with your cards around it, graphite and saffron), [River](docs/tutorials/27-river.md) (your day as one line, sand and ink) and [Deck](docs/tutorials/28-deck.md) (rooms as stacked sheets, deep sea and coral). Each works on a tablet and a phone.
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/orbit.gif" width="32%" alt="Roost Orbit"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/river.gif" width="32%" alt="Roost River"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/deck.gif" width="32%" alt="Roost Deck">
+
+**Cards that match each other**: one size standard for spacing, icon badges and buttons, and four shapes (wide, tall, square, round) for any card. [Sizes and shapes](docs/tutorials/29-sizes-and-shapes.md)
 
 ![Roost tablet dashboard](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/tablet.png)
 
@@ -144,7 +150,7 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 | [Roost Atelier full tutorial](https://youtu.be/VgdAi2MkJcI) | Your home in 3D: draw it, furnish it, place your devices, cut rooms with two walls, and show them with the Roost Atelier Rooms cards. |
 | [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
 | [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
-| [Car screens](docs/video/roost-car-screens.mp4) | With narration and sound. The car screen made in Roost Builder and used in Home Assistant: your car, the garage, Roost Now and the home AC, the map with messages, shortcuts to cards, the cards panel, music, and everyone moving on the floor plan. Map data © OpenStreetMap contributors. |
+| [Car-style kiosk](docs/video/roost-car-style-kiosk.mp4) | With narration and sound. A one-screen kiosk for a tablet or wall screen, inspired by car dashboards: a map with everyone on it, a side bar whose buttons change the card on the right in place (the music, your car, your home), messages dropping in above the music, the cards panel, full screen, and everyone moving on the floor plan. Map data © OpenStreetMap contributors. |
 
 ### Shorts: phone
 
@@ -193,9 +199,13 @@ Written, with pictures. Each one links its video where there is one.
 | 22 | [Roost Atelier Rooms: every room as a little model](docs/tutorials/22-atelier-rooms.md) | |
 | 23 | [Roost Atelier Rooms+: the room, its devices and the whole home](docs/tutorials/23-atelier-rooms-plus.md) | |
 | 24 | [Roost Float: cards that float over the dashboard](docs/tutorials/24-float.md) | |
-| 25 | [Car screens: a home screen and a map, made of Roost cards](docs/tutorials/25-car-screens.md) | |
+| 25 | [Car-style kiosk: one tablet screen inspired by car dashboards, made of Roost cards](docs/tutorials/25-car-screens.md) | |
+| 26 | [Orbit: one dial, and your home around it](docs/tutorials/26-orbit.md) | |
+| 27 | [River: your day as one line](docs/tutorials/27-river.md) | |
+| 28 | [Deck: your rooms as a deck of sheets](docs/tutorials/28-deck.md) | |
+| 29 | [One size standard, four shapes](docs/tutorials/29-sizes-and-shapes.md) | |
 
-## All 85 cards
+## All 88 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -265,6 +275,9 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
 | **Roost Float** | Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour, or show them all at once: a card with nothing to show leaves and the others glide into place. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/float.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/float.gif" width="180" alt="Roost Float"></picture> |
 | **Roost Switcher** | One place on the screen that shows one card at a time: a button in the bar picks which (the music, a grid of cards, floating cards), and pressing it again puts the card away. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/switcher.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/switcher.gif" width="180" alt="Roost Switcher"></picture> |
+| **Roost Orbit** | A whole screen in one card: a dial in the middle and your cards around it in groups. Tap a dot or drag the ring to change group. No bar and no pages. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/orbit.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/orbit.gif" width="180" alt="Roost Orbit"></picture> |
+| **Roost River** | Your day as one line: each card sits at its own hour, a marker shows now, and the line follows the clock. Slide to look ahead, then press Back to now. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/river.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/river.gif" width="180" alt="Roost River"></picture> |
+| **Roost Deck** | Your rooms as sheets stacked like folders. The front sheet shows its cards, the others peek out at the edge; tap one and it slides forward. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/deck.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/deck.gif" width="180" alt="Roost Deck"></picture> |
 | **Roost Map** | Where everyone is: on a real map, on your home's floor plan (everyone moves from room to room) or on a picture of your own. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/map.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/map.gif" width="180" alt="Roost Map"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |

@@ -4,7 +4,16 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
-- **Car screens.** Everything needed to build a car-style home screen and a map screen from Roost cards (tutorial 25):
+- **One size standard for every card.** Spacing, icon badges and buttons now come from one set of steps in three sizes, and a card picks its size from its own width, so cards side by side match (tutorial 29). The tests fail if a card gives its badge or its edge spacing a size of its own.
+- **Four shapes for a card.** A new setting under **Box and text**, **Shape of the card**: wide, tall, square or round. Cards with one main control or picture keep it in every shape; list cards show their summary; a part too big for the shape is drawn smaller, never cut.
+- **Three whole-screen cards**, each for a tablet and a phone:
+  - **Roost Orbit** (tutorial 26): a dial in the middle and your cards around it in groups.
+  - **Roost River** (tutorial 27): your day as one line, each card at its hour, with a marker for now.
+  - **Roost Deck** (tutorial 28): your rooms as sheets stacked like folders.
+- **Colour schemes.** One scheme colours every card on a screen: graphite, paper, sand, ink, deep sea and shore.
+- **Roost Fan**: the speed words sit outside the ring, each beside its own mark and evenly spaced.
+- **Roost To-do** and **Roost Tour** gained the usual header with a badge. **Roost Sensors** tiles are laid out the same way at every width. **Roost Now** drops its button under the words on a narrow card. **Roost Prayer** no longer breaks a name on a narrow card.
+- **Car-style kiosk.** Everything needed to build a one-screen tablet or wall-screen kiosk inspired by car dashboards from Roost cards (tutorial 25):
   - **New card: Roost Switcher.** One place on the screen that shows one card at a time: a card, a grid of cards, or a Roost Float with several. A Roost Nav button set to **Shows a card in a Roost Switcher** changes it in place (it is not an app launcher), its button lights up, and pressing it again puts the card away.
   - **Roost Nav: a line at the edge.** A new look for the chosen button: a short line on the bar's edge beside it (the start side of a rail, the bottom of a bar), which glides to the next button.
   - **Full screen** hides the page's scroll bar, so the screen reaches the edge.

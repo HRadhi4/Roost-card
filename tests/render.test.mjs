@@ -878,5 +878,22 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (!fc.shadowRoot.querySelector(".deck.list") || vis !== fc._shown.length) { fails++; console.error("FAIL float column: every wanted card shows at once", vis, JSON.stringify(fc._shown)); }
   fc.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 124} checks passed`);
+// The size standard and the four shapes: every card carries the size steps, and a chosen shape arranges its parts
+{
+  const css = (el) => [...el.shadowRoot.querySelectorAll("style")].map((x) => x.textContent).join("\n");
+  for (const sh of ["", "wide", "tall", "square", "round"]) {
+    const el = document.createElement("roost-light");
+    el.setConfig({ entity: "light.kitchen", ...(sh ? { card_shape: sh } : {}) });
+    document.body.appendChild(el); el.hass = hass(true);
+    await new Promise((r) => setTimeout(r, 20));
+    const t = css(el);
+    if (!t.includes("--rs-pad:16px") || !t.includes("--rs-ib:36px") || !t.includes("--rs-ib:52px")) { fails++; console.error("FAIL standard: a card carries the three sizes", sh); }
+    const shaped = t.includes(":has(>[data-main])") || t.includes("100cqw");
+    if (!!sh !== shaped) { fails++; console.error("FAIL standard: the shape arranges the card only when one is chosen", sh); }
+    if ((sh === "square" || sh === "round") && !t.includes("height:100cqw")) { fails++; console.error("FAIL standard: square and round are as tall as they are wide", sh); }
+    if (sh === "round" && !t.includes("border-radius:50%")) { fails++; console.error("FAIL standard: round is a circle"); }
+    el.remove();
+  }
+}
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 137} checks passed`);
 process.exit(fails ? 1 : 0);

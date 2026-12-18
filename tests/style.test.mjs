@@ -21,5 +21,11 @@ for (const f of C.fonts) if (!src.includes(f)) problems.push(`check 7: ${f}`);
 const SCALE = new Set(C.sizes);
 for (const m of src.matchAll(/font-size:\s*([\d.]+)px/g)) if (!SCALE.has(Number(m[1]))) problems.push(`check 8: ${m[1]}px`);
 for (const m of src.matchAll(/padding:\s*([^;"`}]+)/g)) for (const v of m[1].matchAll(/(\d+(?:\.\d+)?)px/g)) if (Number(v[1]) % 2) problems.push(`check 9: ${v[1]}px in "${m[0].slice(0, 60)}"`);
+// the size standard: one set of steps for spacing, badges and buttons, in three sizes, and one arrangement per shape
+for (const t of ["--rs-pad", "--rs-gap", "--rs-ib", "--rs-ic", "--rs-bh", "--rs-rb", "--rs-ri"]) if ((src.match(new RegExp(`${t}:`, "g")) || []).length < 3) problems.push(`check 10: ${t} needs its three sizes`);
+for (const sh of ["wide", "tall", "square", "round"]) if (!src.includes(`shape === "${sh}"`) && sh !== "round") problems.push(`check 11: shape ${sh}`);
+// a card's icon badge takes its size from the standard, never a size of its own (the two marked exceptions: a tiny tile, an album cover)
+for (const m of src.matchAll(/^\s*\.(?:ic|c3i)\{[^}]*?width:(\d+)px/gm)) problems.push(`check 12: badge of ${m[1]}px`);
+for (const m of src.matchAll(/\$\{panelCss\(p, [^)]*\)\};padding:(\d+)px[;}]/g)) problems.push(`check 13: card padding of ${m[1]}px`);
 console.log(problems.length ? problems.map((p) => `FAIL ${p}`).join("\n") : "look checks: all passed");
 process.exit(problems.length ? 1 : 0);
