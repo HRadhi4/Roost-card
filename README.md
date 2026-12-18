@@ -130,7 +130,7 @@ Step by step, and without HACS: **[Install guide](docs/tutorials/01-install.md)*
 
 ## Videos
 
-All videos are recordings of the real cards on a real Home Assistant, except the car screens video, which was recorded on a test page with sample devices. Playlists: [YouTube channel](https://www.youtube.com/@HRadhi4/playlists).
+All videos are recordings of the real cards on a real Home Assistant. Playlists: [YouTube channel](https://www.youtube.com/@HRadhi4/playlists).
 
 ### Full tutorials
 
@@ -144,7 +144,7 @@ All videos are recordings of the real cards on a real Home Assistant, except the
 | [Roost Atelier full tutorial](https://youtu.be/VgdAi2MkJcI) | Your home in 3D: draw it, furnish it, place your devices, cut rooms with two walls, and show them with the Roost Atelier Rooms cards. |
 | [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
 | [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
-| [Car screens](docs/video/roost-car-screens.mp4) | A car home screen and a map screen made of Roost cards: the cards panel, floating messages and music, and everyone moving on the floor plan. Recorded on a test page with sample devices; the streets are real (map data © OpenStreetMap contributors). |
+| [Car screens](docs/video/roost-car-screens.mp4) | The car screen made in Roost Builder and used in Home Assistant: home, map and music pages, full screen, notifications, the cards panel, and everyone moving on the floor plan. Map data © OpenStreetMap contributors. |
 
 ### Shorts: phone
 

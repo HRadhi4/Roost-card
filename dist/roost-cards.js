@@ -1609,8 +1609,8 @@ class RoostBase extends HTMLElement {
     // a round app button: the mark is a ring that follows its circle, not a rounded box
     box.querySelectorAll("a.app ha-icon").forEach((x) => { x.style.boxShadow = x.dataset.sh || x.style.boxShadow; });
     const ic = on.classList.contains("app") ? on.querySelector("ha-icon") : null;
-    if (ic) { if (ic.dataset.sh == null) ic.dataset.sh = ic.style.boxShadow; const rgb = (ic.style.backgroundColor.match(/\d+/g) || [0, 0, 0]).map(Number), pale = rgb[0] + rgb[1] + rgb[2] > 600; // a white button gets a coloured ring
-      ic.style.boxShadow = pale ? "inset 0 0 0 3px #8B6CFF, 0 0 18px -2px #8B6CFF" : `inset 0 0 0 3px rgba(255,255,255,.95), 0 0 18px -2px ${ic.style.backgroundColor || "#8B6CFF"}`; ind.style.display = "none"; }
+    if (ic) { if (ic.dataset.sh == null) ic.dataset.sh = ic.style.boxShadow; // the chosen one: Roost's purple ring with a thin white line inside, on the circle itself
+      ic.style.boxShadow = "inset 0 0 0 3px #8B6CFF, inset 0 0 0 5px rgba(255,255,255,.85), 0 0 16px -2px #6D4BFF"; ind.style.display = "none"; }
     Object.assign(ind.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
     let old = memo.rect;
     memo.rect = r; memo.at = Date.now();
@@ -6245,7 +6245,7 @@ class RoostMap extends RoostBase {
     const btn = `${d ? "background:rgba(14,17,34,.86)" : "background:rgba(255,255,255,.92)"};color:${p.text};border:1px solid ${p.border};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)`;
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       :host{display:block;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px}
-      .card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${d ? "#1B2438" : "#E7ECF3"};border:1px solid ${p.border}}
+      :host > .card.card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${d ? "#1B2438" : "#E7ECF3"};border:1px solid ${p.border}}
       .mp,.fb{position:absolute;inset:0}ha-map{display:block;height:100%;--map-filter:${theme === "dark" ? "none" : "none"}}
       .fb svg{width:100%;height:100%}.fb .nt{position:absolute;left:12px;right:12px;top:12px;font-size:12px;color:${p.muted}}
       .zm{position:absolute;${c.buttons_side === "start" ? `inset-inline-start:${12 + fin(c.inset_start, 0)}px` : "inset-inline-end:12px"};top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:500}
@@ -6265,8 +6265,12 @@ class RoostMap extends RoostBase {
     const r = this.shadowRoot;
     if (has) {
       const m = document.createElement("ha-map"); this._map = m;
-      m.hass = rawHass(this._hass); m.entities = ids.map((id) => ({ entity_id: id, focus: !c.follow || id === c.follow })); m.zoom = Math.max(3, Math.min(20, fin(c.zoom, 15))); m.autoFit = true; m.fitZones = false; m.themeMode = theme;
-      r.querySelector(".mp").appendChild(m); setTimeout(() => this.recentre(false), 400);
+      m.hass = rawHass(this._hass); m.entities = ids.map((id) => ({ entity_id: id, focus: !c.follow || id === c.follow })); m.zoom = Math.max(3, Math.min(20, fin(c.zoom, 15))); m.autoFit = true; m.fitZones = false; m.clusterMarkers = false; m.themeMode = theme; // everyone as their own face, never grouped into a number
+      r.querySelector(".mp").appendChild(m); setTimeout(() => this.recentre(true), 400);
+      // the card has its own round zoom buttons, so the map's small ones are hidden
+      Promise.resolve(m.updateComplete).then(() => { if (m.shadowRoot && !m.shadowRoot.getElementById("roost-zoom")) { const st = document.createElement("style"); st.id = "roost-zoom"; st.textContent = ".leaflet-control-zoom{display:none}"; m.shadowRoot.appendChild(st); } });
+      // the map is drawn again to its new size (a screen that opens, a page that slides in) and everyone is brought back into view
+      this._mro?.disconnect(); if (typeof ResizeObserver === "function") { let last = ""; this._mro = new ResizeObserver(() => { const b = r.querySelector(".mp")?.getBoundingClientRect(); const k = b ? `${Math.round(b.width)}x${Math.round(b.height)}` : ""; if (!b?.width || k === last) return; last = k; try { m.leafletMap?.invalidateSize(); } catch (e) { /* not ready */ } setTimeout(() => this.recentre(true), 150); }); this._mro.observe(r.querySelector(".mp")); }
     } else { this._map = null; this.needMap(); }
     r.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => { this.vibrate(); const lm = this._map?.leafletMap; if (lm) lm.setZoom(lm.getZoom() + Number(b.dataset.z)); }));
     r.querySelector("[data-c]")?.addEventListener("click", () => { this.vibrate(); this.recentre(true); });
@@ -6280,7 +6284,7 @@ class RoostMap extends RoostBase {
     this._drawn = sig; this._map = null;
     r.innerHTML = `<style>${this.baseCss()}
       :host{display:block;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px}
-      .card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${plan ? (d ? "#151A30" : "#EEF1F8") : "#111"};border:1px solid ${p.border}}
+      :host > .card.card{position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:${Math.max(160, fin(c.min_height, 300))}px;border-radius:${c.radius}px;background:${plan ? (d ? "#151A30" : "#EEF1F8") : "#111"};border:1px solid ${p.border}}
       .pic{position:absolute;inset:0;overflow:hidden}.stg{position:absolute;inset:0}.stg img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
       .ppl{position:absolute;inset:0}
       .pp{all:unset;box-sizing:border-box;position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.6);overflow:hidden;cursor:pointer;z-index:3}
@@ -6381,7 +6385,7 @@ class RoostFloat extends RoostBase {
   set hass(h) { super.hass = h; [...(this._els || []), ...(this._backs || [])].forEach((el) => { if (el) el.hass = rawHass(h); }); }  // Roost Float
   get hass() { return this._hass; }
   connectedCallback() { super.connectedCallback?.(); clearInterval(this._tick); this._tick = setInterval(() => { if (this.isConnected && this._els) this.place(true); }, 15000);
-    if (!this._noteSub) { this._noteSub = () => setTimeout(() => { if (this.isConnected && this._els) this.place(true); }, 30); window.addEventListener("roost-taskbar", this._noteSub); }
+    if (!this._noteSub) { this._noteSub = () => setTimeout(() => { if (this.isConnected && this._els) this.place(true); }, 120); window.addEventListener("roost-taskbar", this._noteSub); }
     // drawn before it was put in place: inside a Roost Builder screen it floats in its own box, so it is drawn again there
     setTimeout(() => { if (this._drawn && this.isConnected && this._box !== (RoostNav.inScreen(this) || this.showAll())) { this._drawn = null; this.render(); } }, 0); }
   disconnectedCallback() { super.disconnectedCallback?.(); clearInterval(this._tick); this._ro?.disconnect(); }
@@ -6389,7 +6393,7 @@ class RoostFloat extends RoostBase {
   key(i) { const c = (this._config.cards || [])[i]; let h = 0; const s = JSON.stringify(c || i); for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) | 0; return `f${h}`; }
   // is card i asked for right now? every line of it must be true
   wanted(i) {
-    const el = this._els?.[i]; if (el && (el.style?.display === "none" || el.hidden)) return false; // the card itself has nothing to show (no notifications left)
+    const el = this._els?.[i]; if (el && (el.style?.display === "none" || el.hidden || (el.shadowRoot && !el.shadowRoot.querySelector(":not(style)")))) return false; // the card itself has nothing to show (no notifications left, or not drawn yet)
     const h = this._hass, rules = (this._config.show_when || []).filter((r) => (Math.round(fin(r.card, 1)) || 1) - 1 === i);
     if ((this.snoozed()[this.key(i)] || 0) > Date.now()) return false;
     for (const r of rules) {

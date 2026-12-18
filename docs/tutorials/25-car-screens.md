@@ -1,21 +1,23 @@
-# 25 · Car screens: a home screen and a map, made of Roost cards
+# 25 · Car screens: home, map and music, made of Roost cards
 
-Two ready-made screens for a screen in the car (or any wide screen): a **home screen** with the time, the weather and a row of small cards over a picture, and a **map** with floating cards over it. Both are built from ordinary Roost cards, so every part can be changed in the visual editor. No code.
+A ready-made **Car screen** for a screen in the car (or any wide screen), with three pages: a **home page** with the time, the weather and a row of small cards over an evening sky, a **map page** with everyone on it and cards floating over it, and a **music page**. Every part is an ordinary Roost card, so everything can be changed in the visual editor. No code.
 
-![The car map screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/car-map.gif)
+Every button on it does something real: the round buttons open the three pages, the side panel button opens your cards beside the bar, and the full screen button hides and brings back Home Assistant's top bar and side bar.
 
-The pictures in this tutorial were recorded on a test page with sample devices. The streets are real (map data © OpenStreetMap contributors).
+![The map page of the car screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/car-map.gif)
+
+The pictures in this tutorial are recordings of the real cards in Home Assistant, with made-up names. The streets are real (map data © OpenStreetMap contributors).
 
 ## The quick way: Roost Builder
 
-1. Open **Roost Builder** and press **New screen**.
-2. Under **Screen**, pick **Car screen** (1280 × 720) or **Wide car screen** (1920 × 720).
-3. Under **Start from**, pick **Car: home screen** or **Car: map**.
-4. Press **Make it**. The builder fills in your own devices: your air conditioner, your music player, a few switches, the first person and, for the map, a travel time sensor and the car's battery if you have them.
+1. Open **Roost Builder** and press **New dashboard**.
+2. Give it a name, and under **Screen** pick **Car screen** (1280 × 720) or **Wide car screen** (1920 × 720).
+3. Under **Start from**, pick **Car screen**.
+4. Press **Create and open the builder**. The builder fills in your own devices: your air conditioner, your music player and speakers, a few switches, your weather and everyone in your home.
 
-Change anything by tapping it: each card opens its own settings on the right.
+Change anything by tapping it: each card opens its own settings on the right. The three pages are the tabs at the top of the builder.
 
-## What the home screen is made of
+## What the home page is made of
 
 ![The car home screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/car-home.gif)
 
@@ -28,17 +30,25 @@ Change anything by tapping it: each card opens its own settings on the right.
 | The music | Roost Media | Look **Small player** |
 | Your home | Roost Buttons | Look **A small list**, with a title |
 | Notifications | Roost Alerts | Look **One card with a title**, and **Home Assistant's own notifications** on |
-| The dock with round app buttons | Roost Nav | The task bar look, with an **App colour** for each button |
+| The dock: Home, Map and Music, the cards panel and full screen | Roost Nav | The task bar look; each page button opens its page (`#page-1`, `#page-2`, `#page-3`) and has an **App colour** |
 | The pink evening sky | Roost Builder | Background **Evening drive** |
 
-## What the map is made of
+## What the map page is made of
 
 | Part | Card | Setting |
 |---|---|---|
 | The map that fills the screen, with everyone on it | **Roost Map** (new) | Who it shows, who stays in the middle, how close |
 | Zoom and come-back buttons | Roost Map | **Buttons on** the start side, with room kept for the side bar |
-| The side bar with round app buttons | Roost Nav | Always a side rail, full height, an **App colour** per button |
-| Messages and the music, floating on the right | **Roost Float** | **How cards show**: all at once, one under another; **Where it floats**: middle of the end side; the music shows only while it plays |
+| The side bar: Home, Map and Music, full screen and the cards panel | Roost Nav | Always a side rail, full height, an **App colour** per page button |
+| Messages and the music, floating on the right | **Roost Float** | **How cards show**: all at once, one under another, spread over the side, every card the same size; the messages leave when there are none and the music rises |
+
+## What the music page is made of
+
+| Part | Card | Setting |
+|---|---|---|
+| The big album cover | Roost Media | Look **Album cover** |
+| Volume, play and skip | Roost Media | Look **Full player** |
+| Every speaker | Roost Buttons | Look **A small list**, titled Speakers |
 
 ## Roost Map
 
