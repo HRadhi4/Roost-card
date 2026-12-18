@@ -23,7 +23,7 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 ## At a glance
 
-| **84 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+| **85 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
 |:-:|:-:|:-:|:-:|
 | one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
 
@@ -144,7 +144,7 @@ All videos are recordings of the real cards on a real Home Assistant. Playlists:
 | [Roost Atelier full tutorial](https://youtu.be/VgdAi2MkJcI) | Your home in 3D: draw it, furnish it, place your devices, cut rooms with two walls, and show them with the Roost Atelier Rooms cards. |
 | [Build a dashboard in the visual editor](docs/video/roost-build-dashboard.mp4) | Each card added from the card list, its device picked and its options opened. |
 | [Every card in action](docs/video/roost-every-card.mp4) | Every card on one page, each one tapped, dragged or switched. |
-| [Car screens](docs/video/roost-car-screens.mp4) | The car screen made in Roost Builder and used in Home Assistant: home, map and music pages, full screen, notifications, the cards panel, and everyone moving on the floor plan. Map data © OpenStreetMap contributors. |
+| [Car screens](docs/video/roost-car-screens.mp4) | With narration and sound. The car screen made in Roost Builder and used in Home Assistant: your car, the garage, Roost Now and the home AC, the map with messages, shortcuts to cards, the cards panel, music, and everyone moving on the floor plan. Map data © OpenStreetMap contributors. |
 
 ### Shorts: phone
 
@@ -195,7 +195,7 @@ Written, with pictures. Each one links its video where there is one.
 | 24 | [Roost Float: cards that float over the dashboard](docs/tutorials/24-float.md) | |
 | 25 | [Car screens: a home screen and a map, made of Roost cards](docs/tutorials/25-car-screens.md) | |
 
-## All 84 cards
+## All 85 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -264,6 +264,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Room List** | Your rooms as a list: tap one to show its devices beside it, or to open its own page. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/room-list.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/room-list.gif" width="180" alt="Roost Room List"></picture> |
 | **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
 | **Roost Float** | Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour, or show them all at once: a card with nothing to show leaves and the others glide into place. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/float.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/float.gif" width="180" alt="Roost Float"></picture> |
+| **Roost Switcher** | One place on the screen that shows one card at a time: a button in the bar picks which (the music, a grid of cards, floating cards), and pressing it again puts the card away. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/switcher.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/switcher.gif" width="180" alt="Roost Switcher"></picture> |
 | **Roost Map** | Where everyone is: on a real map, on your home's floor plan (everyone moves from room to room) or on a picture of your own. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/map.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/map.gif" width="180" alt="Roost Map"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |

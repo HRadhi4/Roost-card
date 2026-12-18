@@ -828,6 +828,28 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   if (/undefined|NaN|\bnull\b/.test(fl.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/, ""))) { fails++; console.error("FAIL float: no undefined, NaN or null"); }
   localStorage.removeItem("roost-float-snooze"); fl.remove();
 }
+// Roost Switcher: one card at a time, picked by a Roost Nav button; the button lights up, pressing it again puts the card away
+{
+  const sw = document.createElement("roost-switcher");
+  sw.setConfig({ slot: "test", start: 1, cards: [{ type: "custom:roost-tile", entity: "light.kitchen" }, { type: "custom:roost-tile", entity: "light.hall" }] });
+  document.body.appendChild(sw); sw.hass = hass(true);
+  await new Promise((r) => setTimeout(r, 30));
+  const vis = () => [...sw.shadowRoot.querySelectorAll(".pn")].filter((p) => !p.hidden).map((p) => +p.dataset.i).join(",");
+  if (vis() !== "1") { fails++; console.error("FAIL switcher: shows its first card", vis()); }
+  const nv = document.createElement("roost-nav");
+  nv.setConfig({ items: [{ icon: "mdi:music", name: "One", action: "show", slot: "test", card: 1 }, { icon: "mdi:grid", name: "Two", action: "show", slot: "test", card: 2 }] });
+  document.body.appendChild(nv); nv.hass = hass(true);
+  await new Promise((r) => setTimeout(r, 30));
+  nv.shadowRoot.querySelectorAll("a")[1].click();
+  await new Promise((r) => setTimeout(r, 200));
+  if (vis() !== "2") { fails++; console.error("FAIL switcher: a nav button changes the card in place", vis()); }
+  if (!nv.shadowRoot.querySelectorAll("a")[1].classList.contains("on")) { fails++; console.error("FAIL switcher: the nav button of the card shown is lit"); }
+  nv.shadowRoot.querySelectorAll("a")[1].click();
+  await new Promise((r) => setTimeout(r, 200));
+  if (vis() !== "") { fails++; console.error("FAIL switcher: pressing the lit button again puts the card away", vis()); }
+  if (/undefined|NaN|\bnull\b/.test(sw.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/, ""))) { fails++; console.error("FAIL switcher: no undefined, NaN or null"); }
+  sw.remove(); nv.remove();
+}
 // the car-screen pieces: new looks of Buttons, Media, Thermostat and Alerts, Roost Map, and Roost Float with every card at once
 {
   const clean = (el) => el.shadowRoot.innerHTML.replace(/<style>[\s\S]*?<\/style>/g, "");
