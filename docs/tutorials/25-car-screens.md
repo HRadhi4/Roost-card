@@ -2,6 +2,10 @@
 
 Two ready-made screens for a screen in the car (or any wide screen): a **home screen** with the time, the weather and a row of small cards over a picture, and a **map** with floating cards over it. Both are built from ordinary Roost cards, so every part can be changed in the visual editor. No code.
 
+![The car map screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/car-map.gif)
+
+The pictures in this tutorial were recorded on a test page with sample devices. The streets are real (map data © OpenStreetMap contributors).
+
 ## The quick way: Roost Builder
 
 1. Open **Roost Builder** and press **New screen**.
@@ -12,6 +16,9 @@ Two ready-made screens for a screen in the car (or any wide screen): a **home sc
 Change anything by tapping it: each card opens its own settings on the right.
 
 ## What the home screen is made of
+
+![The car home screen](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/car-home.gif)
+
 
 | Part | Card | Setting that gives this look |
 |---|---|---|
@@ -35,6 +42,9 @@ Change anything by tapping it: each card opens its own settings on the right.
 
 ## Roost Map
 
+![Everyone moving on a floor plan made in Roost Atelier](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/map-plan.gif)
+
+
 Roost Map shows where everyone is, on one of three backgrounds:
 
 - **A real map**: Home Assistant's own map, so Roost loads nothing from outside. It can keep one person or the car in the middle; the round button brings it back after you move the map.
@@ -47,7 +57,10 @@ An optional **Trip box** shows the time to get somewhere from a travel time sens
 
 ## The cards panel
 
-The grid button at the bottom of the side bar opens the **cards panel**: a panel beside the bar with any cards you like (the air conditioner, a few switches, the weather). The button at its top makes it fill the screen, and the same button makes it small again. Tap outside it or the ✕ to close it.
+Beside it, the full screen button hides and brings back Home Assistant's top bar and side bar.
+
+
+The side panel button at the bottom of the side bar (its picture opens and closes with the panel) opens the **cards panel**: a panel beside the bar with any cards you like (the air conditioner, a few switches, the weather). The button at its top makes it fill the screen, and the same button makes it small again. Tap outside it or the ✕ to close it.
 
 To set it up, edit the side bar: give a button **Or does: Cards panel**, then add cards under **Cards in the panel**. Under **Cards panel** you give it any title you like and choose whether it opens beside the bar or filling the screen.
 
