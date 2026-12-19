@@ -15877,7 +15877,7 @@ class RoostCamera extends RoostBase {
 // Every Roost card follows the person's Home Assistant language (Arabic turns the cards right to left),
 // or the choice made on this screen with the language button (Roost Theme), or the card's own "language".
 // Words are looked up in one list per language; your own device names stay as you wrote them.
-const AR_WORDS = {"Sunset by the sea": "غروب على البحر","A misty morning": "صباح ضبابي","The living room": "غرفة الجلوس","In the garden": "في الحديقة","The coffee corner": "ركن القهوة","The guest room": "غرفة الضيوف","Photos": "الصور","Previous photo": "الصورة السابقة","Next photo": "الصورة التالية","Paused": "متوقف مؤقتاً","Loading the photos": "جارٍ تحميل الصور","No photos in that folder yet": "لا توجد صور في هذا المجلد بعد","Pick a photo in the card's settings: every photo in its folder is shown": "اختر صورة من إعدادات البطاقة: تُعرض كل الصور في مجلدها","Choose picture or camera devices in the card's settings": "اختر أجهزة الصور أو الكاميرات من إعدادات البطاقة","That folder could not be opened. Pick a photo in it again in the card's settings.": "تعذّر فتح هذا المجلد. اختر صورة فيه مرة أخرى من إعدادات البطاقة.", "Automatic": "تلقائي", "Day": "النهار", "Evening": "المساء", "Morning": "الصباح", "Door": "الباب", "Lights": "الأضواء", "Water": "الماء", "House": "البيت", "Back": "رجوع", "smart": "ذكي", "Sun": "الشمس", "Sleep": "النوم", "Bins": "الحاويات", "Internet": "الإنترنت", "Fridge": "الثلاجة", "Freezer": "المجمّد", "House mode": "وضع البيت", "Batteries": "البطاريات", "Medicine": "الدواء", "Timeline": "سجل الأحداث", "Family": "العائلة", "Activity": "النشاط", "Pool": "المسبح", "Printer": "الطابعة", "Water tank": "خزان الماء", "Energy now": "الطاقة الآن", "Above": "فوق", "Forward": "للأمام", "Day length": "طول النهار", "Daylight left": "المتبقي من النهار", "Than yesterday": "عن الأمس", "of sleep until the alarm": "من النوم حتى المنبّه", "No rain expected": "لا مطر متوقّع", "Needs water": "يحتاج ماء", "Thirsty": "عطشان", "Tap: details": "اضغط: التفاصيل", "Tap: off": "اضغط: إطفاء", "Tap: on": "اضغط: تشغيل", "Hold: more": "اضغط مطولاً: المزيد", "Tap twice: unlock": "اضغط مرتين: فتح القفل", "Tap twice: open": "اضغط مرتين: فتح", "Tap twice: clean": "اضغط مرتين: تنظيف", "Swipe: send home": "اسحب: العودة للقاعدة", "No one rang": "لم يرنّ أحد", "Unlock the door": "افتح قفل الباب", "No location yet": "لا موقع بعد", "No batteries found": "لم يُعثر على بطاريات", "Batteries show up here by themselves once a device reports one.": "تظهر البطاريات هنا تلقائياً عندما يبلّغ جهاز عن بطاريته.", "Turn the dial or tap the fan": "أدر القرص أو اضغط المروحة", "Turn on the Grocy sensors in Settings, Devices, Grocy": "فعّل حسّاسات Grocy من الإعدادات، الأجهزة، Grocy", "Right now": "الآن", "Movement now": "حركة الآن", "Selling": "يبيع", "Solar": "الطاقة الشمسية", "Mode": "الوضع", "Sound": "الصوت", "Warmth": "الدفء", "Side": "الجانب", "Front": "الأمام", "Food": "الطعام", "Guests": "الضيوف", "Focus": "تركيز", "Relax": "استرخاء", "VOL": "الصوت", "CH": "القناة", "Fri": "الجمعة", "Sat": "السبت", "Thu": "الخميس", "Wed": "الأربعاء", "Mon": "الاثنين", "Tue": "الثلاثاء", "Black": "أسود", "Cyan": "سماوي", "Magenta": "أرجواني", "Yellow": "أصفر", "Quick freeze": "تجميد سريع", "Eco mode": "وضع التوفير", "Holiday mode": "وضع العطلة", "Night light": "ضوء ليلي", "Lullaby": "تهويدة", "Recycling": "إعادة التدوير", "General": "عامة", "Trees": "الأشجار", "Carbon dioxide": "ثاني أكسيد الكربون", "Carbon monoxide": "أول أكسيد الكربون", "Devices online": "الأجهزة المتصلة", "Ping": "زمن الاستجابة", "Restart the router": "أعد تشغيل الراوتر", "Phone": "الهاتف", "Tablet": "الجهاز اللوحي", "Laptop": "الحاسوب المحمول", "No mode on": "لا وضع مفعّل", "Check the water": "افحص الماء", "pump on": "المضخة تعمل", "missed": "فائتة", "No one at home": "لا أحد في البيت", "today": "اليوم", "tomorrow": "غداً", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد", "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "Backup": "النسخ الاحتياطي", "Backing up": "جارٍ النسخ الاحتياطي", "Backed up just now": "تم النسخ الآن", "Last backup": "آخر نسخة", "No backup yet": "لا توجد نسخة بعد", "Next one in": "النسخة التالية بعد", "Back up now": "انسخ الآن", "Photos": "الصور", "Add your photos in the card's settings": "أضف صورك من إعدادات البطاقة", "Not used yet": "لم يُستخدم بعد", "Mood": "جو", 
+const AR_WORDS = {"drag up or down": "اسحب لأعلى أو لأسفل","hold for more": "اضغط مطولاً للمزيد","Tap to switch": "اضغط للتبديل","thing on": "شيء يعمل","Floors": "الطوابق","Hold to confirm": "اضغط مطولاً للتأكيد","Later": "لاحقاً","Waiting alert": "تنبيه بالانتظار","Back to the sky": "العودة إلى السماء","Favourites": "المفضلة","Not reachable": "غير متصل","Docked": "في القاعدة","things on": "أشياء تعمل","room awake": "غرفة مستيقظة","rooms awake": "غرف مستيقظة","The home is asleep": "البيت نائم","a door is unlocked": "باب غير مقفل","doors locked": "الأبواب مقفلة","Good morning": "صباح الخير","Good night": "تصبحون على خير","Dawn": "الفجر","Dusk": "الغروب","Night": "الليل","Lunar eclipse": "خسوف القمر","Solar eclipse": "كسوف الشمس","Lunar eclipse today": "خسوف القمر اليوم","Solar eclipse today": "كسوف الشمس اليوم","New moon": "محاق","Waxing crescent": "هلال متزايد","First quarter": "تربيع أول","Waxing gibbous": "أحدب متزايد","Full moon": "بدر","Waning gibbous": "أحدب متناقص","Last quarter": "تربيع أخير","Waning crescent": "هلال متناقص","resting": "ساكنة","on now": "تعمل الآن","Everything is resting": "كل شيء ساكن","here": "هنا","On now": "تعمل الآن","Resting": "ساكنة","Rest all": "إطفاء الكل","Tap to switch · hold for more · drag up or down": "اضغط للتبديل · اضغط مطولاً للمزيد · اسحب لأعلى أو لأسفل","Morning favourites": "مفضلة الصباح","Daytime favourites": "مفضلة النهار","Evening favourites": "مفضلة المساء","Night favourites": "مفضلة الليل","unlocked": "غير مقفل","opened": "فُتح","Just now": "الآن","See": "عرض","Wakes the first lights of the home": "يشغّل أول أضواء البيت","Turns off": "سيطفئ","things and locks the doors": "أشياء ويقفل الأبواب","No rooms yet. Give your devices an area in Home Assistant, or add rooms in this card's settings.": "لا توجد غرف بعد. حدّد منطقة لأجهزتك في Home Assistant أو أضف الغرف من إعدادات هذه البطاقة.","Cleaning": "تنظّف","Volume": "الصوت","Sunset by the sea": "غروب على البحر","A misty morning": "صباح ضبابي","The living room": "غرفة الجلوس","In the garden": "في الحديقة","The coffee corner": "ركن القهوة","The guest room": "غرفة الضيوف","Photos": "الصور","Previous photo": "الصورة السابقة","Next photo": "الصورة التالية","Paused": "متوقف مؤقتاً","Loading the photos": "جارٍ تحميل الصور","No photos in that folder yet": "لا توجد صور في هذا المجلد بعد","Pick a photo in the card's settings: every photo in its folder is shown": "اختر صورة من إعدادات البطاقة: تُعرض كل الصور في مجلدها","Choose picture or camera devices in the card's settings": "اختر أجهزة الصور أو الكاميرات من إعدادات البطاقة","That folder could not be opened. Pick a photo in it again in the card's settings.": "تعذّر فتح هذا المجلد. اختر صورة فيه مرة أخرى من إعدادات البطاقة.", "Automatic": "تلقائي", "Day": "النهار", "Evening": "المساء", "Morning": "الصباح", "Door": "الباب", "Lights": "الأضواء", "Water": "الماء", "House": "البيت", "Back": "رجوع", "smart": "ذكي", "Sun": "الشمس", "Sleep": "النوم", "Bins": "الحاويات", "Internet": "الإنترنت", "Fridge": "الثلاجة", "Freezer": "المجمّد", "House mode": "وضع البيت", "Batteries": "البطاريات", "Medicine": "الدواء", "Timeline": "سجل الأحداث", "Family": "العائلة", "Activity": "النشاط", "Pool": "المسبح", "Printer": "الطابعة", "Water tank": "خزان الماء", "Energy now": "الطاقة الآن", "Above": "فوق", "Forward": "للأمام", "Day length": "طول النهار", "Daylight left": "المتبقي من النهار", "Than yesterday": "عن الأمس", "of sleep until the alarm": "من النوم حتى المنبّه", "No rain expected": "لا مطر متوقّع", "Needs water": "يحتاج ماء", "Thirsty": "عطشان", "Tap: details": "اضغط: التفاصيل", "Tap: off": "اضغط: إطفاء", "Tap: on": "اضغط: تشغيل", "Hold: more": "اضغط مطولاً: المزيد", "Tap twice: unlock": "اضغط مرتين: فتح القفل", "Tap twice: open": "اضغط مرتين: فتح", "Tap twice: clean": "اضغط مرتين: تنظيف", "Swipe: send home": "اسحب: العودة للقاعدة", "No one rang": "لم يرنّ أحد", "Unlock the door": "افتح قفل الباب", "No location yet": "لا موقع بعد", "No batteries found": "لم يُعثر على بطاريات", "Batteries show up here by themselves once a device reports one.": "تظهر البطاريات هنا تلقائياً عندما يبلّغ جهاز عن بطاريته.", "Turn the dial or tap the fan": "أدر القرص أو اضغط المروحة", "Turn on the Grocy sensors in Settings, Devices, Grocy": "فعّل حسّاسات Grocy من الإعدادات، الأجهزة، Grocy", "Right now": "الآن", "Movement now": "حركة الآن", "Selling": "يبيع", "Solar": "الطاقة الشمسية", "Mode": "الوضع", "Sound": "الصوت", "Warmth": "الدفء", "Side": "الجانب", "Front": "الأمام", "Food": "الطعام", "Guests": "الضيوف", "Focus": "تركيز", "Relax": "استرخاء", "VOL": "الصوت", "CH": "القناة", "Fri": "الجمعة", "Sat": "السبت", "Thu": "الخميس", "Wed": "الأربعاء", "Mon": "الاثنين", "Tue": "الثلاثاء", "Black": "أسود", "Cyan": "سماوي", "Magenta": "أرجواني", "Yellow": "أصفر", "Quick freeze": "تجميد سريع", "Eco mode": "وضع التوفير", "Holiday mode": "وضع العطلة", "Night light": "ضوء ليلي", "Lullaby": "تهويدة", "Recycling": "إعادة التدوير", "General": "عامة", "Trees": "الأشجار", "Carbon dioxide": "ثاني أكسيد الكربون", "Carbon monoxide": "أول أكسيد الكربون", "Devices online": "الأجهزة المتصلة", "Ping": "زمن الاستجابة", "Restart the router": "أعد تشغيل الراوتر", "Phone": "الهاتف", "Tablet": "الجهاز اللوحي", "Laptop": "الحاسوب المحمول", "No mode on": "لا وضع مفعّل", "Check the water": "افحص الماء", "pump on": "المضخة تعمل", "missed": "فائتة", "No one at home": "لا أحد في البيت", "today": "اليوم", "tomorrow": "غداً", "friday": "الجمعة", "saturday": "السبت", "sunday": "الأحد", "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الأربعاء", "thursday": "الخميس", "Backup": "النسخ الاحتياطي", "Backing up": "جارٍ النسخ الاحتياطي", "Backed up just now": "تم النسخ الآن", "Last backup": "آخر نسخة", "No backup yet": "لا توجد نسخة بعد", "Next one in": "النسخة التالية بعد", "Back up now": "انسخ الآن", "Photos": "الصور", "Add your photos in the card's settings": "أضف صورك من إعدادات البطاقة", "Not used yet": "لم يُستخدم بعد", "Mood": "جو", 
   "Armed": "مفعّل", "Alarm!": "إنذار!", "Alarm going off": "الإنذار يرن", "Alarm off, nobody home": "الإنذار مطفأ ولا أحد في المنزل", "Safe": "الأمان", "Comfort": "الراحة", "Who": "من في المنزل",
   "Window open": "النافذة مفتوحة", "Music playing": "الموسيقى تعمل", "Vacuum cleaning": "المكنسة تنظّف", "Everything is off": "كل شيء مطفأ", "Follow me": "اتبعني", "Following you": "يتبعك", "Not available": "غير متاح", "Clean this room": "نظّف هذه الغرفة", "Stop cleaning": "أوقف التنظيف", "Going back": "عائد إلى القاعدة", "Cleaning this room": "جارٍ تنظيف هذه الغرفة", "The robot didn't answer": "لم يستجب الروبوت", "This robot can't be sent to one room from here": "لا يمكن إرسال هذا الروبوت إلى غرفة واحدة من هنا", "No area in Home Assistant has this room's name": "لا توجد منطقة في Home Assistant باسم هذه الغرفة", "First match the robot's rooms to your areas in the robot's settings in Home Assistant": "طابق أولاً غرف الروبوت مع مناطقك من إعدادات الروبوت في Home Assistant", "Living": "المعيشة", "Bedrooms": "غرف النوم", "Baths": "الحمّامات", "Outside": "الخارج", "Previous room": "الغرفة السابقة", "Next room": "الغرفة التالية", "Lights on": "تشغيل الأضواء", "Back to the room": "العودة إلى الغرفة",
   "The room pictures aren't made yet. In Roost Atelier, open Section and press Make room pictures.": "صور الغرف لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».", "This room's picture isn't made yet. In Roost Atelier, open Section and press Make room pictures.": "صورة هذه الغرفة لم تُصنع بعد. في Roost Atelier افتح «المقطع» واضغط «اصنع صور الغرف».",
@@ -21388,6 +21388,472 @@ class RoostTheme extends RoostChips {
       chip_shape: o.shape === "circle" || o.shape === "pill" ? "pill" : "rounded", align: o.full_width ? "stretch" : "center", size: Number(o.size) >= 54 ? "large" : Number(o.size) && Number(o.size) < 40 ? "small" : "medium" }); }
   static getStubConfig() { return {}; }
 }
+// Roost Sky: the whole home under a lifelike sky. The sky follows the clock (sun, moon in its real phase, stars,
+// clouds, and eclipses on the days they happen); each room is a star that grows with what is on in it, with the names
+// of the people in that room above it. Tap a star and the screen flies into the room: a picture of the room with its
+// devices as real pictures, the ones that are on floating at the top and the resting ones below. A lens of
+// favourites stays at the bottom. Works by itself (rooms come from Home Assistant's areas) and inside Roost Builder.
+//
+// Built in three parts so more can be added later without touching the rest:
+//   RoostSkyEngine  draws the sky on a canvas (nothing in it knows about the home);
+//   SkyHome         reads the home: rooms, floors, devices, people (nothing in it draws);
+//   RoostSky        the card: puts the two together and handles the fingers.
+
+// Eclipses by day (UT, from NASA's eclipse tables for 2027 to 2030): day, sun or moon, kind. Whether one can be seen
+// from the home's own town is not worked out; the card shows that one is happening that day.
+const SKY_ECLIPSES = [["2027-02-06", "solar", "annular"], ["2027-08-02", "solar", "total"], ["2028-01-12", "lunar", "partial"], ["2028-01-26", "solar", "annular"], ["2028-07-06", "lunar", "partial"],
+  ["2028-07-22", "solar", "total"], ["2028-12-31", "lunar", "total"], ["2029-01-14", "solar", "partial"], ["2029-06-12", "solar", "partial"], ["2029-06-26", "lunar", "total"], ["2029-07-11", "solar", "partial"],
+  ["2029-12-05", "solar", "partial"], ["2029-12-20", "lunar", "total"], ["2030-06-01", "solar", "annular"], ["2030-06-15", "lunar", "partial"], ["2030-11-25", "solar", "total"]];
+const SKY_SYN = 29.530588853; // days from one new moon to the next
+const SKY_COLS = [[0, [3, 5, 13], [7, 11, 28], [16, 24, 50]], [5, [10, 16, 48], [42, 39, 82], [122, 74, 94]], [6.5, [44, 79, 143], [227, 154, 122], [255, 217, 160]], [9, [47, 111, 190], [95, 155, 220], [185, 216, 242]],
+  [13, [36, 104, 192], [79, 147, 220], [169, 207, 240]], [17, [44, 98, 173], [127, 165, 210], [241, 210, 166]], [18.5, [42, 63, 124], [200, 105, 122], [255, 180, 105]], [20, [11, 18, 51], [42, 35, 80], [91, 58, 85]],
+  [22, [4, 6, 15], [8, 13, 32], [17, 26, 54]], [24, [3, 5, 13], [7, 11, 28], [16, 24, 50]]];
+const skyRng = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const skyMoonAge = (ms) => { const d = ms / 864e5 - Date.UTC(2000, 0, 6, 18, 14) / 864e5; return ((d % SKY_SYN) + SKY_SYN) % SKY_SYN; };
+const skyPhaseName = (age) => { const f = age / SKY_SYN; return f < 0.02 || f > 0.98 ? "New moon" : f < 0.23 ? "Waxing crescent" : f < 0.27 ? "First quarter" : f < 0.48 ? "Waxing gibbous" : f < 0.52 ? "Full moon" : f < 0.73 ? "Waning gibbous" : f < 0.77 ? "Last quarter" : "Waning crescent"; };
+const skyEclipseOn = (date) => { const k = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; return SKY_ECLIPSES.find((e) => e[0] === k) || null; };
+
+class RoostSkyEngine {
+  constructor(canvas) { this.cv = canvas; try { this.cx = canvas.getContext("2d"); } catch (e) { this.cx = null; } this.W = 0; this.H = 0; this.dpr = 1; this.rtl = false; this.clouds = true; this.moon = true; this.fixedHour = null; this.ev = null; this.evT0 = 0; this.shoot = null; this.day = [5.6, 19.4]; this.rate = 1; this.span = [0, 1]; }
+  clock() { if (this.fixedHour != null) return this.fixedHour; const d = new Date(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; }
+  // the sky follows the real sunrise and sunset: the clock is stretched so that they fall where the colour table has them (5.6 and 19.4)
+  hour() { const h = this.clock(), [a, b] = this.day; if (this.fixedHour != null) return h; return h < a ? (h / a) * 5.6 : h <= b ? 5.6 + ((h - a) / (b - a)) * 13.8 : 19.4 + ((h - b) / (24 - b)) * 4.6; }
+  phase() { const h = this.hour(); return h >= 5 && h < 8 ? "Dawn" : h >= 8 && h < 17 ? "Day" : h >= 17 && h < 20 ? "Dusk" : "Night"; }
+  daylight() { const h = this.hour(), a = 5.6, b = 19.4; return h < a || h > b ? 0 : h < a + 1.4 ? (h - a) / 1.4 : h > b - 1.4 ? (b - h) / 1.4 : 1; }
+  age() { return this.ev === "lunar" ? SKY_SYN / 2 : this.ev === "solar" ? 0 : skyMoonAge(Date.now()); }
+  setEvent(kind, how) { if (kind !== this.ev) { this.ev = kind || null; this.how = how || "total"; this.evT0 = null; } }
+  mk(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  blob(s, x, y, rx, ry, rgb, a, rot) { s.save(); s.translate(x, y); s.rotate(rot || 0); s.scale(rx, ry); const g = s.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); s.fillStyle = g; s.beginPath(); s.arc(0, 0, 1, 0, 7); s.fill(); s.restore(); }
+  // the moon's face: grey seas, craters with a lit rim, the bright rays of one big crater, a darker edge
+  buildMoon() { const T = this.moonT = this.mk(256, 256); this.moonP = this.mk(256, 256); const s = T.getContext("2d"), r = skyRng(11), c = 128, R = 124; s.beginPath(); s.arc(c, c, R, 0, 7); s.clip();
+    let g = s.createRadialGradient(c - 20, c - 24, 10, c, c, R); g.addColorStop(0, "#f5f3ec"); g.addColorStop(1, "#cdcac2"); s.fillStyle = g; s.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 2600; i++) { s.fillStyle = r() < 0.5 ? "rgba(255,255,255,.05)" : "rgba(60,60,70,.05)"; s.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r() * 2); }
+    [[0.36, 0.30, 0.20, 0.17], [0.56, 0.33, 0.11, 0.10], [0.66, 0.46, 0.13, 0.11], [0.24, 0.50, 0.16, 0.24], [0.40, 0.66, 0.14, 0.10], [0.80, 0.36, 0.06, 0.07], [0.62, 0.60, 0.09, 0.07], [0.50, 0.47, 0.08, 0.06]]
+      .forEach((m) => { for (let i = 0; i < 6; i++) this.blob(s, (m[0] + (r() - 0.5) * m[2] * 0.7) * 256, (m[1] + (r() - 0.5) * m[3] * 0.7) * 256, m[2] * 256 * (0.6 + r() * 0.5), m[3] * 256 * (0.6 + r() * 0.5), "72,76,90", 0.3, r() * 3); });
+    for (let i = 0; i < 80; i++) { const x = 20 + r() * 216, y = 20 + r() * 216, q = 1.5 + Math.pow(r(), 3) * 7; s.fillStyle = "rgba(70,70,82,.14)"; s.beginPath(); s.arc(x, y, q, 0, 7); s.fill(); s.lineWidth = 0.9;
+      s.strokeStyle = "rgba(255,255,255,.3)"; s.beginPath(); s.arc(x, y, q, Math.PI * 0.9, Math.PI * 1.8); s.stroke(); s.strokeStyle = "rgba(30,30,40,.25)"; s.beginPath(); s.arc(x, y, q, -0.1 * Math.PI, 0.8 * Math.PI); s.stroke(); }
+    const tx = 0.44 * 256, ty = 0.84 * 256; for (let i = 0; i < 12; i++) { const a = r() * 7, l = 50 + r() * 70; g = s.createLinearGradient(tx, ty, tx + Math.cos(a) * l, ty + Math.sin(a) * l); g.addColorStop(0, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(255,255,255,0)"); s.strokeStyle = g; s.lineWidth = 2.5; s.beginPath(); s.moveTo(tx, ty); s.lineTo(tx + Math.cos(a) * l, ty + Math.sin(a) * l); s.stroke(); }
+    this.blob(s, tx, ty, 7, 7, "255,255,255", 0.7); this.blob(s, 0.33 * 256, 0.52 * 256, 6, 6, "255,255,255", 0.5);
+    g = s.createRadialGradient(c, c, R * 0.6, c, c, R); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(10,10,20,.4)"); s.fillStyle = g; s.fillRect(0, 0, 256, 256); }
+  // called when the card's size changes: the star field (far band and dust, nearer stars that drift, the brightest ones that twinkle) and the clouds
+  size(w, h) { if (!this.cx) return; const dpr = this.dpr = Math.min(2, window.devicePixelRatio || 1), W = this.W = this.cv.width = Math.max(2, Math.round(w * dpr)), H = this.H = this.cv.height = Math.max(2, Math.round(h * dpr));
+    const rnd = skyRng(7), cols = ["255,255,255", "200,220,255", "255,240,214", "255,212,186", "186,206,255"]; this.layers = [this.mk(W, H), this.mk(W, H)]; let s = this.layers[0].getContext("2d");
+    const bx = (u) => u * W, by = (u) => H * (0.08 + 0.56 * u);
+    for (let i = 0; i < 9; i++) this.blob(s, bx(i / 8), by(i / 8), W * 0.3, H * 0.1, "120,140,220", 0.1, 0.6);
+    for (let i = 0; i < 4; i++) this.blob(s, bx(0.42 + i * 0.07), by(0.42 + i * 0.07), W * 0.16, H * 0.06, "255,214,170", 0.1, 0.6);
+    for (let i = 0; i < 4200; i++) { const u = rnd(), gs = (rnd() + rnd() + rnd() - 1.5) * 0.11, z = dpr * (0.5 + rnd() * 0.5); s.fillStyle = `rgba(${cols[Math.floor(rnd() * 5)]},${0.08 + rnd() * 0.3})`; s.fillRect(bx(u), by(u) + gs * H, z, z); }
+    s.globalCompositeOperation = "destination-out"; for (let i = 0; i < 14; i++) { const u = 0.1 + rnd() * 0.8; this.blob(s, bx(u), by(u) + (rnd() - 0.5) * H * 0.03, W * (0.04 + rnd() * 0.07), H * (0.008 + rnd() * 0.014), "0,0,0", 0.55, 0.6 + (rnd() - 0.5) * 0.5); } s.globalCompositeOperation = "source-over";
+    for (let i = 0; i < 1100; i++) { const z = dpr * (0.45 + rnd() * 0.4); s.fillStyle = `rgba(${cols[Math.floor(rnd() * 5)]},${0.15 + rnd() * 0.35})`; s.fillRect(rnd() * W, rnd() * H, z, z); }
+    s = this.layers[1].getContext("2d"); for (let i = 0; i < 360; i++) { const m = Math.pow(rnd(), 3); s.fillStyle = `rgba(${cols[Math.floor(rnd() * 5)]},${0.4 + m * 0.5})`; s.beginPath(); s.arc(rnd() * W, rnd() * H, dpr * (0.5 + m * 0.6), 0, 7); s.fill(); }
+    this.tw = []; for (let i = 0; i < 70; i++) { const m = Math.pow(rnd(), 2.2); this.tw.push({ x: rnd() * W, y: rnd() * H * 0.9, r: dpr * (0.8 + m * 1.5), c: cols[Math.floor(rnd() * 5)], ph: rnd() * 7, sp: 1.5 + rnd() * 3.5, m }); }
+    if (!this.moonT) this.buildMoon();
+    if (!this.cloudC) { const nw = 256, nh = 128, nr = skyRng(3), G = []; for (let o = 0; o < 4; o++) { const gw = 4 << o, gh = 2 << o, a = []; for (let i = 0; i < gw * (gh + 1); i++) a.push(nr()); G.push([gw, gh, a]); }
+      const sm = (x) => x * x * (3 - 2 * x), noise = (x, y) => { let v = 0, am = 0.5; for (const [gw, gh, a] of G) { const fx = x * gw, fy = y * gh, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = sm(fx - x0), ty = sm(fy - y0), p = (i, j) => a[j * gw + (((i % gw) + gw) % gw)]; v += am * ((p(x0, y0) * (1 - tx) + p(x0 + 1, y0) * tx) * (1 - ty) + (p(x0, y0 + 1) * (1 - tx) + p(x0 + 1, y0 + 1) * tx) * ty); am *= 0.5; } return v; };
+      const base = this.mk(nw, nh), bc = base.getContext("2d"), im = bc.createImageData(nw, nh); for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) { const n = noise(x / nw, y / nh), a = Math.max(0, Math.min(1, (n - 0.43) / 0.2)), k = (y * nw + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = 255; im.data[k + 3] = a * a * Math.sin((Math.PI * y) / nh) * 255; } bc.putImageData(im, 0, 0);
+      this.cloudC = ["#ffffff", "#ffc9a3", "#222a48"].map((col) => { const c = this.mk(nw, nh), q = c.getContext("2d"); q.drawImage(base, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = col; q.fillRect(0, 0, nw, nh); return c; }); } }
+  // the sun and moon cross the part of the card the sky is seen in (all of it, or the half beside the open room on a wide screen)
+  arcX(p) { const [a, b] = this.span; return (a + (this.rtl ? 1 - p : p) * (b - a)) * this.W; }
+  arcY(p) { return this.H * (0.86 - Math.sin(p * Math.PI) * 0.6); }
+  // the moon in its phase: the lit part is cut from the face, the dark part keeps a faint earthshine; in a lunar eclipse the Earth's copper shadow crosses it
+  drawMoon(px, py, r, al, age, now) { const cx = this.cx, s = this.moonP.getContext("2d"), c = 128, R = 124, th = (2 * Math.PI * age) / SKY_SYN, k = (1 - Math.cos(th)) / 2, wane = age > SKY_SYN / 2;
+    s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = "source-over"; s.clearRect(0, 0, 256, 256); s.globalAlpha = 0.07; s.drawImage(this.moonT, 0, 0); s.globalAlpha = 1;
+    s.save(); if (wane) { s.translate(256, 0); s.scale(-1, 1); } s.beginPath(); s.arc(c, c, R, -Math.PI / 2, Math.PI / 2);
+    if (k < 0.5) s.ellipse(c, c, R * Math.abs(Math.cos(th)), R, 0, Math.PI / 2, -Math.PI / 2, true); else s.ellipse(c, c, R * Math.abs(Math.cos(th)), R, 0, Math.PI / 2, Math.PI * 1.5, false);
+    s.clip(); if (wane) { s.translate(256, 0); s.scale(-1, 1); } s.drawImage(this.moonT, 0, 0); s.restore();
+    let red = 0; if (this.ev === "lunar") { const T = (((now - this.evT0) / 1000) % 16) / 16, deep = this.how === "partial" ? 0.9 : 0.2, sx = (T * 2 - 1) * 2.9 * R, UR = 2.2 * R, g = s.createRadialGradient(c + sx, c + deep * R * (this.how === "partial" ? 2.2 : 1), 0, c + sx, c + deep * R * (this.how === "partial" ? 2.2 : 1), UR);
+      g.addColorStop(0, "rgba(128,40,18,.9)"); g.addColorStop(0.9, "rgba(64,20,12,.93)"); g.addColorStop(1, "rgba(20,8,6,0)"); s.globalCompositeOperation = "source-atop"; s.fillStyle = g; s.fillRect(0, 0, 256, 256); red = Math.max(0, 1 - Math.abs(sx) / (1.6 * R)) * (this.how === "partial" ? 0.4 : 1); }
+    cx.globalAlpha = al * k * (1 - red * 0.8); const gg = cx.createRadialGradient(px, py, r * 0.7, px, py, r * 6); gg.addColorStop(0, "rgba(214,226,255,.3)"); gg.addColorStop(1, "rgba(214,226,255,0)"); cx.fillStyle = gg; cx.fillRect(px - r * 6, py - r * 6, r * 12, r * 12);
+    cx.globalAlpha = al; cx.save(); cx.translate(px, py); cx.rotate(-0.35); cx.drawImage(this.moonP, -r, -r, r * 2, r * 2); cx.restore(); cx.globalAlpha = 1; }
+  // the sun: a disc that is paler at its edge, three rings of glow, and a warm band along the horizon when it is low
+  drawSun(px, py, r, alt, cover) { const cx = this.cx, W = this.W, low = 1 - alt, ctr = [255, Math.round(253 - 70 * Math.pow(low, 1.5)), Math.round(238 - 170 * Math.pow(low, 1.2))], edg = [255, Math.round(236 - 120 * low), Math.round(170 - 150 * low)], bl = Math.pow(1 - cover, 2);
+    cx.globalCompositeOperation = "lighter"; [[3, 0.5], [8, 0.26], [18, 0.12]].forEach(([m, a]) => { const g = cx.createRadialGradient(px, py, r * 0.5, px, py, r * m); g.addColorStop(0, `rgba(${edg},${a * bl})`); g.addColorStop(1, `rgba(${edg},0)`); cx.fillStyle = g; cx.fillRect(px - r * m, py - r * m, r * m * 2, r * m * 2); });
+    if (low > 0.55) { const a = (low - 0.55) * 0.9 * bl; cx.save(); cx.translate(px, py); cx.scale(1, 0.22); const g = cx.createRadialGradient(0, 0, 0, 0, 0, W * 0.7); g.addColorStop(0, `rgba(${edg},${a})`); g.addColorStop(1, `rgba(${edg},0)`); cx.fillStyle = g; cx.fillRect(-W, -W, W * 2, W * 2); cx.restore(); }
+    cx.globalCompositeOperation = "source-over"; cx.save(); cx.translate(px, py); cx.scale(1, 1 - 0.12 * Math.pow(low, 3)); const g = cx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, `rgb(${ctr})`); g.addColorStop(0.7, `rgb(${ctr})`); g.addColorStop(1, `rgb(${edg})`); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill(); cx.restore(); }
+  paint(now) { const cx = this.cx, W = this.W, H = this.H, dpr = this.dpr; if (!cx || !this.layers) return; now = (now || 0) * this.rate; if (this.ev && this.evT0 == null) this.evT0 = now; const h = this.hour() % 24, t0 = now / 1000; let k = 0; while (SKY_COLS[k + 1][0] < h) k++;
+    const A = SKY_COLS[k], B = SKY_COLS[k + 1], f = (h - A[0]) / (B[0] - A[0]), col = (j) => A[j].map((v, i) => Math.round(v + (B[j][i] - v) * f));
+    const g = cx.createLinearGradient(0, 0, 0, H * 0.92); g.addColorStop(0, `rgb(${col(1)})`); g.addColorStop(0.55, `rgb(${col(2)})`); g.addColorStop(1, `rgb(${col(3)})`); cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    let nf = h < 5 || h > 20 ? 1 : h < 6.5 ? (6.5 - h) / 1.5 : h > 18.5 ? (h - 18.5) / 1.5 : 0, cover = 0, sd = 0, sdy = 0; const d0 = 5.6, d1 = 19.4, sunUp = h > d0 && h < d1, sp = (h - d0) / (d1 - d0), sr = Math.min(W * (this.span[1] - this.span[0]) * 0.055, H * 0.035);
+    if (this.ev === "solar") { const T = (((now - this.evT0) / 1000) % 18) / 18; sd = (T * 2 - 1) * 2.3 * sr; sdy = this.how === "partial" ? sr * 0.9 : 0; cover = Math.max(0, 1 - Math.hypot(sd, sdy) / (2 * sr)) * (this.how === "annular" ? 0.93 : 1); const dim = Math.pow(cover, 4) * 0.9; cx.fillStyle = `rgba(3,5,14,${dim})`; cx.fillRect(0, 0, W, H); nf = Math.max(nf, dim * 0.75); }
+    if (nf > 0) { cx.globalAlpha = nf; cx.drawImage(this.layers[0], 0, 0); const ox = (t0 * 1.4 * dpr) % W; cx.drawImage(this.layers[1], -ox, 0); cx.drawImage(this.layers[1], W - ox, 0); const o2 = t0 * 2.6 * dpr;
+      for (const s of this.tw) { const x = (((s.x - o2) % W) + W) % W, a = nf * (0.5 + 0.5 * Math.sin(t0 * s.sp + s.ph)) * (0.55 + 0.45 * s.m) + nf * 0.25, gr = cx.createRadialGradient(x, s.y, 0, x, s.y, s.r * 5); gr.addColorStop(0, `rgba(${s.c},${Math.min(1, a)})`); gr.addColorStop(0.2, `rgba(${s.c},${a * 0.35})`); gr.addColorStop(1, `rgba(${s.c},0)`); cx.globalAlpha = 1; cx.fillStyle = gr; cx.fillRect(x - s.r * 5, s.y - s.r * 5, s.r * 10, s.r * 10);
+        if (s.m > 0.55) { cx.strokeStyle = `rgba(${s.c},${a * 0.5})`; cx.lineWidth = dpr * 0.6; cx.beginPath(); cx.moveTo(x - s.r * 6, s.y); cx.lineTo(x + s.r * 6, s.y); cx.moveTo(x, s.y - s.r * 6); cx.lineTo(x, s.y + s.r * 6); cx.stroke(); } }
+      if (!this.shoot && nf > 0.9 && Math.random() < 0.006) this.shoot = { x: W * (0.1 + Math.random() * 0.8), y: H * (0.05 + Math.random() * 0.3), a: 0.5 + Math.random() * 0.6, t: t0 };
+      if (this.shoot) { const q = (t0 - this.shoot.t) / 0.8; if (q > 1) this.shoot = null; else { const L = W * 0.22, x1 = this.shoot.x + Math.cos(this.shoot.a) * L * q * 2, y1 = this.shoot.y + Math.sin(this.shoot.a) * L * q * 2, x0 = x1 - Math.cos(this.shoot.a) * L, y0 = y1 - Math.sin(this.shoot.a) * L, lg = cx.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, "rgba(255,255,255,0)"); lg.addColorStop(1, `rgba(255,255,255,${1 - q})`); cx.strokeStyle = lg; cx.lineWidth = dpr * 1.4; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke(); } }
+      cx.globalAlpha = nf * 0.5; const vg = cx.createRadialGradient(W / 2, H * 0.42, H * 0.25, W / 2, H * 0.42, H * 0.8); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,6,.9)"); cx.fillStyle = vg; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1; }
+    if (sunUp) { const px = this.arcX(sp), py = this.arcY(sp); this.drawSun(px, py, sr, Math.sin(sp * Math.PI), cover);
+      if (this.ev === "solar") { const mr = sr * (this.how === "annular" ? 0.93 : 1.03), c1 = col(1).map((v) => Math.round(v * (1 - Math.pow(cover, 4) * 0.9))); cx.fillStyle = `rgb(${c1})`; cx.beginPath(); cx.arc(px + sd, py + sdy, mr, 0, 7); cx.fill();
+        if (cover > 0.85 && this.how === "total") { const k2 = (cover - 0.85) / 0.15; cx.globalCompositeOperation = "lighter"; const cg = cx.createRadialGradient(px, py, sr, px, py, sr * 4.5); cg.addColorStop(0, `rgba(255,255,255,${0.75 * k2})`); cg.addColorStop(0.25, `rgba(210,225,255,${0.3 * k2})`); cg.addColorStop(1, "rgba(210,225,255,0)"); cx.fillStyle = cg; cx.fillRect(px - sr * 5, py - sr * 5, sr * 10, sr * 10);
+          for (let i = 0; i < 3; i++) { cx.save(); cx.translate(px, py); cx.rotate(0.5 + i * 1.05); cx.scale(4.2, 0.55); const eg = cx.createRadialGradient(0, 0, 0, 0, 0, sr); eg.addColorStop(0, `rgba(255,255,255,${0.3 * k2})`); eg.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = eg; cx.beginPath(); cx.arc(0, 0, sr, 0, 7); cx.fill(); cx.restore(); }
+          cx.globalCompositeOperation = "source-over"; cx.fillStyle = "#04050b"; cx.beginPath(); cx.arc(px + sd, py, mr, 0, 7); cx.fill(); } } }
+    if (this.moon && this.ev !== "solar") { const age = this.age(), tr = (12 + (age / SKY_SYN) * 24) % 24, dh = ((this.clock() - tr + 36) % 24) - 12; if (Math.abs(dh) < 6.3) { const p = (dh + 6.3) / 12.6; this.drawMoon(this.arcX(p), this.arcY(p), Math.min(W * 0.06, H * 0.038), 0.42 + 0.58 * nf, age, now); } }
+    if (this.clouds) { const warm = Math.max(0, 1 - Math.abs(h - 6.5) / 1.6, 1 - Math.abs(h - 18.5) / 1.6), ws = [(1 - nf) * (1 - warm) * 0.8, warm * (1 - nf * 0.5) * 0.8, nf * 0.45];
+      for (let L = 0; L < 2; L++) { const cw = W * (2.4 + L), ch = H * (0.3 + L * 0.1), off = (t0 * (6 + L * 5) * dpr + L * 400) % cw, y = H * (0.2 + L * 0.16); for (let c = 0; c < 3; c++) if (ws[c] > 0.02) { cx.globalAlpha = ws[c] * (L ? 0.7 : 1); cx.drawImage(this.cloudC[c], -off, y, cw, ch); cx.drawImage(this.cloudC[c], cw - off, y, cw, ch); } } }
+    cx.globalAlpha = 1; }
+  start(still) { this.stop(); if (!this.cx || typeof requestAnimationFrame === "undefined") return; // a slow wall tablet gets fewer pictures a second by itself, so the rest of the dashboard stays quick
+    let last = 0, gap = still ? 30000 : 50, slow = 0; const loop = (now) => { if (now - last > gap && !document.hidden) { last = now; const t = performance.now(); try { this.paint(now); } catch (e) { /* a sky that cannot be drawn leaves the card working */ } if (!still && performance.now() - t > 22 && ++slow > 8) gap = 140; } this._raf = requestAnimationFrame(loop); }; this._raf = requestAnimationFrame(loop); try { this.paint(0); } catch (e) { /* first frame comes with the loop */ } }
+  stop() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0; }
+}
+
+// What the card knows about the home, read from Home Assistant: rooms (its areas, or the rooms set on the card),
+// floors, the devices in each room and what kind of picture each gets, and where each person is.
+const SkyHome = {
+  ORDER: ["light", "climate", "cover", "media_player", "fan", "lock", "vacuum", "switch", "input_boolean"],
+  kind(s) { const dom = s.entity_id.split(".")[0], dc = s.attributes.device_class; return dom === "light" ? "light" : dom === "climate" ? "ac" : dom === "fan" ? "fan" : dom === "lock" ? "lock" : dom === "cover" ? "curtain" : dom === "vacuum" ? "vac" : dom === "media_player" ? (dc === "tv" || /tv|television/i.test(s.entity_id) ? "tv" : "spk") : "plug"; },
+  gone(s) { return !s || s.state === "unavailable" || s.state === "unknown"; },
+  on(s) { if (this.gone(s)) return false; const dom = s.entity_id.split(".")[0], st = s.state; return dom === "climate" ? st !== "off" : dom === "cover" ? st === "open" || st === "opening" : dom === "lock" ? st === "locked" : dom === "vacuum" ? st === "cleaning" || st === "returning" : dom === "media_player" ? ["playing", "on", "buffering", "paused"].includes(st) : st === "on"; },
+  live(s) { return this.on(s) && !s.entity_id.startsWith("lock."); },
+  level(s) { const a = s.attributes, dom = s.entity_id.split(".")[0]; return dom === "light" ? Math.round((fin(a.brightness, 255) / 255) * 100) : dom === "cover" ? Math.round(fin(a.current_position, 100)) : dom === "fan" ? Math.round(fin(a.percentage, 50)) : dom === "media_player" ? Math.round(fin(a.volume_level, 0.4) * 100) : dom === "climate" ? fin(a.temperature, fin(a.current_temperature, 0)) : 0; },
+  photo(name) { const n = String(name).toLowerCase(); return /bed|kid|nurser|guest|sleep/.test(n) ? "bedroom" : /kitchen|dining|study|office|cafe/.test(n) ? "cafe" : /entr|garden|yard|porch|garage|outdoor|balcon|terrace|hall/.test(n) ? "garden" : "living"; },
+  rooms(h, c) { const set = Array.isArray(c.rooms) ? c.rooms.filter((r) => r && typeof r === "object") : [], out = [];
+    const ofArea = (aid) => Object.values(h.entities || {}).filter((e) => !e.hidden && !e.disabled_by && !e.entity_category && (e.area_id || h.devices?.[e.device_id]?.area_id) === aid && this.ORDER.includes(e.entity_id.split(".")[0]) && h.states[e.entity_id]).map((e) => e.entity_id);
+    const sort = (ids) => [...new Set(ids)].filter((id) => typeof id === "string" && h.states[id]).sort((a, b) => this.ORDER.indexOf(a.split(".")[0]) - this.ORDER.indexOf(b.split(".")[0])).slice(0, 8);
+    if (set.length) set.forEach((r) => { const area = r.area ? h.areas?.[r.area] : null, ids = sort([...(Array.isArray(r.devices) ? r.devices : []), ...(r.area && !(r.devices || []).length ? ofArea(r.area) : [])]); out.push({ name: String(r.name || area?.name || "Room"), area: r.area || "", floor: area?.floor_id || "", photo: String(r.photo || ""), ids }); });
+    else Object.values(h.areas || {}).forEach((a) => { const ids = sort(ofArea(a.area_id)); if (ids.length) out.push({ name: String(a.name), area: a.area_id, floor: a.floor_id || "", photo: "", ids }); });
+    return out; },
+  floors(h, rooms) { const ids = [...new Set(rooms.map((r) => r.floor))]; return ids.length > 1 ? ids.map((id) => ({ id, name: String(h.floors?.[id]?.name || (id ? id : "Other rooms")), level: fin(h.floors?.[id]?.level, 0) })).sort((a, b) => a.level - b.level) : [{ id: ids[0] || "", name: "" }]; },
+  // a person is in a room when the helper set for them (a room-presence sensor) names that room or its area
+  people(h, c, rooms) { const set = Array.isArray(c.people) ? c.people.filter((p) => p && typeof p === "object" && p.person) : Object.keys(h.states).filter((id) => id.startsWith("person.")).map((id) => ({ person: id }));
+    return set.map((p) => { const s = h.states[p.person]; if (!s) return null; const where = p.room ? String(h.states[p.room]?.state || "").trim().toLowerCase() : "", r = where ? rooms.findIndex((x) => x.name.toLowerCase() === where || String(x.area).toLowerCase() === where) : -1;
+      return { id: p.person, name: String(s.attributes.friendly_name || p.person.split(".")[1]).split(" ")[0], home: s.state === "home", room: r }; }).filter(Boolean); },
+};
+
+// the picture of one device: the realistic renders that ship with Roost where there is one, a drawn one where there is not yet
+function skyPic(kind, on, level, icon) { const A = esc(ROOST_ASSETS), lv = Math.max(0, Math.min(100, fin(level, 0)));
+  if (kind === "light") return `<div class="lamp" style="--l:${on ? (0.35 + lv / 154).toFixed(2) : 0}"><i></i><u></u><b></b></div>`;
+  if (kind === "tv") return `<div class="tv${on ? " on" : ""}"><i></i></div><div class="tvs"></div>`;
+  if (kind === "spk") return `<div class="spk${on ? " on" : ""}"><i></i></div>`;
+  if (kind === "curtain") return `<div class="win" style="--o:${on ? lv : 0}"><u></u><i></i><i></i></div>`;
+  if (kind === "ac") return `<div class="acw${on ? " on" : ""}"><img src="${A}ac/ac-${on ? "060" : "000"}.webp" alt=""><s></s></div>`;
+  if (kind === "fan") return `<img class="fanimg${on ? " on" : ""}" src="${A}fan/fan-3-0.webp" alt="">`;
+  if (kind === "lock") return `<img class="cv" src="${A}lock/${on ? "door" : "open"}.webp" alt="">`;
+  if (kind === "vac") return `<img src="${A}vacuum/dock.webp" alt="">`;
+  return `<ha-icon class="pi" icon="${esc(icon || "roost:plug")}"></ha-icon>`; }
+
+class RoostSky extends RoostBase {
+  static get defaults() { return { title: "", rooms: [], people: [], favourites: [], alerts: [], night_action: "", morning_action: "", moon: true, clouds: true, eclipses: true, lens: true, full_button: true, preview: "live", theme: "auto" }; }
+  static getConfigForm() {
+    return { schema: [
+      { name: "rooms", label: "Rooms (leave empty and every area of the home with lights or devices becomes a room)", selector: { object: { multiple: true, label_field: "name", fields: {
+        name: { label: "Name", selector: { text: {} } }, area: { label: "Area of the home", selector: { area: {} } },
+        devices: { label: "Devices (leave empty for everything in the area)", selector: { entity: { multiple: true } } }, photo: { label: "Picture of the room (a link; leave empty for a ready one)", selector: { text: {} } } } } } },
+      { name: "people", label: "People, and the helper that says which room each is in", selector: { object: { multiple: true, label_field: "person", fields: {
+        person: { label: "Person", selector: { entity: { domain: "person" } } }, room: { label: "Room helper (its value is the room's name)", selector: { entity: { domain: ["sensor", "input_select", "input_text"] } } } } } } },
+      { name: "favourites", label: "Favourites in the lens at the bottom (leave empty and it learns what you use)", selector: { entity: { multiple: true } } },
+      { name: "alerts", label: "Doors and locks that raise an alert (leave empty for every lock and door)", selector: { entity: { multiple: true } } },
+      { type: "grid", name: "", schema: [
+        { name: "night_action", label: "Good night runs this scene or script (empty: everything off, doors locked)", selector: { entity: { domain: ["scene", "script"] } } },
+        { name: "morning_action", label: "Good morning runs this scene or script", selector: { entity: { domain: ["scene", "script"] } } },
+        { name: "moon", label: "The moon, in its real phase", selector: { boolean: {} } },
+        { name: "clouds", label: "Clouds", selector: { boolean: {} } },
+        { name: "eclipses", label: "Eclipses, on the days they happen", selector: { boolean: {} } },
+        { name: "lens", label: "The lens of favourites at the bottom", selector: { boolean: {} } },
+        { name: "full_button", label: "Full screen button", selector: { boolean: {} } },
+        { name: "preview", label: "Show the sky as", selector: pick([["live", "It is now"], ["dawn", "Dawn"], ["day", "Midday"], ["dusk", "Dusk"], ["night", "Night"], ["lunar", "A lunar eclipse"], ["solar", "A solar eclipse"]]) },
+      ] },
+      { name: "title", label: "Words on top (empty: how many rooms are awake)", selector: { text: {} } },
+    ], computeLabel };
+  }
+  static getStubConfig() { return {}; }
+  // the parts the card is made of, for anything built on top of it later
+  static get parts() { return { SkyHome, RoostSkyEngine, skyPhaseName, skyEclipseOn, skyMoonAge, SKY_SYN, SKY_ECLIPSES }; }
+  getGridOptions() { return { columns: "full", rows: "auto" }; }
+  getCardSize() { return 12; }
+  watched() { const h = this._hass, c = this._config; if (!h) return []; const R = this.home(); return [...new Set([...R.rooms.flatMap((r) => r.ids), ...R.people.map((p) => p.id), ...(Array.isArray(c.people) ? c.people.map((p) => p?.room).filter(Boolean) : []), ...this.alertIds(R), "sun.sun"])]; }
+  extraSignature() { return `${Math.floor(Date.now() / 60000)}|${RoostFull.isOn() ? 1 : 0}|${Object.keys(this._hass?.areas || {}).length}|${Object.keys(this._hass?.entities || {}).length}`; }
+  setConfig(config) { super.setConfig(config); this._built = false; this._home = null; if (this._hass) this.render(); }
+  connectedCallback() { super.connectedCallback?.();
+    if (!this._ro && typeof ResizeObserver !== "undefined") { this._ro = new ResizeObserver(() => { const k = `${this.clientWidth}x${this.clientHeight}`; if (k !== this._size) { this._size = k; this._built = false; if (this._hass) this.render(); } }); this._ro.observe(this); }
+    if (!this._fanT) this._fanT = setInterval(() => { this._ff = ((this._ff || 0) + 1) % 3; this.shadowRoot?.querySelectorAll(".fanimg.on").forEach((im) => { im.src = `${ROOST_ASSETS}fan/fan-3-${this._ff}.webp`; }); }, 110);
+    if (!this._wr) { this._wr = () => { if (this._hass) this.render(); }; window.addEventListener("resize", this._wr); }
+    if (this._eng && this._built) this._eng.start(this.still()); }
+  disconnectedCallback() { super.disconnectedCallback?.(); this._ro?.disconnect(); this._ro = null; clearInterval(this._fanT); this._fanT = null; this._eng?.stop(); if (this._wr) { window.removeEventListener("resize", this._wr); this._wr = null; } }
+  still() { try { return window.RoostMotion === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+  spring(el, frames, ms) { if (!el || this.still()) return null; try { return el.animate(frames, { duration: ms || 520, easing: "cubic-bezier(.3,1.4,.5,1)" }); } catch (e) { return null; } }
+  // the home as the card sees it, worked out again only when the settings or Home Assistant's lists change
+  home() { const h = this._hass, c = this._config, key = `${Object.keys(h.areas || {}).length}|${Object.keys(h.entities || {}).length}|${Object.keys(h.states).length}`;
+    if (!this._home || this._home.key !== key) { const rooms = SkyHome.rooms(h, c); this._home = { key, rooms, floors: SkyHome.floors(h, rooms) }; }
+    this._home.people = SkyHome.people(h, c, this._home.rooms); return this._home; }
+  alertIds(R) { const c = this._config, h = this._hass; if (Array.isArray(c.alerts) && c.alerts.length) return c.alerts.filter((id) => typeof id === "string");
+    const door = (id) => id.startsWith("lock.") || (id.startsWith("binary_sensor.") && ["door", "garage_door"].includes(h.states[id]?.attributes.device_class)), areas = new Set(R.rooms.map((x) => x.area).filter(Boolean));
+    const mine = [...new Set([...R.rooms.flatMap((x) => x.ids).filter(door), ...Object.keys(h.states).filter((id) => door(id) && areas.has(h.entities?.[id]?.area_id || h.devices?.[h.entities?.[id]?.device_id]?.area_id))])];
+    return (mine.length ? mine : Object.keys(h.states).filter(door)).slice(0, 12); }
+  word(s) { const k = SkyHome.kind(s), on = SkyHome.on(s), lv = SkyHome.level(s); if (SkyHome.gone(s)) return this.say("Not reachable"); if (k === "lock") return this.say(on ? "Locked" : "Unlocked"); if (k === "vac") return this.say(on ? "Cleaning" : "Docked"); if (!on) return this.say("Off");
+    return k === "ac" ? `${lv}°` : k === "tv" || k === "spk" ? `${this.say("Volume")} ${lv}` : k === "curtain" ? `${this.say("Open")} ${lv}%` : k === "plug" ? this.say("On") : `${lv}%`; }
+  nameOf(s) { return String(s.attributes.friendly_name || s.entity_id.split(".")[1].replace(/_/g, " ")); }
+  // a tap: a door is never unlocked by one tap (it opens its sheet); everything else switches
+  flip(id, to) { const s = this._hass.states[id]; if (!s || SkyHome.gone(s)) return RoostSheet.open(id); const dom = id.split(".")[0], on = SkyHome.on(s), want = to == null ? !on : !!to; if (want === on) return null; this.vibrate(); this.learn(id);
+    if (dom === "lock") return want ? this.call("lock", "lock", { entity_id: id }) : RoostSheet.open(id);
+    if (dom === "vacuum") return this.call("vacuum", want ? "start" : "return_to_base", { entity_id: id });
+    if (dom === "cover") return this.call("cover", want ? "open_cover" : "close_cover", { entity_id: id });
+    return this.call("homeassistant", want ? "turn_on" : "turn_off", { entity_id: id }); }
+  // the lens learns: what is used at this time of day moves to the front (kept on this device only)
+  learn(id) { try { const k = "roost-sky-use", all = JSON.parse(localStorage.getItem(k) || "{}"), ph = this._eng?.phase() || "Day"; all[ph] = all[ph] || {}; all[ph][id] = (all[ph][id] || 0) + 1; localStorage.setItem(k, JSON.stringify(all)); } catch (e) { /* no storage: the lens keeps its order */ } }
+  favs(R) { const c = this._config, h = this._hass; if (Array.isArray(c.favourites) && c.favourites.length) return c.favourites.filter((id) => h.states[id]).slice(0, 7);
+    let use = {}; try { use = JSON.parse(localStorage.getItem("roost-sky-use") || "{}")[this._eng?.phase() || "Day"] || {}; } catch (e) { use = {}; }
+    const all = R.rooms.flatMap((r) => r.ids), seenK = {}, first = all.filter((id) => { const k = SkyHome.kind(h.states[id]); if (seenK[k]) return false; seenK[k] = 1; return true; });
+    return [...new Set([...all.filter((id) => use[id]).sort((a, b) => use[b] - use[a]), ...first, ...all])].slice(0, 7); }
+  // how tall the card is: all of a Roost Builder screen, or by itself from where it starts down to the bottom of the window
+  tall() { if (RoostNav.inScreen(this)) return "100%"; const vh = (typeof window !== "undefined" && window.innerHeight) || 800, top = Math.max(0, Math.round(this.getBoundingClientRect?.().top || 0)); return `${Math.max(480, vh - top)}px`; }
+  render() {
+    if (!this._config || !this._hass) return;
+    const hk = this.tall(); if (hk !== this._hk) { this._hk = hk; this._built = false; } // the bars came or went, or the window changed: the card fills what is left again
+    if (!this._built) { this.build(); this._built = true; }
+    this.update(true);
+    // once the page has settled, the card measures again where it starts, so it ends exactly at the bottom of the window
+    if (!this._tallT) this._tallT = setTimeout(() => { this._tallT = 0; if (this._hass && this.isConnected && this.tall() !== this._hk) this.render(); }, 500);
+  }
+  build() {
+    const c = this._config, W = this.clientWidth || 390, wide = this._wide = W >= 820, inScreen = RoostNav.inScreen(this), dock = c.lens === false ? 0 : 148;
+    const keepRoom = this._cur != null ? this._cur : -1; this._eng?.stop();
+    this.shadowRoot.innerHTML = `<style>${this.baseCss()}
+      :host{display:block;position:relative;height:${this._hk || this.tall()};min-height:480px}
+      .sk{position:relative;width:100%;height:100%;overflow:hidden;border-radius:${inScreen ? 0 : 22}px;background:#03050d;color:#F2F6FF;--ac:${ACTIVE[0]};--ac2:${ACTIVE[1]};--on:${ACTIVE[3]};touch-action:manipulation;user-select:none;-webkit-user-select:none}
+      canvas{position:absolute;inset:0;width:100%;height:100%}
+      button{all:unset;box-sizing:border-box;cursor:pointer}
+      .gl{background:rgba(10,14,28,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+      .top{position:absolute;inset-inline:0;top:0;padding:16px 16px 0;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+      .top h1{margin:0;font-family:${FONT_NUM};font-size:25px;font-weight:600;line-height:1.2}
+      .sub{margin:4px 0 0;font-size:14px;line-height:1.4}
+      .bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+      .chip{min-width:var(--rs-bh,44px);height:var(--rs-bh,44px);padding:0 14px;border-radius:22px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;text-shadow:none;--mdc-icon-size:var(--rs-bi,20px);transition:transform .12s}
+      .chip:active{transform:scale(.94)}.chip:focus-visible{outline:2px solid var(--ac)}.chip.lbl{cursor:default}
+      .sp{position:absolute;inset-inline:16px;z-index:7;background:rgba(12,16,30,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:18px;padding:14px;display:none}
+      .sp.show{display:block}.sp p{margin:0 0 10px;font-size:14px;line-height:1.45}
+      .hold{position:relative;width:100%;height:48px;border-radius:16px;background:rgba(255,255,255,.14);overflow:hidden;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+      .hold i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:linear-gradient(135deg,var(--ac),var(--ac2))}.hold span{position:relative}
+      .sky{position:absolute;inset-inline:0;top:0;bottom:${dock}px;touch-action:none}
+      .sky.away{display:none}
+      .lines{position:absolute;inset:0;width:100%;height:100%}
+      .lines line{stroke:rgba(255,255,255,.16);stroke-width:1}
+      .lines line.flow{stroke:var(--ac2);stroke-dasharray:3 9;stroke-opacity:.9;animation:rsFlow 1.2s linear infinite}
+      @keyframes rsFlow{to{stroke-dashoffset:-24}}
+      .star{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;padding:8px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+      .star:focus-visible{outline:2px solid var(--ac);border-radius:16px}
+      .star b{--sc:#aab4d8;position:relative;display:block;width:20px;height:20px;border-radius:50%;opacity:.75;background:radial-gradient(circle,#fff 0 12%,var(--sc) 24%,color-mix(in srgb,var(--sc),transparent 72%) 44%,transparent 70%);animation:rsTw 3s ease-in-out infinite}
+      .star.on b{opacity:1;--sc:var(--ac2)}.star.cool.on b{--sc:#BFE6FF}.star.warm.on b{--sc:#FFD79A}
+      .star b i{position:absolute;inset-inline-start:50%;top:50%;width:230%;height:2px;translate:-50% -50%;background:linear-gradient(90deg,transparent,var(--sc) 35%,#fff 50%,var(--sc) 65%,transparent);opacity:0}
+      .star b i+i{rotate:90deg}.star.on b i{opacity:.75}
+      .star.cool b::before{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid #7FD0FF;opacity:.7;animation:rsBreathe 4s ease-in-out infinite}
+      .star.beat b::after{content:"";position:absolute;inset:24%;border-radius:50%;border:2px solid #fff;animation:rsBeat .9s ease-out infinite}
+      .star em{position:absolute;top:0;inset-inline-end:10px;--mdc-icon-size:14px}
+      .star span{font-size:14px;font-weight:600;text-align:center}.star small{font-size:12px;opacity:.9}
+      @keyframes rsTw{50%{filter:brightness(.8)}}@keyframes rsBreathe{50%{transform:scale(1.3);opacity:.2}}@keyframes rsBeat{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+      .who{position:absolute;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.92);color:#10162c;font-size:12px;font-weight:600;display:flex;align-items:center;white-space:nowrap;translate:-50% -50%;pointer-events:none;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+      .alert{position:absolute;inset-inline:16px;z-index:4;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);border-radius:16px;padding:10px 12px;font-size:14px;display:none;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+      .alert.show{display:flex}.alert img{width:44px;height:44px;border-radius:10px;object-fit:cover}.alert span{flex:1;line-height:1.35}.alert b{font-weight:600}
+      .alert button{height:40px;padding:0 14px;border-radius:12px;background:rgba(0,0,0,.28);font-weight:600;font-size:13px;display:flex;align-items:center;--mdc-icon-size:18px}
+      .comet{position:absolute;inset-inline-end:16px;z-index:4;width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--ac2);box-shadow:0 0 16px var(--ac);display:none}
+      .comet.show{display:block}.comet img{width:100%;height:100%;object-fit:cover}
+      .floors{position:absolute;inset:0;z-index:10;background:rgba(4,6,14,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:none;flex-direction:column;justify-content:center;gap:14px;padding:20px}
+      .floors.show{display:flex}
+      .fc{position:relative;height:150px;border-radius:22px;background:rgba(255,255,255,.08);outline:2px solid transparent;display:block;width:100%}
+      .fc.sel{outline-color:var(--ac2)}.fc h2{margin:0;position:absolute;inset-inline-start:16px;top:12px;font-family:${FONT_NUM};font-size:17px;font-weight:600}
+      .fc p{margin:0;position:absolute;inset-inline-start:16px;bottom:12px;font-size:12px;opacity:.8}
+      .fc u{position:absolute;border-radius:50%;translate:-50% -50%;background:#7783ad}.fc u.on{background:#fff;box-shadow:0 0 14px 3px var(--ac2)}
+      .room{position:absolute;inset-inline:0;top:0;bottom:${dock}px;z-index:5;background:#0a0c14;overflow:hidden;display:none}
+      .room.open{display:block}
+      .rp{position:absolute;inset:-12px;background-size:cover;background-position:center}
+      .rv{position:absolute;inset:0;background:linear-gradient(rgba(6,8,16,.72),rgba(6,8,16,.18) 26%,rgba(6,8,16,.3) 60%,rgba(6,8,16,.8))}
+      .rh{position:relative;padding:16px;display:flex;gap:12px;align-items:center;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+      .back{width:var(--rs-bh,44px);height:var(--rs-bh,44px);border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;--mdc-icon-size:var(--rs-bi,20px)}
+      .rh h1{margin:0;font-family:${FONT_NUM};font-size:24px;font-weight:600}.rs{margin:2px 0 0;font-size:13px}.rest{margin-inline-start:auto}
+      .pool{position:absolute;inset-inline:0;top:92px;bottom:0;touch-action:none}
+      .water{position:absolute;inset-inline:16px;top:50%;border-top:1px dashed rgba(255,255,255,.35)}
+      .zl{position:absolute;inset-inline-start:16px;font-size:12px;text-shadow:0 1px 6px #000}
+      .bub{position:absolute;width:100px;margin-inline-start:-50px;display:flex;flex-direction:column;align-items:center;gap:5px;touch-action:none;text-shadow:0 1px 6px #000}
+      .bub.drag{z-index:3}.bub:focus-visible>b{outline:2px solid var(--ac2)}
+      .bub>b{position:relative;width:84px;height:84px;border-radius:24px;background:rgba(14,18,32,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);animation:rsBob 3.4s ease-in-out infinite;transition:scale .12s}
+      .bub.on>b{border-color:var(--ac2);box-shadow:0 0 26px -4px var(--ac),0 8px 20px rgba(0,0,0,.45)}
+      .bub:not(.on) .pic{filter:brightness(.6) saturate(.45)}.bub.drag>b{scale:1.12;animation:none}.bub.gone>b{opacity:.55;border-style:dashed}
+      .bub>b em{position:absolute;inset-inline-end:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:#1a2036;--mdc-icon-size:14px;display:flex;align-items:center;justify-content:center}
+      .bub span{font-size:12px;font-weight:500;text-align:center;line-height:1.3}.bub small{font-size:11px;opacity:.9}
+      @keyframes rsBob{50%{translate:0 -6px}}
+      .hint{position:absolute;inset-inline:0;bottom:6px;text-align:center;font-size:12px;padding:0 12px;text-shadow:0 1px 6px #000}
+      .pips{position:absolute;inset-inline:0;bottom:52px;display:flex;justify-content:center;gap:6px}
+      .pips i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4)}.pips i.sel{width:18px;background:var(--ac2)}
+      .pic{position:absolute;inset:6px;pointer-events:none}.sk img{-webkit-user-drag:none;user-select:none}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pic .cv{object-fit:cover;border-radius:16%}
+      .pic .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;--mdc-icon-size:40px}
+      .lamp{position:absolute;inset:0;--l:0}.lamp i{position:absolute;inset-inline-start:50%;top:0;width:2.5%;height:30%;background:#1b1b1e;translate:-50%}
+      .lamp b{position:absolute;inset-inline-start:20%;top:28%;width:60%;height:34%;background:linear-gradient(100deg,#b9ac93,#f3ead8 45%,#a99c84);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);filter:brightness(calc(.5 + var(--l)*.9))}
+      .lamp u{position:absolute;inset-inline-start:0;top:44%;width:100%;height:56%;background:radial-gradient(ellipse at 50% 22%,rgba(255,226,160,.95),rgba(255,190,90,.4) 36%,transparent 70%);opacity:var(--l)}
+      .tv{position:absolute;inset:16% 2% 26%;background:#07070a;border-radius:4%;border:2px solid #2b2b30;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.55)}
+      .tv i{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0}.tv.on i{opacity:1;animation:rsPan 9s ease-in-out infinite alternate}
+      .tv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%)}
+      .tvs{position:absolute;inset-inline:38%;top:74%;height:8%;background:#2b2b30;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+      @keyframes rsPan{to{transform:translateX(5%) scale(1.06)}}
+      .spk{position:absolute;inset-inline-start:30%;top:8%;width:40%;height:84%;border-radius:22%/10%;background:repeating-linear-gradient(90deg,#26262b 0 2px,#3a3a41 2px 4px);box-shadow:inset -8px 0 12px rgba(0,0,0,.6),inset 6px 0 8px rgba(255,255,255,.07),0 8px 14px rgba(0,0,0,.55)}
+      .spk i{position:absolute;inset-inline:12%;top:4%;height:7%;border-radius:50%;background:#555}.spk.on i{background:var(--ac2);box-shadow:0 0 12px var(--ac)}
+      .win{position:absolute;inset:8% 4%;border:3px solid #ebe6dc;border-radius:3px;overflow:hidden;background:#05070d;--o:0;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+      .win u{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(var(--dl,1))}
+      .win i{position:absolute;top:0;bottom:0;width:calc((100% - var(--o)*1%)/2 + 1px);background:repeating-linear-gradient(90deg,#d9cdb8 0 5px,#bfb096 5px 8px,#e9dfce 8px 12px);box-shadow:0 0 8px rgba(0,0,0,.45)}
+      .win i:nth-of-type(1){inset-inline-start:0}.win i:nth-of-type(2){inset-inline-end:0}
+      .acw img{top:8%;height:60%}.acw s{position:absolute;inset-inline:16%;top:56%;height:40%;background:repeating-linear-gradient(90deg,transparent 0 9%,rgba(150,215,255,.75) 9% 12%,transparent 12% 20%);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);opacity:0}
+      .acw.on s{animation:rsAir 1.3s linear infinite}@keyframes rsAir{from{transform:translateY(-14%);opacity:.9}to{transform:translateY(22%);opacity:0}}
+      .dock{position:absolute;inset-inline:0;bottom:0;height:${dock}px;z-index:6;padding:8px 14px 18px;box-sizing:border-box;background:rgba(6,9,20,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);display:${dock ? "block" : "none"}}
+      .ll{min-height:22px;font-size:13px;color:#fff;text-align:center;margin-bottom:6px}
+      .lens{display:flex;gap:6px;align-items:flex-end;height:92px;touch-action:none}
+      .tl{position:relative;flex:1 1 0;min-width:0;height:48px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:flex-grow .12s,height .12s}
+      .tl .pic{position:relative;inset:auto;flex:none;height:calc(100% - 8px);aspect-ratio:1}.tl .pic .pi{--mdc-icon-size:24px}.tl:not(.on) .pic{filter:brightness(.55) saturate(.4)}.tl.on{background:rgba(255,255,255,.16)}.tl.f{border-color:var(--ac2);background:rgba(255,255,255,.22)}
+      .empty{position:absolute;inset-inline:24px;top:45%;text-align:center;font-size:14px;line-height:1.5;text-shadow:0 1px 8px #000}
+      ${wide ? `.top,.sky,.dock{inset-inline-end:50%}.alert{inset-inline-end:calc(50% + 16px)}.comet{inset-inline-end:calc(50% + 16px)}.sp{inset-inline-end:calc(50% + 16px)}
+        .room{inset-inline-start:50%;bottom:0;display:block;border-inline-start:1px solid rgba(255,255,255,.12)}.back{display:none}.sky.away{display:block}.bub>b{width:104px;height:104px}.bub{width:124px;margin-inline-start:-62px}` : ""}
+    </style><div class="sk" dir="${RoostLang.pick(this._hass, c) === "ar" ? "rtl" : "ltr"}"><canvas aria-hidden="true"></canvas>
+      <div class="top"><h1 class="t"></h1><p class="sub t"></p><div class="bar">
+        <button class="chip gl scene"><ha-icon icon="roost:moon"></ha-icon><span class="t"></span></button>
+        <span class="chip gl lbl time t"></span><span class="chip gl lbl moonl t"></span>
+        <button class="chip gl flr" aria-label="${esc(this.say("Floors"))}"><ha-icon icon="roost:stairs"></ha-icon></button>
+        ${c.full_button !== false ? `<button class="chip gl fs" aria-label="${esc(this.say("Full screen"))}"><ha-icon icon="mdi:fullscreen"></ha-icon></button>` : ""}</div></div>
+      <div class="sp"><p class="spt t"></p><button class="hold"><i></i><span class="t">${esc(this.say("Hold to confirm"))}</span></button></div>
+      <div class="alert" role="alert"><img alt=""><span><b class="at t"></b><br><span class="ab t"></span></span><button class="alock t"></button><button class="ax" aria-label="${esc(this.say("Later"))}"><ha-icon icon="roost:close"></ha-icon></button></div>
+      <button class="comet" aria-label="${esc(this.say("Waiting alert"))}"><img alt=""></button>
+      <div class="sky"><svg class="lines" aria-hidden="true"></svg></div>
+      <div class="floors"></div>
+      <div class="room"><div class="rp"></div><div class="rv"></div>
+        <div class="rh"><button class="back gl" aria-label="${esc(this.say("Back to the sky"))}"><ha-icon icon="roost:arrow-left"></ha-icon></button><div><h1 class="rn t"></h1><p class="rs t"></p></div><button class="chip gl rest t"></button></div>
+        <div class="pool"><div class="zl z1 t" style="top:0"></div><div class="water"></div><div class="zl z2 t" style="top:calc(50% + 8px)"></div><div class="pips"></div><div class="hint t"></div></div></div>
+      <div class="dock"><div class="ll t"></div><div class="lens" role="group" aria-label="${esc(this.say("Favourites"))}"></div></div></div>`;
+    const r = this.shadowRoot, q = (s) => r.querySelector(s), eng = this._eng = new RoostSkyEngine(q("canvas")), box = q(".sk");
+    box.addEventListener("dragstart", (e) => e.preventDefault()); // a mouse must drag the device, not a ghost of its picture
+    eng.size(box.clientWidth || W, box.clientHeight || 600); eng.rtl = box.dir === "rtl"; eng.clouds = c.clouds !== false; eng.moon = c.moon !== false; eng.span = wide ? (eng.rtl ? [0.5, 1] : [0, 0.5]) : [0, 1];
+    this._cur = wide && keepRoom < 0 ? 0 : keepRoom; this._floor = this._floor || 0; this._stars = []; this._bubs = {}; this._starKey = ""; this._favKey = ""; this._bubKey = ""; this._whos = {}; this._alert = this._alert || { id: "", state: 0 }; this._seen = this._seen || null;
+    if (this.isConnected) eng.start(this.still());
+    q(".back").addEventListener("click", () => this.closeRoom());
+    q(".rest").addEventListener("click", () => { const R = this.home().rooms[this._cur]; (R?.ids || []).filter((id) => SkyHome.live(this._hass.states[id])).forEach((id, i) => setTimeout(() => this.flip(id, false), i * 120)); });
+    q(".fs")?.addEventListener("click", () => RoostFull.toggle());
+    q(".flr").addEventListener("click", () => this.showFloors());
+    q(".scene").addEventListener("click", () => { const sp = q(".sp"), show = !sp.classList.contains("show"); sp.classList.toggle("show", show); if (show) { sp.style.top = `${q(".top").offsetHeight + 8}px`; this.spring(sp, [{ transform: "scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], 300); } this.vibrate(); });
+    // Good night is held, never tapped: the bar fills while the finger stays down
+    const hold = q(".hold"), fill = hold.querySelector("i"); let hT = 0, hA = null;
+    const drop = () => { clearTimeout(hT); hA?.cancel(); hA = null; };
+    hold.addEventListener("pointerdown", () => { drop(); try { hA = fill.animate([{ width: "0%" }, { width: "100%" }], { duration: 800, fill: "forwards" }); } catch (e) { hA = null; } hT = setTimeout(() => { drop(); q(".sp").classList.remove("show"); this.runScene(); }, 800); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((n) => hold.addEventListener(n, drop));
+    q(".alock").addEventListener("click", () => { const id = this._alert.id; if (id.startsWith("lock.")) this.call("lock", "lock", { entity_id: id }); else if (id) RoostSheet.open(id); this._alert = { id: "", state: 0 }; this.update(); });
+    q(".ax").addEventListener("click", () => { this._alert.state = 2; this.update(); });
+    q(".comet").addEventListener("click", () => { this._alert.state = 1; this.update(); this.spring(q(".alert"), [{ transform: "translateY(-80px)", opacity: 0 }, { transform: "none", opacity: 1 }]); });
+    // swiping the room sideways goes to the next room on this floor
+    const pool = q(".pool"); let x0 = null, y0 = 0;
+    pool.addEventListener("pointerdown", (ev) => { if (ev.target.closest(".bub")) return; x0 = ev.clientX; y0 = ev.clientY; });
+    pool.addEventListener("pointerup", (ev) => { if (x0 == null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) < 50) return;
+      const next = rtlX(pool, 0) === 1 ? dx > 0 : dx < 0, sib = this.onFloor(), nx = sib[(sib.indexOf(this._cur) + (next ? 1 : -1) + sib.length) % sib.length]; if (nx == null || nx === this._cur) return;
+      this._cur = nx; this._bubKey = ""; this.update(); this.vibrate(); const from = (next ? 1 : -1) * (rtlX(pool, 0) === 1 ? -1 : 1) * 60; this.spring(pool, [{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], 320); });
+    // pinching the sky shows the floors
+    const sky = q(".sky"), ptrs = new Map(); let pd = 0; const dist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    sky.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2) pd = dist(); });
+    sky.addEventListener("pointermove", (e) => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 2 && pd && pd - dist() > 40) { pd = 0; this.showFloors(); } });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((n) => sky.addEventListener(n, (e) => { ptrs.delete(e.pointerId); pd = 0; }));
+    // the lens: slide across the favourites, the one under the finger swells, lifting the finger switches it
+    const lens = q(".lens"); let foc = -1;
+    const over = (e) => { const b = lens.getBoundingClientRect(), ts = [...lens.children], p = rtlX(lens, (e.clientX - b.left) / b.width) * ts.length - 0.5; foc = Math.max(0, Math.min(ts.length - 1, Math.round(p)));
+      ts.forEach((tl, i) => { const k = Math.max(0, 1 - Math.abs(i - p) / 1.5); tl.style.flexGrow = String(1 + k * 2.4); tl.style.height = `${Math.round(48 + k * 44)}px`; tl.classList.toggle("f", i === foc); }); const s = this._hass.states[ts[foc]?.dataset.id]; if (s) q(".ll").textContent = `${this.nameOf(s)} · ${this.word(s)}`; };
+    const out = (go) => { [...lens.children].forEach((tl) => { tl.style.flexGrow = ""; tl.style.height = ""; tl.classList.remove("f"); }); const id = lens.children[foc]?.dataset.id; foc = -1; if (go && id) this.flip(id); this._llKeep = Date.now() + 2200; setTimeout(() => this.update(), 2300); };
+    lens.addEventListener("pointerdown", (e) => { try { lens.setPointerCapture(e.pointerId); } catch (er) { /* older browsers */ } this._lensHeld = true; over(e); });
+    lens.addEventListener("pointermove", (e) => { if (this._lensHeld) over(e); });
+    lens.addEventListener("pointerup", () => { this._lensHeld = false; out(true); }); lens.addEventListener("pointercancel", () => { this._lensHeld = false; out(false); });
+  }
+  onFloor() { const R = this.home(), f = R.floors[this._floor] || R.floors[0]; return R.rooms.map((r, i) => i).filter((i) => R.floors.length < 2 || R.rooms[i].floor === f.id); }
+  // where each room's star sits: a loose zigzag down the sky, the same every time for the same rooms
+  spots(n) { return Array.from({ length: n }, (_, i) => { const j = ((i * 37) % 11) - 5; return [(i % 2 ? 72 : 28) + j * 0.8 + (n === 1 ? 22 : 0), n === 1 ? 45 : (i * 100) / (n - 1)]; }); }
+  runScene() { const c = this._config, h = this._hass, night = !this._night, act = night ? c.night_action : c.morning_action; this._night = night; this.vibrate(20);
+    if (act && h.states[act]) return this.call(act.split(".")[0], "turn_on", { entity_id: act });
+    const R = this.home(); if (night) { R.rooms.flatMap((r) => r.ids).filter((id) => SkyHome.live(h.states[id])).forEach((id, i) => setTimeout(() => this.flip(id, false), i * 140)); this.alertIds(R).filter((id) => id.startsWith("lock.") && h.states[id]?.state === "unlocked").forEach((id) => this.call("lock", "lock", { entity_id: id })); }
+    else R.rooms.map((r) => r.ids.find((id) => id.startsWith("light."))).filter(Boolean).slice(0, 3).forEach((id, i) => setTimeout(() => this.flip(id, true), i * 140));
+    return null; }
+  showFloors() { const R = this.home(), r = this.shadowRoot, f = r.querySelector(".floors"), h = this._hass; if (R.floors.length < 2) return; f.textContent = "";
+    R.floors.forEach((fl, k) => { const b = document.createElement("button"); b.className = `fc${k === this._floor ? " sel" : ""}`; const t = document.createElement("h2"); t.textContent = fl.name; b.appendChild(t);
+      const mine = R.rooms.filter((x) => x.floor === fl.id), sp = this.spots(mine.length); let onN = 0;
+      mine.forEach((room, i) => { const n = room.ids.filter((id) => SkyHome.live(h.states[id])).length, u = document.createElement("u"); onN += n; if (n) u.className = "on"; u.style.insetInlineStart = `${sp[i][0]}%`; u.style.top = `${22 + sp[i][1] * 0.55}%`; u.style.width = u.style.height = `${8 + n * 4}px`; b.appendChild(u); });
+      const p = document.createElement("p"); p.textContent = `${onN} ${this.say(onN === 1 ? "thing on" : "things on")}`; b.appendChild(p);
+      b.addEventListener("click", () => { f.classList.remove("show"); if (k !== this._floor) { this._floor = k; this._starKey = ""; if (this._wide) this._cur = this.onFloor()[0] ?? -1; else this._cur = -1; this._bubKey = ""; this.update(); this.spring(r.querySelector(".sky"), [{ transform: "translateY(30px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }]); } });
+      f.appendChild(b); this.spring(b, [{ transform: "scale(.85)", opacity: 0 }, { transform: "none", opacity: 1 }], 420); });
+    f.classList.add("show"); this.vibrate(); }
+  openRoom(i) { const r = this.shadowRoot, room = r.querySelector(".room"), sky = r.querySelector(".sky"), st = this._stars.find((s) => s.i === i)?.el, was = this._cur; if (i === was) return; this._cur = i; this._bubKey = ""; this.update(); this.vibrate();
+    const sb = st?.getBoundingClientRect(), rb = room.getBoundingClientRect(); room.classList.add("open"); const rb2 = room.getBoundingClientRect(), o = sb ? `${sb.left + sb.width / 2 - rb2.left}px ${sb.top + 20 - rb2.top}px` : "50% 50%";
+    this.spring(room, [{ transform: "scale(.04)", opacity: 0, transformOrigin: o }, { transform: "none", opacity: 1, transformOrigin: o }], 420);
+    if (this._wide) this.spring(sky, [{ transform: "none" }, { transform: "scale(1.1)", offset: 0.45 }, { transform: "none" }], 520);
+    else { const so = sb ? `${sb.left + sb.width / 2 - rb.left}px ${sb.top + 20 - rb.top}px` : "50% 50%", a = this.spring(sky, [{ transform: "none", opacity: 1, transformOrigin: so }, { transform: "scale(2.4)", opacity: 0, transformOrigin: so }], 380); const done = () => sky.classList.add("away"); if (a) a.onfinish = done; else done(); } }
+  closeRoom() { if (this._wide) return; const r = this.shadowRoot, room = r.querySelector(".room"), sky = r.querySelector(".sky"); sky.classList.remove("away"); this.vibrate();
+    this.spring(sky, [{ transform: "scale(1.6)", opacity: 0 }, { transform: "none", opacity: 1 }], 380); const a = this.spring(room, [{ transform: "none", opacity: 1 }, { transform: "scale(.5)", opacity: 0 }], 260), done = () => { room.classList.remove("open"); this._cur = -1; this.update(); }; if (a) a.onfinish = done; else done(); }
+  // everything on the screen brought up to date in place: nothing is rebuilt, so what is moving keeps moving
+  update(fromHass) {
+    const r = this.shadowRoot, q = (s) => r.querySelector(s), h = this._hass, c = this._config, R = this.home(), eng = this._eng; if (!r || !q(".sk") || !eng) return;
+    const st = (id) => h.states[id], sun = st("sun.sun");
+    if (sun?.attributes?.next_rising && sun.attributes.next_setting) { const hr = (iso) => { const d = new Date(iso); return d.getHours() + d.getMinutes() / 60; }, a = hr(sun.attributes.next_rising), b = hr(sun.attributes.next_setting); if (b - a > 4) eng.day = [a - 0.4, b + 0.4]; }
+    const pv = c.preview, ecl = c.eclipses !== false ? skyEclipseOn(new Date()) : null; eng.fixedHour = pv === "dawn" ? 6.3 : pv === "day" ? 12.4 : pv === "dusk" ? 18.4 : pv === "night" ? 22.5 : pv === "lunar" ? 23.2 : pv === "solar" ? 12.4 : null;
+    const hNow = eng.clock(), evKind = pv === "lunar" || pv === "solar" ? pv : ecl && pv === "live" && ((ecl[1] === "lunar" && (hNow > 19 || hNow < 5)) || (ecl[1] === "solar" && hNow > 9 && hNow < 15)) ? ecl[1] : null; eng.setEvent(evKind, evKind && pv === "live" ? ecl[2] : "total");
+    const dl = eng.daylight(); q(".sk").style.setProperty("--dl", (0.18 + 0.82 * dl).toFixed(2));
+    const mine = this.onFloor(), all = R.rooms.flatMap((x) => x.ids), awake = R.rooms.filter((x) => x.ids.some((id) => SkyHome.live(st(id)))).length, onN = all.filter((id) => SkyHome.live(st(id))).length;
+    const locks = this.alertIds(R).filter((id) => id.startsWith("lock.")), open = locks.filter((id) => st(id)?.state === "unlocked").length, home = R.people.filter((p) => p.home && p.room < 0).map((p) => p.name);
+    q(".top h1").textContent = c.title ? String(c.title) : awake ? `${awake} ${this.say(awake === 1 ? "room awake" : "rooms awake")}` : this.say("The home is asleep");
+    q(".sub").textContent = [`${onN} ${this.say(onN === 1 ? "thing on" : "things on")}`, locks.length ? this.say(open ? "a door is unlocked" : "doors locked") : "", home.length ? `${home.join(", ")} ${this.say("home")}` : ""].filter(Boolean).join(" · ");
+    q(".scene span").textContent = this.say(this._night ? "Good morning" : "Good night"); q(".scene ha-icon").setAttribute("icon", this._night ? "roost:sun" : "roost:moon");
+    const d = new Date(), h12 = h.locale?.time_format !== "24"; let hh = d.getHours(); const ap = hh >= 12 ? "PM" : "AM"; if (h12) hh = hh % 12 || 12; q(".time").textContent = pv && pv !== "live" ? this.say(eng.phase()) : `${hh}:${String(d.getMinutes()).padStart(2, "0")}${h12 ? ` ${ap}` : ""} · ${this.say(eng.phase())}`;
+    const age = eng.age(); q(".moonl").textContent = evKind === "lunar" ? this.say("Lunar eclipse") : evKind === "solar" ? this.say("Solar eclipse") : ecl && ecl[1] ? this.say(ecl[1] === "lunar" ? "Lunar eclipse today" : "Solar eclipse today") : `${this.say(skyPhaseName(age))} ${Math.round((1 - Math.cos((2 * Math.PI * age) / SKY_SYN)) * 50)}%`;
+    q(".moonl").style.display = c.moon === false ? "none" : ""; q(".flr").style.display = R.floors.length > 1 ? "" : "none";
+    const fs = q(".fs ha-icon"); if (fs) fs.setAttribute("icon", RoostFull.isOn() ? "mdi:fullscreen-exit" : "mdi:fullscreen");
+    const topH = q(".top").offsetHeight, sky = q(".sky"), skyH = sky.clientHeight || 400, padT = topH + 6 + (this._alert.state === 1 ? 78 : 0);
+    // the stars: made once for this floor's rooms, then only their size, colour and words change
+    const sKey = `${mine.join(",")}|${R.rooms.length}`; if (this._starKey !== sKey) { this._starKey = sKey; sky.querySelectorAll(".star,.who").forEach((e) => e.remove()); const lines = q(".lines"); lines.textContent = "";
+      const sp = this.spots(mine.length); this._stars = mine.map((i, k) => { const b = document.createElement("button"); b.className = "star"; b.innerHTML = "<b><i></i><i></i></b><em></em><span></span><small></small>"; b.firstChild.style.animationDelay = `${k * 0.5}s`; b.addEventListener("click", () => this.openRoom(i)); sky.appendChild(b); return { i, el: b, x: sp[k][0], y: sp[k][1] }; });
+      this._lines = []; this._stars.forEach((s, k) => [1, 2].forEach((dk) => { const t = this._stars[k + dk]; if (!t) return; const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); lines.appendChild(l); this._lines.push([s, t, l]); }));
+      this._whos = {}; q(".empty")?.remove(); if (!R.rooms.length) { const e = document.createElement("div"); e.className = "empty t"; e.textContent = this.say("No rooms yet. Give your devices an area in Home Assistant, or add rooms in this card's settings."); sky.appendChild(e); } }
+    const rtl = q(".sk").dir === "rtl", yOf = (y) => padT + 76 + (y / 100) * Math.max(100, skyH - padT - 76 - 64);
+    this._stars.forEach((s) => { const ids = R.rooms[s.i].ids, n = ids.filter((id) => SkyHome.live(st(id))).length, z = n ? (this._wide ? 40 : 34) + Math.min(4, n) * (this._wide ? 12 : 8) : 18, b = s.el.firstChild, was = fin(b.dataset.z, z);
+      s.el.style.insetInlineStart = `${s.x}%`; s.el.style.top = `${yOf(s.y)}px`; s.el.style.translate = rtl ? "50% -50%" : "-50% -50%"; s.el.classList.toggle("on", n > 0);
+      s.el.classList.toggle("beat", ids.some((id) => id.startsWith("media_player.") && st(id)?.state === "playing")); s.el.classList.toggle("cool", ids.some((id) => id.startsWith("climate.") && SkyHome.on(st(id)))); s.el.classList.toggle("warm", ids.some((id) => id.startsWith("light.") && SkyHome.on(st(id))));
+      b.style.width = b.style.height = `${z}px`; if (was !== z && fromHass) this.spring(b, [{ transform: `scale(${(was / z).toFixed(2)})` }, { transform: "none" }]); b.dataset.z = String(z);
+      const em = s.el.children[1], off = ids.some((id) => SkyHome.gone(st(id))); if (!!em.firstChild !== off) em.innerHTML = off ? `<ha-icon icon="roost:link-off"></ha-icon>` : "";
+      s.el.children[2].textContent = R.rooms[s.i].name; s.el.children[3].textContent = n ? `${n} ${this.say("on")}` : this.say("resting"); s.n = n; s.z = z; });
+    (this._lines || []).forEach(([a, b, l]) => { const fx = (x) => `${rtl ? 100 - x : x}%`; l.setAttribute("x1", fx(a.x)); l.setAttribute("y1", String(yOf(a.y))); l.setAttribute("x2", fx(b.x)); l.setAttribute("y2", String(yOf(b.y))); l.classList.toggle("flow", a.n > 0 && b.n > 0); });
+    // people: each name sits above the star of the room that person is in, and drifts there when they move
+    const seenW = {}; R.people.forEach((p) => { const s = this._stars.find((x) => x.i === p.room); if (!s) return; seenW[p.id] = 1; let w = this._whos[p.id]; const stack = Object.keys(seenW).filter((id) => R.people.find((x) => x.id === id)?.room === p.room).length - 1;
+      const sx = rtl ? 100 - s.x : s.x, inner = sx < 50, x = `calc(${sx}% ${inner ? "+" : "-"} ${Math.round(s.z / 2 + 14)}px)`, y = `${yOf(s.y) - 20 - stack * 28}px`; if (!w) { w = this._whos[p.id] = document.createElement("div"); w.className = "who"; sky.appendChild(w); w.style.left = x; w.style.top = y; }
+      else if (w.style.left !== x || w.style.top !== y) { const a = w.getBoundingClientRect(); w.style.left = x; w.style.top = y; const b = w.getBoundingClientRect(); if (!this.still()) try { w.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: "none" }], { duration: 1600, easing: "cubic-bezier(.4,0,.2,1)" }); } catch (e) { /* jumps */ } }
+      w.textContent = p.name; w.style.translate = inner ? "0 -50%" : "-100% -50%"; });
+    Object.keys(this._whos || {}).forEach((id) => { if (!seenW[id]) { this._whos[id].remove(); delete this._whos[id]; } });
+    // the room that is open
+    const room = q(".room"), cur = this._cur, RM = R.rooms[cur]; room.classList.toggle("open", !!RM); if (!this._wide) sky.classList.toggle("away", !!RM && !sky.getAnimations?.().length);
+    if (RM) { const ids = RM.ids, n = ids.filter((id) => SkyHome.live(st(id))).length, here = R.people.filter((p) => p.room === cur).map((p) => p.name);
+      q(".rn").textContent = RM.name; q(".rs").textContent = [n ? `${n} ${this.say("on now")}` : this.say("Everything is resting"), here.length ? `${here.join(", ")} ${this.say("here")}` : ""].filter(Boolean).join(" · ");
+      // the room's picture is lit like the room: brighter with its lights, warmer at night, daylight through an open curtain
+      const lights = ids.filter((id) => id.startsWith("light.") && SkyHome.on(st(id))), L = Math.min(1, lights.reduce((a, id) => a + SkyHome.level(st(id)) / 100, 0)), cv = ids.find((id) => id.startsWith("cover.")), openK = cv ? (SkyHome.on(st(cv)) ? SkyHome.level(st(cv)) / 100 : 0.08) : 0.55;
+      const rp = q(".rp"), url = RM.photo || `${ROOST_ASSETS}photos/${SkyHome.photo(RM.name)}.webp`; if (rp.dataset.u !== url) { rp.dataset.u = url; rp.style.backgroundImage = `url("${encodeURI(url)}")`; }
+      rp.style.filter = `blur(1.2px) brightness(${Math.min(1.08, 0.3 + 0.55 * L + 0.42 * dl * openK).toFixed(2)}) sepia(${(L * (1 - dl * openK) * 0.28).toFixed(2)})`;
+      q(".z1").textContent = this.say("On now"); q(".z2").textContent = this.say("Resting"); q(".rest").textContent = this.say("Rest all"); q(".hint").textContent = this.say("Tap to switch · hold for more · drag up or down");
+      const pips = q(".pips"); if (pips.children.length !== mine.length) pips.innerHTML = mine.map(() => "<i></i>").join(""); [...pips.children].forEach((p, k) => p.classList.toggle("sel", mine[k] === cur));
+      const pool = q(".pool"), bKey = `${cur}|${ids.join(",")}`; if (this._bubKey !== bKey) { this._bubKey = bKey; pool.querySelectorAll(".bub").forEach((e) => e.remove()); this._bubs = {}; ids.forEach((id) => { this._bubs[id] = this.makeBub(id, pool); }); }
+      const per = this._wide ? 4 : pool.clientWidth < 380 ? 3 : 4, groups = [ids.filter((id) => SkyHome.on(st(id)) && !SkyHome.gone(st(id))), ids.filter((id) => !SkyHome.on(st(id)) || SkyHome.gone(st(id)))];
+      // the line between "on" and "resting" sits where the rows need it, so two rows of either never run into the words at the bottom
+      const rowsN = groups.map((g) => Math.max(1, Math.ceil(g.length / per))), PH = pool.clientHeight || 500, rowH = Math.max(112, Math.min(PH * 0.27, (PH - 104) / (rowsN[0] + rowsN[1]))), waterY = Math.round(24 + rowsN[0] * rowH);
+      q(".water").style.top = `${waterY}px`; q(".z2").style.top = `${waterY + 8}px`;
+      groups.forEach((g, gi) => g.forEach((id, j) => { const b = this._bubs[id], s = st(id); if (!b || !s) return; const row = Math.floor(j / per), inRow = Math.min(per, g.length - row * per), col = j % per, k = SkyHome.kind(s), on = SkyHome.on(s), gone = SkyHome.gone(s), lv = SkyHome.level(s);
+        const left = `${((col + 0.5) / inRow) * 100}%`, top = `${Math.round((gi ? waterY + 30 : 22) + row * rowH + (col % 2) * (rowsN[gi] > 1 ? 0 : 10))}px`, moved = b.style.top && (b.style.top !== top || b.style.insetInlineStart !== left), a = moved ? b.getBoundingClientRect() : null;
+        b.style.insetInlineStart = left; b.style.top = top; if (a && fromHass !== "quiet") { const z = b.getBoundingClientRect(); this.spring(b, [{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: "none" }], 700); }
+        b.classList.toggle("on", on && !gone); b.classList.toggle("gone", gone); const sig = `${k}${on ? 1 : 0}${gone ? "g" : ""}${k === "light" || k === "curtain" ? lv : ""}`;
+        if (b.dataset.s !== sig) { b.dataset.s = sig; b.firstChild.innerHTML = `<div class="pic">${skyPic(k, on && !gone, lv, s.attributes.icon)}</div>${gone ? `<em><ha-icon icon="roost:link-off"></ha-icon></em>` : ""}`; this.dress(b.firstChild); }
+        b.children[1].textContent = this.nameOf(s); b.children[2].textContent = this.word(s); })); }
+    // the lens
+    const lens = q(".lens"); if (c.lens !== false) { const fav = this.favs(R), fKey = fav.join(","); if (this._favKey !== fKey) { this._favKey = fKey; lens.textContent = ""; fav.forEach((id) => { const tl = document.createElement("div"); tl.className = "tl"; tl.dataset.id = id; lens.appendChild(tl); }); }
+      [...lens.children].forEach((tl) => { const s = st(tl.dataset.id); if (!s) return; const k = SkyHome.kind(s), on = SkyHome.on(s) && !SkyHome.gone(s), lv = SkyHome.level(s), sig = `${k}${on ? 1 : 0}${k === "light" || k === "curtain" ? lv : ""}`; tl.classList.toggle("on", on); if (tl.dataset.s !== sig) { tl.dataset.s = sig; tl.innerHTML = `<div class="pic">${skyPic(k, on, lv, s.attributes.icon)}</div>`; this.dress(tl); } });
+      if (!this._lensHeld && !(this._llKeep > Date.now())) q(".ll").textContent = this.say({ Dawn: "Morning favourites", Day: "Daytime favourites", Dusk: "Evening favourites", Night: "Night favourites" }[eng.phase()]); }
+    // alerts: a lock that opens or a door that opens after the card is up drops in on top; put off, it waits as a round badge
+    const aIds = this.alertIds(R), bad = (id) => { const s = st(id); return !!s && (id.startsWith("lock.") ? s.state === "unlocked" : s.state === "on"); }, seen = this._seen || (this._seen = Object.fromEntries(aIds.map((id) => [id, bad(id)])));
+    aIds.forEach((id) => { const b = bad(id); if (b && seen[id] === false) { this._alert = { id, state: 1 }; this.vibrate(30); this._dropAlert = true; } seen[id] = b; }); if (this._alert.id && !bad(this._alert.id)) this._alert = { id: "", state: 0 };
+    const al = q(".alert"), cm = q(".comet"), as = this._alert.id ? st(this._alert.id) : null; al.classList.toggle("show", !!as && this._alert.state === 1); cm.classList.toggle("show", !!as && this._alert.state === 2); al.style.top = cm.style.top = `${topH + 6}px`;
+    if (as) { const isLock = this._alert.id.startsWith("lock."), img = `${ROOST_ASSETS}lock/open.webp`; al.querySelector("img").src = img; cm.querySelector("img").src = img; q(".at").textContent = `${this.nameOf(as)} ${this.say(isLock ? "unlocked" : "opened")}`; q(".ab").textContent = this.say("Just now"); q(".alock").textContent = this.say(isLock ? "Lock" : "See");
+      if (this._dropAlert) { this._dropAlert = false; this.spring(al, [{ transform: "translateY(-120px)", opacity: 0 }, { transform: "none", opacity: 1 }]); } }
+    const nA = c.night_action && st(c.night_action) ? this.nameOf(st(c.night_action)) : ""; q(".spt").textContent = this._night ? (c.morning_action && st(c.morning_action) ? this.nameOf(st(c.morning_action)) : this.say("Wakes the first lights of the home")) : nA || `${this.say("Turns off")} ${onN} ${this.say("things and locks the doors")}`;
+  }
+  // pictures that sit in the card's own folder are set here, never from a value Home Assistant sent
+  dress(el) { const tv = el.querySelector(".tv i"); if (tv) tv.style.backgroundImage = `url("${ROOST_ASSETS}photos/sea.webp")`; const wn = el.querySelector(".win u"); if (wn) wn.style.backgroundImage = `url("${ROOST_ASSETS}photos/garden.webp")`; }
+  // one device in the room: tap switches it, holding opens its sheet (the same one every Roost card opens), dragging across the line switches it too
+  makeBub(id, pool) { const b = document.createElement("button"); b.className = "bub"; b.innerHTML = "<b></b><span></span><small></small>"; b.firstChild.style.animationDelay = `${(id.length % 7) * 0.3}s`; let tm = 0, held = false, y0 = 0, drag = false;
+    b.addEventListener("pointerdown", (e) => { held = drag = false; y0 = e.clientY; try { b.setPointerCapture(e.pointerId); } catch (er) { /* older browsers */ } tm = setTimeout(() => { held = true; this.vibrate(20); RoostSheet.open(id); }, 450); });
+    b.addEventListener("pointermove", (e) => { if (held || !b.hasPointerCapture?.(e.pointerId)) return; const dy = e.clientY - y0; if (!drag && Math.abs(dy) > 12) { drag = true; clearTimeout(tm); b.classList.add("drag"); } if (drag) b.style.translate = `0 ${dy}px`; });
+    b.addEventListener("pointerup", (e) => { clearTimeout(tm); if (drag) { const w = pool.querySelector(".water").getBoundingClientRect().top; b.classList.remove("drag"); b.style.translate = ""; drag = false; this.flip(id, e.clientY < w); } else if (!held) this.flip(id); });
+    b.addEventListener("pointercancel", () => { clearTimeout(tm); b.classList.remove("drag"); b.style.translate = ""; }); b.addEventListener("contextmenu", (e) => e.preventDefault());
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.flip(id); } }); pool.appendChild(b); return b; }
+}
+
 const CARDS = [
   ["roost-tile", RoostTile, "Roost Tile", "A big tile with a switch, colour, icon and how long it has been on."],
   ["roost-chips", RoostChips, "Roost Chips", "Status chips in one row: doors, alarm, lights (with count), AC and people bubbles."],
@@ -21402,6 +21868,7 @@ const CARDS = [
   ["roost-room-list", RoostRoomList, "Roost Room List", "Your rooms as a list: tap one to show its devices beside the list, or to open its own page."],
   ["roost-river", RoostRiver, "Roost River", "The day as one line: every card sits at the time of day it matters, a marker shows where now is, and you drag along the line to look back or ahead. No bar, no pages."],
   ["roost-deck", RoostDeck, "Roost Deck", "The home as a deck of sheets, stacked like folders: the sheet in front shows its cards and the others peek out at the edge. Tap one and it slides forward. No bar, no pages."],
+  ["roost-sky", RoostSky, "Roost Sky", "The whole home under a lifelike sky that follows the clock: sun, moon in its real phase, stars, clouds and eclipses. Each room is a star with the names of the people in it. Tap one and fly into the room, where real pictures of its devices float up when on and rest below when off."],
   ["roost-orbit", RoostOrbit, "Roost Orbit", "One big dial in the middle and the home around it: each group of cards (Climate, Lights, Security and so on) is a dot on the ring. Turn the ring or tap a dot and its cards fly in around the dial. No bar, no pages."],
   ["roost-switcher", RoostSwitcher, "Roost Switcher", "One place on the screen that shows one card at a time: a Roost Nav button picks which (the music, a grid of cards, floating cards). Press the lit button again to put it away."],
   ["roost-float", RoostFloat, "Roost Float", "Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour."],

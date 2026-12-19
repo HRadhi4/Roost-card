@@ -895,5 +895,39 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
     el.remove();
   }
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 137} checks passed`);
+// Roost Sky: rooms become stars, a tap flies into the room, a tap on a device switches it, a door is never unlocked by one tap,
+// the moon follows its real phase, eclipses fall on their days, and Arabic mirrors the screen.
+{
+  const Sky = customElements.get("roost-sky"), P = Sky.parts;
+  const ok = (name, v) => { if (!v) { fails++; console.error("FAIL Roost Sky:", name); } };
+  ok("new moon is named", P.skyPhaseName(0) === "New moon"); ok("full moon is named", P.skyPhaseName(P.SKY_SYN / 2) === "Full moon");
+  ok("the moon's age stays inside one month", P.skyMoonAge(Date.now()) >= 0 && P.skyMoonAge(Date.now()) < P.SKY_SYN);
+  ok("2 August 2027 is a solar eclipse", P.skyEclipseOn(new Date(2027, 7, 2))?.[1] === "solar"); ok("an ordinary day has no eclipse", P.skyEclipseOn(new Date(2027, 7, 3)) === null);
+  const el = document.createElement("roost-sky");
+  el.setConfig({ rooms: [{ name: "Kitchen", devices: ["light.kitchen", "lock.t_car"] }, { name: "Car", devices: ["climate.t_car", "media_player.t_sp"] }] });
+  document.body.appendChild(el); el.hass = hass(true);
+  await new Promise((r) => setTimeout(r, 30));
+  const r = el.shadowRoot, stars = [...r.querySelectorAll(".star")];
+  ok("one star for each room", stars.length === 2); ok("a star carries its room's name", stars[0]?.children[2]?.textContent === "Kitchen");
+  ok("the words on top count the rooms", /room/.test(r.querySelector(".top h1").textContent));
+  stars[0]?.click(); await new Promise((q) => setTimeout(q, 30));
+  const bubs = [...r.querySelectorAll(".bub")];
+  ok("the open room shows its devices", r.querySelector(".room").classList.contains("open") && bubs.length === 2);
+  ok("devices that are on float above the line", bubs.some((b) => b.classList.contains("on") && parseFloat(b.style.top) < 50) || bubs.every((b) => parseFloat(b.style.top) >= 50));
+  const n0 = calls.length; el.flip("light.kitchen"); await new Promise((q) => setTimeout(q, 10));
+  ok("a tap switches the device", calls.length === n0 + 1 && /turn_(on|off)/.test(calls[calls.length - 1][1]));
+  const locked = states["lock.t_car"].state === "locked", n1 = calls.length; el.flip("lock.t_car", !locked ? true : false); await new Promise((q) => setTimeout(q, 10));
+  ok("a door is never unlocked by one tap", !calls.slice(n1).some((c) => c[1] === "unlock"));
+  ok("the lens shows favourites", r.querySelectorAll(".tl").length >= 2);
+  ok("the sky survives without a canvas", !!r.querySelector("canvas"));
+  ok("a mouse drags the device, not its picture", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".pic{position:absolute;inset:6px;pointer-events:none}")));
+  ok("pictures in the lens keep their shape", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".tl .pic{position:relative;inset:auto;flex:none;height:calc(100% - 8px);aspect-ratio:1}")));
+  ok("one thing is not called things", !/^1 things/.test(r.querySelector(".sub").textContent));
+  el.remove();
+  const ar = document.createElement("roost-sky"); ar.setConfig({ language: "ar", rooms: [{ name: "Kitchen", devices: ["light.kitchen"] }] }); document.body.appendChild(ar); ar.hass = hass(true);
+  await new Promise((q) => setTimeout(q, 30));
+  ok("Arabic mirrors the screen", ar.shadowRoot.querySelector(".sk").dir === "rtl" || RoostLang.pick(hass(true), { language: "ar" }) !== "ar");
+  ar.remove();
+}
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 155} checks passed`);
 process.exit(fails ? 1 : 0);

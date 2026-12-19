@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Sky** (tutorial 30): a whole-screen card that puts the home under a lifelike sky. The sky follows the clock and the real sunrise and sunset, with the sun, the moon in its real phase, stars, clouds, and eclipses on the days they happen (2027 to 2030). Each room is a star with the names of the people in it. Tap a star to fly into a picture of the room, where devices that are on float at the top and resting ones sit below; tap to switch, hold for the usual sheet, drag across the line, or swipe to the next room. A lens of favourites at the bottom learns what you use. Rooms come from Home Assistant's areas by themselves. Works with or without Roost Builder, on tablets and phones, and mirrors in Arabic. Built in three parts (the sky, the home, the card) so more can be added later.
 - **One size standard for every card.** Spacing, icon badges and buttons now come from one set of steps in three sizes, and a card picks its size from its own width, so cards side by side match (tutorial 29). The tests fail if a card gives its badge or its edge spacing a size of its own.
 - **Four shapes for a card.** A new setting under **Box and text**, **Shape of the card**: wide, tall, square or round. Cards with one main control or picture keep it in every shape; list cards show their summary; a part too big for the shape is drawn smaller, never cut.
 - **Three whole-screen cards**, each for a tablet and a phone:

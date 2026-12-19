@@ -23,7 +23,7 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 ## At a glance
 
-| **88 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+| **89 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
 |:-:|:-:|:-:|:-:|
 | one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
 
@@ -48,6 +48,10 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/839N98
 ![Roost phone dashboard: home, rooms and a room page](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)
 
 **A wall tablet**: full screen with no top bar or sidebar, the bottom bar becomes a side rail, and cards fit narrow columns. [Full screen](docs/tutorials/09-full-screen.md)
+
+**Your home under a real sky**: [Roost Sky](docs/tutorials/30-sky.md) puts the whole home under a sky that follows your clock, with the sun, the moon in its real phase, stars, clouds and eclipses. Each room is a star with the names of the people in it; tap one and you fly into the room, where real pictures of its devices float up when on and rest below when off. For a tablet, a wall panel or a phone, with or without Roost Builder.
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/sky.gif" width="64%" alt="Roost Sky">
 
 **Three whole-screen layouts, each in its own colours**: [Orbit](docs/tutorials/26-orbit.md) (a dial with your cards around it, graphite and saffron), [River](docs/tutorials/27-river.md) (your day as one line, sand and ink) and [Deck](docs/tutorials/28-deck.md) (rooms as stacked sheets, deep sea and coral). Each works on a tablet and a phone.
 
@@ -204,8 +208,9 @@ Written, with pictures. Each one links its video where there is one.
 | 27 | [River: your day as one line](docs/tutorials/27-river.md) | |
 | 28 | [Deck: your rooms as a deck of sheets](docs/tutorials/28-deck.md) | |
 | 29 | [One size standard, four shapes](docs/tutorials/29-sizes-and-shapes.md) | |
+| 30 | [Sky: your home under a real sky](docs/tutorials/30-sky.md) | [Video](docs/video/roost-sky-tutorial.mp4) |
 
-## All 88 cards
+## All 89 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -275,6 +280,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Swipe** | Any cards, one at a time: swipe between them, with dots. It can move on by itself. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/swipe.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/swipe.gif" width="180" alt="Roost Swipe"></picture> |
 | **Roost Float** | Cards that float over the dashboard, each only when it is wanted (the doorbell rings, the washing is done). Swipe between them, flip one over, shrink them to a bubble or hide one for an hour, or show them all at once: a card with nothing to show leaves and the others glide into place. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/float.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/float.gif" width="180" alt="Roost Float"></picture> |
 | **Roost Switcher** | One place on the screen that shows one card at a time: a button in the bar picks which (the music, a grid of cards, floating cards), and pressing it again puts the card away. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/switcher.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/switcher.gif" width="180" alt="Roost Switcher"></picture> |
+| **Roost Sky** | A whole screen in one card: your home under a lifelike sky that follows the clock, each room a star, people's names beside their rooms. Tap a star to fly into the room and switch its devices. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/sky.gif" width="220" alt="Roost Sky"> |
 | **Roost Orbit** | A whole screen in one card: a dial in the middle and your cards around it in groups. Tap a dot or drag the ring to change group. No bar and no pages. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/orbit.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/orbit.gif" width="180" alt="Roost Orbit"></picture> |
 | **Roost River** | Your day as one line: each card sits at its own hour, a marker shows now, and the line follows the clock. Slide to look ahead, then press Back to now. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/river.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/river.gif" width="180" alt="Roost River"></picture> |
 | **Roost Deck** | Your rooms as sheets stacked like folders. The front sheet shows its cards, the others peek out at the edge; tap one and it slides forward. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/deck.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/deck.gif" width="180" alt="Roost Deck"></picture> |
