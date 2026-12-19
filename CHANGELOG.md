@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.44.0
 
 - **One map card instead of two.** Roost Family Map is now a look inside **Roost Map**: under **What is behind everyone** choose a real map, a simple drawing around home, a floor plan or a picture of your own. A Roost Family Map already on a dashboard keeps working. New: a list of people with where each one is, under any look (home, the room or place, or how far away, in kilometres or miles); distance rings and place names you can turn off; and a full guide (tutorial 31).
 - **Roost Sky, made yours.** The words on top can be the rooms that are awake, the time and date, a greeting or your own words; you choose which chips show and can add chips for anything in your home; an open room can show a picture, the sky through glass or plain dark, and uses the area's own picture when it has one; and anything can raise an alert the way a door does (windows, motion, smoke, a leak, the garage). Flying into a room and back is smooth with no bounce, and the favourites keep square pictures on wide screens.
