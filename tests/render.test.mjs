@@ -922,6 +922,7 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   ok("the sky survives without a canvas", !!r.querySelector("canvas"));
   ok("a mouse drags the device, not its picture", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".pic{position:absolute;inset:6px;pointer-events:none}")));
   ok("pictures in the lens keep their shape", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".tl .pic{position:relative;inset:auto;flex:none;height:calc(100% - 8px);aspect-ratio:1}")));
+  ok("flying into a room is smooth, with no bounce", /cubic-bezier\(\.2,\.9,\.2,1\)/.test(String(Sky.prototype.fly)));
   ok("one thing is not called things", !/^1 things/.test(r.querySelector(".sub").textContent));
   el.remove();
   const ar = document.createElement("roost-sky"); ar.setConfig({ language: "ar", rooms: [{ name: "Kitchen", devices: ["light.kitchen"] }] }); document.body.appendChild(ar); ar.hass = hass(true);
