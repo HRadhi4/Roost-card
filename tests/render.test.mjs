@@ -862,6 +862,10 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
     ["roost-alerts", { look: "card", show_all_good: true, batteries: false }, ".card .hd"],
     ["roost-map", { entities: ["person.sam"], follow: "person.sam" }, ".card"],
     ["roost-map", { background: "plan", image: "/local/plan.png", entities: ["person.sam", "person.ali"], places: [{ name: "Home", x: 40, y: 60 }] }, ".pic .pp"],
+    ["roost-map", { background: "around", entities: ["person.sam", "person.ali"], name: "Us" }, ".map .pp[data-glide]"],
+    ["roost-map", { background: "around", entities: ["person.sam"] }, ".lst .rw"],
+    ["roost-map", { background: "plan", image: "/local/plan.png", entities: ["person.sam"], places: [{ name: "Home", x: 40, y: 60 }], list: "on" }, ".area + .lst .rw"],
+    ["roost-family", { entities: ["person.sam", "person.ali"] }, ".map .pp[data-glide]"],
     ["roost-media", { entity: "media_player.tv", style: "cover", song_line: "dots" }, ".mpos.dots"],
   ];
   for (const [tag, cfg, sel] of tries) {
@@ -939,5 +943,5 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   ok("Arabic mirrors the screen", ar.shadowRoot.querySelector(".sk").dir === "rtl" || RoostLang.pick(hass(true), { language: "ar" }) !== "ar");
   ar.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 160} checks passed`);
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 168} checks passed`);
 process.exit(fails ? 1 : 0);

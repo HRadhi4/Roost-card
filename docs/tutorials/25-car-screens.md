@@ -40,9 +40,10 @@ When a message comes, it appears on top and the music moves just below it. Clear
 ![Everyone moving on a floor plan made in Roost Atelier](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/map-plan.gif)
 
 
-Roost Map shows where everyone is, on one of three backgrounds:
+Roost Map shows where everyone is, on one of four backgrounds (the full guide is [31 · Roost Map](31-map.md)):
 
 - **A real map**: Home Assistant's own map, so Roost loads nothing from outside. It can keep one person or the car in the middle; the round button brings it back after you move the map.
+- **A simple drawing around home**: home in the middle, places as circles and people as faces, with no map service.
 - **A floor plan of the home**: a picture of your plan (for example one made in Roost Atelier). Add the rooms under **Places**, and for each person a sensor that says which room they are in (for example from Bermuda or ESPresense). Everyone slides from room to room. A place can also use a motion sensor.
 - **A picture of your own**: a photo of the house, the street or the town, with places such as Home, Work or School, which follow Home Assistant's zones.
 

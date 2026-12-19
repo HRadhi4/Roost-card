@@ -23,7 +23,7 @@ Ready in one tap from your own rooms and devices · real controls you drag and s
 
 ## At a glance
 
-| **89 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+| **88 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
 |:-:|:-:|:-:|:-:|
 | one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
 
@@ -209,8 +209,9 @@ Written, with pictures. Each one links its video where there is one.
 | 28 | [Deck: your rooms as a deck of sheets](docs/tutorials/28-deck.md) | |
 | 29 | [One size standard, four shapes](docs/tutorials/29-sizes-and-shapes.md) | |
 | 30 | [Sky: your home under a real sky](docs/tutorials/30-sky.md) | [Video](docs/video/roost-sky-tutorial.mp4) |
+| 31 | [Roost Map: where everyone is, four ways](docs/tutorials/31-map.md) | |
 
-## All 89 cards
+## All 88 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -256,7 +257,6 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Plant** | A potted plant that droops when it is thirsty and says what it needs: water, light, warmth or food. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/plant.gif" width="180" alt="Roost Plant"> |
 | **Roost Printer** | Ink or toner levels as little bottles, or a 3D print growing layer by layer with time left and temperatures. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/printer.gif" width="180" alt="Roost Printer"> |
 | **Roost Moments** | Your day in moments (morning, day, evening, bedtime) with the scene that fits right now. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/moments.gif" width="180" alt="Roost Moments"> |
-| **Roost Family Map** | Where everyone is, drawn simply around home (no map service): places as circles, people as faces, how far away. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/family.gif" width="180" alt="Roost Family Map"> |
 | **Roost Popup** | One popup for everything: the doorbell with its camera, alarms, leaks, a door left open, the washing done, or any cards. It opens by itself when a device changes, from a link or button, or from an automation. Every “Are you sure?” in Roost uses it too. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/popup.gif" width="180" alt="Roost Popup"> |
 | **Roost Grocy** | The kitchen from Grocy: food that goes off soon, the shopping list to tick off, chores, tasks and the meal plan. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/grocy.gif" width="180" alt="Roost Grocy"> |
 | **Roost Tank** | A water tank or gas cylinder: how full it is (the water sways), used today, days left, a leak warning and the pump. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/tank.gif" width="180" alt="Roost Tank"> |
@@ -284,7 +284,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Orbit** | A whole screen in one card: a dial in the middle and your cards around it in groups. Tap a dot or drag the ring to change group. No bar and no pages. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/orbit.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/orbit.gif" width="180" alt="Roost Orbit"></picture> |
 | **Roost River** | Your day as one line: each card sits at its own hour, a marker shows now, and the line follows the clock. Slide to look ahead, then press Back to now. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/river.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/river.gif" width="180" alt="Roost River"></picture> |
 | **Roost Deck** | Your rooms as sheets stacked like folders. The front sheet shows its cards, the others peek out at the edge; tap one and it slides forward. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/deck.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/deck.gif" width="180" alt="Roost Deck"></picture> |
-| **Roost Map** | Where everyone is: on a real map, on your home's floor plan (everyone moves from room to room) or on a picture of your own. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/map.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/map.gif" width="180" alt="Roost Map"></picture> |
+| **Roost Map** | Where everyone is, four ways: a real map, a simple drawing around home (no map service), your home's floor plan (everyone moves from room to room) or a picture of your own. With a list of who is where. [How to use it](docs/tutorials/31-map.md) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/map.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/map.gif" width="180" alt="Roost Map"></picture> |
 | **Roost Batteries** | Every battery in the home, lowest first, with a calm “All good” when none are low. Finds them by itself. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/batteries.gif" width="180" alt="Roost Batteries"> |
 | **Roost Timeline** | What happened at home, newest first: doors, locks, people coming and going, alarms and leaks. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/timeline.gif" width="180" alt="Roost Timeline"> |
 | **Roost Device** | One device with everything it can do, found by itself. A small look shows its main value with up and down arrows. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/device.gif" width="180" alt="Roost Device"> |

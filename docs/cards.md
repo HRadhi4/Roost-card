@@ -1030,16 +1030,6 @@ moments:
   - { name: Bedtime, icon: mdi:weather-night, from: "22:00", entity: scene.good_night }
 ```
 
-### Roost Family Map
-<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/family.gif" width="320" alt="Roost family map card in action">
-
-Nothing leaves the house: there are no map pictures, only home, your places and the people.
-```yaml
-type: custom:roost-family
-entities: [person.saeed, person.layla, person.daniel]
-zones: [zone.work, zone.school]
-```
-
 ### Roost Popup
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/popup.gif" width="320" alt="Roost popup in action">
 
@@ -1778,11 +1768,12 @@ show_when:
 ```
 
 ### Roost Map
-A real map (Home Assistant's own) that fills the card. Tutorial: [25 · Car screens](tutorials/25-car-screens.md).
+Where everyone is, four ways: a real map (Home Assistant's own), a simple drawing around home, a floor plan, or a picture of your own. Full guide: [31 · Roost Map](tutorials/31-map.md). It replaces Roost Family Map; `custom:roost-family` on an old dashboard keeps working.
 
 ```yaml
 type: custom:roost-map
-background: map                # map (streets), plan (a floor plan of the home) or picture
+background: map                # map (streets), around (a simple drawing), plan (a floor plan) or picture
+list: auto                     # the list of people under it: auto, on or off
 entities: [person.layla, device_tracker.car]
 follow: device_tracker.car     # stays in the middle
 zoom: 16
@@ -1793,6 +1784,19 @@ inset_start: 0                 # room kept free on the start side, for a side ba
 trip: sensor.home_travel_time  # a travel time sensor (Waze, Google)
 trip_name: Home
 battery: sensor.car_battery
+```
+
+A simple drawing around home, with no map service (nothing leaves the house):
+
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/family.gif" width="320" alt="Roost Map, the simple drawing around home">
+
+```yaml
+type: custom:roost-map
+background: around
+entities: [person.saeed, person.layla, person.daniel]
+zones: [zone.work, zone.school]   # places to draw; home is always there
+name: Family                      # the title on top
+rings: true                       # distance rings around home
 ```
 
 On a floor plan or a picture, everyone moves from place to place:
