@@ -31,17 +31,23 @@ Video: [the full demo and tutorial](../video/roost-sky-tutorial.mp4).
 1. Add **Roost Sky** to a dashboard. In Home Assistant's own editor, use a **Panel (single card)** view so it fills the page. In Roost Builder, add it and let it **grow into the empty space**.
 2. That is all. Every area of your home that has lights or devices becomes a room.
 
+In Roost Builder there is also a ready-made screen: press **New dashboard** and start from **Sky**.
+
 ## Make it yours
 
 Open the card's settings:
 
-1. **Rooms**: leave empty for every area, or list your own. Each room can have a name, an area, its own devices, and a link to your own picture of the room.
-2. **People**: pick each person and the helper that says which room they are in (a room-presence sensor, or a drop-down helper whose value is the room's name).
-3. **Favourites**: pick what sits in the lens, or leave it empty and it learns.
-4. **Doors and locks that raise an alert**: leave empty for every lock and door.
-5. **Good night** and **Good morning**: pick a scene or a script for each.
-6. Turn **the moon**, **clouds**, **eclipses**, **the lens** and the **full screen button** on or off.
-7. **Show the sky as**: preview dawn, midday, dusk, night or an eclipse. Leave it on **It is now** for daily use.
+1. **The big words on top**: how many rooms are awake, the time and the date, a greeting with your name, or your own words. The **second line** can be your own words too.
+2. **Chips under the words**: pick which show (Good night, the time, the date, the moon's phase, floors, full screen).
+3. **More chips**: add anything from your home as a chip that shows its value, such as the temperature outside or the washing machine. Tap one for its sheet.
+4. **Behind an open room**: a picture of the room, the sky seen through glass, or plain and dark.
+5. **Rooms**: leave empty for every area, or list your own. Each room can have a name, an area, its own devices, and a link to your own picture. With no link, the picture you gave the area in Home Assistant is used, then a ready one.
+6. **People**: pick each person and the helper that says which room they are in (a room-presence sensor, or a drop-down helper whose value is the room's name).
+7. **Favourites**: pick what sits in the lens, or leave it empty and it learns.
+8. **Things that raise an alert**: doors, locks, windows, motion, smoke, a leak, the garage, anything. Each drops in on top with what happened and a button (Lock, Close or See). Leave empty for every lock, door and smoke or leak sensor.
+9. **Good night** and **Good morning**: pick a scene or a script for each.
+10. Turn **the moon**, **clouds**, **eclipses**, **the lens** and the **full screen button** on or off.
+11. **Show the sky as**: preview dawn, midday, dusk, night or an eclipse. Leave it on **It is now** for daily use.
 
 ## Good to know
 

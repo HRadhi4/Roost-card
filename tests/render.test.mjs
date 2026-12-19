@@ -924,11 +924,20 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   ok("pictures in the lens keep their shape", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".tl .pic{position:relative;inset:auto;flex:none;height:calc(100% - 8px);aspect-ratio:1}")));
   ok("flying into a room is smooth, with no bounce", /cubic-bezier\(\.2,\.9,\.2,1\)/.test(String(Sky.prototype.fly)));
   ok("one thing is not called things", !/^1 things/.test(r.querySelector(".sub").textContent));
+  // the header can be changed, more chips can be added, and anything can raise an alert the way a door does
+  el.setConfig({ header: "text", title: "Our home", show: ["date"], chips: [{ entity: "light.kitchen", name: "Kitchen" }], rooms_look: "sky", rooms: [{ name: "Kitchen", devices: ["light.kitchen"] }] }); el.hass = hass(true);
+  await new Promise((q) => setTimeout(q, 30));
+  const r2 = el.shadowRoot;
+  ok("your own words go on top", r2.querySelector(".top h1").textContent === "Our home");
+  ok("a chip that is not chosen is hidden", r2.querySelector(".scene").style.display === "none" && r2.querySelector(".date").style.display !== "none");
+  ok("more chips show things from the home", r2.querySelectorAll(".xc .chip").length === 1 && /Kitchen/.test(r2.querySelector(".xc .chip").textContent));
+  ok("an open room can show the sky through glass", el.constructor.defaults.rooms_look === "photo" && (el.openRoom(0), r2.querySelector(".room").classList.contains("sky")));
+  ok("smoke raises an alert like a door does", el.alertBad({ entity_id: "binary_sensor.x", state: "on", attributes: { device_class: "smoke" } }) && el.alertSay({ entity_id: "binary_sensor.x", state: "on", attributes: { device_class: "smoke" } }).what === "smells smoke" && !el.alertBad({ entity_id: "lock.x", state: "locked", attributes: {} }));
   el.remove();
   const ar = document.createElement("roost-sky"); ar.setConfig({ language: "ar", rooms: [{ name: "Kitchen", devices: ["light.kitchen"] }] }); document.body.appendChild(ar); ar.hass = hass(true);
   await new Promise((q) => setTimeout(q, 30));
   ok("Arabic mirrors the screen", ar.shadowRoot.querySelector(".sk").dir === "rtl" || RoostLang.pick(hass(true), { language: "ar" }) !== "ar");
   ar.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 155} checks passed`);
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 160} checks passed`);
 process.exit(fails ? 1 : 0);
