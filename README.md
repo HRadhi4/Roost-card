@@ -59,7 +59,7 @@ Every card takes **4** backgrounds (solid, window glass, frosted glass, clear), 
 
 ![Roost phone dashboard: home, rooms and a room page](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/home.png)
 
-**A wall tablet**: full screen with no top bar or sidebar, the bottom bar becomes a side rail, and cards fit narrow columns. [Full screen](docs/tutorials/09-full-screen.md)
+**A wall tablet**: full screen with no top bar or sidebar, a wide task bar along the bottom with a name beside every button, and cards that fit the screen. [Full screen](docs/tutorials/09-full-screen.md)
 
 **Your home under a real sky**: [Roost Sky](docs/tutorials/30-sky.md) puts the whole home under a sky that follows your clock, with the sun, the moon in its real phase, stars, clouds and eclipses. Each room is a star with the names of the people in it; tap one and you fly into the room, where real pictures of its devices float up when on and rest below when off. For a tablet, a wall panel or a phone, with or without Roost Builder.
 
@@ -71,7 +71,7 @@ Every card takes **4** backgrounds (solid, window glass, frosted glass, clear), 
 
 **Cards that match each other**: one size standard for spacing, icon badges and buttons, and four shapes (wide, tall, square, round) for any card. [Sizes and shapes](docs/tutorials/29-sizes-and-shapes.md)
 
-![Roost tablet dashboard](https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/tablet.png)
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/light-glass.jpg" alt="A light glass wall tablet dashboard with a task bar along the bottom">
 
 **A glass dashboard over your own picture**
 
