@@ -17,9 +17,9 @@ App-like Home Assistant dashboards for your phone and wall tablet, made from you
 <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=HRadhi4&repository=Roost-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Roost Cards in HACS"></a>
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/one-home-eight-screens.gif" width="100%" alt="The same home shown as eight different dashboards made of Roost Cards: light glass, aurora glass, warm sand, Orbit, River, Deck, Sky and a car-style kiosk"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/one-home-many-screens.gif" width="100%" alt="The same home shown as seven different dashboards made of Roost Cards: light glass, aurora glass, warm sand, Orbit, River, Deck and Sky"></p>
 
-<p align="center"><i>One home, the same cards, eight different dashboards. Every frame is a real Home Assistant.</i></p>
+<p align="center"><i>One home, the same cards, seven different dashboards. Every frame is a real Home Assistant.</i></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/tour.webp" width="300" alt="A tour of every Roost card on a phone"></p>
 
@@ -47,11 +47,11 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/839N98
 
 ## What you can build
 
-**Anything.** The same cards make a calm light dashboard, a glowing glass one, or a whole screen that works like nothing else. These eight are real dashboards on one test home:
+**Anything.** The same cards make a calm light dashboard, a glowing glass one, or a whole screen that works like nothing else. These seven are real dashboards on one test home:
 
 | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/light-glass.jpg" alt="Light glass: a real dashboard made of Roost Cards"><br><b>Light glass</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/aurora-glass.jpg" alt="Aurora glass: a real dashboard made of Roost Cards"><br><b>Aurora glass</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/warm-sand.jpg" alt="Warm sand: a real dashboard made of Roost Cards"><br><b>Warm sand</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/orbit.jpg" alt="Orbit: a real dashboard made of Roost Cards"><br><b>Orbit</b> |
 | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/river.jpg" alt="River: a real dashboard made of Roost Cards"><br><b>River</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/deck.jpg" alt="Deck: a real dashboard made of Roost Cards"><br><b>Deck</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/sky.jpg" alt="Sky: a real dashboard made of Roost Cards"><br><b>Sky</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/car-style-kiosk.jpg" alt="Car-style kiosk: a real dashboard made of Roost Cards"><br><b>Car-style kiosk</b> |
+| <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/river.jpg" alt="River: a real dashboard made of Roost Cards"><br><b>River</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/deck.jpg" alt="Deck: a real dashboard made of Roost Cards"><br><b>Deck</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/sky.jpg" alt="Sky: a real dashboard made of Roost Cards"><br><b>Sky</b> |
 
 Every card takes **4** backgrounds (solid, window glass, frosted glass, clear), **5** glass styles, **4** shapes, its own colour and light or dark. Multiply that by 88 cards and your own wallpaper, and no two homes need to look alike. To place cards freely on a wall screen by dragging, add [Roost Builder](https://github.com/HRadhi4/Roost-Builder).
 
