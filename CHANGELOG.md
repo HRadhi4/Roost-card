@@ -2,6 +2,10 @@
 
 Every version of Roost Cards, newest first.
 
+## Not released yet
+
+- **Roost Sky:** the lines between rooms now meet the stars themselves. Before, each line ended at the room's name, because the name sat on the spot and the star floated above it.
+
 ## 1.44.0
 
 - **One map card instead of two.** Roost Family Map is now a look inside **Roost Map**: under **What is behind everyone** choose a real map, a simple drawing around home, a floor plan or a picture of your own. A Roost Family Map already on a dashboard keeps working. New: a list of people with where each one is, under any look (home, the room or place, or how far away, in kilometres or miles); distance rings and place names you can turn off; and a full guide (tutorial 31).
