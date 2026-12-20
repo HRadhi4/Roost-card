@@ -1,13 +1,16 @@
-import re, json
-core=open('out/roost-icons-core.js').read()
-d=json.load(open('/tmp/icv/roost-icons.json'))
-mp=re.search(r'const ROOST_ICON_MAP = (\{.*?\});\n', core).group(1)
-p='/home/claude/athom_for_dummies/custom_components/athom_hub/panel/roost-icons.js'; s=open(p).read()
-thin=json.dumps({k:[v["t"],"","",v["k"]] for k,v in d.items()},separators=(",",":"))
-s=re.sub(r'const ROOST_ICONS = \{.*?\};\n', lambda m: 'const ROOST_ICONS = '+thin+';\n', s, count=1, flags=re.S)
-s=re.sub(r'const ROOST_ICON_MAP = \{.*?\};\n', lambda m: 'const ROOST_ICON_MAP = '+mp+';\n', s, count=1, flags=re.S)
-open(p,'w').write(s)
-p='/home/claude/roost-card/dist/roost-cards.js'; s=open(p).read()
-a=s.index("// ------------------------------------------------------------------ Roost icons"); b=s.index("const CARDS = [")
-s=s[:a]+"// ------------------------------------------------------------------ Roost icons\n"+core+"\n"+s[b:]
-open(p,'w').write(s); print("embedded")
+"""Put the freshly built icon pack (out/roost-icons-core.js) into dist/roost-cards.js.
+
+Only the icon block is replaced: from "// Roost icons: drawn for Roost." to the line that
+defines roostIcon. Everything around it (cards added later included) stays as it is.
+"""
+import os
+
+here = os.path.dirname(os.path.abspath(__file__))
+core = open(os.path.join(here, "out", "roost-icons-core.js")).read()
+p = os.path.join(here, "..", "..", "dist", "roost-cards.js")
+s = open(p).read()
+assert s.count("const ROOST_ICONS =") == 1, "expected one icon block"
+a = s.index("// Roost icons: drawn for Roost.")
+b = s.index("\n", s.index("const roostIcon = (icon) =>", a)) + 1
+open(p, "w").write(s[:a] + core + s[b:])
+print("embedded")

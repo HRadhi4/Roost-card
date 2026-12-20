@@ -30,9 +30,10 @@ MAP = {
 }
 MAP.update(json.load(open(__file__.replace('gen_js.py', 'map5.json'))))  # the fifth set: task bar icons
 MAP.update(json.load(open(__file__.replace('gen_js.py', 'map6.json'))))  # the sixth set: files and folders
+MAP.update(json.load(open(__file__.replace('gen_js.py', 'map7.json'))))  # the seventh set: places and tools
 missing=[v for v in MAP.values() if v not in d]
 assert not missing, missing
-VER=6
+VER=7
 data=json.dumps({k:[v["t"],v["p"],v["s"],v["k"]] for k,v in d.items()},separators=(",",":"))
 mp=json.dumps(MAP,separators=(",",":"))
 core = f'''// Roost icons: drawn for Roost. "roost:" thin lines; "roost-duo:" bolder line with a soft filled part.
