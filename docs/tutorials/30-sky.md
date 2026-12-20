@@ -40,6 +40,7 @@ Open the card's settings:
 1. **The big words on top**: how many rooms are awake, the time and the date, a greeting with your name, or your own words. The **second line** can be your own words too.
 2. **Chips under the words**: pick which show (Good night, the time, the date, the moon's phase, floors, full screen).
 3. **More chips**: add anything from your home as a chip that shows its value, such as the temperature outside or the washing machine. Tap one for its sheet.
+- **Favourites at the bottom**: square by default, or round, or wide buttons that share the whole row; small, medium or large. They get smaller by themselves when many share a phone's row.
 - **The sky and an open room**: by itself the card shows them side by side on a wide screen, and as one page on a tall screen (a phone, or a tablet held upright), where tapping a room flies you into it. You can also choose **Always one page** or **Always side by side**.
 4. **Behind an open room**: a picture of the room, the sky seen through glass, or plain and dark.
 5. **Rooms**: leave empty for every area, or list your own. Each room can have a name, an area, its own devices, and a link to your own picture. With no link, the picture you gave the area in Home Assistant is used, then a ready one.
