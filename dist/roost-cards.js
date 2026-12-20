@@ -187,9 +187,14 @@ function coverWord(state, pos) {
 // Curtains set to "reverse" in any Roost card. Every command to them (from any card or the details sheet)
 // is turned around in one place, so Open always opens and Close always closes.
 const RoostReversed = (window.RoostReversed ||= new Set());
-function fixCover(domain, service, data) {
+// Some curtain motors take only a position (0 to 100) and ignore a plain Open or Close: those get 100 or 0 instead.
+function fixCover(domain, service, data, hass) {
   if (domain !== "cover" || !data) return [service, data];
   const ids = [].concat(data.entity_id || []);
+  if (hass && ids.length === 1 && (service === "open_cover" || service === "close_cover")) {
+    const f = Number(hass.states?.[ids[0]]?.attributes?.supported_features) || 0, need = service === "open_cover" ? 1 : 2;
+    if (!(f & need) && f & 4) return fixCover(domain, "set_cover_position", { ...data, position: service === "open_cover" ? 100 : 0 });
+  }
   if (!ids.length || !ids.every((id) => RoostReversed.has(id))) return [service, data];
   if (service === "open_cover") return ["close_cover", data];
   if (service === "close_cover") return ["open_cover", data];
@@ -1913,7 +1918,7 @@ class RoostBase extends HTMLElement {
 
   async call(domain, service, data) {
     try {
-      [service, data] = fixCover(domain, service, data);
+      [service, data] = fixCover(domain, service, data, this._hass);
       await this._hass.callService(domain, service, data);
       return true;
     } catch (e) {
@@ -4888,7 +4893,7 @@ class RoostNav extends RoostBase {
   tbAction(st) {
     const d = st.entity_id.split(".")[0], h = this._hass, id = st.entity_id;
     if (d === "lock" && st.state === "unlocked") return { label: "Lock", run: () => h.callService("lock", "lock", { entity_id: id }) };
-    if (d === "cover" && st.state === "open") return { label: "Close", run: () => h.callService("cover", "close_cover", { entity_id: id }) };
+    if (d === "cover" && st.state === "open") return { label: "Close", run: () => h.callService("cover", ...fixCover("cover", "close_cover", { entity_id: id }, h)) };
     if (["light", "switch", "fan", "input_boolean"].includes(d) && st.state === "on") return { label: "Turn off", run: () => h.callService("homeassistant", "turn_off", { entity_id: id }) };
     return null;
   }
@@ -16364,7 +16369,7 @@ const RoostSheet = {
     let still = false; try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* old browser */ }
     try { return still ? Promise.resolve() : node.animate(frames, { duration: ms, easing: "cubic-bezier(.2,.8,.2,1)", fill }).finished.catch(() => {}); } catch (e) { return Promise.resolve(); }
   },
-  call(domain, service, data) { try { navigator.vibrate?.(12); } catch (e) { /* no vibration */ } [service, data] = fixCover(domain, service, data); return this.hass()?.callService(domain, service, data); },
+  call(domain, service, data) { try { navigator.vibrate?.(12); } catch (e) { /* no vibration */ } [service, data] = fixCover(domain, service, data, this.hass()); return this.hass()?.callService(domain, service, data); },
   look(dom, s) {
     const on = s && !UNAVAILABLE.includes(s.state) && !OFF_STATES.includes(s.state);
     const g = { light: COLORS.amber, switch: COLORS.green, input_boolean: COLORS.green, fan: COLORS.teal, climate: COLORS.blue, water_heater: COLORS.coral, cover: COLORS.coral,
@@ -21520,7 +21525,7 @@ const SkyHome = {
   ORDER: ["light", "climate", "cover", "media_player", "fan", "lock", "vacuum", "switch", "input_boolean"],
   kind(s) { const dom = s.entity_id.split(".")[0], dc = s.attributes.device_class; return dom === "light" ? "light" : dom === "climate" ? "ac" : dom === "fan" ? "fan" : dom === "lock" ? "lock" : dom === "cover" ? "curtain" : dom === "vacuum" ? "vac" : dom === "media_player" ? (dc === "tv" || /tv|television/i.test(s.entity_id) ? "tv" : "spk") : "plug"; },
   gone(s) { return !s || s.state === "unavailable" || s.state === "unknown"; },
-  on(s) { if (this.gone(s)) return false; const dom = s.entity_id.split(".")[0], st = s.state; return dom === "climate" ? st !== "off" : dom === "cover" ? st === "open" || st === "opening" : dom === "lock" ? st === "locked" : dom === "vacuum" ? st === "cleaning" || st === "returning" : dom === "media_player" ? ["playing", "on", "buffering", "paused"].includes(st) : st === "on"; },
+  on(s) { if (this.gone(s)) return false; const dom = s.entity_id.split(".")[0], st = s.state; return dom === "climate" ? st !== "off" : dom === "cover" ? st === "opening" || st === "closing" || (Number.isFinite(Number(s.attributes.current_position)) ? Number(s.attributes.current_position) > 0 : st === "open") : dom === "lock" ? st === "locked" : dom === "vacuum" ? st === "cleaning" || st === "returning" : dom === "media_player" ? ["playing", "on", "buffering", "paused"].includes(st) : st === "on"; },
   live(s) { return this.on(s) && !s.entity_id.startsWith("lock."); },
   level(s) { const a = s.attributes, dom = s.entity_id.split(".")[0]; return dom === "light" ? Math.round((fin(a.brightness, 255) / 255) * 100) : dom === "cover" ? Math.round(fin(a.current_position, 100)) : dom === "fan" ? Math.round(fin(a.percentage, 50)) : dom === "media_player" ? Math.round(fin(a.volume_level, 0.4) * 100) : dom === "climate" ? fin(a.temperature, fin(a.current_temperature, 0)) : 0; },
   photo(name) { const n = String(name).toLowerCase(); return /bed|kid|nurser|guest|sleep/.test(n) ? "bedroom" : /kitchen|dining|study|office|cafe/.test(n) ? "cafe" : /entr|garden|yard|porch|garage|outdoor|balcon|terrace|hall/.test(n) ? "garden" : "living"; },
@@ -21622,10 +21627,14 @@ class RoostSky extends RoostBase {
   nameOf(s) { return this.tr(String(s.attributes.friendly_name || s.entity_id.split(".")[1].replace(/_/g, " "))); }
   tr(t) { try { return RoostLang.pick(this._hass, this._config) === "ar" ? RoostLang.line(String(t)) : String(t); } catch (e) { return String(t); } }
   // a tap: a door is never unlocked by one tap (it opens its sheet); everything else switches
-  flip(id, to) { const s = this._hass.states[id]; if (!s || SkyHome.gone(s)) return RoostSheet.open(id); const dom = id.split(".")[0], on = SkyHome.on(s), want = to == null ? !on : !!to; if (want === on) return null; this.vibrate(); this.learn(id);
+  // a curtain: a tap while it moves turns it round
+  moveCover(s, open) { return this.call("cover", open ? "open_cover" : "close_cover", { entity_id: s.entity_id }); } // a motor that takes only a position gets 0 or 100 (fixCover, for every card)
+  flip(id, to) { const s = this._hass.states[id]; if (!s || SkyHome.gone(s)) return RoostSheet.open(id); const dom = id.split(".")[0], on = SkyHome.on(s), want = to == null ? !on : !!to;
+    // a curtain on the move: a tap turns it round (closing goes back to open), "Rest all" and Good night close it
+    if (dom === "cover" && (s.state === "opening" || s.state === "closing")) { this.vibrate(); this.learn(id); return this.moveCover(s, to == null ? s.state === "closing" : !!to); } if (want === on) return null; this.vibrate(); this.learn(id);
     if (dom === "lock") return want ? this.call("lock", "lock", { entity_id: id }) : RoostSheet.open(id);
     if (dom === "vacuum") return this.call("vacuum", want ? "start" : "return_to_base", { entity_id: id });
-    if (dom === "cover") return this.call("cover", want ? "open_cover" : "close_cover", { entity_id: id });
+    if (dom === "cover") return this.moveCover(s, want);
     return this.call("homeassistant", want ? "turn_on" : "turn_off", { entity_id: id }); }
   // the lens learns: what is used at this time of day moves to the front (kept on this device only)
   learn(id) { try { const k = "roost-sky-use", all = JSON.parse(localStorage.getItem(k) || "{}"), ph = this._eng?.phase() || "Day"; all[ph] = all[ph] || {}; all[ph][id] = (all[ph][id] || 0) + 1; localStorage.setItem(k, JSON.stringify(all)); } catch (e) { /* no storage: the lens keeps its order */ } }

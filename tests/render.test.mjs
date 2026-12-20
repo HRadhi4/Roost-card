@@ -923,6 +923,15 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   const locked = states["lock.t_car"].state === "locked", n1 = calls.length; el.flip("lock.t_car", !locked ? true : false); await new Promise((q) => setTimeout(q, 10));
   ok("a door is never unlocked by one tap", !calls.slice(n1).some((c) => c[1] === "unlock"));
   ok("the lens shows favourites", r.querySelectorAll(".tl").length >= 2);
+  // curtains: a moving one turns round on a tap, an open one closes, a motor that only takes a position gets 0
+  const cvSet = (st, pos, f) => { states["cover.t_cv"] = { entity_id: "cover.t_cv", state: st, attributes: { friendly_name: "Curtain", current_position: pos, supported_features: f } }; };
+  const lastCall = () => calls[calls.length - 1] || [];
+  cvSet("open", 70, 15); el.flip("cover.t_cv"); ok("an open curtain closes on a tap", lastCall()[1] === "close_cover");
+  cvSet("closing", 40, 15); ok("a closing curtain still counts as open", P.SkyHome.on(states["cover.t_cv"])); el.flip("cover.t_cv"); ok("a tap on a closing curtain opens it again", lastCall()[1] === "open_cover");
+  cvSet("opening", 40, 15); el.flip("cover.t_cv", false); ok("Rest all closes a curtain that is opening", lastCall()[1] === "close_cover");
+  cvSet("open", 60, 4); el.flip("cover.t_cv"); ok("a motor that only takes a position is sent 0", lastCall()[1] === "set_cover_position" && lastCall()[2]?.position === 0);
+  cvSet("closed", 0, 4); el.flip("cover.t_cv"); ok("and 100 to open", lastCall()[1] === "set_cover_position" && lastCall()[2]?.position === 100);
+  cvSet("open", 0, 15); ok("a curtain at 0 is closed, whatever its word says", !P.SkyHome.on(states["cover.t_cv"]));
   ok("the sky survives without a canvas", !!r.querySelector("canvas"));
   ok("a mouse drags the device, not its picture", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".pic{position:absolute;inset:6px;pointer-events:none}")));
   ok("pictures in the lens keep their shape", [...r.querySelectorAll("style")].some((s) => s.textContent.includes(".tl .pic{position:relative;inset:auto;flex:none;height:calc(100% - 8px);aspect-ratio:1}")));

@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Curtains close properly.** In Roost Sky a curtain now counts as open until it is really closed, so it stays under "On now" while it closes; a tap while it moves turns it round; "Rest all" and Good night close it all the way. In every Roost card, a curtain motor that only takes a position (0 to 100) and ignores a plain Open or Close is now sent 100 or 0, so Open and Close work on it too.
 - **Roost Sky in Arabic:** a room opened on a phone now shows its name and its devices in Arabic, as the tablet already did; "Kids room", "Standing fan", "Ceiling fan" and a few more have their Arabic.
 - **Roost Sky: a stars button back to the sky**, in place of the arrow, and the new **stars** icon in the icon pack. **Favourites you can shape**: square (the new default), round, or wide as before, in three sizes; they grow in place under your finger, and on a phone "Rest all" stays on one line.
 - **Roost Sky: one page or side by side, your choice.** A tall screen (a phone, a tablet held upright, a tall screen in Roost Builder) is now always one page that flies into a room; before, a tall but large screen was split in two. A new setting, **The sky and an open room**, lets you choose: by itself, always one page, or always side by side.
