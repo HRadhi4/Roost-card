@@ -1,0 +1,20 @@
+{
+"folder": "folder",
+"folder-outline": "folder",
+"folder-open-outline": "folder",
+"folder-plus-outline": "folder-add",
+"file-outline": "file",
+"file-document-outline": "file",
+"folder-zip-outline": "file-zip",
+"zip-box-outline": "file-zip",
+"file-pdf-box": "file-pdf",
+"file-code-outline": "file-code",
+"file-cad": "file-drawing",
+"file-video-outline": "file-video",
+"file-music-outline": "file-sound",
+"crop": "crop",
+"share-variant-outline": "share",
+"checkbox-marked-outline": "select-box",
+"camera-outline": "camera-photo",
+"compare-horizontal": "compare"
+}

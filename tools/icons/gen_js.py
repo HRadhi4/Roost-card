@@ -29,9 +29,10 @@ MAP = {
  "open-in-app":"expand","view-column-outline":"grid","view-agenda-outline":"grid","view-split-vertical":"split","crop-portrait":"phone","pencil-outline":"pencil","phone-rotate-portrait":"rotate","crop-portrait":"phone","crop-landscape":"tablet","download-outline":"download","numeric":"text","chip-outline":"chip",
 }
 MAP.update(json.load(open(__file__.replace('gen_js.py', 'map5.json'))))  # the fifth set: task bar icons
+MAP.update(json.load(open(__file__.replace('gen_js.py', 'map6.json'))))  # the sixth set: files and folders
 missing=[v for v in MAP.values() if v not in d]
 assert not missing, missing
-VER=5
+VER=6
 data=json.dumps({k:[v["t"],v["p"],v["s"],v["k"]] for k,v in d.items()},separators=(",",":"))
 mp=json.dumps(MAP,separators=(",",":"))
 core = f'''// Roost icons: drawn for Roost. "roost:" thin lines; "roost-duo:" bolder line with a soft filled part.
