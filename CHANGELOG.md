@@ -4,6 +4,7 @@ Every version of Roost Cards, newest first.
 
 ## Not released yet
 
+- **Roost Sky in Arabic:** a room opened on a phone now shows its name and its devices in Arabic, as the tablet already did; "Kids room", "Standing fan", "Ceiling fan" and a few more have their Arabic.
 - **Roost Sky: a stars button back to the sky**, in place of the arrow, and the new **stars** icon in the icon pack. **Favourites you can shape**: square (the new default), round, or wide as before, in three sizes; they grow in place under your finger, and on a phone "Rest all" stays on one line.
 - **Roost Sky: one page or side by side, your choice.** A tall screen (a phone, a tablet held upright, a tall screen in Roost Builder) is now always one page that flies into a room; before, a tall but large screen was split in two. A new setting, **The sky and an open room**, lets you choose: by itself, always one page, or always side by side.
 - **Roost Sky:** the lines between rooms now meet the stars themselves. Before, each line ended at the room's name, because the name sat on the spot and the star floated above it.
