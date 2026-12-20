@@ -350,7 +350,7 @@ Every setting of every card, with YAML to copy: **[docs/cards.md](docs/cards.md)
 
 ## Roost icons
 
-Roost Cards comes with its own icon pack, drawn for Roost: 482 icons for the home and for building dashboards: every room and piece of furniture, light fittings, kitchen and bathroom things, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, the garden, transport, family, health, cleaning, travel and places, stairs, files and folders, and the everyday controls (play, volume, undo, search and so on). The same icons are used in Roost Builder and Athom Hub. It comes in two sets:
+Roost Cards comes with its own icon pack, drawn for Roost: 480 icons for the home and for building dashboards: every room and piece of furniture, light fittings, kitchen and bathroom things, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, the garden, transport, family, health, cleaning, travel and places, stairs, files and folders, and the everyday controls (play, volume, undo, search and so on). The same icons are used in Roost Builder and Athom Hub. It comes in two sets:
 
 - **roost:** thin lines, light and calm on a tile, for example `roost:fridge`, `roost:ac` or `roost:majlis`.
 - **roost-duo:** the same drawings in a bolder line with a soft filled part, for example `roost-duo:fridge`.
