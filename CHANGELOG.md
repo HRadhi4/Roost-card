@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Coming next
+## 1.45.0
 
 - **New card: Roost Files** (tutorial 32). A folder, the newest camera pictures or a photo slideshow from Roost File Manager. Tap a folder to go in, a picture to see it big. Each person sees only what the App lets them open.
 - **Roost Photos** can show a folder or an album from Roost File Manager.
