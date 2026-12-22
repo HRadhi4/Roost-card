@@ -263,6 +263,10 @@ const cases = [
   ["roost-title", { title: "Devices", underline: true }],
   ["roost-network", { sample: true, look: "simple" }],
   ["roost-ha-backup", { sample: true }],
+  ["roost-files", { sample: true }],
+  ["roost-files", { sample: true, look: "pictures", columns: 4, max: 5 }],
+  ["roost-files", { folder: "media/Trip", name: "Trip" }],
+  ["roost-photos", { source: "files", files_folder: "media/Trip" }],
   ["roost-photos", { sample: true }],
   ["roost-photos", { source: "folder", photo: { media_content_id: "media-source://media_source/local/photos/a.jpg", media_content_type: "image/jpeg" }, subfolders: true, order: "shuffle" }],
   ["roost-photos", { source: "devices", entities: ["camera.front_door", "image.nothing"], fit: "contain", grid_options: { rows: 5 } }],
@@ -414,6 +418,24 @@ if (!/Milk/.test(td.shadowRoot.innerHTML) || !/1 to do/.test(td.shadowRoot.inner
 const en = document.createElement("roost-energy"); en.setConfig({ energy: "sensor.energy_today", devices: ["sensor.plug_a", "sensor.plug_b"] }); document.body.appendChild(en); en.hass = hass(true);
 await new Promise((r) => setTimeout(r, 30));
 if (!/12.4 kWh/.test(en.shadowRoot.innerHTML) || !/24% vs this time yesterday/.test(en.shadowRoot.innerHTML) || !/1.6 kW/.test(en.shadowRoot.innerHTML)) { fails++; console.error("FAIL energy", en.shadowRoot.querySelector(".top")?.textContent); }
+// Files: the folder's own list, words for one and many, a folder opens in place, a missing App is said plainly, names are made safe.
+{
+  const mk = async (cfg, ws) => { const el = document.createElement("roost-files"); el.setConfig(cfg); document.body.appendChild(el); el.hass = { ...hass(true), callWS: ws }; await new Promise((r) => setTimeout(r, 20)); return el; };
+  const asked = [], file = (name, extra = {}) => ({ path: `media/${name}`, name, dir: false, kind: "image", size: 2000, modified: Math.floor(Date.now() / 1000) - 60, url: `/api/x?p=${name}`, thumb: `/api/t?p=${name}`, ...extra });
+  const el = await mk({ folder: "media" }, async (m) => { asked.push(m); return m.path === "media" ? { name: "Media", total: 2, items: [file("Trip", { dir: true, kind: "folder", url: undefined, thumb: undefined }), file('<img src=x onerror="alert(1)">.jpg')] } : { name: "Trip", total: 1, items: [file("one.jpg")] }; });
+  const text = () => el.shadowRoot.querySelector(".card").textContent;
+  if (!/2 items/.test(text()) || el.shadowRoot.querySelector('img[src="x"]')) { fails++; console.error("FAIL files list", text()); }
+  el.shadowRoot.querySelector('[data-i="0"]').dispatchEvent(new window.Event("click")); await new Promise((r) => setTimeout(r, 20));
+  if (asked.at(-1).path !== "media/Trip" || !/1 item(?!s)/.test(text()) || !el.shadowRoot.querySelector("[data-up]")) { fails++; console.error("FAIL files folder", text()); }
+  el.shadowRoot.querySelector("[data-up]").dispatchEvent(new window.Event("click")); await new Promise((r) => setTimeout(r, 20));
+  if (!/2 items/.test(text())) { fails++; console.error("FAIL files back", text()); }
+  const no = await mk({ folder: "media" }, async () => { throw { code: "unknown_command" }; });
+  if (!/Install Roost File Manager/.test(no.shadowRoot.innerHTML)) { fails++; console.error("FAIL files without the App"); }
+  const ph = document.createElement("roost-photos"); ph.setConfig({ source: "files", files_from: "album", files_album: "a1" }); document.body.appendChild(ph); let q; ph.hass = { ...hass(true), callWS: async (m) => { q = m; return { items: [file("a.jpg"), file("v.mp4", { kind: "video" })] }; } }; await new Promise((r) => setTimeout(r, 20));
+  if (q?.album !== "a1" || ph.list().length !== 1) { fails++; console.error("FAIL photos from an album", q); }
+  const sl = await mk({ sample: true, look: "slides" }, async () => ({})); if (!sl.shadowRoot.querySelector("roost-photos")?.shadowRoot.querySelector(".ph img")) { fails++; console.error("FAIL files slideshow"); }
+  for (const x of [el, no, ph, sl]) x.remove();
+}
 // Doors say Closed, not Off.
 const dt = document.createElement("roost-tile"); dt.setConfig({ entity: "binary_sensor.front_door" }); document.body.appendChild(dt); dt.hass = hass(true);
 if (!/Closed/.test(dt.shadowRoot.innerHTML)) { fails++; console.error("FAIL door tile word"); }

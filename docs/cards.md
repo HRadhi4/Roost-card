@@ -1224,12 +1224,13 @@ For the battery that keeps the home running in a power cut, see **Roost Power ba
 A picture frame. Each photo drifts slowly, melts into the next, and thin bars on top show when it will change. Tap the right side or swipe for the next one, the left side to go back, and hold to pause. The photos come from a folder in My media, from image and camera devices, or from web addresses. [Tutorial](tutorials/20-backup-and-photos.md#roost-photos-a-picture-frame)
 ```yaml
 type: custom:roost-photos
-source: folder           # sample, folder, devices or addresses
+source: folder           # sample, folder, files (Roost File Manager), devices or addresses
 photo:                   # picked in the editor: every photo in this photo's folder is shown
   media_content_id: media-source://media_source/local/Family/beach.jpg
   media_content_type: image/jpeg
 # folder: Family         # or name the folder in My media yourself
 subfolders: false        # also the photos in the folders inside it
+# files_folder: media/Photos   # with source: files (or files_from: album and files_album)
 # entities: [image.holiday, camera.front_door]      # with source: devices
 # images: |              # with source: addresses; one per line, then | and a caption if you want one
 #   /local/photos/beach.jpg | Summer at the beach
@@ -1240,6 +1241,24 @@ height: 280              # outside a Sections view; in Sections it fills the siz
 drift: true              # photos drift slowly while they show
 show_bars: true          # more than 12 photos show a count instead
 show_caption: true
+```
+
+### Roost Files
+<img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/files.webp" width="320" alt="Roost Files card in action">
+
+A folder, the newest pictures (camera snapshots) or a photo slideshow, from [Roost File Manager](https://github.com/HRadhi4/Roost-File-Manager) and its integration. Tap a folder to go into it, a picture, video or song to open it over the whole screen, and any other file to download it. The App decides what each person sees: someone without access to a folder gets a short note instead of the files, and protected or hidden files never show. [Tutorial](tutorials/32-files.md)
+```yaml
+type: custom:roost-files
+look: list               # list, pictures (the newest ones) or slides (a slideshow)
+folder: media/Photos     # picked from a list in the editor
+from: folder             # pictures and slides: a folder or an album
+# album: RsewnrPH        # picked in the editor
+max: 6                   # how many files or pictures
+columns: 3               # pictures side by side
+open_folders: true       # folders can be opened in the card
+show_time: true
+seconds: 8               # slideshow: how long each photo stays
+height: 280              # slideshow, outside a Sections view
 ```
 
 ### Roost Announce

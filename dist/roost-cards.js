@@ -2295,6 +2295,7 @@ class RoostEditor extends HTMLElement {
   draw() {
     const cls = this.cardClass;
     if (!cls || !this._hass || !this._config) return;
+    Promise.resolve(cls.prepareEditor?.(this._hass, this._config)).then((fresh) => { if (fresh === true && this.isConnected) this.draw(); }).catch(() => {});
     const form = cls.getConfigForm();
     const label = form.computeLabel;
     const noSurface = ["roost-page", "roost-fullscreen", "roost-title", "roost-theme"].includes(cls.tag);
@@ -15931,7 +15932,7 @@ const AR_WORDS = {"is on": "يعمل","went off": "انطلق","noticed somethin
   "Doors are closed and the alarm is off.": "الأبواب مغلقة والإنذار مطفأ.", "Doors are closed and the alarm is on (away).": "الأبواب مغلقة والإنذار يعمل (خارج المنزل).", "Doors are closed and the alarm is on (home).": "الأبواب مغلقة والإنذار يعمل (في المنزل).",
   "All doors closed": "كل الأبواب مغلقة", "Doors closed": "الأبواب مغلقة", "Door closed": "الباب مغلق", "Door open": "الباب مفتوح", "Location off": "الموقع مطفأ", "Work": "العمل", "School": "المدرسة",
   "Feed now": "أطعمه الآن", "Back to dock": "العودة للقاعدة", "Find it": "ابحث عنه", "Start cleaning": "ابدأ التنظيف", "Docked": "في القاعدة", "Cleaning": "ينظّف", "Returning": "يعود",
-  "No reading": "لا توجد قراءة", "Not working right now": "لا يعمل حالياً", "Loading": "جارٍ التحميل", "Nothing planned": "لا شيء مخطط", "The shopping list is empty": "قائمة التسوق فارغة",
+  "No reading": "لا توجد قراءة", "Not working right now": "لا يعمل حالياً", "Loading": "جارٍ التحميل", "Folder": "مجلد", "Files": "الملفات", "This folder is empty": "هذا المجلد فارغ", "No pictures here yet": "لا توجد صور هنا بعد", "The files could not be read. Trying again soon": "تعذرت قراءة الملفات. ستتم المحاولة مرة أخرى قريباً", "Install Roost File Manager and its integration first": "ثبّت Roost File Manager وتكامله أولاً", "You don't have access to this place. Ask the admin in Settings.": "لا يمكنك فتح هذا المكان. اطلب ذلك من المدير في الإعدادات.", "That folder isn't there any more.": "لم يعد هذا المجلد موجوداً.", "That album is gone.": "لم يعد هذا الألبوم موجوداً.", "Nothing planned": "لا شيء مخطط", "The shopping list is empty": "قائمة التسوق فارغة",
   "Volume": "الصوت", "Source": "المصدر", "Speed": "السرعة", "Swing": "تأرجح", "Mute": "كتم", "Previous": "السابق", "Next": "التالي",
   "Too high": "مرتفع جداً", "Too low": "منخفض جداً", "same time": "التوقيت نفسه", "AM": "ص", "PM": "م", "SET TO": "مضبوط على", "Set to ": "مضبوط على", "Playing": "يعمل الآن", "Paused": "متوقف مؤقتاً",
   "yesterday": "أمس", "Add an item": "أضف عنصراً", "All day": "طوال اليوم", "Fresh": "منعش", "Stale": "خانق", "Breeze": "نسيم", "Doors and alarm": "الأبواب والإنذار", "LAST 24 HOURS": "آخر 24 ساعة",
@@ -15954,6 +15955,9 @@ const AR_DAYS = "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday", AR_M
 Object.assign(AR_WORDS, Object.fromEntries(Object.entries({"All pages": "كل الصفحات", "Navigation": "التنقل", "Show the bar": "إظهار الشريط", "Use this look on every page": "استخدم هذا الشكل في كل الصفحات", "Hail": "بَرَد", "Lightning": "برق", "Lightning rainy": "عواصف رعدية ممطرة", "Lightning-rainy": "عواصف رعدية ممطرة", "Pouring": "أمطار غزيرة", "Snowy": "مثلج", "Snowy rainy": "ثلج ومطر", "Snowy-rainy": "ثلج ومطر", "Windy variant": "عاصف", "Windy-variant": "عاصف", "Exceptional": "طقس استثنائي", "Clear night": "ليل صافٍ", "Clear-night": "ليل صافٍ", "Task bar · shown here while editing, pinned to the bottom of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت أسفل الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the top of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت أعلى الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the left of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت يسار الشاشة عند الانتهاء", "Task bar · shown here while editing, pinned to the right of the screen when you are done": "شريط المهام · يظهر هنا أثناء التعديل ويُثبَّت يمين الشاشة عند الانتهاء"}).filter(([k]) => !AR_WORDS[k])));
 Object.assign(AR_WORDS, Object.fromEntries(Object.entries({"Task bar": "شريط المهام", "shown here while editing, pinned to the bottom of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت أسفل الشاشة عند الانتهاء", "shown here while editing, pinned to the top of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت أعلى الشاشة عند الانتهاء", "shown here while editing, pinned to the left of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت يسار الشاشة عند الانتهاء", "shown here while editing, pinned to the right of the screen when you are done": "يظهر هنا أثناء التعديل ويُثبَّت يمين الشاشة عند الانتهاء"}).filter(([k]) => !AR_WORDS[k])));
 const AR_PATTERNS = [
+  [/^1 item$/, "عنصر واحد"], [/^2 items$/, "عنصران"], [/^([3-9]|10) items$/, "$1 عناصر"], [/^(\d+) items$/, "$1 عنصراً"],
+  [/^1 picture$/, "صورة واحدة"], [/^2 pictures$/, "صورتان"], [/^([3-9]|10) pictures$/, "$1 صور"], [/^(\d+) pictures$/, "$1 صورة"],
+  [/^Newest Yesterday$/, "الأحدث أمس"], [/^Newest (.+)$/, "الأحدث $1"],
   [/^(\d+) rooms?$/, (m, n) => (n === "1" ? "غرفة واحدة" : n === "2" ? "غرفتان" : `${n} غرف`)],
   // added with the 1.42 Arabic pass: phrases with a name or a number inside (the inner part is translated too)
   [/^(.+) is at Unknown$/, "$1 في مكان غير معروف"], [/^Alarm turned (.+)$/, (m, a) => `المنبّه ${arWord(a) || a}`],
@@ -20441,9 +20445,12 @@ class RoostPhotos extends RoostBase {
   static getConfigForm() {
     const src = (d) => RoostPhotos.source(d);
     return { schema: [
-      { name: "source", label: "Where the photos come from", selector: pick([["sample", "Sample pictures"], ["folder", "A folder in My media"], ["devices", "Picture and camera devices"], ["addresses", "Web addresses I type"]]) },
+      { name: "source", label: "Where the photos come from", selector: pick([["sample", "Sample pictures"], ["folder", "A folder in My media"], ["files", "Roost File Manager"], ["devices", "Picture and camera devices"], ["addresses", "Web addresses I type"]]) },
       { name: "photo", label: "Pick any photo in the folder: every photo in that folder is shown", when: (d) => src(d) === "folder", selector: { media: { accept: ["image/*"] } } },
       { name: "subfolders", label: "Also the photos in the folders inside it", when: (d) => src(d) === "folder", selector: { boolean: {} } },
+      { name: "files_from", label: "Show", when: (d) => src(d) === "files", selector: pick([["folder", "A folder"], ["album", "An album"]]) },
+      RoostFilesApi.folderField("files_folder", "Folder", (d) => src(d) === "files" && d.files_from !== "album"),
+      RoostFilesApi.albumField("files_album", "Album", (d) => src(d) === "files" && d.files_from === "album"),
       { name: "entities", label: "Picture and camera devices", when: (d) => src(d) === "devices", selector: { entity: { multiple: true, domain: ["image", "camera"] } } },
       { name: "images", label: "Your photos, one per line: the address of the picture, then | and a caption if you want one", when: (d) => src(d) === "addresses", selector: { text: { multiline: true } } },
       { type: "grid", name: "", schema: [
@@ -20474,6 +20481,21 @@ class RoostPhotos extends RoostBase {
   getCardSize() { return Math.max(2, Math.round((fin(this._config?.height) || 280) / 50)); }
 
   inGrid() { const r = this._config?.grid_options?.rows; return r === "auto" ? false : this._layout === "grid" || Number.isFinite(Number(r)); }
+
+  static prepareEditor(hass, c) { return RoostPhotos.source(c || {}) === "files" ? RoostFilesApi.load(hass) : null; }
+
+  // the photos of a folder (newest first) or an album in Roost File Manager, read again every ten minutes
+  async loadFiles() {
+    const c = this._config, album = c.files_from === "album", key = `files|${album ? `a:${c.files_album}` : c.files_folder || "media"}`;
+    if (!this._hass || (this._fold?.key === key && (this._fold.busy || Date.now() - this._fold.t < 600000))) return;
+    this._fold = { key, busy: true, t: Date.now(), items: this._fold?.key === key ? this._fold.items : null };
+    let items = [], err = "";
+    try { const r = await RoostFilesApi.ask(this._hass, album ? { kind: "album", album: String(c.files_album || ""), limit: 500 } : { kind: "newest", path: String(c.files_folder || "media"), limit: 300 });
+      items = (r.items || []).filter((x) => x.kind === "image" && x.url).map((x) => ({ url: x.url, cap: photoCaption(x.name) })); } catch (e) { err = RoostFilesApi.why(e); }
+    if (this._fold.key !== key) return;
+    this._fold = { key, busy: false, t: Date.now(), items, err }; this._order = null; this._sig = null; this.render();
+    clearTimeout(this._foldT); this._foldT = setTimeout(() => { if (this.isConnected && !document.hidden) this.loadFiles(); }, 600500);
+  }
 
   // the folder in My media: set in YAML as folder, or found from the photo picked in the editor
   folderId() { const c = this._config; if (c.folder) { const f = String(c.folder).trim(); return f.startsWith("media-source://") ? f.replace(/\/+$/, "") : `media-source://media_source/local/${f.replace(/^\/?(media\/)?(local\/)?/, "").replace(/\/+$/, "")}`.replace(/\/$/, ""); }
@@ -20513,6 +20535,7 @@ class RoostPhotos extends RoostBase {
     const c = this._config, s = RoostPhotos.source(c);
     if (s === "sample") return PHOTO_SAMPLES.map(([f, cap]) => ({ url: roostAsset(`photos/${f}.webp`), cap }));
     if (s === "folder") return (this._fold?.key === `${this.folderId()}|${!!c.subfolders}` && this._fold.items) || [];
+    if (s === "files") return (String(this._fold?.key || "").startsWith("files|") && this._fold.items) || [];
     if (s === "devices") return (c.entities || []).map((id) => { const st = this._hass?.states?.[id], u = st?.attributes?.entity_picture;
       return u && PHOTO_URL.test(u) && !UNAVAILABLE.includes(st.state) ? { url: u, cap: st.attributes.friendly_name || "" } : null; }).filter(Boolean);
     return String(c.images || "").split("\n").map((x) => x.trim()).filter(Boolean).map((x) => { const [u, ...cap] = x.split("|"); return { url: u.trim(), cap: cap.join("|").trim() }; }).filter((x) => PHOTO_URL.test(x.url)).slice(0, 60);
@@ -20543,9 +20566,11 @@ class RoostPhotos extends RoostBase {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, s = RoostPhotos.source(c), grid = this.inGrid();
     if (s === "folder") this.loadFolder();
+    if (s === "files") this.loadFiles();
     const L = this.list(), n = L.length, ar = RoostLang.pick(this._hass, c) === "ar", tr = (t) => (ar ? RoostLang.line(t) : t);
     this._at = Math.min(this._at || 0, Math.max(0, n - 1));
     const empty = s === "folder" ? (!this.folderId() ? "Pick a photo in the card's settings: every photo in its folder is shown" : this._fold?.err || (this._fold?.busy || !this._fold?.items ? "Loading the photos" : "No photos in that folder yet"))
+      : s === "files" ? this._fold?.err || (this._fold?.busy || !this._fold?.items ? "Loading the photos" : "No photos in that folder yet")
       : s === "devices" ? "Choose picture or camera devices in the card's settings" : "Add your photos in the card's settings";
     this.shadowRoot.innerHTML = `<style>${this.baseCss()}
       :host{display:block;${grid ? "height:100%" : ""}}
@@ -20656,6 +20681,189 @@ class RoostPhotos extends RoostBase {
     const at = ((this._at || 0) + d + n) % n; this._at = at;
     await this.ensure(L[at]); if (this._at !== at || !this.shadowRoot.querySelector(".ph.a")) return;
     this.show(true);
+  }
+}
+
+// ------------------------------------------------------------------ Roost Files
+// A folder, the newest pictures (camera snapshots) or an album from Roost File Manager. Everyone sees only what that
+// App lets them open: the App itself decides, each time, for the person who is signed in.
+const RoostFilesApi = {
+  places: null, busy: false,
+  // tell a missing App from a refused folder, in plain words
+  why(e) { return /unknown_command|not_connected/.test(e?.code || "") ? "Install Roost File Manager and its integration first" : e?.code === "roost_error" && e.message ? e.message : "The files could not be read. Trying again soon"; },
+  ask(hass, what) { return hass.callWS({ type: "roost_file_manager/files", ...what }); },
+  // the folders and albums offered in the settings, read once while the editor is open
+  async load(hass) { if (this.places || this.busy) return false; this.busy = true;
+    try { const r = await this.ask(hass, { kind: "places" }); this.places = { folders: r.folders || [], albums: r.albums || [] }; return true; } catch (e) { this.places = { folders: [], albums: [], none: true }; return true; } finally { this.busy = false; setTimeout(() => { this.places = null; }, 60000); } },
+  folderField(name, label, when) { const L = (this.places?.folders || []).map((x) => ({ value: x.path, label: x.label }));
+    return { name, label, ...(when ? { when } : {}), selector: L.length ? { select: { mode: "dropdown", custom_value: true, options: L } } : { text: {} } }; },
+  albumField(name, label, when) { const L = (this.places?.albums || []).map((x) => ({ value: x.id, label: x.name }));
+    return { name, label, ...(when ? { when } : {}), selector: { select: { mode: "dropdown", options: L.length ? L : [{ value: "", label: "No albums yet: make one in Roost File Manager" }] } } }; },
+};
+const FILE_ICONS = { folder: "folder", image: "image", svg: "image", video: "file-video", sound: "file-sound", zip: "file-zip", pdf: "file-pdf", code: "file-code", drawing: "file-drawing" };
+const FILE_SAMPLES = () => { const t = Math.floor(Date.now() / 1000), pic = (i, h) => { const [f, cap] = PHOTO_SAMPLES[i]; return { path: `s/${f}`, name: `${cap}.jpg`, kind: "image", size: 1.4e6 + i * 3e5, modified: t - h * 3600, thumb: roostAsset(`photos/${f}.webp`), url: roostAsset(`photos/${f}.webp`) }; };
+  return { files: [{ path: "s/a", name: "Holiday photos", dir: true, kind: "folder", modified: t - 9e4 }, { path: "s/b", name: "Manuals", dir: true, kind: "folder", modified: t - 5e5 }, pic(0, 2), { path: "s/w", name: "Washing machine warranty.pdf", kind: "pdf", size: 4.2e5, modified: t - 7200 }, { path: "s/m", name: "Morning playlist.mp3", kind: "sound", size: 5.1e6, modified: t - 2e5 }], pics: PHOTO_SAMPLES.map((_, i) => pic(i, i * 5 + 1)) }; };
+
+class RoostFiles extends RoostBase {
+  static get defaults() { return { look: "list", from: "folder", folder: "media", max: 6, columns: 3, open_folders: true, show_time: true, height: 280, seconds: 8, color: "amber", theme: "auto" }; }
+
+  static getConfigForm() {
+    const look = (d) => d.look || "list", from = (d) => d.from || "folder";
+    return { schema: [
+      { name: "sample", label: "Show sample data", selector: { boolean: {} } },
+      { name: "look", label: "Look", selector: pick([["list", "Files in a list"], ["pictures", "The newest pictures"], ["slides", "A photo slideshow"]]) },
+      { name: "from", label: "Show", when: (d) => look(d) !== "list", selector: pick([["folder", "A folder"], ["album", "An album"]]) },
+      RoostFilesApi.folderField("folder", "Folder", (d) => look(d) === "list" || from(d) === "folder"),
+      RoostFilesApi.albumField("album", "Album", (d) => look(d) !== "list" && from(d) === "album"),
+      { type: "grid", name: "", schema: [
+        { name: "name", selector: { text: {} } },
+        { name: "max", label: "How many", when: (d) => look(d) !== "slides", selector: slider(2, 30, 1, "") },
+        { name: "columns", label: "Pictures side by side", when: (d) => look(d) === "pictures", selector: slider(2, 6, 1, "") },
+        { name: "seconds", label: "Seconds each photo stays", when: (d) => look(d) === "slides", selector: slider(3, 60, 1, "s") },
+        { name: "height", label: "Height (in a Sections view, drag its size in Layout)", when: (d) => look(d) === "slides", selector: slider(140, 520, 10) },
+      ] },
+      { name: "open_folders", label: "Folders can be opened in the card", when: (d) => look(d) === "list", selector: { boolean: {} } },
+      { name: "show_time", label: "When each one was made", when: (d) => look(d) !== "slides", selector: { boolean: {} } },
+      ...colourFields("color"), THEME_FIELD,
+    ], computeLabel };
+  }
+
+  static prepareEditor(hass) { return RoostFilesApi.load(hass); }
+
+  static getStubConfig() { return { look: "list", folder: "media" }; }
+
+  getGridOptions() { return this._config?.look === "slides" ? { columns: 12, rows: Math.max(2, Math.round(((fin(this._config.height) || 280) + 8) / 64)), min_rows: 2, min_columns: 3 } : { columns: 12, rows: "auto", min_columns: 6 }; } /* fills its rows */
+
+  signature() { return `${this.dark}|${JSON.stringify(this._config)}|${this._at || ""}|${this._stamp || 0}`; }
+
+  what() { const c = this._config, list = (c.look || "list") === "list", max = Math.max(2, Math.min(60, Number(c.max) || 6));
+    if (!list && c.from === "album") return { kind: "album", album: String(c.album || ""), limit: 500 };
+    return { kind: list ? "folder" : "newest", path: String(this._at || c.folder || "media").replace(/^\/+|\/+$/g, ""), limit: list ? Math.min(500, max + 60) : max }; }
+
+  // Read again every minute while the card is on the screen, and at once when you come back to it.
+  async load(force) {
+    if (!this._hass?.callWS || this._config.sample || this._config.look === "slides") return;
+    const w = this.what(), key = JSON.stringify(w);
+    if (!force && this._got?.key === key && Date.now() - this._got.t < 55000) return;
+    if (this._loading === key) return; this._loading = key;
+    let got;
+    try { const r = await RoostFilesApi.ask(this._hass, w); got = { key, t: Date.now(), ...r };
+      // a picture that is already on the screen keeps its address, so it doesn't load again
+      const old = new Map((this._got?.items || []).filter((x) => x.signed && Date.now() - x.signed < 6 * 3600e3).map((x) => [`${x.path}|${x.modified}`, x]));
+      got.items = (r.items || []).map((x) => { const o = old.get(`${x.path}|${x.modified}`); return o ? { ...x, url: o.url, thumb: o.thumb, signed: o.signed } : { ...x, signed: Date.now() }; });
+    } catch (e) { got = { key, t: Date.now(), items: [], err: RoostFilesApi.why(e) }; }
+    this._loading = null;
+    if (JSON.stringify(this.what()) !== key) return this.load(true);
+    const face = (g) => g && JSON.stringify([g.key, g.err, g.total, g.items.map((x) => [x.path, x.modified, x.size])]);
+    const same = face(this._got) === face(got); this._got = got;
+    if (!same) { this._stamp = (this._stamp || 0) + 1; this._sig = null; this.render(); }
+  }
+
+  connectedCallback() { super.connectedCallback?.(); clearInterval(this._again); this._again = setInterval(() => { if (!document.hidden) this.load(); }, 60000);
+    this._seen = () => { if (!document.hidden) this.load(); }; document.addEventListener("visibilitychange", this._seen); if (this._hass && this._config) this.load(); }
+  disconnectedCallback() { super.disconnectedCallback?.(); clearInterval(this._again); document.removeEventListener("visibilitychange", this._seen); }
+
+  // "today 14:05", "yesterday", "12 May": a date in the language of the card
+  when(sec) { const t = new Date(sec * 1000), d = new Date(), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), n = Math.round((day(d) - day(t)) / 864e5), lang = RoostLang.pick(this._hass, this._config) === "ar" ? "ar-u-nu-latn" : this._hass?.locale?.language || undefined;
+    const time = t.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" }); return n === 0 ? time : n === 1 ? "Yesterday" : t.toLocaleDateString(lang, { day: "numeric", month: "short", ...(t.getFullYear() === d.getFullYear() ? {} : { year: "numeric" }) }); }
+  size(b) { const u = ["bytes", "KB", "MB", "GB", "TB"]; let i = 0, f = Number(b) || 0; while (f >= 1000 && i < 4) { f /= 1000; i++; } return `\u2068${i ? f.toFixed(f >= 100 ? 0 : 1) : f} ${u[i]}\u2069`; }
+
+  render() {
+    if (!this._hass || !this._config) return;
+    const c = this._config, p = this.p, g = this.colour(), look = c.look || "list", root = this.shadowRoot;
+    if (look === "slides") {
+      // the picture frame does the showing; this card only says which photos
+      const cfg = { ...c, type: "custom:roost-photos", source: c.sample ? "sample" : "files", files_from: c.from || "folder", files_folder: c.folder || "media", files_album: c.album || "" };
+      if (!root.querySelector("roost-photos")) root.innerHTML = `<style>:host{display:block;height:100%}roost-photos{display:block;height:100%}</style><roost-photos></roost-photos>`;
+      const el = root.querySelector("roost-photos"); if (this._slideCfg !== JSON.stringify(cfg)) { this._slideCfg = JSON.stringify(cfg); el.setConfig?.(cfg); } el.layout = this.layout; el.hass = rawHass(this._hass); return;
+    }
+    this._slideCfg = null;
+    this.load();
+    const smp = c.sample ? FILE_SAMPLES() : null, got = this._got, ready = smp || (got && got.key === JSON.stringify(this.what()));
+    const max = Math.max(2, Math.min(60, Number(c.max) || 6)), all = smp ? (look === "list" ? smp.files : smp.pics) : ready ? got.items || [] : [];
+    const deep = !!this._at, items = look === "list" ? (deep ? all : all.slice(0, max)) : (c.from === "album" ? [...all].sort((a, b) => b.modified - a.modified) : all).slice(0, max);
+    // under one big picture, the small ones always fill their rows
+    if (look === "pictures" && items.length > 3) { const n = Math.max(2, Math.min(6, Number(c.columns) || 3)), fit = 1 + Math.floor((items.length - 1) / n) * n; if (fit > 1) items.length = fit; }
+    this._items = items;
+    const place = smp ? (look === "list" ? "Documents" : "Front door") : got?.name || String(c.folder || "media").split("/").pop();
+    const total = smp ? all.length : got?.total || 0, one = look === "list" ? "item" : "picture", newest = items[0];
+    const line = !ready ? "Loading" : got?.err && !smp ? "" : look === "pictures" && newest ? `${total} ${total === 1 ? "picture" : "pictures"} · Newest ${this.when(newest.modified)}` : `${total} ${total === 1 ? one : `${one}s`}`;
+    const none = !ready ? "" : got?.err && !smp ? got.err : !items.length ? (look === "list" ? "This folder is empty" : "No pictures here yet") : "";
+    const back = deep ? `<button class="add" data-up="1" aria-label="Back"><ha-icon icon="roost:arrow-left"></ha-icon></button>` : "";
+    const tile = (x) => (x.thumb ? `<span class="fi"><img src="${esc(x.thumb)}" alt="" loading="lazy" draggable="false"></span>` : `<span class="fi"><ha-icon icon="roost:${esc(FILE_ICONS[x.dir ? "folder" : x.kind] || "file")}"></ha-icon></span>`);
+    root.innerHTML = `<style>${this.baseCss()}${headCss(p, g, items.length > 0)}
+      .add{width:var(--rs-bh,44px);height:var(--rs-bh,44px);border-radius:var(--rs-ri,14px);border:0;background:${p.inset};color:${p.text};display:grid;place-items:center;cursor:pointer;flex:none;--mdc-icon-size:22px}
+      :host([dir=rtl]) .add ha-icon{scale:-1 1}
+      .rows{display:flex;flex-direction:column;gap:2px;${deep ? "max-height:360px;overflow-y:auto;overscroll-behavior:contain" : ""}}
+      .r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:14px;cursor:pointer}
+      .r:hover{background:${p.inset}}.r:focus-visible,.pc:focus-visible{outline:2px solid ${g[1]};outline-offset:2px}
+      .r[disabled]{cursor:default;background:transparent}
+      .fi{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:${p.inset};color:${p.muted};overflow:hidden;--mdc-icon-size:22px}
+      .fi img{width:100%;height:100%;object-fit:cover;display:block}
+      .rx{flex:1;min-width:0}
+      .rn{font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:break-word;text-align:start}
+      .rm{font-size:12px;color:${p.muted};margin-top:2px}
+      .pics{display:grid;grid-template-columns:repeat(${Math.max(2, Math.min(6, Number(c.columns) || 3))},minmax(0,1fr));gap:8px}
+      .pc{all:unset;box-sizing:border-box;position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:${p.inset};color:${p.muted};cursor:pointer;display:grid;place-items:center;--mdc-icon-size:28px}
+      .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .pc .tm{position:absolute;inset-inline-start:6px;bottom:6px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600}
+      .pc:first-child{${items.length > 3 ? "grid-column:1 / -1;aspect-ratio:16/9" : ""}}
+      .none{min-height:72px;border-radius:16px;border:1.5px dashed ${p.border};color:${p.muted};display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;padding:12px}
+    </style>
+    <div class="card">
+      ${head(look === "list" ? "roost:folder" : "roost:camera-photo", deep ? place : c.name || place, line, back)}
+      ${none ? `<div class="none t">${esc(none)}</div>` : look === "list"
+        ? `<div class="rows" data-main="1">${items.map((x, i) => `<button class="r" data-i="${i}" ${x.dir && c.open_folders === false ? "disabled" : ""}>${tile(x)}<span class="rx"><span class="rn" style="display:block"><bdi data-ar="${esc(x.name)}">${esc(x.name)}</bdi></span><span class="rm t" style="display:block">${esc([x.dir ? "Folder" : this.size(x.size), c.show_time !== false ? this.when(x.modified) : ""].filter(Boolean).join(" · "))}</span></span></button>`).join("")}</div>`
+        : `<div class="pics" data-main="1">${items.map((x, i) => `<button class="pc" data-i="${i}" aria-label="${esc(x.name)}">${x.thumb ? `<img src="${esc(x.thumb)}" alt="" loading="lazy" draggable="false">` : `<ha-icon icon="roost:play"></ha-icon>`}${c.show_time !== false ? `<span class="tm t">${esc(this.when(x.modified))}</span>` : ""}</button>`).join("")}</div>`}
+    </div>`;
+    // the name of a folder is never translated ("Home" stays Home); a title you typed is yours
+    if ((deep || !c.name) && !smp) { const n = root.querySelector(".top .n"); if (n) n.dataset.ar = place; }
+    root.querySelector("[data-up]")?.addEventListener("click", () => { const base = String(c.folder || "media"), up = this._at.replace(/\/[^/]*$/, ""); this._at = up === base || !up.startsWith(base) ? "" : up; this.vibrate(); this._sig = null; this.render(); });
+    root.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => this.open(this._items[Number(b.dataset.i)])));
+    // a picture that doesn't open leaves its icon, never a broken picture
+    root.querySelectorAll("img").forEach((im) => im.addEventListener("error", () => { const i = document.createElement("ha-icon"); i.setAttribute("icon", "roost:image"); im.replaceWith(i); }));
+  }
+
+  open(x) {
+    if (!x) return; this.vibrate();
+    if (x.dir) { if (this._config.sample || this._config.open_folders === false) return; this._at = x.path; this._sig = null; this.render(); return; }
+    if (!x.url) return;
+    if (["image", "svg", "video", "sound"].includes(x.kind)) return this.show(x);
+    const a = document.createElement("a"); a.href = x.url; a.download = x.name; document.body.append(a); a.click(); a.remove();
+  }
+
+  // One picture, video or song over the whole screen; arrows, a swipe or the keyboard go to the next one.
+  show(x) {
+    const L = this._items.filter((y) => !y.dir && y.url && ["image", "svg", "video", "sound"].includes(y.kind)); let at = L.indexOf(x);
+    const ar = RoostLang.pick(this._hass, this._config) === "ar", tr = (t) => (ar ? RoostLang.line(t) : t), d = document.createElement("dialog");
+    d.className = "rf-show"; d.setAttribute("dir", ar ? "rtl" : "ltr");
+    d.innerHTML = `<style>
+      .rf-show{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(10,9,8,.94);color:#fff;overflow:hidden;font:600 15px ${FONT_TEXT}}
+      .rf-show::backdrop{background:rgba(10,9,8,.6)}
+      .rf-top{position:absolute;inset-inline:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+      .rf-top span{flex:1;min-width:0;overflow-wrap:break-word;unicode-bidi:plaintext}
+      .rf-b{width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;flex:none;--mdc-icon-size:22px}
+      .rf-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+      .rf-in{position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y}
+      .rf-in img,.rf-in video{max-width:100vw;max-height:100dvh;object-fit:contain;display:block}
+      .rf-in audio{width:min(86vw,460px)}
+      .rf-go{position:absolute;top:50%;translate:0 -50%;z-index:2}.rf-go.p{inset-inline-start:14px}.rf-go.n{inset-inline-end:14px}
+      .rf-show[dir=rtl] .rf-go ha-icon{scale:-1 1}
+      @media (hover:none){.rf-go{display:none}}
+    </style><div class="rf-in"></div><div class="rf-top"><span></span><button class="rf-b" data-x="1" aria-label="${esc(tr("Close"))}"><ha-icon icon="roost:close"></ha-icon></button></div>
+      <button class="rf-b rf-go p" aria-label="${esc(tr("Previous"))}"><ha-icon icon="roost:chevron-left"></ha-icon></button><button class="rf-b rf-go n" aria-label="${esc(tr("Next"))}"><ha-icon icon="roost:chevron-right"></ha-icon></button>`;
+    const box = d.querySelector(".rf-in"), go = (n) => { if (n < 0 || n >= L.length) return; at = n; const y = L[at], el = document.createElement(y.kind === "video" ? "video" : y.kind === "sound" ? "audio" : "img");
+      if (el.tagName !== "IMG") { el.controls = true; el.autoplay = true; el.playsInline = true; } else el.alt = y.name;
+      el.src = y.url; box.replaceChildren(el); d.querySelector(".rf-top span").textContent = y.name; d.querySelector(".p").hidden = at === 0; d.querySelector(".n").hidden = at === L.length - 1; d.querySelectorAll(".rf-go").forEach((b) => { b.style.display = b.hidden ? "none" : ""; }); };
+    const flip = ar ? -1 : 1; let x0 = null;
+    d.querySelector(".p").addEventListener("click", () => go(at - 1)); d.querySelector(".n").addEventListener("click", () => go(at + 1));
+    d.querySelector("[data-x]").addEventListener("click", () => d.close());
+    box.addEventListener("click", (e) => { if (e.target === box) d.close(); });
+    box.addEventListener("pointerdown", (e) => { x0 = e.target.tagName === "IMG" ? e.clientX : null; });
+    box.addEventListener("pointerup", (e) => { if (x0 === null) return; const far = e.clientX - x0; x0 = null; if (Math.abs(far) > 50) go(at + (far < 0 ? flip : -flip)); });
+    d.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(at + flip); if (e.key === "ArrowLeft") go(at - flip); });
+    d.addEventListener("close", () => { box.replaceChildren(); d.remove(); });
+    document.body.append(d); go(at); d.showModal ? d.showModal() : d.setAttribute("open", "");
   }
 }
 
@@ -21969,6 +22177,7 @@ const CARDS = [
   ["roost-fridge", RoostFridge, "Roost Fridge", "The fridge and freezer: how cold each is, − and + to set them, a warning when a door is left open, and its modes."],
   ["roost-activity", RoostActivity, "Roost Activity", "Each room with when something last happened there (movement, a door, a light), newest first."],
   ["roost-ha-backup", RoostHaBackup, "Roost Backup", "Is the home backed up? When the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing, then closes into a tick."],
+  ["roost-files", RoostFiles, "Roost Files", "A folder, the newest camera pictures or a photo slideshow from Roost File Manager. Tap to look at one; each person sees only what they may open."],
   ["roost-photos", RoostPhotos, "Roost Photos", "A picture frame for a folder in My media, your cameras or picture devices. Each photo drifts and melts into the next; tap or swipe to go on or back, hold to pause."],
   ["roost-backup", RoostBackup, "Roost Power backup", "The UPS: battery, how long the home runs in a power cut, and what it keeps on."],
   ["roost-batteries", RoostBatteries, "Roost Batteries", "Every battery in the home, lowest first, with a calm “All good” when none are low."],
