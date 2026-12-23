@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.47.0 — 2026-12-23
 
 **Movement that tells you something**
 - **Kept:** anything that shows what is really happening. A fan turns, water runs, a curtain moves, music bars jump, the washer spins, the vacuum drives, weather falls, a press answers, and what needs you (an alarm, a low battery, a door left open) still catches the eye.
