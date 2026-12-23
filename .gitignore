@@ -3,3 +3,4 @@ node_modules/
 DESIGN_RULES.md
 *.tmp.mjs
 __pycache__/
+tools/icons/out/

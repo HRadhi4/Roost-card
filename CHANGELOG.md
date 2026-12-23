@@ -2,13 +2,21 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.46.0
 
+- **French, Spanish, Russian and Chinese**, beside English and Arabic: every card, its details sheet and its settings. The cards follow your Home Assistant language; each card can also have its own. Dates, plurals and numbers read the way each language writes them, and only Arabic turns the page right to left.
+- **The language button** goes between English and your own language, not only Arabic. A button can also go to **the next language**.
+- **Arabic, more complete**: over 500 words of the cards and their settings that were still in English, "Open" on a button now says "open it", and a person is "at home" in place of "main page".
 - **Curtains close properly.** In Roost Sky a curtain now counts as open until it is really closed, so it stays under "On now" while it closes; a tap while it moves turns it round; "Rest all" and Good night close it all the way. In every Roost card, a curtain motor that only takes a position (0 to 100) and ignores a plain Open or Close is now sent 100 or 0, so Open and Close work on it too.
 - **Roost Sky in Arabic:** a room opened on a phone now shows its name and its devices in Arabic, as the tablet already did; "Kids room", "Standing fan", "Ceiling fan" and a few more have their Arabic.
 - **Roost Sky: a stars button back to the sky**, in place of the arrow, and the new **stars** icon in the icon pack. **Favourites you can shape**: square (the new default), round, or wide as before, in three sizes; they grow in place under your finger, and on a phone "Rest all" stays on one line.
 - **Roost Sky: one page or side by side, your choice.** A tall screen (a phone, a tablet held upright, a tall screen in Roost Builder) is now always one page that flies into a room; before, a tall but large screen was split in two. A new setting, **The sky and an open room**, lets you choose: by itself, always one page, or always side by side.
 - **Roost Sky:** the lines between rooms now meet the stars themselves. Before, each line ended at the room's name, because the name sat on the spot and the star floated above it.
+
+## 1.45.0
+
+- **New card: Roost Files** (tutorial 32). A folder, the newest camera pictures or a photo slideshow from Roost File Manager. Tap a folder to go in, a picture to see it big. Each person sees only what the App lets them open.
+- **Roost Photos** can show a folder or an album from Roost File Manager.
 
 ## 1.44.0
 

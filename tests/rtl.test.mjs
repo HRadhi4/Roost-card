@@ -27,7 +27,7 @@ const check = (rule, ok, msg) => { checks++; if (!ok) { fails++; console.error(`
 
 // 2. sliders read the finger through rtlX
 {
-  const allowed = [/ev\.clientY - b\.top\) \/ b\.height\) \* 250/, /lift\(at\(e\.clientX/, /el = at\(e\.clientX/, /touches\[0\]\.clientX; y0/, /changedTouches\[0\]\.clientX - x0/,
+  const allowed = [/x0 = e\.target\.tagName === "IMG"/, /const far = e\.clientX - x0/, /* Roost Files: a swipe in the big picture, turned round by flip */ /ev\.clientY - b\.top\) \/ b\.height\) \* 250/, /lift\(at\(e\.clientX/, /el = at\(e\.clientX/, /touches\[0\]\.clientX; y0/, /changedTouches\[0\]\.clientX - x0/,
     /_winDrag = /, /const dx = e\.clientX - d\.x/, /sim\.poke/, /x0 = ev\.clientX; y0/, /dot\.style\.left/, /const dx = ev\.clientX - x0/, /createSVGPoint/, /Math\.atan2/,
     /const dx = ev\.clientX - \(b\.left/, /dir \* /, /touches\[0\]\?\.clientX/, /const dx = t\.clientX - x0/, /start\(e\.touches\[0\]\.clientX/, /move\(e\.touches\[0\]\.clientX/,
     /start\(e\.clientX, e\.clientY/, /move\(ev\.clientX/, /ptrs\.set/, /start = \{ yaw/, /this\.yaw = start\.yaw/, /this\.roomAt\(e\.clientX/, /at = \[e\.clientX/, /this\.pan\.ry \+=/,

@@ -2,7 +2,7 @@
 
 <h1 align="center">Roost Cards</h1>
 
-<p align="center"><b>88 cards. One tap to a finished dashboard. No end to what you can make of it.</b><br>
+<p align="center"><b>89 cards. One tap to a finished dashboard. No end to what you can make of it.</b><br>
 App-like Home Assistant dashboards for your phone and wall tablet, made from your own rooms and devices · real controls you drag and slide · no code</p>
 
 <p align="center">
@@ -27,11 +27,11 @@ App-like Home Assistant dashboards for your phone and wall tablet, made from you
 
 ## At a glance
 
-| **88 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
+| **89 cards** | **1 tap** | **0 lines of code** | **Phone, tablet, wall panel** |
 |:-:|:-:|:-:|:-:|
 | one for almost everything in a home | to a finished dashboard made from your own rooms and devices | every card is set up by tapping, in a visual editor | every card rearranges itself for the screen it is on |
 
-| **Light and dark** | **Glass and movement** | **English and Arabic** | **Nothing else to install** |
+| **Light and dark** | **Glass and movement** | **Six languages** | **Nothing else to install** |
 |:-:|:-:|:-:|:-:|
 | follows your phone, or one chip switches it | five glass styles, twelve backgrounds, cards that move when something changes | the whole dashboard turns right to left | pop-ups, full screen, a bottom bar, a task bar and an icon pack are built in |
 
@@ -53,7 +53,7 @@ Prefer to watch? [Build a phone dashboard, step by step](https://youtu.be/839N98
 | :---: | :---: | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/river.jpg" alt="River: a real dashboard made of Roost Cards"><br><b>River</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/deck.jpg" alt="Deck: a real dashboard made of Roost Cards"><br><b>Deck</b> | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-Builder/main/docs/images/screens/sky.jpg" alt="Sky: a real dashboard made of Roost Cards"><br><b>Sky</b> |
 
-Every card takes **4** backgrounds (solid, window glass, frosted glass, clear), **5** glass styles, **4** shapes, its own colour and light or dark. Multiply that by 88 cards and your own wallpaper, and no two homes need to look alike. To place cards freely on a wall screen by dragging, add [Roost Builder](https://github.com/HRadhi4/Roost-Builder).
+Every card takes **4** backgrounds (solid, window glass, frosted glass, clear), **5** glass styles, **4** shapes, its own colour and light or dark. Multiply that by 89 cards and your own wallpaper, and no two homes need to look alike. To place cards freely on a wall screen by dragging, add [Roost Builder](https://github.com/HRadhi4/Roost-Builder).
 
 **A phone dashboard that feels like an app**
 
@@ -135,8 +135,8 @@ Any card can be glass (smoked, milky, liquid, crystal or tinted) over your pictu
 ### A bottom bar, a side rail or a task bar
 **Roost Nav** is a bar at the bottom on phones and a rail at the side on tablets, with fourteen movements and three glass looks. Or make it a task bar along the edge of the screen, with the clock and calendar, weather, music, notifications, quick controls and pinned shortcuts, in three ready-made arrangements. [The navigation bar](docs/tutorials/21-task-bar.md)
 
-### Arabic, right to left
-Every card follows your Home Assistant language. In Arabic the whole dashboard turns right to left, with Arabic words and, if you like, Arabic numbers. One chip switches between Arabic and English.
+### Six languages, and Arabic right to left
+Every card and its settings speak English, Arabic, French, Spanish, Russian and Chinese, and follow your Home Assistant language. In Arabic the whole dashboard turns right to left, with Arabic words and, if you like, Arabic numbers. One chip switches between English and your language.
 
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/images/arabic.png" width="720" alt="Roost in Arabic, right to left: home, rooms and a details sheet">
 
@@ -222,8 +222,9 @@ Written, with pictures. Each one links its video where there is one.
 | 29 | [One size standard, four shapes](docs/tutorials/29-sizes-and-shapes.md) | |
 | 30 | [Sky: your home under a real sky](docs/tutorials/30-sky.md) | [Video](docs/video/roost-sky-tutorial.mp4) |
 | 31 | [Roost Map: where everyone is, four ways](docs/tutorials/31-map.md) | |
+| 32 | [Roost Files: folders, camera pictures and a slideshow](docs/tutorials/32-files.md) | |
 
-## All 88 cards
+## All 89 cards
 
 Each GIF shows the card in use, then in the other colour mode, then as frosted glass.
 
@@ -279,6 +280,7 @@ Each GIF shows the card in use, then in the other colour mode, then as frosted g
 | **Roost Guest Wi-Fi** | A QR code guests point their phone camera at to join your Wi-Fi. Show the password or share it with one tap; turn the guest network on if it is off. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/wifi.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/wifi.gif" width="180" alt="Roost Guest Wi-Fi"></picture> |
 | **Roost Backup** | Is the home backed up: when the last backup was, when the next one is due, and a button to back up now. A running backup shows itself climbing, then closes into a tick. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/ha-backup.gif" width="180" alt="Roost Backup"> |
 | **Roost Photos** | A picture frame for a folder of your photos, your cameras or picture devices: each photo drifts and melts into the next. Tap or swipe to go on or back, hold to pause. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/photos.webp" width="180" alt="Roost Photos"> |
+| **Roost Files** | A folder, the newest camera pictures or a photo slideshow from [Roost File Manager](https://github.com/HRadhi4/Roost-File-Manager). Tap a folder to go in, a picture to see it big. Each person sees only what they may open. | <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/files.webp" width="180" alt="Roost Files"> |
 | **Roost Announce** | Type, pick a ready message or speak, choose the rooms, and it plays on those speakers like an intercom ("Dinner is ready"). Works with smart speakers and Home Assistant voice devices. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/announce.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/announce.gif" width="180" alt="Roost Announce"></picture> |
 | **Roost Kitchen** | The oven, air fryer, dishwasher and coffee machine in one card: what each is doing, time left with a ring, and a green "Ready to serve". | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/kitchen.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/kitchen.gif" width="180" alt="Roost Kitchen"></picture> |
 | **Roost Kids' internet** | Each child's phone or tablet: online or paused, one tap to pause or resume (tap twice if you like), and a bedtime switch. Uses your router's internet switch for each device. | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/kids.gif"><img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/kids.gif" width="180" alt="Roost Kids' internet"></picture> |
@@ -350,7 +352,7 @@ Every setting of every card, with YAML to copy: **[docs/cards.md](docs/cards.md)
 
 ## Roost icons
 
-Roost Cards comes with its own icon pack, drawn for Roost: 445 icons for the home and for building dashboards: every room and piece of furniture, light fittings, kitchen and bathroom things, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, the garden, transport, family, health, cleaning, travel and places, stairs, and the everyday controls (play, volume, undo, search and so on). The same icons are used in Roost Builder and Athom Hub. It comes in two sets:
+Roost Cards comes with its own icon pack, drawn for Roost: 480 icons for the home and for building dashboards: every room and piece of furniture, light fittings, kitchen and bathroom things, climate, curtains, doors and locks, sensors, energy and water, electronics, weather, the garden, transport, family, health, cleaning, travel and places, stairs, files and folders, and the everyday controls (play, volume, undo, search and so on). The same icons are used in Roost Builder and Athom Hub. It comes in two sets:
 
 - **roost:** thin lines, light and calm on a tile, for example `roost:fridge`, `roost:ac` or `roost:majlis`.
 - **roost-duo:** the same drawings in a bolder line with a soft filled part, for example `roost-duo:fridge`.
