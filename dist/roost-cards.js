@@ -8194,7 +8194,7 @@ const easternDigits = (s) => String(s).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨
 class RoostPrayer extends ticking(RoostBase, 15000) {
   static get defaults() {
     return { source: "calculate", method: "makkah", asr: "standard", prayers: ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"], adjust: {}, names: "english", numerals: "auto",
-      hour24: false, layout: "list", show_header: true, show_hijri: true, show_timeline: true, hijri_offset: 0, jumuah: true, title: "", color: "active", radius: 22, frame: true, ramadan: "auto", theme: "auto" };
+      hour24: false, layout: "list", show_header: true, show_hijri: true, show_timeline: true, hijri_offset: 0, jumuah: true, title: "", color: "active", radius: 22, frame: true, ramadan: "auto", theme: "auto", adhan_play: false, adhan_volume: 50, adhan_fajr_media: "" };
   }
 
   static getConfigForm() {
@@ -8214,10 +8214,13 @@ class RoostPrayer extends ticking(RoostBase, 15000) {
           { type: "grid", name: "", schema: ["imsak", "fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha", "midnight"].map((k) => ({ name: `${k}_entity`, label: PRAYER_NAMES[k][0], selector: { entity: { domain: "sensor" } } })) },
         ] },
         { name: "prayers", label: "Times to show", selector: { select: { multiple: true, mode: "list", options: prayerList.map(([value, label]) => ({ value, label })) } } },
-        { type: "expandable", name: "", title: "Adhan", icon: "mdi:bullhorn-outline", schema: [
-          { name: "adhan_speaker", label: "Speaker for the adhan", selector: { entity: { domain: "media_player" } } },
-          { name: "adhan_media", label: "Adhan sound (a link, or /local/adhan.mp3)", selector: { text: {} } },
-          { name: "adhan_switches", label: "A switch for each prayer (input_booleans with fajr, dhuhr and so on in their names): the bell on each row turns it on or off; your automation plays the adhan when it is on", selector: { entity: { multiple: true, domain: ["input_boolean", "switch"] } } },
+        { type: "expandable", name: "", title: "Adhan (call to prayer)", icon: "mdi:bullhorn-outline", schema: [
+          { name: "adhan_speaker", label: "Speaker (an Alexa, a Google speaker, a Sonos, any media player)", selector: { entity: { domain: "media_player" } } },
+          { name: "adhan_media", label: "Adhan sound (a web link, or /local/adhan.mp3 after you put adhan.mp3 in your config/www folder)", selector: { text: {} } },
+          { name: "adhan_fajr_media", label: "A different sound for Fajr (optional)", selector: { text: {} } },
+          { name: "adhan_play", label: "Play it on the speaker at each prayer time — turn this on for ONE screen only (the wall tablet), so it is not played twice", selector: { boolean: {} } },
+          { name: "adhan_volume", label: "Volume", selector: slider(0, 100, 5, "%") },
+          { name: "adhan_switches", label: "Advanced: a switch for each prayer (input_booleans with fajr, dhuhr and so on in their names). The bell on each row turns the prayer's adhan on or off. Leave empty to play every prayer.", selector: { entity: { multiple: true, domain: ["input_boolean", "switch"] } } },
         ] },
         { type: "expandable", name: "", title: "Ramadan", icon: "mdi:moon-waning-crescent", schema: [
           { name: "ramadan", label: "Suhoor and iftar countdown", selector: pick([["auto", "In Ramadan by itself"], ["on", "Always (for testing or extra fasts)"], ["off", "Off"]]) },
@@ -8337,6 +8340,35 @@ class RoostPrayer extends ticking(RoostBase, 15000) {
     return this.eastNums() ? easternDigits(s) : s;
   }
 
+  // is this speaker an Alexa? Alexa Media Player sets these attributes
+  isAlexa(id) { const a = this.sx(id)?.attributes || {}; return !!(id && (id.includes("echo") || /alexa|echo/i.test(a.friendly_name || "")) || a.device_family || a.media_content_id !== undefined && a.supported_features && String(a.friendly_name || "").match(/echo|alexa/i)); }
+
+  // play the adhan on the speaker at a prayer time. Only the screen with "Play it here" on does this, and only once
+  // per prayer per day (kept in this browser), so it is not repeated when the dashboard redraws or reloads.
+  playAdhan(key, media) {
+    const c = this._config, id = c.adhan_speaker; if (!id || !this._hass?.states[id]) return;
+    const day = new Date().toDateString(), lockKey = `roost-adhan:${id}:${key}`;
+    let last = ""; try { last = localStorage.getItem(lockKey) || ""; } catch (e) { last = this._adhanLast?.[key + id] || ""; }
+    if (last === day) return;
+    try { localStorage.setItem(lockKey, day); } catch (e) { (this._adhanLast ||= {})[key + id] = day; }
+    const url = media || c.adhan_media; if (!url) return;
+    const vol = Math.max(0, Math.min(1, Number(c.adhan_volume ?? 50) / 100));
+    try { if (c.adhan_volume != null) this.call("media_player", "volume_set", { entity_id: id, volume_level: vol }); } catch (e) { /* some speakers have no volume */ }
+    // Alexa plays a link best as an announcement; every other speaker plays it as music
+    const data = { entity_id: id, media_content_id: url, media_content_type: "music" };
+    if (this.isAlexa(id)) data.extra = { timeToLive: 60 };
+    this.call("media_player", "play_media", data);
+  }
+
+  // at each tick: has a prayer time just passed (within the last 90 s) that should sound the adhan?
+  checkAdhan(today, now, keys) {
+    const c = this._config; if (!c.adhan_play || !c.adhan_speaker) return;
+    const real = (keys || []).filter((k) => !["sunrise", "imsak", "midnight", "last_third"].includes(k));
+    const sw = (k) => (c.adhan_switches || []).find((id) => id.toLowerCase().includes(k) || String(this.sx(id)?.attributes.friendly_name || "").toLowerCase().includes(k));
+    for (const k of real) { const d = today[k]; if (!d) continue; const gap = now - d;
+      if (gap >= 0 && gap < 90000) { const s = sw(k); if (s && this.sx(s)?.state !== "on") continue; this.playAdhan(k, k === "fajr" && c.adhan_fajr_media ? c.adhan_fajr_media : null); } }
+  }
+
   render() {
     if (!this._hass || !this._config) return;
     const c = this._config, p = this.p, g = this.colour(), now = new Date();
@@ -8345,6 +8377,7 @@ class RoostPrayer extends ticking(RoostBase, 15000) {
     const keys = (c.prayers || []).filter((k) => PRAYER_NAMES[k] && today[k]);
     const order = ["imsak", "fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha", "midnight", "last_third"];
     keys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    this.checkAdhan(today, now, keys);
     const real = keys.filter((k) => !["sunrise", "imsak", "midnight", "last_third"].includes(k));
     let nextKey = real.find((k) => today[k] > now), nextAt = nextKey ? today[nextKey] : null;
     if (!nextKey && real.length) { nextKey = real[0]; nextAt = tomorrow[nextKey]; }

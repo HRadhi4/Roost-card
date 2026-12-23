@@ -767,27 +767,24 @@ fajr_entity: sensor.my_calendar_fajr
 dhuhr_entity: sensor.islamic_prayer_times_dhuhr_prayer
 ```
 
-**Adhan and Ramadan**
+**Adhan (call to prayer)**
+
+The card can **sound the adhan itself** on any speaker — an Alexa (Echo), a Google speaker, a Sonos, or anything Home Assistant sees as a media player — with no automation to write:
 ```yaml
-adhan_speaker: media_player.living_room
-adhan_media: /local/adhan.mp3
+adhan_speaker: media_player.kitchen_echo   # the speaker it plays on
+adhan_media: /local/adhan.mp3              # a web link, or put adhan.mp3 in config/www
+adhan_fajr_media: /local/adhan_fajr.mp3    # optional, a softer sound for Fajr
+adhan_play: true          # turn on for ONE screen only (your wall tablet), so it is not played twice
+adhan_volume: 50          # %
+ramadan: auto             # auto (in Ramadan), on or off: shows “Suhoor ends in …” and “Iftar in …”
+```
+Turn **adhan_play** on for a single always-on screen. It plays the adhan once at each prayer time, each day. For an **Alexa**, pick the Echo under `adhan_speaker` (the card plays the sound as an announcement); put your `adhan.mp3` in `config/www` so the link is `/local/adhan.mp3`.
+
+If you would rather drive it from an automation, add an `input_boolean` per prayer and use the per-row bells:
+```yaml
 adhan_switches: [input_boolean.adhan_fajr, input_boolean.adhan_dhuhr, input_boolean.adhan_asr, input_boolean.adhan_maghrib, input_boolean.adhan_isha]
-ramadan: auto        # auto (in Ramadan), on or off: shows “Suhoor ends in …” and “Iftar in …”
 ```
-Each prayer row gets a bell that turns its switch on or off. Play the adhan with an automation like this one (one per prayer, or use a template):
-```yaml
-triggers:
-  - trigger: time
-    at: sensor.fajr_prayer          # your prayer time sensor
-conditions:
-  - condition: state
-    entity_id: input_boolean.adhan_fajr
-    state: "on"
-actions:
-  - action: media_player.play_media
-    target: { entity_id: media_player.living_room }
-    data: { media_content_id: /local/adhan.mp3, media_content_type: music }
-```
+Each prayer row then gets a bell that turns its switch on or off, and your automation plays the adhan when the switch is on. The bells also gate the card's own playback: a prayer with its switch off is skipped. Your home's location is used unless you set `latitude` and `longitude`.
 Your home's location is used unless you set `latitude` and `longitude`.
 
 ### Roost Alerts

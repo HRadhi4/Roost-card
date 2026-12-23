@@ -10,6 +10,11 @@ Every version of Roost Cards, newest first.
 - A calm screen, so the one thing that moves is the one to look at. It also gives older tablets less to do.
 - You can still choose a movement for a tile yourself under **Animation when on**.
 
+**Roost Prayer plays the call to prayer**
+- Pick a **speaker** (an Alexa, a Google speaker, a Sonos, any media player), the **adhan sound** and a **volume**, turn on **Play it at each prayer time**, and the card sounds the adhan by itself — no automation to write. A different sound can be set for Fajr.
+- Turn it on for **one screen only** (your wall tablet), so it is not played twice. It plays once per prayer each day.
+- The per-prayer bells still work for anyone who drives the adhan from their own automation.
+
 ## 1.46.1
 
 - **Roost Sky:** a star sparkles again when something in its room is on, and in Arabic the sparkle and the lamp's light sit on the star. Rooms with many devices share the height evenly, and names on two lines no longer cover their picture.
