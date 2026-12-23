@@ -2,6 +2,14 @@
 
 Every version of Roost Cards, newest first.
 
+## Not released yet
+
+**Movement that tells you something**
+- **Kept:** anything that shows what is really happening. A fan turns, water runs, a curtain moves, music bars jump, the washer spins, the vacuum drives, weather falls, a press answers, and what needs you (an alarm, a low battery, a door left open) still catches the eye.
+- **Removed:** movement that was only decoration and never stopped. Lamps no longer pulse while they are on, plants no longer sway, the sun and the stars behind some cards stand still, people at home no longer send out rings, a running timer no longer shakes, and the next prayer, the next event and the newest entry are marked without blinking.
+- A calm screen, so the one thing that moves is the one to look at. It also gives older tablets less to do.
+- You can still choose a movement for a tile yourself under **Animation when on**.
+
 ## 1.46.1
 
 - **Roost Sky:** a star sparkles again when something in its room is on, and in Arabic the sparkle and the lamp's light sit on the star. Rooms with many devices share the height evenly, and names on two lines no longer cover their picture.
