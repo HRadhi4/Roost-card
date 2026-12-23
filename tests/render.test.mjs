@@ -7,6 +7,9 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true,
 const { window } = dom;
 Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement, customElements: window.customElements,
   CustomEvent: window.CustomEvent, history: window.history, location: window.location });
+// a crash in a timer or an animation frame is a failure too, even when the card is already drawn
+const crashes = new Set(); window.addEventListener("error", (e) => crashes.add(String(e.error?.stack || e.message).split("\n").slice(0, 2).join(" ")));
+globalThis.ResizeObserver = window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
 window.eval(fs.readFileSync(new URL("../dist/roost-cards.js", import.meta.url), "utf8"));
 
 const now = new Date().toISOString();
@@ -974,5 +977,30 @@ for (const [tag, cfg] of [["roost-tile", {}], ["roost-chips", { entities: [] }],
   ok("Arabic mirrors the screen", ar.shadowRoot.querySelector(".sk").dir === "rtl" || RoostLang.pick(hass(true), { language: "ar" }) !== "ar");
   ar.remove();
 }
-console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 168} checks passed`);
+// ---- the adhan: each kind of speaker is asked in the way it understands, once per prayer per day
+{
+  const ok = (name, v) => { if (!v) { fails++; console.error("FAIL adhan:", name); } };
+  const mk = (cfg, ext = "https://home.example.com") => { const el = document.createElement("roost-prayer"), log = [];
+    const sp = (id, attributes = {}) => ({ entity_id: id, state: "idle", attributes });
+    const h = { ...hass(true), config: { external_url: ext, latitude: 26, longitude: 50 }, services: { notify: { alexa_media: {}, send_message: {} } }, callService: async (d, s, data) => { log.push([`${d}.${s}`, data]); },
+      states: { "media_player.sonos": sp("media_player.sonos"), "media_player.echo": sp("media_player.echo"), "media_player.dot": sp("media_player.dot"), "input_boolean.adhan_asr": sp("input_boolean.adhan_asr") },
+      entities: { "media_player.sonos": { platform: "sonos" }, "media_player.echo": { platform: "alexa_media" }, "media_player.dot": { platform: "alexa_devices", device_id: "d1" }, "notify.dot_announce": { platform: "alexa_devices", device_id: "d1" }, "notify.dot_speak": { platform: "alexa_devices", device_id: "d1" } } };
+    el.setConfig({ adhan_play: true, adhan_media: "/local/a.mp3", adhan_volume: 40, ...cfg }); el._hass = h; return { el, log }; };
+  const at = (k) => ({ [k]: new Date(Date.now() - 5000) }), play = async (m, k) => { m.el.checkAdhan(at(k), new Date()); await new Promise((q) => setTimeout(q, 5)); };
+  window.localStorage.clear();
+  let m = mk({ adhan_speaker: "media_player.sonos", prayers: ["fajr"] }); await play(m, "asr"); await play(m, "asr");
+  ok("a speaker gets the volume, then the adhan, once, even for a prayer not shown", m.log.map((x) => x[0]).join() === "media_player.volume_set,media_player.play_media" && m.log[0][1].volume_level === 0.4 && m.log[1][1].media_content_id === "/local/a.mp3");
+  m = mk({ adhan_speaker: "media_player.echo" }); await play(m, "asr");
+  ok("Alexa Media Player is asked to speak a secure link, never to play it", m.log.map((x) => x[0]).join() === "media_player.volume_set,notify.alexa_media" && m.log[1][1].message === '<audio src="https://home.example.com/local/a.mp3"/>' && m.log[1][1].target[0] === "media_player.echo");
+  m = mk({ adhan_speaker: "media_player.dot", adhan_fajr_media: "https://x.example/f.mp3?a=1&b=2" }); await play(m, "fajr");
+  ok("Alexa Devices speaks it through its own entity, with the Fajr sound", m.log[1][0] === "notify.send_message" && m.log[1][1].entity_id === "notify.dot_speak" && m.log[1][1].message.includes("f.mp3?a=1&amp;b=2"));
+  window.localStorage.clear(); m = mk({ adhan_speaker: "media_player.echo" }, "http://192.0.2.1:8123"); await play(m, "asr");
+  ok("without a secure link an Alexa stays quiet and the card says why", !m.log.length && /https/.test(m.el.adhanProblem()));
+  m = mk({ adhan_speaker: "media_player.sonos", adhan_switches: ["input_boolean.adhan_asr"] }); await play(m, "asr");
+  ok("a prayer switched off stays quiet", !m.log.length);
+  m = mk({ adhan_speaker: "media_player.sonos", adhan_media: "" });
+  ok("a missing sound is said on the card", /sound/.test(m.el.adhanProblem()) && mk({ adhan_play: false }).el.adhanProblem() === "");
+}
+crashes.forEach((c) => { fails++; console.error("FAIL crash:", c); });
+console.log(fails ? `${fails} failed` : `all ${cases.length * 2 + 174} checks passed`);
 process.exit(fails ? 1 : 0);

@@ -2,6 +2,18 @@
 
 Every version of Roost Cards, newest first.
 
+## 1.47.1 — 2026-12-23
+
+**Roost Prayer: the adhan on an Alexa**
+- **Fixed:** in 1.47.0 an Echo did not play the adhan and could read out an error message instead. The card now asks the Echo to play it the way Amazon allows, with **Alexa Media Player** or Home Assistant's own **Alexa Devices**.
+- An Alexa needs a sound link that starts with **https** and opens from outside your home, to an MP3 shorter than 4 minutes. A file in your `www` folder works when Home Assistant has an https address for outside.
+- **The card tells you when something is missing** (no speaker, no sound, a link an Alexa cannot open), so you do not find out at Fajr.
+- The volume is set before the adhan starts, and a prayer you hide on the card still sounds.
+
+**Also**
+- **Navigation bar:** the added movement of the chosen page (glide, line, ball and the others) works again. It had stopped with an error at every page change.
+- The pet feeder's bowl fills with a small movement again.
+
 ## 1.47.0 — 2026-12-23
 
 **Movement that tells you something**

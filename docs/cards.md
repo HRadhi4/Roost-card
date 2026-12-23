@@ -778,14 +778,19 @@ adhan_play: true          # turn on for ONE screen only (your wall tablet), so i
 adhan_volume: 50          # %
 ramadan: auto             # auto (in Ramadan), on or off: shows “Suhoor ends in …” and “Iftar in …”
 ```
-Turn **adhan_play** on for a single always-on screen. It plays the adhan once at each prayer time, each day. For an **Alexa**, pick the Echo under `adhan_speaker` (the card plays the sound as an announcement); put your `adhan.mp3` in `config/www` so the link is `/local/adhan.mp3`.
+Turn **adhan_play** on for a single always-on screen, with the dashboard that has this card open. It plays the adhan once at each prayer time, each day.
+
+**With an Alexa**, pick the Echo under `adhan_speaker`. It works with Alexa Media Player and with Home Assistant's own Alexa Devices integration. Amazon fetches the sound itself, so it has these rules:
+- the link starts with **https** and opens from outside your home. `/local/adhan.mp3` works when Home Assistant has an https address for outside (Settings → System → Network); a plain web link to an MP3 works too
+- the MP3 is shorter than 4 minutes
+
+The card shows a line at the bottom when something is missing.
 
 If you would rather drive it from an automation, add an `input_boolean` per prayer and use the per-row bells:
 ```yaml
 adhan_switches: [input_boolean.adhan_fajr, input_boolean.adhan_dhuhr, input_boolean.adhan_asr, input_boolean.adhan_maghrib, input_boolean.adhan_isha]
 ```
 Each prayer row then gets a bell that turns its switch on or off, and your automation plays the adhan when the switch is on. The bells also gate the card's own playback: a prayer with its switch off is skipped. Your home's location is used unless you set `latitude` and `longitude`.
-Your home's location is used unless you set `latitude` and `longitude`.
 
 ### Roost Alerts
 <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards/alerts.gif" width="320" alt="Roost alerts card in action, light"> <img src="https://raw.githubusercontent.com/HRadhi4/Roost-card/main/docs/gifs/cards-dark/alerts.gif" width="320" alt="Roost alerts card in action, dark">
