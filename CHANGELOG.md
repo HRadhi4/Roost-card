@@ -2,7 +2,7 @@
 
 Every version of Roost Cards, newest first.
 
-## Not released yet
+## 1.46.1
 
 - **Roost Sky:** a star sparkles again when something in its room is on, and in Arabic the sparkle and the lamp's light sit on the star. Rooms with many devices share the height evenly, and names on two lines no longer cover their picture.
 - **French, Spanish, Russian, Chinese and Arabic:** a few words read more naturally ("3 on now", "All off", "Following you").
