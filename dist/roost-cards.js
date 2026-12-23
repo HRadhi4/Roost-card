@@ -1992,6 +1992,7 @@ class RoostBase extends HTMLElement {
       .num,svg text{font-family:${FONT_NUM}}
       *{box-sizing:border-box}
       :host > .card:last-child{min-height:100%}
+      :host([data-mid]) > .card:last-child{align-content:center}
       .t{white-space:normal;overflow-wrap:break-word;word-break:normal;overflow:visible;text-overflow:clip}
       ${KEYFRAMES}`;
   }
@@ -16522,7 +16523,7 @@ const POP_BLOCKS = {
 };
 const PopBlocks = {
   css(p) {
-    return `.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+    return `.pg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:stretch}.pg>*{flex:0 0 100%;max-width:100%}.pg>.pb{flex:0 0 calc((100% - 36.2px) * var(--pw,4) / 4 + 12px * (var(--pw,4) - 1))}
       .pb{min-width:0;box-sizing:border-box;border-radius:18px;position:relative}
       .pb-title{font-size:24px;font-weight:700;line-height:1.25;overflow-wrap:break-word}.pb-title.s{font-size:17px}.pb-title.l{font-size:32px}
       .pb-text{font-size:15px;line-height:1.45;color:${p.muted};white-space:pre-wrap;overflow-wrap:break-word}.pb-text.l{font-size:17px;color:${p.text}}.pb-text.s{font-size:13px}
@@ -16539,7 +16540,7 @@ const PopBlocks = {
       .pb-sl input{width:100%;accent-color:#7C5CFF;height:28px;margin:0}
       .pb-val{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:72px;padding:10px 14px;background:${p.inset}}.pb-val small{font-size:13px;color:${p.muted};overflow-wrap:anywhere}.pb-val b{font-size:24px;font-weight:700;overflow-wrap:anywhere}
       .pb-pic{width:100%;object-fit:cover;display:block;border-radius:18px;background:${p.inset}}
-      .pb-space{min-height:8px}.pb-card{display:block;min-width:0}.pb-card>*{display:block;width:100%}`;
+      .pb-space{min-height:8px}.pb-card{display:block;min-width:0}.pb-card>*{display:block;width:100%;height:100%}`;
   },
   grad(color) { const g = COLORS[color]; return g ? `background:linear-gradient(135deg,${g[0]},${g[1]})` : ""; },
   word(h, id) { const s = h?.states?.[id]; return s ? RoostSheet.stateWord(s) : "—"; },
@@ -16556,7 +16557,7 @@ const PopBlocks = {
   html(items, h, p, edit) {
     const out = (items || []).map((b, i) => {
       const w = Math.max(1, Math.min(4, Number(b.w) || POP_BLOCKS[b.type]?.w || 4)), s = b.entity ? h?.states?.[b.entity] : null, nm = esc(b.text || s?.attributes?.friendly_name || b.entity || "");
-      const attrs = `class="pb pb-${b.type}${b.size ? ` ${b.size}` : ""}${b.color && ["button", "icon"].includes(b.type) ? " cl" : ""}${b.type === "button" && w <= 1 ? " tall" : ""}" data-i="${i}" data-al="${b.align || "start"}" style="grid-column:span ${fin(w)};${["button", "icon"].includes(b.type) ? this.grad(b.color) : ""}${b.type === "space" ? `;min-height:${Number(b.height) || 16}px` : ""}"${edit ? ' draggable="true" tabindex="0"' : ""}`;
+      const attrs = `class="pb pb-${b.type}${b.size ? ` ${b.size}` : ""}${b.color && ["button", "icon"].includes(b.type) ? " cl" : ""}${b.type === "button" && w <= 1 ? " tall" : ""}" data-i="${i}" data-al="${b.align || "start"}" style="--pw:${fin(w)};${["button", "icon"].includes(b.type) ? this.grad(b.color) : ""}${b.type === "space" ? `;min-height:${Number(b.height) || 16}px` : ""}"${edit ? ' draggable="true" tabindex="0"' : ""}`;
       switch (b.type) {
         case "title": return `<div ${attrs}>${esc(b.text || "Title")}</div>`;
         case "text": return `<div ${attrs}>${esc(b.text || "Some words")}</div>`;
@@ -16567,7 +16568,7 @@ const PopBlocks = {
         case "slider": { const k = s ? this.slide(s) : null;
           return `<div ${attrs.replace('class="pb ', 'class="pb pb-sl ')}><div class="h"><b>${nm || "Slider"}</b><span data-pv="${i}">${k ? `${fmt(k.v, k.step && k.step < 1 ? 1 : 0)}${k.u}` : ""}</span></div><input type="range" aria-label="${nm || "Slider"}" min="${k?.min ?? 0}" max="${k?.max ?? 100}" step="${k?.step || 1}" value="${k?.v ?? 50}" data-psl="${i}"${!k && !edit ? " disabled" : ""}></div>`; }
         case "value": return `<div ${attrs.replace('class="pb ', 'class="pb pb-val ')}><small>${nm || "Value"}</small><b>${esc(this.word(h, b.entity))}</b></div>`;
-        case "picture": return b.image ? `<img ${attrs.replace('class="pb ', 'class="pb pb-pic ')} src="${esc(b.image)}" alt="${esc(b.text || "")}" style="grid-column:span ${fin(w)};height:${Number(b.height) || 160}px">` : `<div ${attrs.replace('class="pb ', 'class="pb pb-icon ')} style="grid-column:span ${fin(w)}"><ha-icon icon="mdi:image-outline"></ha-icon></div>`;
+        case "picture": return b.image ? `<img ${attrs.replace('class="pb ', 'class="pb pb-pic ')} src="${esc(b.image)}" alt="${esc(b.text || "")}" style="--pw:${fin(w)};height:${Number(b.height) || 160}px">` : `<div ${attrs.replace('class="pb ', 'class="pb pb-icon ')} style="--pw:${fin(w)}"><ha-icon icon="mdi:image-outline"></ha-icon></div>`;
         case "space": return `<div ${attrs}></div>`;
         case "card": return `<div ${attrs.replace('class="pb ', 'class="pb pb-card ')}${b.card?.type ? "" : ' data-none="1"'}>${b.card?.type ? "" : '<div class="pb-icon" style="min-height:96px;aspect-ratio:auto"><ha-icon icon="mdi:card-outline"></ha-icon></div>'}</div>`;
         default: return "";
@@ -16589,6 +16590,7 @@ const PopBlocks = {
         box.replaceChildren(el);
       }
       if (hass) el.hass = hass;
+      el.setAttribute("data-mid", "");
       if (edit) el.style.pointerEvents = "none";
     });
   },
@@ -16990,9 +16992,9 @@ const RoostSheet = {
     let css = "";
     if (o.dim != null) css += `.dim{background:rgba(${dark ? "5,6,16" : "22,25,54"},${Math.max(0, Math.min(90, o.dim)) / 100})}`;
     if (o.glass) css += `.sh{background:${dark ? "rgba(20,24,49,.72)" : "rgba(255,255,255,.72)"};-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}`;
-    if (full) css += `.sh{inset:0;max-width:none;max-height:none;height:100%;border-radius:0;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}`;
-    else if (place === "center") css += `.sh{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(${W}px,calc(100vw - 24px));max-width:none;border-radius:${r}px;padding-bottom:24px;max-height:${el.full ? 88 : 70}vh}.hd{display:none}`;
-    else if (place === "side") css += `.sh{top:0;bottom:0;left:auto;right:auto;inset-inline-start:auto;inset-inline-end:0;margin:0;width:min(${W}px,calc(100vw - 24px));max-width:none;max-height:none;border-radius:0;border-start-start-radius:${r}px;border-end-start-radius:${r}px;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}`;
+    if (full) css += `.sh{inset:0;max-width:none;max-height:none;height:100%;border-radius:0;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}.sh>.pg{margin-block:auto;width:100%;max-width:880px;align-self:center}`;
+    else if (place === "center") css += `.sh{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:min(${W}px,calc(100vw - 24px));max-width:none;border-radius:${r}px;padding-top:20px;padding-bottom:20px;max-height:${el.full ? 88 : 70}vh}.hd{display:none}`;
+    else if (place === "side") css += `.sh{top:0;bottom:0;left:auto;right:auto;inset-inline-start:auto;inset-inline-end:0;margin:0;width:min(${W}px,calc(100vw - 24px));max-width:none;max-height:none;border-radius:0;border-start-start-radius:${r}px;border-end-start-radius:${r}px;padding-top:calc(16px + env(safe-area-inset-top))}.hd{display:none}.sh>.pg{margin-block:auto}`;
     else css += `.sh{max-width:${W}px;border-radius:${r}px ${r}px 0 0}`;
     // its own box colour, text colour, font and size (the text turns dark or light by itself on a chosen box colour)
     const pc = { box_color: o.box, box_fill: o.fill, text_color: o.text }, f = fillOf(pc), box = toRGB(f.solid), txt = toRGB(o.text);

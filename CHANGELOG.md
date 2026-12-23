@@ -10,6 +10,9 @@ Every version of Roost Cards, newest first.
 - **The card tells you when something is missing** (no speaker, no sound, a link an Alexa cannot open), so you do not find out at Fajr.
 - The volume is set before the adhan starts, and a prayer you hide on the card still sounds.
 
+**Pop-ups you design**
+- A row of blocks that is not full sits in the middle, cards side by side are equally tall, and a side or full-screen pop-up keeps its blocks in the middle instead of at the top.
+
 **Also**
 - **Navigation bar:** the added movement of the chosen page (glide, line, ball and the others) works again. It had stopped with an error at every page change.
 - The pet feeder's bowl fills with a small movement again.
